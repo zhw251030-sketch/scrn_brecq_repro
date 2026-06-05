@@ -25,6 +25,7 @@ read-only during migration.
   verification, and analysis package.
 - `configs/`: Reproducible experiment configuration files.
 - `scripts/`: Thin shell/Python orchestration scripts for paper workflows.
+- `tests/`: Non-smoke unit, integration, and verification tests.
 - `docs/`: Migration records, concise reports, and reproduction notes.
 - `data/`: Full-bundle data area. Large data files are ignored by Git.
 - `checkpoints/`: Full-bundle checkpoint area. Model weights are ignored by Git.
@@ -37,4 +38,3 @@ read-only during migration.
 
 Phase 1 creates only the clean repository skeleton and migration protocol. No
 code, data, checkpoints, or experiment results have been migrated yet.
-

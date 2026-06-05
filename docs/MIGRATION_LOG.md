@@ -15,7 +15,7 @@ Actions:
 - Created a new isolated target directory for the reproducibility repository.
 - Added initial top-level package directories: `scrn_repro/` and `scrn_brecq/`.
 - Added repository organization directories for configs, scripts, docs, data,
-  checkpoints, reference results, paper artifacts, and local bundles.
+  checkpoints, reference results, paper artifacts, tests, and local bundles.
 - Added initial GitHub and full-bundle manifests.
 - Added migration protocol documenting read-only source and writable target
   rules.
@@ -42,3 +42,8 @@ Git records:
 - Directory anchors verified: `.gitkeep` files are tracked and not ignored.
 - Source repository status check was run with
   `git -C /home/data1/hanwen/project/Project/SCRN_Quant status --short -- SCRN_BRECQ_app`.
+
+Follow-up adjustment:
+
+- Added `tests/README.md` to reserve a non-smoke test area for later unit,
+  integration, and checkpoint verification tests.

@@ -24,6 +24,7 @@ local packaging outputs.
 - `scrn_brecq/`
 - `configs/`
 - `scripts/`
+- `tests/`
 - `data/README.md`
 - `checkpoints/README.md`
 - `results_reference/README.md`
@@ -38,4 +39,3 @@ The following categories will be classified in later migration phases:
 - Experiment configs required by paper tables and figures.
 - Lightweight paper metrics and summaries.
 - Concise reproduction report.
-
