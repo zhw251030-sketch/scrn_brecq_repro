@@ -1,20 +1,18 @@
-# Data
+# 数据
 
-This directory separates GitHub documentation from full-bundle data assets.
+本目录用于区分 GitHub 文档与完整包数据资产。
 
 ## GitHub
 
-GitHub tracks this README, manifests, and small metadata files only.
+GitHub 只跟踪本 README、清单文件和小型元数据文件。
 
-## Full Bundle
+## 完整包
 
-The complete offline bundle may include:
+完整离线包可包含：
 
-- `raw_segy/`: original SEG-Y files.
-- `full/`: final mainline prepared datasets used in the paper.
-- `intermediate/`: selected intermediate files only if required to regenerate
-  final datasets.
-- `manifests/`: dataset manifests, checksums, and preparation notes.
+- `raw_segy/`：原始 SEG-Y 文件。
+- `full/`：论文使用的最终主线预处理数据集。
+- `intermediate/`：仅在重新生成最终数据集确有需要时保留的中间文件。
+- `manifests/`：数据集清单、校验和与准备说明。
 
-Large arrays and SEG-Y files are ignored by Git.
-
+大型数组和 SEG-Y 文件由 Git 忽略。

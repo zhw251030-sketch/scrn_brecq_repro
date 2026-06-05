@@ -1,18 +1,14 @@
-# GitHub Manifest
+# GitHub 清单
 
-This manifest records files intended for GitHub publication.
+本清单记录计划发布到 GitHub 的文件范围。
 
-## Policy
+## 策略
 
-GitHub should contain source code, configs, lightweight reference metrics,
-paper table summaries, concise documentation, and scripts required to reproduce
-the experiments from a prepared full bundle or locally generated assets.
+GitHub 应包含源码、配置、轻量参考指标、论文表格摘要、精简文档，以及从已准备完整包或本地生成资产复现实验所需的脚本。
 
-GitHub should not contain raw SEG-Y files, NumPy datasets, model checkpoints,
-full JSONL logs, duplicate runs, failed runs, temporary smoke runs, caches, or
-local packaging outputs.
+GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完整 JSONL 日志、重复运行记录、失败运行记录、临时冒烟测试运行记录、缓存或本地打包输出。
 
-## Initial Skeleton
+## 初始骨架
 
 - `README.md`
 - `.gitignore`
@@ -30,12 +26,12 @@ local packaging outputs.
 - `results_reference/README.md`
 - `paper_artifacts/README.md`
 
-## Pending Classification
+## 待分类内容
 
-The following categories will be classified in later migration phases:
+以下类别将在后续迁移阶段继续分类：
 
-- SCRN FP32 reproduction source files.
-- BRECQ quantization source files.
-- Experiment configs required by paper tables and figures.
-- Lightweight paper metrics and summaries.
-- Concise reproduction report.
+- SCRN FP32 复现源码。
+- BRECQ 量化源码。
+- 论文表格与图件所需的实验配置。
+- 轻量论文指标与摘要。
+- 精简复现实验报告。

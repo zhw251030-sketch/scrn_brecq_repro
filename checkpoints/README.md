@@ -1,16 +1,13 @@
-# Checkpoints
+# 模型检查点
 
-This directory is reserved for full-bundle checkpoint assets.
+本目录用于完整包模型检查点资产。
 
-GitHub tracks this README and directory anchors only. Model weights are ignored
-by Git.
+GitHub 只跟踪本 README 和目录锚点。模型权重由 Git 忽略。
 
-Planned categories:
+计划分类：
 
-- `fp32/`: paper-required SCRN FP32 checkpoints.
-- `quantized/`: paper-required BRECQ quantized checkpoints.
-- `packed/`: exported packed artifacts required for deployment or memory
-  verification.
+- `fp32/`：论文复现所需的 SCRN FP32 模型检查点。
+- `quantized/`：论文复现所需的 BRECQ 量化模型检查点。
+- `packed/`：部署或显存验证所需的导出打包产物。
 
-Only checkpoints needed to reproduce paper tables and figures should be kept.
-
+只保留复现论文表格与图件所需的模型检查点。

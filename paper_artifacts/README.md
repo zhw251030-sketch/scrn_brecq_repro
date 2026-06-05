@@ -1,15 +1,13 @@
-# Paper Artifacts
+# 论文产物
 
-This directory is reserved for paper figure and artifact reproduction.
+本目录用于论文图件和相关产物复现。
 
-GitHub-tracked areas:
+GitHub 跟踪区域：
 
-- `scripts/`: scripts needed to generate paper figures and artifact summaries.
+- `scripts/`：生成论文图件和产物摘要所需的脚本。
 
-Full-bundle-only areas:
+完整包专属区域：
 
-- `final_figures/`: final rendered figures selected for the paper.
+- `final_figures/`：论文选用的最终渲染图件。
 
-Generated figure files are ignored by Git unless they are explicitly classified
-as lightweight GitHub reference files in a later migration phase.
-
+生成的图件文件默认由 Git 忽略，除非后续迁移阶段明确将其分类为 GitHub 轻量参考文件。

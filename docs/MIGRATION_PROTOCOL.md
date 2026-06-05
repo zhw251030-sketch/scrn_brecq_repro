@@ -1,61 +1,57 @@
-# Migration Protocol
+# 迁移协议
 
-## Immutable Source
+## 原仓库只读
 
-The development source repository is read-only for this cleanup:
+本次整理中，开发源仓库只读：
 
 `/home/data1/hanwen/project/Project/SCRN_Quant/SCRN_BRECQ_app`
 
-No files under the source repository may be modified, moved, deleted, formatted,
-or committed during this migration.
+迁移过程中，不允许修改、移动、删除、格式化或提交源仓库下的任何文件。
 
-## Writable Target
+## 可写目标仓库
 
-All edits are restricted to the new repository:
+所有编辑仅限于新仓库：
 
 `/home/data1/hanwen/project/Project/scrn_brecq_repro`
 
-## Git and Log Requirements
+## Git 与日志要求
 
-- Initialize an independent Git repository in the target directory.
-- Record each migration phase in `docs/MIGRATION_LOG.md`.
-- Check `git status --short` before and after each phase.
-- Use small commits with clear messages.
-- Keep `MANIFEST_GITHUB.md` and `MANIFEST_FULL_BUNDLE.md` synchronized with
-  migration decisions.
+- 在目标目录中初始化独立 Git 仓库。
+- 每个迁移阶段都记录到 `docs/MIGRATION_LOG.md`。
+- 每个阶段前后检查 `git status --short`。
+- 使用小粒度提交，并使用清晰的中文提交信息。
+- 保持 `MANIFEST_GITHUB.md` 与 `MANIFEST_FULL_BUNDLE.md` 和迁移决策同步。
+- 新仓库中的文字说明统一使用中文；必要的技术缩写、路径、命令和文件名可以保留原样。
 
-## Inclusion Policy
+## 纳入策略
 
-Include only files needed for an independent paper-source release and offline
-reproduction bundle.
+只纳入独立论文源码发布和离线复现完整包所需的文件。
 
-GitHub content:
+GitHub 内容：
 
-- Source code required for SCRN and BRECQ reproduction.
-- Experiment configs.
-- Lightweight metrics, summaries, paper tables, and small reference JSON files.
-- Concise reproduction documentation.
+- SCRN 与 BRECQ 复现所需源码。
+- 实验配置。
+- 轻量指标、摘要、论文表格和小型参考 JSON 文件。
+- 精简复现文档。
 
-Full-bundle-only content:
+完整包专属内容：
 
-- Raw SEG-Y files.
-- Final prepared datasets.
-- Paper-required checkpoints.
-- Necessary full JSONL logs.
-- Final figures.
-- Checkpoint verification outputs.
+- 原始 SEG-Y 文件。
+- 最终预处理数据集。
+- 论文复现所需模型检查点。
+- 必要的完整 JSONL 日志。
+- 最终图件。
+- 模型检查点验证输出。
 
-Excluded content:
+排除内容：
 
-- Smoke tests and smoke run artifacts.
-- Duplicate runs.
-- Failed runs.
-- Temporary caches.
-- Historical experiments not required by the paper.
-- Compatibility helpers not used by the final workflows.
+- 冒烟测试和冒烟测试运行产物。
+- 重复运行记录。
+- 失败运行记录。
+- 临时缓存。
+- 论文复现不需要的历史实验。
+- 最终工作流未使用的兼容性辅助文件。
 
-## Path Policy
+## 路径策略
 
-All migrated code and documentation must use relative paths. Absolute paths from
-the development machine must not appear in runnable commands or configuration.
-
+迁移后的可运行代码、命令示例与配置应使用相对路径。开发机器上的绝对路径不得出现在可运行命令或配置中。

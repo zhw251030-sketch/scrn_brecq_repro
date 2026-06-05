@@ -1,2 +1,1 @@
-"""SCRN BRECQ quantization reproduction package."""
-
+"""SCRN BRECQ 量化复现包。"""

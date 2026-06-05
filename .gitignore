@@ -1,4 +1,4 @@
-# Python runtime artifacts
+# Python 运行产物
 __pycache__/
 *.py[cod]
 *.pyo
@@ -8,7 +8,7 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Local environments and editor files
+# 本地环境与编辑器文件
 .env
 .env.*
 .venv/
@@ -17,7 +17,7 @@ env/
 .idea/
 .vscode/
 
-# Local experiment outputs
+# 本地实验输出
 runs/
 outputs/
 logs/
@@ -25,7 +25,7 @@ wandb/
 tensorboard/
 .cache/
 
-# Full-bundle-only large assets
+# 仅属于完整包的大型资产
 data/raw_segy/*
 data/full/*
 data/intermediate/*
@@ -35,7 +35,7 @@ results_reference/verification/**
 paper_artifacts/final_figures/**
 bundles/**
 
-# Large file types are not tracked on GitHub by default
+# 默认不进入 GitHub 跟踪的大型文件类型
 *.npy
 *.npz
 *.segy
@@ -46,7 +46,7 @@ bundles/**
 *.jsonl
 *.log
 
-# Keep documentation and directory anchors
+# 保留文档与目录锚点
 !data/README.md
 !data/raw_segy/.gitkeep
 !data/full/.gitkeep

@@ -1,40 +1,32 @@
 # scrn_brecq_repro
 
-Reproducibility repository for SCRN training and BRECQ-based quantization
-experiments.
+SCRN 训练与基于 BRECQ 的量化实验复现仓库。
 
-This repository is being rebuilt from a larger development workspace into a
-clean source release. The original development repository is treated as
-read-only during migration.
+本仓库从较大的开发工作区中重新整理得到，目标是形成可作为论文源码发布的干净复现仓库。迁移过程中，原开发仓库只读，不做任何内容修改。
 
-## Repository Goals
+## 仓库目标
 
-- Provide source code required to reproduce SCRN training, FP32 evaluation,
-  BRECQ weight quantization, activation quantization, mixed-precision analysis,
-  and paper figures/tables.
-- Keep GitHub content lightweight and auditable.
-- Keep large data, checkpoints, full JSONL logs, and final bundle-only
-  artifacts outside Git tracking.
-- Use relative paths only.
-- Exclude smoke tests and smoke run artifacts.
+- 提供复现 SCRN 训练、FP32 评估、BRECQ 权重量化、激活量化、混合精度分析以及论文图表所需的源码。
+- GitHub 内容保持轻量、清晰、可审查。
+- 大型数据、模型检查点、完整 JSONL 日志以及仅属于完整包的产物不进入 Git 跟踪。
+- 仓库内运行路径统一使用相对路径。
+- 排除冒烟测试以及冒烟测试运行产物。
+- 新仓库相关说明文字与 Git 提交信息统一使用中文。
 
-## Planned Top-Level Layout
+## 计划中的顶层结构
 
-- `scrn_repro/`: SCRN FP32 training, evaluation, and data-preparation package.
-- `scrn_brecq/`: BRECQ quantization, activation quantization, packed export,
-  verification, and analysis package.
-- `configs/`: Reproducible experiment configuration files.
-- `scripts/`: Thin shell/Python orchestration scripts for paper workflows.
-- `tests/`: Non-smoke unit, integration, and verification tests.
-- `docs/`: Migration records, concise reports, and reproduction notes.
-- `data/`: Full-bundle data area. Large data files are ignored by Git.
-- `checkpoints/`: Full-bundle checkpoint area. Model weights are ignored by Git.
-- `results_reference/`: Lightweight GitHub reference metrics plus full-bundle
-  result logs and verification outputs.
-- `paper_artifacts/`: Figure-generation scripts and full-bundle final figures.
-- `bundles/`: Local packaging outputs. Ignored by Git.
+- `scrn_repro/`：SCRN FP32 训练、评估与数据准备包。
+- `scrn_brecq/`：BRECQ 量化、激活量化、打包导出、验证与分析包。
+- `configs/`：可复现实验配置文件。
+- `scripts/`：论文工作流所需的轻量级 shell/Python 编排脚本。
+- `tests/`：非冒烟测试的单元、集成与验证测试区域。
+- `docs/`：迁移记录、精简报告与复现说明。
+- `data/`：完整包数据区域；大型数据文件由 Git 忽略。
+- `checkpoints/`：完整包模型检查点区域；模型权重由 Git 忽略。
+- `results_reference/`：GitHub 轻量参考指标，以及完整包结果日志和验证输出区域。
+- `paper_artifacts/`：论文图件生成脚本与完整包最终图件区域。
+- `bundles/`：本地打包输出目录；由 Git 忽略。
 
-## Current Status
+## 当前状态
 
-Phase 1 creates only the clean repository skeleton and migration protocol. No
-code, data, checkpoints, or experiment results have been migrated yet.
+第一阶段只创建干净仓库骨架和迁移协议。尚未迁移代码、数据、模型检查点或实验结果。

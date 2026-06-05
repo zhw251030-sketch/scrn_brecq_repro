@@ -1,18 +1,15 @@
-# Tests
+# 测试
 
-This directory is reserved for non-smoke tests used by the reproducibility
-repository.
+本目录用于复现实验仓库中的非冒烟测试。
 
-Allowed test categories:
+允许的测试类别：
 
-- Unit tests for reusable data, model, quantization, and utility code.
-- Integration tests for short deterministic CPU-compatible workflows.
-- Checkpoint verification tests that validate required paper artifacts when the
-  full bundle is available.
+- 面向可复用数据、模型、量化和工具代码的单元测试。
+- 面向短流程、确定性、CPU 兼容工作流的集成测试。
+- 在完整包可用时验证论文必要产物的模型检查点验证测试。
 
-Excluded test categories:
+排除的测试类别：
 
-- Smoke tests.
-- Temporary smoke commands.
-- Smoke run artifacts.
-
+- 冒烟测试。
+- 临时冒烟测试命令。
+- 冒烟测试运行产物。
