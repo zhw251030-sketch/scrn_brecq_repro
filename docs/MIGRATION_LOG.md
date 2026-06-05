@@ -58,3 +58,26 @@ Git 记录：
 - `git log --oneline --reverse` 显示提交信息均为中文。
 - `git status --short` 无输出。
 - 原仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-05 - 远程发布尝试
+
+目标：
+
+- 将新仓库发布到已配置远程地址：
+  `https://github.com/zhw251030-sketch/scrn_brecq_repro.git`
+
+操作：
+
+- 检查新仓库工作区状态，确认 `git status --short` 无输出。
+- 检查远程地址，确认 `origin` 已指向上述 GitHub 仓库地址。
+- 检查 `gh auth status`，发现当前环境未安装 `gh`。
+- 首次执行 `git push -u origin main`，因沙箱网络无法连接远程服务器失败。
+- 使用联网权限重试 `git push -u origin main`，网络可达后进入认证阶段，但 HTTPS 无法在非交互环境读取用户名。
+- 检查 SSH 方式，首次连接因主机指纹未记录失败。
+- 使用一次性 SSH 主机指纹接受选项重试推送，已记录 GitHub 主机指纹，但随后因 `publickey` 权限不足失败。
+- 检查 GitHub 相关环境变量名称，未发现可用令牌；检查全局 Git credential helper，未配置。
+
+结论：
+
+- 新仓库本地内容已准备好发布，但当前环境缺少可用 GitHub 认证，尚未成功推送到远程。
+- 源仓库状态检查无输出，源仓库未被修改。
