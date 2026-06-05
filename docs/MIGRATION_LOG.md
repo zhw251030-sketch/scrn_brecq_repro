@@ -29,3 +29,16 @@ Notes:
 - The source repository was not modified.
 - Smoke tests remain excluded by policy.
 
+Git records:
+
+- Initialized an independent Git repository on branch `main`.
+- Initial commit: `fa18b8f chore: initialize reproducibility repository`.
+- Initial commit contents: 28 tracked files, 380 insertions.
+- Post-commit target status: `git status --short` returned no output.
+- Post-commit target diff: `git diff --stat` returned no output.
+- Tracked skeleton verified with `git ls-files`.
+- Large-file ignore policy verified with sample paths for SEG-Y, NumPy arrays,
+  checkpoints, JSONL logs, final figures, and local bundle archives.
+- Directory anchors verified: `.gitkeep` files are tracked and not ignored.
+- Source repository status check was run with
+  `git -C /home/data1/hanwen/project/Project/SCRN_Quant status --short -- SCRN_BRECQ_app`.
