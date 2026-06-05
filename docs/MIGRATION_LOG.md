@@ -106,3 +106,7 @@ Git 记录：
 - 本轮修改只发生在新仓库文档和 `.gitignore`。
 - 提交前目标仓库差异统计为 `.gitignore`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_PROTOCOL.md` 和 `docs/MIGRATION_MANIFEST.md`。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+后续调整：
+
+- 清理 `docs/MIGRATION_PROTOCOL.md` 示例和测试分类中的英文说明值，保留必要的路径、命令、文件名和字段名。

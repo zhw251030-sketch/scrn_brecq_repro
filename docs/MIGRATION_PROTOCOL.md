@@ -92,9 +92,9 @@
 ```text
 source: SCRN_BRECQ_app/scrn_brecq/quant/block_recon.py
 target: scrn_brecq/quant/block_recon.py
-action: copied unchanged
-github: yes
-full_bundle: yes
+action: 原样复制
+github: 是
+full_bundle: 是
 reason: BRECQ 块重构核心源码
 ```
 
@@ -173,9 +173,9 @@ reason: BRECQ 块重构核心源码
 
 新仓库验证命令分三类记录：
 
-- `unit tests`：单元测试。
-- `checkpoint verification`：模型检查点验证。
-- `reproduction commands`：复现实验命令。
+- 单元测试。
+- 模型检查点验证。
+- 复现实验命令。
 
 每次运行命令都记录：
 
