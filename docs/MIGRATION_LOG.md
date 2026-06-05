@@ -1,0 +1,31 @@
+# Migration Log
+
+## 2026-06-05 - Phase 1: Repository Skeleton
+
+Source repository:
+
+`/home/data1/hanwen/project/Project/SCRN_Quant/SCRN_BRECQ_app`
+
+Target repository:
+
+`/home/data1/hanwen/project/Project/scrn_brecq_repro`
+
+Actions:
+
+- Created a new isolated target directory for the reproducibility repository.
+- Added initial top-level package directories: `scrn_repro/` and `scrn_brecq/`.
+- Added repository organization directories for configs, scripts, docs, data,
+  checkpoints, reference results, paper artifacts, and local bundles.
+- Added initial GitHub and full-bundle manifests.
+- Added migration protocol documenting read-only source and writable target
+  rules.
+- Added `.gitignore` rules that keep large data/checkpoint/result files out of
+  Git while preserving directory anchors and lightweight reference areas.
+
+Notes:
+
+- No source code, data, checkpoints, or experiment outputs were migrated in this
+  phase.
+- The source repository was not modified.
+- Smoke tests remain excluded by policy.
+
