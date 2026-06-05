@@ -81,3 +81,28 @@ Git 记录：
 
 - 新仓库本地内容已准备好发布，但当前环境缺少可用 GitHub 认证，尚未成功推送到远程。
 - 源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-05 - 补全迁移操作协议
+
+目标：
+
+- 将仓库整理行为约束完整写入操作协议，避免后续迁移阶段遗漏执行规则。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+操作：
+
+- 扩展 `docs/MIGRATION_PROTOCOL.md`，补全原仓库只读、新仓库唯一写入、阶段计划确认、逐轮 Git 状态记录、迁移日志、大文件、非冒烟测试、旧兼容入口、相对路径、删除确认、测试分级、公开说明边界、阶段性审查点和长任务默认不运行等约束。
+- 新增 `docs/MIGRATION_MANIFEST.md`，用于后续逐文件记录来源路径、目标路径、处理动作、GitHub 归属、完整包归属和迁移原因。
+- 在 `MANIFEST_GITHUB.md` 中加入 `docs/MIGRATION_MANIFEST.md`。
+- 在 `.gitignore` 中补充 `*.ckpt`，与协议中的大文件禁止误提交规则保持一致。
+- 在 `docs/MIGRATION_MANIFEST.md` 中记录本轮修改文件的来源、目标、动作和原因。
+
+验证：
+
+- 本轮修改只发生在新仓库文档和 `.gitignore`。
+- 提交前目标仓库差异统计为 `.gitignore`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_PROTOCOL.md` 和 `docs/MIGRATION_MANIFEST.md`。
+- 提交前源仓库状态检查无输出，源仓库未被修改。

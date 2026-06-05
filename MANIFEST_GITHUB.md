@@ -16,6 +16,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `MANIFEST_FULL_BUNDLE.md`
 - `docs/MIGRATION_PROTOCOL.md`
 - `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
 - `scrn_repro/`
 - `scrn_brecq/`
 - `configs/`
