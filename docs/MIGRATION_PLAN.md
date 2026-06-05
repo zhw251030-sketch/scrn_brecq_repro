@@ -1,0 +1,436 @@
+# 整体迁移整理计划
+
+> 给执行者：执行本计划时必须同时遵守 `docs/MIGRATION_PROTOCOL.md`。每个大阶段执行前先给用户确认计划清单；每个大阶段完成后停止，等待用户审查后再进入下一阶段。
+
+## 目标
+
+将开发仓库整理为一个可独立 GitHub 发布、并可通过完整包复现实验的论文源码仓库。
+
+## 当前状态
+
+- 新仓库骨架已创建。
+- 迁移协议、迁移日志、逐文件迁移清单、GitHub 清单和完整包清单已建立。
+- 尚未迁移原仓库源码、配置、数据、模型检查点、结果或图件。
+- 原仓库仍然只读。
+
+## 总体原则
+
+- 原仓库只读，新仓库是唯一写入目标。
+- 每个阶段先给计划，确认后执行。
+- 每轮操作记录 Git 状态、差异统计和迁移日志。
+- 每个迁移文件记录到 `docs/MIGRATION_MANIFEST.md`。
+- GitHub 只放轻量源码、配置、文档和参考结果。
+- 大型数据、模型检查点、完整 JSONL 和最终图件只进入完整包。
+- 不迁移冒烟测试，不迁移旧兼容入口。
+- 所有可运行路径使用相对路径。
+- 默认不运行长时间训练、量化或大型评估。
+
+## 阶段 0：仓库骨架与操作协议
+
+状态：已完成。
+
+目标：
+
+- 建立新仓库基础目录。
+- 建立 `.gitignore`、迁移协议、迁移日志和清单文件。
+
+已完成文件：
+
+- `README.md`
+- `.gitignore`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_PROTOCOL.md`
+- `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_PLAN.md`
+
+审查点：
+
+- 新仓库是否只包含骨架和协议类文件。
+- 大文件忽略规则是否足够。
+- 协议是否覆盖后续整理约束。
+
+## 阶段 1：原仓库审计与文件分类
+
+目标：
+
+- 在不修改原仓库的前提下，形成完整文件结构理解。
+- 输出可执行的迁移候选清单。
+
+只读来源：
+
+- `SCRN_BRECQ_app/`
+- `SCRN_BRECQ_app/scrn_repro/`
+- `SCRN_BRECQ_app/scrn_brecq/`
+- `SCRN_BRECQ_app/paper_artifacts/`
+- `SCRN_BRECQ_app/scrn_repro/datasets/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/`
+
+计划动作：
+
+- 使用只读命令统计目录、文件类型、Git 跟踪状态和大文件位置。
+- 将文件初步分为 GitHub、完整包、排除三类。
+- 明确每个候选模块的用途和依赖。
+
+计划新增或更新：
+
+- `docs/SOURCE_AUDIT.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_LOG.md`
+
+验证：
+
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 新仓库只新增审计文档，不复制源码或大文件。
+
+阶段审查：
+
+- 确认文件分类是否合理。
+- 确认是否有遗漏的论文复现必要文件。
+- 确认排除列表是否包含不该公开的历史噪音。
+
+## 阶段 2：迁移 SCRN 复现源码
+
+目标：
+
+- 迁移 SCRN FP32 训练、数据准备和评估所需的最小源码集合。
+
+候选来源：
+
+- `SCRN_BRECQ_app/scrn_repro/model/`
+- `SCRN_BRECQ_app/scrn_repro/data/`
+- `SCRN_BRECQ_app/scrn_repro/training/`
+- `SCRN_BRECQ_app/scrn_repro/utils/`
+- `SCRN_BRECQ_app/scrn_repro/cli/prepare_patches.py`
+- `SCRN_BRECQ_app/scrn_repro/cli/train_scrn.py`
+- `SCRN_BRECQ_app/scrn_repro/cli/test_scrn.py`
+- `SCRN_BRECQ_app/scrn_repro/cli/evaluate_scrn_multi.py`
+
+目标位置：
+
+- `scrn_repro/`
+
+明确排除：
+
+- 冒烟测试文件。
+- 临时实验脚本。
+- 缓存、运行输出和历史失败结果。
+
+验证：
+
+- 检查 import 是否仍依赖旧包名或本机绝对路径。
+- 先做静态检查和轻量导入检查，不运行训练。
+
+阶段审查：
+
+- SCRN 复现源码是否足够但不过量。
+- 是否存在旧兼容入口依赖。
+- README 后续命令是否可以使用相对路径描述。
+
+## 阶段 3：迁移 BRECQ 核心源码
+
+目标：
+
+- 迁移 BRECQ 权重量化、激活量化、重构、校准、导出和验证所需核心源码。
+
+候选来源：
+
+- `SCRN_BRECQ_app/scrn_brecq/quant/`
+- `SCRN_BRECQ_app/scrn_brecq/model/`
+- `SCRN_BRECQ_app/scrn_brecq/utils/`
+
+目标位置：
+
+- `scrn_brecq/quant/`
+- `scrn_brecq/model/`
+- `scrn_brecq/utils/`
+
+明确排除：
+
+- 与论文复现无关的历史探针代码。
+- 已确认不需要的旧兼容入口。
+- 冒烟测试相关代码。
+
+验证：
+
+- 检查核心模块 import。
+- 检查是否存在本机绝对路径。
+- 不运行 BRECQ 长时间量化。
+
+阶段审查：
+
+- BRECQ 核心文件是否可解释其论文贡献。
+- 是否包含过多历史实验分支。
+
+## 阶段 4：迁移命令入口、配置和轻量脚本
+
+目标：
+
+- 迁移复现实验所需命令入口、配置文件和轻量编排脚本。
+
+候选来源：
+
+- `SCRN_BRECQ_app/scrn_brecq/cli/`
+- `SCRN_BRECQ_app/scrn_brecq/configs/`
+- 原仓库中用于论文主表、图件和验证的必要脚本。
+
+目标位置：
+
+- `scrn_brecq/cli/`
+- `configs/`
+- `scripts/`
+
+明确排除：
+
+- 冒烟测试入口。
+- 重复运行和失败运行使用的临时脚本。
+- 只服务历史开发调试的脚本。
+
+验证：
+
+- 命令帮助或静态入口检查。
+- 配置文件路径改为相对路径。
+- 记录每个脚本路径修改原因。
+
+阶段审查：
+
+- 命令入口是否覆盖 README 的三种复现层级。
+- 配置是否只保留论文必要项。
+
+## 阶段 5：迁移非冒烟测试
+
+目标：
+
+- 迁移或新建必要的非冒烟测试，验证核心代码和复现资产。
+
+候选来源：
+
+- 原仓库中非冒烟测试。
+- 后续为新路径适配新增的轻量测试。
+
+目标位置：
+
+- `tests/`
+
+测试类别：
+
+- 单元测试。
+- 模型检查点验证。
+- 复现实验命令检查。
+
+明确排除：
+
+- 冒烟测试。
+- 冒烟测试运行产物。
+- 临时冒烟测试命令。
+
+验证：
+
+- 运行短时间、确定性、CPU 兼容测试。
+- 不默认运行长时间训练或量化。
+
+阶段审查：
+
+- 测试是否真正覆盖迁移风险。
+- 是否误迁移冒烟测试。
+
+## 阶段 6：整理数据说明与完整包数据清单
+
+目标：
+
+- 明确 GitHub 不含大数据，但完整包可离线复现数据准备流程。
+
+候选来源：
+
+- 原始 SEG-Y 文件位置。
+- 最终主线 SCRN 数据集。
+- 数据准备脚本和数据集 manifest。
+
+目标位置：
+
+- `data/README.md`
+- `data/manifests/`
+- `MANIFEST_FULL_BUNDLE.md`
+- `SHA256SUMS.txt`
+
+GitHub 内容：
+
+- 数据说明。
+- 数据集生成步骤。
+- 小型 manifest 或元数据。
+
+完整包内容：
+
+- 原始 SEG-Y。
+- 最终主线预处理数据集。
+- 必要中间产物。
+
+验证：
+
+- 大文件不进入 Git。
+- 完整包数据列清单后再复制。
+- 关键数据生成校验和。
+
+阶段审查：
+
+- 最终主线数据集是否明确。
+- 是否包含原始 SEG-Y 到最终数据集的路径说明。
+
+## 阶段 7：整理模型检查点与结果参考
+
+目标：
+
+- 只保留复现论文表格和图件必须的模型检查点与结果。
+
+候选来源：
+
+- FP32 主线模型检查点。
+- BRECQ 权重量化模型检查点。
+- 激活量化和混合精度必要模型检查点。
+- 论文主表 metrics、summary、小型参考 JSON。
+- 必要完整 JSONL 和验证结果。
+
+目标位置：
+
+- `checkpoints/`
+- `results_reference/metrics/`
+- `results_reference/summaries/`
+- `results_reference/paper_tables/`
+- `results_reference/full_jsonl/`
+- `results_reference/verification/`
+
+GitHub 内容：
+
+- 主表指标。
+- 精简 summary。
+- 小型参考 JSON。
+
+完整包内容：
+
+- 必要模型检查点。
+- 必要完整 JSONL。
+- 模型检查点验证输出。
+
+明确排除：
+
+- 重复运行记录。
+- 失败运行记录。
+- 临时缓存。
+- 冒烟测试运行产物。
+
+验证：
+
+- 模型检查点复制前先列清单。
+- 大文件复制后生成校验和。
+- 必要时运行模型检查点验证命令，运行前需确认。
+
+阶段审查：
+
+- 模型检查点数量是否最小。
+- 结果是否足以复现论文表格。
+
+## 阶段 8：整理论文图件脚本与最终图件
+
+目标：
+
+- 迁移论文图件生成脚本，并区分 GitHub 脚本与完整包最终图件。
+
+候选来源：
+
+- `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/`
+- 相关图件生成脚本。
+- 最终论文图件。
+
+目标位置：
+
+- `paper_artifacts/scripts/`
+- `paper_artifacts/final_figures/`
+
+GitHub 内容：
+
+- 图件生成脚本。
+- 图件生成说明。
+
+完整包内容：
+
+- 最终图件。
+- 必要中间结果。
+
+验证：
+
+- 检查脚本路径是否相对。
+- 默认不批量生成图件，除非明确要求。
+
+阶段审查：
+
+- 图件脚本是否覆盖论文图件。
+- 最终图件是否仅进入完整包。
+
+## 阶段 9：环境、README 和复现实验报告
+
+目标：
+
+- 形成可读、可执行、层次清晰的复现说明。
+
+计划新增或更新：
+
+- `README.md`
+- `environment.yml`
+- `requirements.txt`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/REPRODUCTION_FULL_REPORT.md`
+
+README 层级：
+
+- 从原始 SEG-Y 准备数据、训练 SCRN、评估 FP32。
+- 从 FP32 模型检查点重新运行 BRECQ 权重量化、激活量化、混合精度量化和评估。
+- 从已有模型检查点直接复现论文表格、图件和验证结果。
+
+验证：
+
+- README 命令使用相对路径。
+- 环境文件不绑定本机绝对路径。
+- GitHub 放精简报告，完整包放全文报告。
+
+阶段审查：
+
+- 说明是否面向复现，而不是开发流水账。
+- 命令是否和迁移后的目录一致。
+
+## 阶段 10：最终验证、打包与发布准备
+
+目标：
+
+- 确认 GitHub 仓库和完整包边界正确。
+
+验证内容：
+
+- GitHub 跟踪文件检查。
+- 大文件忽略规则检查。
+- 绝对路径扫描。
+- 冒烟测试文件扫描。
+- 旧兼容入口扫描。
+- 单元测试。
+- 可选模型检查点验证。
+- 可选复现实验命令检查。
+
+计划产物：
+
+- `SHA256SUMS.txt`
+- 完整包目录或压缩包。
+- 最终 `MANIFEST_GITHUB.md`
+- 最终 `MANIFEST_FULL_BUNDLE.md`
+- 最终 `docs/MIGRATION_MANIFEST.md`
+
+阶段审查：
+
+- 是否可以发布 GitHub。
+- 是否可以生成完整包。
+- 是否需要继续删减公开仓库内容。
+
+## 当前下一步
+
+下一步建议进入“阶段 1：原仓库审计与文件分类”。执行前应先给出阶段 1 的具体只读检查清单，并等待确认。
