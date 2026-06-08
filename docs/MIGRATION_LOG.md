@@ -511,3 +511,60 @@ Git 记录：
 - 主线量化 CLI、NE009 论文配置和轻量依赖源码已迁移到新仓库。
 - 当前只是阶段 4A，不等于量化实验资产全部完成。
 - 阶段 6/7 仍需迁移或清单化数据、checkpoint、结果和校验信息。
+
+## 2026-06-08 - 阶段五：迁移非冒烟测试
+
+目标：
+
+- 迁移或补齐短时间、确定性、非冒烟测试，覆盖当前已迁移 SCRN 和 BRECQ 源码、CLI 与配置。
+- 不迁移依赖真实大数据、模型检查点、完整 JSONL、历史 source run 或未迁移图件脚本的测试。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 列出源仓库 `SCRN_BRECQ_app/scrn_repro/tests/`、`SCRN_BRECQ_app/scrn_brecq/tests/` 和 `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/tests/`。
+- 检查测试文件中是否引用旧包名、本机绝对路径、`SCRN-main`、`smoke_check`、真实数据集、runs、checkpoint、CUDA 或未迁移脚本。
+- 将测试候选分为直接迁移、改写补齐、后续阶段处理和排除四类。
+
+迁移内容：
+
+- 迁移并适配 BRECQ activation precision、activation range、activation scale constraints 测试。
+- 迁移并适配 packed export/deployment 测试。
+- 迁移并适配 quantized eval grid/multi、verify、memory profile 和 deployment memory estimate 测试。
+- 新建 `tests/test_brecq_activation_only_config.py`，专门验证新仓库 activation-only 默认路径、parser、checkpoint config 和 NE009 config 解析。
+- 新建 `tests/test_brecq_ne009_selector_manifest.py`，验证已迁移 `selector_manifest.json` 与配置文件一致，不重跑依赖历史 NE008H source run 的 materialization 流程。
+
+路径与内容调整：
+
+- 将测试 import 从 `SCRN_BRECQ_app.scrn_brecq...` 改为 `scrn_brecq...`。
+- 将测试中旧 runs、configs 和 datasets 路径改为新仓库相对路径。
+- activation-only 配置测试使用临时 checkpoint、评估输入和校准目录，避免依赖完整包数据。
+- NE009 selector 测试只读取已迁移 manifest/config，不要求历史 source run 目录存在。
+
+明确排除：
+
+- `SCRN_BRECQ_app/scrn_repro/cli/smoke_check.py` 和 `SCRN_BRECQ_app/scrn_brecq/cli/smoke_check.py`。
+- `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/tests/`，留到阶段 8 判断。
+- `test_stratified_scrn_datasets.py` 和 `test_paper_scrn_datasets.py`，留到阶段 6 判断。
+- `test_evaluate_packed_scrn.py` 和 `test_evaluate_packed_scrn_grid.py`，因为 packed eval CLI 未进入阶段 4A。
+- 原 `test_materialize_ne008h_activation_selectors.py` 不整文件迁移，因为它会重跑依赖完整历史 source run 的流程。
+- 原 `test_activation_only_quantize_scrn.py` 不整文件迁移，因为它大量引用未迁移旧 E006/E007 配置。
+
+验证：
+
+- 首次运行测试发现两类边界问题：activation-only 测试未提供临时校准目录；原 materialize 测试依赖缺失的 NE008H source run。
+- 按根因修正后运行：
+  `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'`
+- 结果：`Ran 77 tests in 0.139s`，`OK`。
+- 新增测试文件中旧包名、本机绝对路径、`SCRN-main` 和 `smoke_check` 扫描无匹配。
+- 测试运行后未发现 `__pycache__`。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+结论：
+
+- 新仓库已有阶段 5 非冒烟测试集合。
+- 当前测试可验证迁移源码、配置解析和轻量算法逻辑，不替代阶段 6/7/8 的数据、checkpoint、结果和图件验证。

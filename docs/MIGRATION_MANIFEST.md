@@ -143,3 +143,31 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 4A 逐文件来源追踪 | 追加本轮源文件、目标文件和排除项 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 4A CLI、data helper 和配置 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明 CLI/configs 随完整包保留，实际大文件待阶段 6/7 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_activation_precision.py` | `tests/test_brecq_activation_precision.py` | 复制并修改 | 是 | 是 | 迁移 activation bitwidth override 单元测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_activation_range.py` | `tests/test_brecq_activation_range.py` | 复制并修改 | 是 | 是 | 迁移 activation range、per-channel/group-wise 单元测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_activation_scale_constraints.py` | `tests/test_brecq_activation_scale_constraints.py` | 复制并修改 | 是 | 是 | 迁移 activation delta 正值约束测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_packed_export.py` | `tests/test_brecq_packed_export.py` | 复制并修改 | 是 | 是 | 迁移 packed export 和 uint4 packing 测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_packed_deployment.py` | `tests/test_brecq_packed_deployment.py` | 复制并修改 | 是 | 是 | 迁移 packed deployment restore 测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_evaluate_quantized_scrn_grid.py` | `tests/test_brecq_evaluate_quantized_scrn_grid.py` | 复制并修改 | 是 | 是 | 迁移量化网格评估指标聚合测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_evaluate_quantized_scrn_multi.py` | `tests/test_brecq_evaluate_quantized_scrn_multi.py` | 复制并修改 | 是 | 是 | 迁移量化多样本评估聚合和 device 选择测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_verify_quantized_scrn.py` | `tests/test_brecq_verify_quantized_scrn.py` | 复制并修改 | 是 | 是 | 迁移量化 checkpoint 验证入口轻量测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_estimate_deployment_memory.py` | `tests/test_brecq_estimate_deployment_memory.py` | 复制并修改 | 是 | 是 | 迁移 deployment memory estimate 公式测试 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_profile_quantized_scrn_memory.py` | `tests/test_brecq_profile_quantized_scrn_memory.py` | 复制并修改 | 是 | 是 | 迁移 memory profile 辅助逻辑测试 | import 和路径期望改为新仓库相对路径 |
+| 源测试逻辑改写 | `tests/test_brecq_activation_only_config.py` | 生成 | 是 | 是 | 补齐新仓库 activation-only config 测试 | 用临时 checkpoint、eval 输入和 calibration dir 验证，不依赖完整包数据 |
+| 源测试逻辑改写 | `tests/test_brecq_ne009_selector_manifest.py` | 生成 | 是 | 是 | 补齐 NE009 selector manifest/config 一致性测试 | 不重跑依赖历史 NE008H source run 的 materialization |
+| `SCRN_BRECQ_app/scrn_repro/cli/smoke_check.py` | 未迁移 | 排除 | 否 | 否 | 用户明确不需要 smoke test | 阶段 5 继续排除 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/smoke_check.py` | 未迁移 | 排除 | 否 | 否 | 用户明确不需要 smoke test | 阶段 5 继续排除 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/tests/` | 未迁移 | 排除本阶段 | 否 | 待定 | 对应图件脚本尚未迁移 | 阶段 8 再判断 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_stratified_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 待定 | 数据集生成源码和完整数据尚未迁移 | 阶段 6 再判断 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_paper_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 待定 | 数据集生成源码和完整数据尚未迁移 | 阶段 6 再判断 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_evaluate_packed_scrn.py` | 未迁移 | 排除本阶段 | 否 | 待定 | packed eval CLI 未进入阶段 4A | 若阶段 4B 迁移再补测 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_evaluate_packed_scrn_grid.py` | 未迁移 | 排除本阶段 | 否 | 待定 | packed eval grid CLI 未进入阶段 4A | 若阶段 4B 迁移再补测 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_materialize_ne008h_activation_selectors.py` | 未整文件迁移 | 改写 | 否 | 否 | 原测试会重跑依赖完整历史 source run 的流程 | 改由 `test_brecq_ne009_selector_manifest.py` 验证已迁移 manifest/config |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_activation_only_quantize_scrn.py` | 未整文件迁移 | 改写 | 否 | 否 | 原测试大量引用未迁移旧 E006/E007 配置 | 改由 `test_brecq_activation_only_config.py` 覆盖新仓库 NE009 配置 |
+| 新生成 | `docs/stage_reviews/STAGE_05_TESTS_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 5 验收结论 | 说明 77 个非冒烟测试通过，完整实验验证仍依赖后续资产 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 5 状态和下一步 | 下一步进入阶段 6 数据说明与完整包数据清单 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 5 状态 | 阶段 5 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 5 迁移过程 | 记录测试筛选、边界修正、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 5 逐文件来源追踪 | 追加本轮测试文件和排除项 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 5 非冒烟测试 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明测试随完整包保留，checkpoint verification 后续补充 |

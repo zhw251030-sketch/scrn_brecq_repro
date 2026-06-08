@@ -12,7 +12,8 @@
 - 迁移协议、迁移日志、逐文件迁移清单、GitHub 清单和完整包清单已建立。
 - 已完成原仓库审计、SCRN FP32 复现源码迁移、BRECQ 核心源码迁移、量化实验谱系总览、论文复现映射。
 - 已完成阶段 4A 主线量化 CLI、论文必要配置和校准数据加载辅助源码迁移。
-- 尚未迁移非冒烟测试、完整数据、模型检查点、结果或图件。
+- 已完成阶段 5 非冒烟测试迁移与补齐。
+- 尚未迁移完整数据、模型检查点、结果或图件。
 - 原仓库仍然只读。
 
 ## 总体原则
@@ -311,6 +312,8 @@
 
 ## 阶段 5：迁移非冒烟测试
 
+状态：已完成。
+
 目标：
 
 - 迁移或新建必要的非冒烟测试，验证核心代码和复现资产。
@@ -345,6 +348,26 @@
 
 - 测试是否真正覆盖迁移风险。
 - 是否误迁移冒烟测试。
+
+已完成文件：
+
+- `tests/test_evaluate_scrn_multi.py`
+- `tests/test_brecq_activation_only_config.py`
+- `tests/test_brecq_activation_precision.py`
+- `tests/test_brecq_activation_range.py`
+- `tests/test_brecq_activation_scale_constraints.py`
+- `tests/test_brecq_estimate_deployment_memory.py`
+- `tests/test_brecq_evaluate_quantized_scrn_grid.py`
+- `tests/test_brecq_evaluate_quantized_scrn_multi.py`
+- `tests/test_brecq_ne009_selector_manifest.py`
+- `tests/test_brecq_packed_deployment.py`
+- `tests/test_brecq_packed_export.py`
+- `tests/test_brecq_profile_quantized_scrn_memory.py`
+- `tests/test_brecq_verify_quantized_scrn.py`
+
+验证结果：
+
+- `conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 77 个测试，结果为 `OK`。
 
 ## 阶段 6：整理数据说明与完整包数据清单
 
@@ -542,7 +565,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议先审查阶段 4A 主线 CLI/configs 是否足够。确认后可以二选一：
-
-- 继续阶段 4B，筛选是否还需要补充历史消融、诊断、资源分析或图件辅助脚本。
-- 进入阶段 5，整理非冒烟测试，验证已迁移 CLI/configs 的导入、参数帮助和配置解析。
+下一步建议进入“阶段 6：整理数据说明与完整包数据清单”。执行前需要先列出原始 SEG-Y、最终主线训练/校准/测试数据集、数据 manifest 和完整包归属，不直接复制大文件。

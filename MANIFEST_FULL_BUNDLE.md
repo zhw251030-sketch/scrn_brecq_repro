@@ -63,6 +63,11 @@
 - GitHub 中的 `scrn_brecq/cli/`、`scrn_brecq/data/calibration_loader.py` 和 `configs/` 会随完整包一起保留。
 - 阶段 4A 配置引用的数据集、模型检查点和历史 source run 目录仅以相对路径记录，实际大文件和必要结果需在阶段 6 与阶段 7 逐项确认后进入完整包。
 
+### 测试
+
+- GitHub 中的 `tests/` 会随完整包一起保留。
+- 阶段 5 测试不包含真实大数据或 checkpoint；完整包可在加入阶段 6/7 资产后补充 checkpoint verification 命令记录。
+
 ### 本地论文参考材料
 
 - `paper/` 目前仅作为整理阶段本地参考材料，不默认进入 GitHub 或完整包。

@@ -21,7 +21,7 @@
 | 3A | 量化实验谱系总览 | 已完成 | `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md` | 已梳理权重量化、激活量化、mixed precision、显存分析和 NE009 最终对象，用于指导后续筛选 |
 | 3B | 论文复现映射 | 已完成 | `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md` | 已将论文表格和图件映射到后续 CLI、配置、数据、checkpoint、结果和图件阶段 |
 | 4 | 命令入口、配置和轻量脚本 | 已完成第一批 | `docs/stage_reviews/STAGE_04_CLI_CONFIGS_BATCH1_REVIEW.md` | 主线量化 CLI、论文必要配置和校准加载辅助源码已迁移；历史消融和诊断脚本是否补充仍待确认 |
-| 5 | 非冒烟测试 | 未开始 | 待生成 | 待迁移或补齐 |
+| 5 | 非冒烟测试 | 已完成 | `docs/stage_reviews/STAGE_05_TESTS_REVIEW.md` | 已迁移和补齐 77 个可短时间运行的非冒烟测试，覆盖核心量化逻辑、配置解析、评估聚合和 packed/memory 工具 |
 | 6 | 数据说明与完整包数据清单 | 未开始 | 待生成 | 待确认最终主线数据和原始 SEG-Y |
 | 7 | 模型检查点与结果参考 | 未开始 | 待生成 | 待筛选论文必要 checkpoint、metrics 和 JSONL |
 | 8 | 论文图件脚本与最终图件 | 未开始 | 待生成 | 待筛选脚本和完整包图件 |

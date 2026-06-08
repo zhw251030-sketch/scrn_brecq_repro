@@ -126,6 +126,24 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 本阶段配置和 CLI 只包含轻量文本源码，不包含模型检查点、完整 JSONL 或运行输出。
 
+### 阶段五：非冒烟测试
+
+- `docs/stage_reviews/STAGE_05_TESTS_REVIEW.md`
+- `tests/test_brecq_activation_only_config.py`
+- `tests/test_brecq_activation_precision.py`
+- `tests/test_brecq_activation_range.py`
+- `tests/test_brecq_activation_scale_constraints.py`
+- `tests/test_brecq_estimate_deployment_memory.py`
+- `tests/test_brecq_evaluate_quantized_scrn_grid.py`
+- `tests/test_brecq_evaluate_quantized_scrn_multi.py`
+- `tests/test_brecq_ne009_selector_manifest.py`
+- `tests/test_brecq_packed_deployment.py`
+- `tests/test_brecq_packed_export.py`
+- `tests/test_brecq_profile_quantized_scrn_memory.py`
+- `tests/test_brecq_verify_quantized_scrn.py`
+
+阶段五测试均为短时间非冒烟测试，不依赖真实大数据、模型检查点或历史完整 run。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
