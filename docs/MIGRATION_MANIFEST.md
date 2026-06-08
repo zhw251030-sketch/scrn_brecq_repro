@@ -53,3 +53,10 @@
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段二 SCRN 源码迁移 | 记录复制范围、路径适配、排除项和验证 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段二逐文件来源追踪 | 追加本轮源文件、目标文件和排除项 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段二已迁移 SCRN 源码和测试 |
+| 新生成 | `docs/STAGE_REVIEW_TEMPLATE.md` | 生成 | 是 | 是 | 建立后续阶段统一验收模板 | 用于记录每个阶段完成范围、足够性判断、可验证内容和不可验证内容 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 生成 | 是 | 是 | 建立阶段验收索引 | 集中追踪各阶段状态、验收报告和结论 |
+| 新生成 | `docs/stage_reviews/STAGE_02_SCRN_FP32_REVIEW.md` | 生成 | 是 | 是 | 补写阶段二验收报告 | 说明 SCRN 源码层面足够，但完整实验仍依赖后续数据、checkpoint、环境和结果阶段 |
+| 新生成 | `docs/MIGRATION_PROTOCOL.md` | 修改 | 是 | 是 | 固化阶段验收机制 | 要求后续每个阶段结束后必须写阶段验收报告 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段验收机制建立过程 | 记录目标、操作、结论和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮新增文档 | 追加阶段验收相关文件 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段验收索引、模板和阶段二验收报告 |

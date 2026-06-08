@@ -19,6 +19,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/MIGRATION_MANIFEST.md`
 - `docs/MIGRATION_PLAN.md`
 - `docs/SOURCE_AUDIT.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/STAGE_REVIEW_TEMPLATE.md`
 - `scrn_repro/`
 - `scrn_brecq/`
 - `configs/`
@@ -33,6 +35,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 ### 阶段二：SCRN FP32 复现源码
 
+- `docs/stage_reviews/STAGE_02_SCRN_FP32_REVIEW.md`
 - `scrn_repro/__init__.py`
 - `scrn_repro/cli/__init__.py`
 - `scrn_repro/cli/prepare_patches.py`
