@@ -252,3 +252,11 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9A 文件 | 追加环境文件和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9A 精简环境依赖 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 环境文件随完整包保留 |
+| 已迁移文档和 CLI 帮助审计 | `README.md` | 修改 | 是 | 是 | 重写 GitHub 公开仓库入口 | 说明 GitHub/完整包边界、环境、数据、训练、量化、结果和图件命令 |
+| 新生成 | `docs/stage_reviews/STAGE_09B_README_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 9B 验收结论 | 说明 README 已完成，复现实验报告仍待阶段 9C |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 9B 状态和下一步 | 下一步进入阶段 9C 报告 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 9B 状态 | 阶段 9 保持已完成第一批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 9B 过程 | 记录 README 参考依据、边界和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9B 文件 | 追加 README 和阶段验收记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9B README |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | README 随完整包保留 |

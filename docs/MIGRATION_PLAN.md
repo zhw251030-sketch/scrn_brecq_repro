@@ -599,12 +599,23 @@ GitHub 内容：
 - `docs/DEPENDENCY_AUDIT.md`
 - `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`
 
+阶段 9B 已完成：
+
+- 重写 `README.md`
+- 新增 `docs/stage_reviews/STAGE_09B_README_REVIEW.md`
+
 阶段 9A 边界：
 
 - 环境文件基于当前新仓库源码 import 审计生成。
 - 不导出原开发环境 `quant` 的完整包列表。
 - 不参考其它无关项目的环境文件、Makefile 或复现报告。
 - README 重写和复现实验报告仍留到阶段 9B/9C。
+
+阶段 9B 边界：
+
+- README 已作为 GitHub 公开入口完成。
+- README 中依赖完整包的命令只作为复现流程说明，本阶段不运行长时间训练、量化、固定网格评估或图件生成。
+- 复现实验报告仍留到阶段 9C。
 
 README 层级：
 
@@ -656,4 +667,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议继续阶段 9B：重写 GitHub README。执行前需要确认 README 的命令层级、是否沿用环境名 `quant`、以及完整包缺失时哪些命令只作为流程说明。
+下一步建议继续阶段 9C：生成 GitHub 精简复现实验报告和完整包全文报告。执行前需要确认报告是否只汇总已迁移结果，还是同时包含完整包打包前的待补资产清单。

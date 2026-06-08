@@ -100,6 +100,12 @@
 - `docs/DEPENDENCY_AUDIT.md` 随完整包保留。
 - 阶段 9A 环境文件不是原开发环境 `quant` 的完整导出，只记录当前仓库直接依赖。
 
+### README 与报告
+
+- `README.md` 随完整包保留，作为公开入口和命令索引。
+- `docs/stage_reviews/STAGE_09B_README_REVIEW.md` 随完整包保留。
+- GitHub 精简复现实验报告和完整包全文报告留到阶段 9C。
+
 ### 测试
 
 - GitHub 中的 `tests/` 会随完整包一起保留。

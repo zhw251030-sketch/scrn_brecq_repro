@@ -849,3 +849,53 @@ Git 记录：
 
 - 阶段 9A 已完成精简环境依赖整理。
 - README 和复现实验报告仍留到阶段 9B/9C。
+
+## 2026-06-09 - 阶段 9B：GitHub README
+
+目标：
+
+- 将顶层 `README.md` 从初始骨架说明重写为 GitHub 公开仓库入口。
+- 明确 GitHub 轻量仓库和完整离线包的边界。
+- 提供环境、数据、FP32 训练、BRECQ 量化、结果、图件和测试的命令索引。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+参考依据：
+
+- `data/README.md`
+- `data/manifests/DATA_PREPARATION.md`
+- `results_reference/README.md`
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- 已迁移 CLI 的 `--help` 输出。
+
+迁移内容：
+
+- 重写 `README.md`。
+- 新增 `docs/stage_reviews/STAGE_09B_README_REVIEW.md`。
+- 更新阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+
+边界：
+
+- 本阶段不生成 `docs/REPRODUCTION_REPORT.md`。
+- 本阶段不生成 `docs/REPRODUCTION_FULL_REPORT.md`。
+- 本阶段不复制数据、checkpoint、完整 JSONL 或最终图件。
+- 本阶段不运行长时间训练、量化、固定网格评估或图件生成。
+
+验证：
+
+- README 中本机绝对路径扫描无匹配。
+- README 中无关项目引用扫描无匹配。
+- README 中未出现旧仓库兼容入口。
+- README 命令使用新仓库相对路径。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+
+结论：
+
+- 阶段 9B 已完成 GitHub README。
+- 复现实验报告仍留到阶段 9C。

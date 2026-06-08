@@ -218,6 +218,13 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 9A 的环境文件只列出当前仓库源码直接导入的复现依赖，不是原开发环境 `quant` 的完整导出。
 
+### 阶段 9B：GitHub README
+
+- `README.md`
+- `docs/stage_reviews/STAGE_09B_README_REVIEW.md`
+
+阶段 9B 只重写公开仓库顶层 README，不生成完整复现实验报告，不复制完整包资产。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
