@@ -270,3 +270,11 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9C 文件 | 追加本轮报告和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9C 复现实验报告 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 报告随完整包保留 |
+| 已迁移完整包候选清单审计 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 生成 | 是 | 是 | 生成完整包资产确认计划 | 复制大文件前确认数据、checkpoint、JSONL、verification、资源分析和图件的必选/可选/排除边界 |
+| 新生成 | `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 10A 验收结论 | 说明本阶段只做清单，不复制大文件 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10A 状态和下一步 | 下一步进入阶段 10B 数据复制前确认 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 10A 状态 | 阶段 10 标记为已完成第一批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 10A 过程 | 记录只读检查、生成文件、边界和结论 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10A 文件 | 追加本轮清单和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10A 完整包资产确认计划 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 指向阶段 10A 复制前基准清单 |

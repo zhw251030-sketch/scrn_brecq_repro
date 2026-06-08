@@ -1,0 +1,202 @@
+# 完整包资产确认计划
+
+阶段：10A
+日期：2026-06-09
+
+## 目标
+
+本文件用于在复制任何大文件之前确认完整离线复现包的最终资产范围。阶段 10A 只生成清单，不复制原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 输出或最终图件。
+
+完整包建议根目录：
+
+```text
+bundles/scrn_brecq_repro_full/
+```
+
+该目录受 `.gitignore` 保护，不进入 GitHub。后续阶段复制资产时，应保持完整包内目录结构与仓库根目录一致。
+
+## 分类规则
+
+| 分类 | 含义 | 后续动作 |
+| --- | --- | --- |
+| 必选 | 复现论文主表、主图或主要命令必须依赖 | 阶段 10B/10C/10D 复制并生成 SHA256 |
+| 可选 | 支撑补充分析、过程说明或加速复现，但不是主线最小集 | 复制前再次由用户确认 |
+| 排除 | 不支撑论文复现，或属于重复/失败/临时/缓存产物 | 不复制 |
+
+## 数据资产
+
+### 必选原始 SEG-Y/SGY
+
+| source | target | 字节数 | 分类 | 用途 |
+| --- | --- | ---: | --- | --- |
+| `Project/SCRN_quant/data/train/1997_2.5D_shots.segy` | `data/raw_segy/1997_2.5D_shots.segy` | 175046160 | 必选 | train、calibration |
+| `Project/SCRN_quant/data/train/7m_shots_0201_0329.segy` | `data/raw_segy/7m_shots_0201_0329.segy` | 947884560 | 必选 | train、calibration |
+| `Project/SCRN_quant/data/train/Anisotropic_FD_Model_Shots_part1.sgy` | `data/raw_segy/Anisotropic_FD_Model_Shots_part1.sgy` | 1937603600 | 必选 | train、calibration、test |
+| `Project/SCRN_quant/data/train/Kerry3D.segy` | `data/raw_segy/Kerry3D.segy` | 1107042960 | 必选 | train、calibration、test |
+| `Project/SCRN_quant/data/train/shots0001_0200.segy` | `data/raw_segy/shots0001_0200.segy` | 1980212400 | 必选 | train、calibration、test、图件 |
+
+### 必选最终数据集
+
+| source | target | 样本数 | 分类 | 用途 |
+| --- | --- | ---: | --- | --- |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | 10750 | 必选 | SCRN FP32 训练 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 1024 | 必选 | BRECQ 校准 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 478 | 必选 | 固定网格评估与图件 |
+
+### 可选中间数据
+
+| target | 分类 | 判断 |
+| --- | --- | --- |
+| `data/intermediate/scrn_paper5_energy_filtered_train_10750/` | 可选 | 如需从中间数据快速重建最终 per-patch absmax 数据集，可复制 |
+| `data/intermediate/scrn_paper5_energy_filtered_cali_1024_stratified/` | 可选 | 同上 |
+| `data/intermediate/scrn_paper5_energy_filtered_test_478/` | 可选 | 同上 |
+
+建议：完整包默认保留原始 SEG-Y 和最终主线数据集即可；中间数据不默认复制，以减少体积和重复。
+
+## 模型检查点资产
+
+### 必选 checkpoint
+
+| object_id | source | target | 分类 | 用途 |
+| --- | --- | --- | --- | --- |
+| `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/checkpoints/best.pth` | `checkpoints/fp32/paper5/best.pth` | 必选 | FP32 主线模型 |
+| `w4a32-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32/pre_recon.pth` | 必选 | W4A32 pre/final 对比 |
+| `w4a32-final` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32/final.pth` | 必选 | W4A32 final |
+| `w4a4-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/w4a4-fixed/` | 必选 | 论文 W4A4 fixed |
+| `w4a8-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_173854_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/w4a8-fixed/` | 必选 | 论文 W4A8 fixed |
+| `ne007a-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_ne007a_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/ne007a-fixed/` | 必选 | 论文选择性 A8 主方案 |
+| `ne006r-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_ne006r_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/ne006r-fixed/` | 必选 | 低显存全 A4/g4 参考点 |
+| `budget-500` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_budget_500_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/budget-500/` | 必选 | 500 MiB 预算 mixed 结果 |
+
+NE009 目录应只复制以下两个文件：
+
+```text
+quantized_scrn_brecq_pre_act_recon.pth
+quantized_scrn_brecq.pth
+```
+
+不复制同一 run 下的其它历史产物。
+
+### 可选 checkpoint
+
+| object_id | target | 分类 | 复制条件 |
+| --- | --- | --- | --- |
+| `w4a32-weight` | `checkpoints/quantized/w4a32/weight_recon.pth` | 可选 | 若论文或补充材料需要展示权重重建过程，则复制 |
+| `budget-640` | `checkpoints/quantized/ne009/budget-640/` | 可选 | 若保留预算填充表或补充曲线，则复制 |
+| `budget-680` | `checkpoints/quantized/ne009/budget-680/` | 可选 | 同上 |
+| `ne007g-fixed` | `checkpoints/quantized/ne009/ne007g-fixed/` | 可选 | 若需要 677 MiB 高质量折中点，则复制 |
+| `ne007i-fixed` | `checkpoints/quantized/ne009/ne007i-fixed/` | 可选 | 与 `ne007g-fixed` 等价时建议二选一 |
+| `ne007c-fixed` | `checkpoints/quantized/ne009/ne007c-fixed/` | 可选 | 若需要高质量 mixed anchor，则复制 |
+
+### 排除 checkpoint
+
+| 类型 | 判断 |
+| --- | --- |
+| `epoch_*.pth` | 排除，主线以 `best.pth` 或 final checkpoint 支撑 |
+| `latest.pth` | 排除，除非后续验证证明必须保留 |
+| 名称含临时检查标识的 run checkpoint | 排除 |
+| `ne007b-fixed` checkpoint | 排除，当前只保留负结果摘要 |
+| 整个 `runs/` 目录 | 排除 |
+
+## 结果与 JSONL 资产
+
+### 必选完整结果
+
+| object_id | source | target | 分类 |
+| --- | --- | --- | --- |
+| `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/test_multi/20260508_212429_fp32_nodecay_matching_normalized_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/fp32/` | 必选 |
+| `w4a32` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/w4a32/` | 必选 |
+| `w4a4-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a4-fixed/` | 必选 |
+| `w4a8-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a8-fixed/` | 必选 |
+| `ne007a-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/ne007a-fixed/` | 必选 |
+| `ne006r-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_ne006r_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/ne006r-fixed/` | 必选 |
+| `budget-500` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_budget_500_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/budget-500/` | 必选 |
+
+### 可选完整结果
+
+| object_id | target | 分类 | 复制条件 |
+| --- | --- | --- | --- |
+| `budget-640` | `results_reference/full_jsonl/ne009/budget-640/` | 可选 | 与可选 checkpoint 同步 |
+| `budget-680` | `results_reference/full_jsonl/ne009/budget-680/` | 可选 | 与可选 checkpoint 同步 |
+| `ne007g-fixed` | `results_reference/full_jsonl/ne009/ne007g-fixed/` | 可选 | 与可选 checkpoint 同步 |
+| `ne007i-fixed` | `results_reference/full_jsonl/ne009/ne007i-fixed/` | 可选 | 与可选 checkpoint 同步 |
+| `ne007c-fixed` | `results_reference/full_jsonl/ne009/ne007c-fixed/` | 可选 | 与可选 checkpoint 同步 |
+
+`ne007b-fixed` 不默认复制完整 JSONL，只保留 GitHub 轻量摘要。
+
+## Verification 资产
+
+| 类型 | target | 分类 | 后续动作 |
+| --- | --- | --- | --- |
+| W4A32 checkpoint verification | `results_reference/verification/w4a32/` | 必选 | 若源 verification 不完整，则阶段 10C 重新运行并记录 |
+| NE009 必选 checkpoint verification | `results_reference/verification/ne009/<object_id>/` | 必选 | 覆盖 `w4a4-fixed`、`w4a8-fixed`、`ne007a-fixed`、`ne006r-fixed`、`budget-500` |
+| NE009 可选 checkpoint verification | `results_reference/verification/ne009/<object_id>/` | 可选 | 与可选 checkpoint 同步 |
+
+## 资源与显存分析资产
+
+| source | target | 分类 | 用途 |
+| --- | --- | --- | --- |
+| `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/summary.md` | `results_reference/full_jsonl/w4a32/summary.md` | 必选 | W4A32 存储/模型大小说明 |
+| 同 run 的 `metrics.json` | `results_reference/full_jsonl/w4a32/quant_metrics.json` | 必选 | W4A32 资源统计 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE008_memory_profiling/deployment_estimates/20260518_004624_ne008h_existing_ne007_all_candidate_deployment_estimate/model_deployment_estimates.json` | `results_reference/resource_analysis/ne008/model_deployment_estimates.json` | 必选 | 理论 packed memory 来源 |
+| 同目录 `bitwidth_inventory.json` | `results_reference/resource_analysis/ne008/bitwidth_inventory.json` | 必选 | bitwidth inventory 来源 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE008_memory_profiling/multi_baseline_a8_search/20260518_132947_ne008h_2_budget_sweep_protocol_v1_budget_fill_final/combined_policy_summary.json` | `results_reference/resource_analysis/ne008/combined_policy_summary.json` | 必选 | budget search 来源 |
+| memory composition 相关 JSON | `results_reference/resource_analysis/ne008/` | 可选 | 若论文保留资源组成图或补充表，则复制 |
+
+不复制整个 `NE008_memory_profiling/` 目录。
+
+## 最终图件资产
+
+### 建议必选最终图件
+
+| source 推荐 | target | 分类 | 说明 |
+| --- | --- | --- | --- |
+| `paper/figures/fp32_example.png` | `paper_artifacts/final_figures/fp32_example.png` | 必选 | 用户本地论文图件参考；复制前再次确认 |
+| `paper/figures/w4a32_visual_results.png` | `paper_artifacts/final_figures/w4a32_visual_results.png` | 必选 | 论文 W4A32 图 |
+| `paper/figures/w4a8_visual_results.png` | `paper_artifacts/final_figures/w4a8_visual_results.png` | 必选 | 论文 W4A8 图 |
+| `paper/figures/w4a4_visual_results.png` | `paper_artifacts/final_figures/w4a4_visual_results.png` | 必选 | 论文 W4A4 图 |
+
+### 图件排除与待确认
+
+| 对象 | 判断 |
+| --- | --- |
+| `paper/figures/scrn_network_structure.png` | 用户已说明模型结构图不用管，排除 |
+| `paper/figures/empty-resolution.pdf` | 未发现论文正文明确引用，排除 |
+| 原仓库 `paper_artifacts/experiments/*/final/` | 当前只有 README，没有最终图件本体 |
+| 原仓库 `paper_artifacts/experiments/**/candidates/` | 不整目录复制；若用户不认可本地论文图，才从候选图中单独选择 |
+
+## SHA256 计划
+
+阶段 10E 应在完整包根目录生成：
+
+```text
+SHA256SUMS.txt
+```
+
+至少覆盖：
+
+- `data/raw_segy/*`
+- `data/full/*/manifest.json`
+- `data/full/*/*.npy`
+- `checkpoints/**/*.pth`
+- `results_reference/full_jsonl/**/*.jsonl`
+- `results_reference/verification/**/*.json`
+- `results_reference/resource_analysis/**/*.json`
+- `paper_artifacts/final_figures/*`
+
+## 后续阶段顺序
+
+| 阶段 | 动作 | 复制大文件 |
+| --- | --- | --- |
+| 10B | 复制原始 SEG-Y 和最终主线数据集 | 是 |
+| 10C | 复制 checkpoint、完整 JSONL、verification 和资源分析文件 | 是 |
+| 10D | 复制或确认最终图件 | 是 |
+| 10E | 生成 SHA256、做完整包验证和 Git 忽略检查 | 是 |
+| 10F | 生成压缩包、发布前检查和远端发布准备 | 是 |
+
+进入 10B 前需要用户确认：
+
+1. 中间数据是否不默认复制。
+2. `w4a32-weight` 是否作为可选 checkpoint 复制。
+3. `budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007c-fixed` 是否复制。
+4. 最终图件是否直接使用 `paper/figures/` 中的四张论文图。

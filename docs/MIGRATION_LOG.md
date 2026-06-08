@@ -951,3 +951,50 @@ Git 记录：
 
 - 阶段 9 环境、README 和复现实验报告已完成。
 - 下一步进入阶段 10：完整包资产复制、SHA256 校验、最终验证、打包与发布准备。
+
+## 2026-06-09 - 阶段 10A：完整包资产确认计划
+
+目标：
+
+- 在复制任何大文件之前，确认完整离线复现包的最终资产范围。
+- 将数据、checkpoint、完整 JSONL、verification、资源分析文件和最终图件分为必选、可选和排除三类。
+- 为阶段 10B 到 10F 的复制、校验和打包提供基准清单。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+只读检查：
+
+- 检查 `MANIFEST_FULL_BUNDLE.md`、`data/manifests/DATA_PREPARATION.md`、`results_reference/summaries/checkpoint_source_map.md`、`results_reference/summaries/result_source_map.md`、`results_reference/metrics/ne009_selector_summary.csv` 和 `paper_artifacts/FIGURE_SOURCE_MAP.md`。
+- 只读确认五个原始 SEG-Y/SGY 文件存在。
+- 只读确认三份最终主线数据集目录存在。
+- 只读确认 FP32、W4A32 和 NE009 主要 checkpoint 候选存在。
+- 只读确认 FP32、W4A32 和 NE009 主要 metrics/JSONL 候选存在。
+- 只读确认原仓库 `paper_artifacts/experiments/*/final/` 只有 README，没有最终图件本体；本地 `paper/figures/` 存在四张建议最终图件和一张本阶段排除的模型结构图。
+
+生成内容：
+
+- 新增 `docs/FULL_BUNDLE_ASSET_PLAN.md`。
+- 新增 `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`。
+- 更新阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+
+边界：
+
+- 本阶段只生成清单和验收文档。
+- 不复制原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。
+- 不运行训练、量化、固定网格评估、checkpoint verification 或图件生成。
+
+验证：
+
+- 新文档、阶段计划和 manifest 中本机绝对路径与无关项目引用扫描无匹配。
+- 排除本地参考 `paper/` 后，大文件扫描无输出。
+- `git diff --check` 无输出。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+结论：
+
+- 阶段 10A 已明确完整包必选、可选和排除资产。
+- 下一步进入阶段 10B 前，需要用户确认中间数据是否不默认复制、可选 selector checkpoint 是否复制、最终图件是否使用 `paper/figures/` 中的四张论文图。

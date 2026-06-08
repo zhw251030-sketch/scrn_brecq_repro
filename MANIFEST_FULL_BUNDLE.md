@@ -35,6 +35,13 @@
 
 ## 初步完整包候选
 
+阶段 10A 已生成最终复制前确认清单：
+
+- `docs/FULL_BUNDLE_ASSET_PLAN.md`
+- `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`
+
+后续阶段应以 `docs/FULL_BUNDLE_ASSET_PLAN.md` 为复制前基准，先处理必选资产，再由用户确认可选资产。
+
 ### 数据
 
 - `data/raw_segy/1997_2.5D_shots.segy`

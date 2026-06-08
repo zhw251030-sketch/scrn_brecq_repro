@@ -648,9 +648,25 @@ README 层级：
 
 ## 阶段 10：最终验证、打包与发布准备
 
+状态：已完成 10A 清单阶段，尚未复制大文件。
+
 目标：
 
 - 确认 GitHub 仓库和完整包边界正确。
+- 按确认后的完整包资产清单复制数据、checkpoint、完整 JSONL、verification 和最终图件。
+- 生成 SHA256 校验和并完成发布前检查。
+
+阶段 10A 已完成：
+
+- 新增 `docs/FULL_BUNDLE_ASSET_PLAN.md`。
+- 新增 `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`。
+- 确认完整包资产分为必选、可选和排除三类。
+
+阶段 10A 边界：
+
+- 只生成清单和验收文档，不复制大文件。
+- 不运行训练、量化、固定网格评估、checkpoint verification 或图件生成。
+- 进入 10B 前需要用户确认可选 checkpoint、可选中间数据和最终图件来源。
 
 验证内容：
 
@@ -665,6 +681,7 @@ README 层级：
 
 计划产物：
 
+- `docs/FULL_BUNDLE_ASSET_PLAN.md`
 - `SHA256SUMS.txt`
 - 完整包目录或压缩包。
 - 最终 `MANIFEST_GITHUB.md`
@@ -679,4 +696,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入阶段 10：完整包资产复制、SHA256 校验、最终验证、打包与发布准备。执行前需要先确认哪些补充 selector checkpoint 和最终图件进入完整包。
+下一步建议进入阶段 10B：复制原始 SEG-Y/SGY 和最终主线数据集。执行前需要确认中间数据是否不默认复制，以及完整包根目录是否采用 `bundles/scrn_brecq_repro_full/`。

@@ -233,6 +233,13 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 9C 只纳入纯文本复现实验报告和验收文档，不包含原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。`docs/REPRODUCTION_FULL_REPORT.md` 是完整包报告的文本副本，会随完整包保留。
 
+### 阶段 10A：完整包资产确认计划
+
+- `docs/FULL_BUNDLE_ASSET_PLAN.md`
+- `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`
+
+阶段 10A 只纳入完整包资产确认清单和验收文档，不复制任何原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
