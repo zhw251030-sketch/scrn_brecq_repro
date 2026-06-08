@@ -21,6 +21,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/SOURCE_AUDIT.md`
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md`
 - `docs/PAPER_REPRO_MAPPING.md`
+- `docs/CHECKPOINT_RESULT_AUDIT.md`
 - `docs/STAGE_REVIEW_INDEX.md`
 - `docs/STAGE_REVIEW_TEMPLATE.md`
 - `scrn_repro/`
@@ -160,6 +161,22 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `tests/test_per_patch_normalization.py`
 
 阶段六只纳入轻量源码、说明和小型 CSV 清单，不包含原始 SEG-Y、NumPy 数据集或完整数据集 manifest。
+
+### 阶段 7A：模型检查点与结果候选审计
+
+- `docs/CHECKPOINT_RESULT_AUDIT.md`
+- `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md`
+
+阶段 7A 只纳入候选审计文档，不包含 `.pth`、`.jsonl`、`.npy`、完整 run 目录、checkpoint verification 原始文件或图件。
+
+阶段 7B 计划纳入的 GitHub 轻量结果：
+
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/metrics/main_metrics_summary.json`
+- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/summaries/result_source_map.md`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `results_reference/paper_tables/table_metric_mapping.csv`
 
 ## 待分类内容
 

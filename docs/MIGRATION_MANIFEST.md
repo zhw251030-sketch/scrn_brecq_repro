@@ -194,3 +194,14 @@
 | `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_*` | `data/full/` | 排除 GitHub，列入完整包 | 否 | 是 | 最终主线 NumPy 数据集不进入 GitHub | 阶段 10 实际复制后验证样本数和 SHA256 |
 | `SCRN_BRECQ_app/scrn_brecq/data/stratified_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 否 | 非最终主线数据路线 | 若后续确认需要历史数据路线再单独审查 |
 | `SCRN_BRECQ_app/scrn_brecq/tests/test_stratified_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 否 | 对应源码未进入当前主线 | 不为历史路线增加测试 |
+| 源仓库只读审计 | `docs/CHECKPOINT_RESULT_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 7A checkpoint 和结果候选 | 不复制 `.pth`、`.jsonl`、`.npy` 或完整 run |
+| 新生成 | `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 7A 验收结论 | 说明本阶段只完成候选审计，阶段 7B 才生成轻量结果摘要 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 7 状态和下一步 | 阶段 7 拆分为 7A 审计和 7B 轻量结果摘要 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 7A 和 7B | 阶段 7A 标记为已完成，阶段 7B 未开始 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 7A 审计过程 | 记录只读范围、候选结论、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 7A 新增和修改文件 | 追加本轮审计文档和清单更新记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 7A 审计文档，说明阶段 7B 轻量结果候选 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入阶段 7A 确认的 checkpoint、JSONL、verification 和资源结果候选 |
+| `SCRN_BRECQ_app/scrn_repro/runs/train/*/checkpoints/epoch_*.pth` | 未迁移 | 排除 | 否 | 否 | 重复 epoch checkpoint 不进入复现最小集 | FP32 主线以 `best.pth` 为候选 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/**/smoke*/` | 未迁移 | 排除 | 否 | 否 | 用户明确不迁移 smoke run | NE008/NE009 中含 `smoke` 的半程 run 继续排除 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/**/*.npy` | 未迁移 | 排除 | 否 | 否 | 单样本预测文件不支撑主表复现 | 图件阶段若需要可另行审计 |

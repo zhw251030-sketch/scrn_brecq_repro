@@ -56,19 +56,36 @@
 
 ### 模型检查点
 
-- FP32 主线模型检查点。
-- W4A32 论文基线必要模型检查点。
-- W4A8、W4A4 激活量化必要模型检查点。
-- NE007 混合精度必要模型检查点。
-- NE009 selector 相关必要模型检查点。
+阶段 7A 已确认以下完整包候选。实际复制仍留到阶段 10，并需要生成 SHA256 校验和。
+
+- `checkpoints/fp32/paper5/best.pth`：FP32 主线模型检查点。
+- `checkpoints/quantized/w4a32/pre_recon.pth`：W4A32 pre-recon 对比。
+- `checkpoints/quantized/w4a32/weight_recon.pth`：W4A32 权重重建过程 checkpoint，可选。
+- `checkpoints/quantized/w4a32/final.pth`：W4A32 final checkpoint。
+- `checkpoints/quantized/ne009/w4a4-fixed/`：W4A4 pre-act-recon 与 final checkpoint。
+- `checkpoints/quantized/ne009/w4a8-fixed/`：W4A8 pre-act-recon 与 final checkpoint。
+- `checkpoints/quantized/ne009/ne006r-fixed/`：低显存全 A4/g4 参考 checkpoint。
+- `checkpoints/quantized/ne009/budget-500/`：500 MiB 预算 mixed checkpoint。
+- `checkpoints/quantized/ne009/ne007a-fixed/`：论文选择性 A8 主方案 checkpoint。
+- `checkpoints/quantized/ne009/budget-640/`：补充预算候选，是否复制待确认。
+- `checkpoints/quantized/ne009/budget-680/`：补充预算候选，是否复制待确认。
+- `checkpoints/quantized/ne009/ne007g-fixed/`：补充 mixed anchor，是否复制待确认。
+- `checkpoints/quantized/ne009/ne007i-fixed/`：与 NE007G realization 后等价，是否复制待确认。
+- `checkpoints/quantized/ne009/ne007c-fixed/`：高质量 mixed anchor，是否复制待确认。
 
 ### 结果
 
-- 论文主表对应的必要完整 JSONL。
-- checkpoint 验证输出。
+- `results_reference/full_jsonl/fp32/`：FP32 固定网格完整 JSONL。
+- `results_reference/full_jsonl/w4a32/`：W4A32 固定网格完整 JSONL。
+- `results_reference/full_jsonl/ne009/`：W4A4、W4A8、NE006R、budget-500、NE007A 及补充候选的完整 JSONL。
+- `results_reference/verification/`：W4A32 与 NE009 final checkpoint verification 原始输出。
+- `results_reference/metrics/`：GitHub 轻量指标随完整包保留。
+- `results_reference/summaries/`：结果来源和 checkpoint 来源映射随完整包保留。
+- NE008 理论 packed memory、memory composition 和 budget search 的必要 summary/JSON。
 - 完整复现实验报告。
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。
 - `docs/PAPER_REPRO_MAPPING.md` 中确认的论文表格与图件复现映射。
+- `docs/CHECKPOINT_RESULT_AUDIT.md` 中确认的阶段 7A 候选审计。
 
 ### 命令入口与配置
 

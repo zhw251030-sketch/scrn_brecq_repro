@@ -14,6 +14,7 @@
 - 已完成阶段 4A 主线量化 CLI、论文必要配置和校准数据加载辅助源码迁移。
 - 已完成阶段 5 非冒烟测试迁移与补齐。
 - 已完成阶段 6 数据说明、数据生成源码、数据测试和完整包数据清单。
+- 已完成阶段 7A 模型检查点与结果候选只读审计。
 - 尚未迁移完整数据大文件、模型检查点、结果或图件。
 - 原仓库仍然只读。
 
@@ -437,6 +438,8 @@ GitHub 内容：
 
 ## 阶段 7：整理模型检查点与结果参考
 
+状态：已完成阶段 7A 候选审计，尚未迁移实际结果文件或模型检查点。
+
 目标：
 
 - 只保留复现论文表格和图件必须的模型检查点与结果。
@@ -482,6 +485,23 @@ GitHub 内容：
 - 模型检查点复制前先列清单。
 - 大文件复制后生成校验和。
 - 必要时运行模型检查点验证命令，运行前需确认。
+
+阶段 7A 已完成：
+
+- 新增 `docs/CHECKPOINT_RESULT_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md`。
+- 已确认 FP32、W4A32、W4A8、W4A4、NE006R、budget-500、NE007A 等论文主线结果和 checkpoint 候选。
+- 已确认 budget-640、budget-680、NE007G、NE007I、NE007C 属于补充候选，是否复制 checkpoint 需要后续确认。
+- 已确认 `smoke` run、重复 epoch checkpoint、单样本 `.npy`、整段 `runs/`、失败 run、临时 probe run 和缓存继续排除。
+
+阶段 7B 建议输出：
+
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/metrics/main_metrics_summary.json`
+- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/summaries/result_source_map.md`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `results_reference/paper_tables/table_metric_mapping.csv`
 
 阶段审查：
 

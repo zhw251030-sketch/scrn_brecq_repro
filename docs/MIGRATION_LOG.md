@@ -641,3 +641,48 @@ Git 记录：
 - 阶段 6 已完成数据说明、生成代码、轻量测试和完整包数据清单。
 - 当前 GitHub 仓库仍不包含真实大数据。
 - 下一阶段应进入模型检查点与结果参考筛选。
+
+## 2026-06-08 - 阶段 7A：模型检查点与结果候选审计
+
+目标：
+
+- 在不复制大文件的前提下，确认论文复现需要的 checkpoint、metrics、summary、verification、JSONL 和资源分析结果候选。
+- 区分 GitHub 轻量结果、完整包大文件和明确排除项。
+- 为阶段 7B 生成轻量结果摘要和阶段 10 制作完整包提供依据。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查范围：
+
+- `SCRN_BRECQ_app/scrn_repro/runs/train/`
+- `SCRN_BRECQ_app/scrn_repro/runs/test_multi/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/quant/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE008_memory_profiling/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/`
+
+操作：
+
+- 审计 FP32 固定网格评估 metrics、JSONL 和主线 `best.pth` checkpoint 候选。
+- 审计 W4A32 单 run checkpoint、verification、summary 和固定网格 metrics/JSONL。
+- 审计 NE009 W4A4、W4A8、NE006R、budget-500、NE007A、budget-640、budget-680、NE007G、NE007I、NE007C 等正式 selector realization 结果。
+- 审计 NE008 理论 packed memory、memory composition 和 budget search 的轻量/完整包候选。
+- 明确排除名称含 `smoke` 的 run、重复 epoch checkpoint、单样本 `.npy`、整段 `runs/`、失败 run、临时 probe run 和缓存。
+- 新增 `docs/CHECKPOINT_RESULT_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md`。
+- 更新 `docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md`、`docs/MIGRATION_MANIFEST.md`、`MANIFEST_GITHUB.md` 和 `MANIFEST_FULL_BUNDLE.md`。
+
+结论：
+
+- 阶段 7A 已足以指导阶段 7B：GitHub 只应生成轻量主表摘要、结果来源映射和 checkpoint 来源映射。
+- 模型检查点、完整 JSONL 和 verification 原始文件只应进入完整包，实际复制与 SHA256 留到阶段 10。
+- 论文 W4A8、W4A4 报告值与 NE009 源 run 存在口径差异，后续摘要应保留 `paper_reported` 与 `source_run_measured` 两列。
+
+验证：
+
+- 本轮只写入新仓库文档和清单，不复制 `.pth`、`.jsonl`、`.npy`、SEG-Y 或 NumPy 数据集。
+- 提交前检查目标仓库 Git 状态和差异统计。
+- 提交前源仓库状态检查无输出，源仓库未被修改。

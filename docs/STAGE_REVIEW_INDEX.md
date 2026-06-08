@@ -23,7 +23,8 @@
 | 4 | 命令入口、配置和轻量脚本 | 已完成第一批 | `docs/stage_reviews/STAGE_04_CLI_CONFIGS_BATCH1_REVIEW.md` | 主线量化 CLI、论文必要配置和校准加载辅助源码已迁移；历史消融和诊断脚本是否补充仍待确认 |
 | 5 | 非冒烟测试 | 已完成 | `docs/stage_reviews/STAGE_05_TESTS_REVIEW.md` | 已迁移和补齐 77 个可短时间运行的非冒烟测试，覆盖核心量化逻辑、配置解析、评估聚合和 packed/memory 工具 |
 | 6 | 数据说明与完整包数据清单 | 已完成 | `docs/stage_reviews/STAGE_06_DATA_MANIFEST_REVIEW.md` | 已确认五个原始 SEG-Y、三份最终主线数据集、生成命令和完整包数据边界；大文件未进入 GitHub |
-| 7 | 模型检查点与结果参考 | 未开始 | 待生成 | 待筛选论文必要 checkpoint、metrics 和 JSONL |
+| 7A | 模型检查点与结果候选审计 | 已完成 | `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md` | 已明确 GitHub 轻量结果、完整包 checkpoint/JSONL/verification 候选和排除边界 |
+| 7B | 轻量结果摘要与来源映射 | 未开始 | 待生成 | 待生成主表 metrics、result source map、checkpoint source map 和 paper table mapping |
 | 8 | 论文图件脚本与最终图件 | 未开始 | 待生成 | 待筛选脚本和完整包图件 |
 | 9 | 环境、README 和复现实验报告 | 未开始 | 待生成 | 待形成可执行复现说明 |
 | 10 | 最终验证、打包与发布准备 | 未开始 | 待生成 | 待最终发布检查 |
