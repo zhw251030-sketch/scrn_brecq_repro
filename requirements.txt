@@ -1,0 +1,9 @@
+# 本文件只列出当前仓库源码直接导入的复现依赖。
+# 它不是原开发环境 quant 的完整导出。
+# PyTorch 应根据本机 CUDA/驱动选择匹配 wheel；当前验证环境为 torch 2.10.0 + CUDA 12.8。
+
+torch==2.10.0
+numpy==2.2.6
+matplotlib==3.10.8
+scikit-image==0.25.2
+segyio==1.9.14

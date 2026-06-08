@@ -578,6 +578,8 @@ GitHub 内容：
 
 ## 阶段 9：环境、README 和复现实验报告
 
+状态：已完成第一批。
+
 目标：
 
 - 形成可读、可执行、层次清晰的复现说明。
@@ -589,6 +591,20 @@ GitHub 内容：
 - `requirements.txt`
 - `docs/REPRODUCTION_REPORT.md`
 - `docs/REPRODUCTION_FULL_REPORT.md`
+
+阶段 9A 已完成：
+
+- `environment.yml`
+- `requirements.txt`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`
+
+阶段 9A 边界：
+
+- 环境文件基于当前新仓库源码 import 审计生成。
+- 不导出原开发环境 `quant` 的完整包列表。
+- 不参考其它无关项目的环境文件、Makefile 或复现报告。
+- README 重写和复现实验报告仍留到阶段 9B/9C。
 
 README 层级：
 
@@ -640,4 +656,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 9：环境、README 和复现实验报告”。执行前需要先统一 README 层级、环境文件来源、命令路径、GitHub 精简报告和完整包全文报告边界。
+下一步建议继续阶段 9B：重写 GitHub README。执行前需要确认 README 的命令层级、是否沿用环境名 `quant`、以及完整包缺失时哪些命令只作为流程说明。

@@ -93,6 +93,13 @@
 - GitHub 中的 `scrn_brecq/cli/`、`scrn_brecq/data/calibration_loader.py` 和 `configs/` 会随完整包一起保留。
 - 阶段 4A 配置引用的数据集、模型检查点和历史 source run 目录仅以相对路径记录，实际大文件和必要结果需在阶段 6 与阶段 7 逐项确认后进入完整包。
 
+### 环境
+
+- `environment.yml` 随完整包保留。
+- `requirements.txt` 随完整包保留。
+- `docs/DEPENDENCY_AUDIT.md` 随完整包保留。
+- 阶段 9A 环境文件不是原开发环境 `quant` 的完整导出，只记录当前仓库直接依赖。
+
 ### 测试
 
 - GitHub 中的 `tests/` 会随完整包一起保留。

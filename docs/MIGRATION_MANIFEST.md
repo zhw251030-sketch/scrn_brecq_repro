@@ -242,3 +242,13 @@
 | `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/**/candidates/**/*.{png,pdf}` | 未迁移 | 排除 GitHub，待完整包确认 | 否 | 待定 | 候选图数量多且不宜公开整目录 | 阶段 10 只复制用户确认的最终图件 |
 | `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/**/candidates/**/manifest_v*.json` | 未迁移 | 排除 GitHub，待完整包确认 | 否 | 待定 | 候选 manifest 属于生成产物 | 阶段 10 如需追踪最终图来源再复制必要文件 |
 | `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/tests/` | 未迁移 | 排除本阶段 | 否 | 待定 | 依赖候选图和完整资产 | 若阶段 10 要验证最终图件，可单独审查 |
+| 当前新仓库 import 审计 | `environment.yml` | 生成 | 是 | 是 | 建立精简 conda 环境文件 | 只包含当前仓库直接依赖，不导出完整 `quant` 环境 |
+| 当前新仓库 import 审计 | `requirements.txt` | 生成 | 是 | 是 | 建立 pip 依赖摘要 | 只包含 `torch`、`numpy`、`matplotlib`、`scikit-image`、`segyio` |
+| 当前新仓库 import 审计 | `docs/DEPENDENCY_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 9A 依赖审计过程 | 明确纳入依赖、排除依赖和 PyTorch/CUDA 边界 |
+| 新生成 | `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 9A 验收结论 | 说明环境文件已完成，README/报告仍待后续阶段 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 9A 状态和下一步 | 下一步进入阶段 9B README |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 9A 状态 | 阶段 9 标记为已完成第一批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 9A 过程 | 记录依赖审计、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9A 文件 | 追加环境文件和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9A 精简环境依赖 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 环境文件随完整包保留 |

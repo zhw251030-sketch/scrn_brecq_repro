@@ -209,6 +209,15 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段八只纳入图件脚本、README 和 `experiment_info.json` 等轻量文本文件，不包含候选 PNG/PDF、候选 manifest、最终图件、checkpoint、完整 JSONL 或数据集。
 
+### 阶段 9A：精简环境依赖
+
+- `environment.yml`
+- `requirements.txt`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`
+
+阶段 9A 的环境文件只列出当前仓库源码直接导入的复现依赖，不是原开发环境 `quant` 的完整导出。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

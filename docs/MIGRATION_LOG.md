@@ -796,3 +796,56 @@ Git 记录：
 
 - GitHub 现在具备论文图件复现所需的脚本、元信息和来源映射。
 - 完整包仍需在阶段 10 由用户确认最终选用图件后复制或重新生成，并生成 SHA256。
+
+## 2026-06-09 - 阶段 9A：精简环境依赖
+
+目标：
+
+- 基于当前新仓库源码实际 import 反推精简复现依赖。
+- 生成 `environment.yml` 和 `requirements.txt`。
+- 明确本环境文件不是原开发环境 `quant` 的完整导出，也不参考其它无关项目。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+审计范围：
+
+- `scrn_repro/`
+- `scrn_brecq/`
+- `tests/`
+- `paper_artifacts/experiments/`
+
+审计结论：
+
+- 外部直接依赖为 `torch`、`numpy`、`matplotlib`、`scikit-image` 和 `segyio`。
+- 当前验证环境 `quant` 中参考版本为 Python 3.10.20、torch 2.10.0、numpy 2.2.6、matplotlib 3.10.8、scikit-image 0.25.2、segyio 1.9.14。
+- 当前验证环境 PyTorch CUDA 为 12.8。
+
+明确排除：
+
+- 不导出 `conda env export -n quant`。
+- 不纳入未被当前仓库直接导入的开发环境包。
+- 不参考 `seismic-inr-reconstruction` 或其它无关项目的环境、Makefile 和复现报告。
+- 不纳入 `pandas`、`scipy`、`scikit-learn`、`opencv-python`、`pillow`、`pyyaml`、`tqdm`、`pylops`、`curvelops`、`deepwave`、`torchvision`。
+
+生成内容：
+
+- `environment.yml`
+- `requirements.txt`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`
+- 更新阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+
+验证：
+
+- 五个直接依赖在当前 `quant` 环境中导入通过。
+- 阶段 9A 环境文件中没有本机绝对路径。
+- 阶段 9A 环境文件中没有无关项目依赖。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+
+结论：
+
+- 阶段 9A 已完成精简环境依赖整理。
+- README 和复现实验报告仍留到阶段 9B/9C。
