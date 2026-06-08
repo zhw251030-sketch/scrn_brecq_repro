@@ -60,3 +60,34 @@
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段验收机制建立过程 | 记录目标、操作、结论和验证 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮新增文档 | 追加阶段验收相关文件 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段验收索引、模板和阶段二验收报告 |
+| `SCRN_BRECQ_app/scrn_brecq/__init__.py` | `scrn_brecq/__init__.py` | 复制 | 是 | 是 | 迁移 BRECQ 内部包说明 | 替换新仓库占位说明；不是旧顶层兼容入口 |
+| `SCRN_BRECQ_app/scrn_brecq/model/__init__.py` | `scrn_brecq/model/__init__.py` | 复制 | 是 | 是 | 迁移 SCRN 模型适配子包导出 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/model/scrn_loader.py` | `scrn_brecq/model/scrn_loader.py` | 复制并修改 | 是 | 是 | 迁移 SCRN checkpoint 加载适配 | import 改为新包名，默认 checkpoint 改为 `checkpoints/fp32/paper5/best.pth` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/__init__.py` | `scrn_brecq/quant/__init__.py` | 复制 | 是 | 是 | 迁移 BRECQ 量化子包公开导出 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/quant/activation_diagnostics.py` | `scrn_brecq/quant/activation_diagnostics.py` | 复制并修改 | 是 | 是 | 迁移激活量化诊断工具 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/activation_precision.py` | `scrn_brecq/quant/activation_precision.py` | 复制并修改 | 是 | 是 | 迁移激活 bitwidth 覆盖和统计逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/activation_range.py` | `scrn_brecq/quant/activation_range.py` | 复制并修改 | 是 | 是 | 迁移激活范围收集和 selector 归一化逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/activation_sensitivity.py` | `scrn_brecq/quant/activation_sensitivity.py` | 复制并修改 | 是 | 是 | 迁移激活量化敏感性选择逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/adaptive_rounding.py` | `scrn_brecq/quant/adaptive_rounding.py` | 复制并修改 | 是 | 是 | 迁移 AdaRound 可学习取整量化器 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/block_recon.py` | `scrn_brecq/quant/block_recon.py` | 复制并修改 | 是 | 是 | 迁移 BRECQ block reconstruction | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/data_utils.py` | `scrn_brecq/quant/data_utils.py` | 复制并修改 | 是 | 是 | 迁移重构校准输入输出和梯度缓存工具 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/fold_bn.py` | `scrn_brecq/quant/fold_bn.py` | 复制并修改 | 是 | 是 | 迁移 Conv-BN 折叠逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/layer_recon.py` | `scrn_brecq/quant/layer_recon.py` | 复制并修改 | 是 | 是 | 迁移 BRECQ layer reconstruction | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/quant_block.py` | `scrn_brecq/quant/quant_block.py` | 复制并修改 | 是 | 是 | 迁移 SCRN 特征融合块量化包装 | import 改为 `scrn_brecq...` 和 `scrn_repro...` |
+| `SCRN_BRECQ_app/scrn_brecq/quant/quant_layer.py` | `scrn_brecq/quant/quant_layer.py` | 复制 | 是 | 是 | 迁移量化层、均匀仿射量化器和直通估计器 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/quant/quant_model.py` | `scrn_brecq/quant/quant_model.py` | 复制并修改 | 是 | 是 | 迁移整体量化模型包装 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/utils/__init__.py` | `scrn_brecq/utils/__init__.py` | 复制 | 是 | 是 | 迁移工具子包公开导出 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/utils/io.py` | `scrn_brecq/utils/io.py` | 复制 | 是 | 是 | 迁移 JSON 和 torch checkpoint 读写辅助 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/utils/model_size.py` | `scrn_brecq/utils/model_size.py` | 复制并修改 | 是 | 是 | 迁移模型大小和 checkpoint 文件大小统计 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/utils/packed_deployment.py` | `scrn_brecq/utils/packed_deployment.py` | 复制并修改 | 是 | 是 | 迁移 packed 部署恢复和 uint4 解包逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/utils/packed_export.py` | `scrn_brecq/utils/packed_export.py` | 复制并修改 | 是 | 是 | 迁移 packed 权重导出和 uint4 打包逻辑 | import 改为 `scrn_brecq...` |
+| `SCRN_BRECQ_app/scrn_brecq/cli/` | 未迁移 | 排除本阶段 | 否 | 待定 | CLI 留到阶段 4 与配置一起迁移 | 本阶段只迁移核心源码 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/` | 未迁移 | 排除本阶段 | 否 | 待定 | 配置需要按论文实验筛选 | 阶段 4 处理 |
+| `SCRN_BRECQ_app/scrn_brecq/data/` | 未迁移 | 排除本阶段 | 否 | 待定 | 核心源码导入不依赖该目录 | 阶段 6 处理数据说明与清单 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/` | 未迁移 | 排除 | 否 | 待定 | 运行输出不整目录迁移 | 阶段 7 只筛选论文必要结果 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/` | 未迁移 | 排除本阶段 | 否 | 待定 | 图件脚本和最终图件留到阶段 8 | 本阶段不处理图件 |
+| 新生成 | `docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段三验收结论 | 说明核心源码层面足够，完整量化实验仍依赖后续阶段 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 更新阶段三状态 | 阶段三标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段三迁移过程 | 记录复制范围、路径适配、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段三逐文件来源追踪 | 追加本轮源文件、目标文件和排除项 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段三已迁移 BRECQ 核心源码 |

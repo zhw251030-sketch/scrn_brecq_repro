@@ -264,3 +264,56 @@ Git 记录：
 - 本轮只修改新仓库文档。
 - 提交前检查目标仓库 Git 状态和差异统计。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 - 阶段三：迁移 BRECQ 核心源码
+
+目标：
+
+- 迁移 BRECQ 权重量化、激活量化、重构、SCRN 模型加载和部署辅助所需核心源码。
+- 不迁移 CLI、配置、runs、checkpoint、结果、数据或图件。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 扫描 `SCRN_BRECQ_app/scrn_brecq/quant/`、`model/`、`utils/` 的 Python 文件和 Git 跟踪状态。
+- 检查核心源码 import，确认阶段三不需要提前迁移 `scrn_brecq/data/`。
+- 检查旧包名、旧默认 checkpoint 路径、本机绝对路径和冒烟测试引用。
+
+迁移内容：
+
+- 复制 `scrn_brecq/__init__.py`。
+- 复制 `scrn_brecq/quant/`。
+- 复制 `scrn_brecq/model/`。
+- 复制 `scrn_brecq/utils/`。
+
+路径与内容调整：
+
+- 将 `SCRN_BRECQ_app.scrn_brecq...` import 改为 `scrn_brecq...`。
+- 将 `SCRN_BRECQ_app.scrn_repro...` import 改为 `scrn_repro...`。
+- 将 `scrn_brecq/model/scrn_loader.py` 的默认 checkpoint 改为 `checkpoints/fp32/paper5/best.pth`。
+- 更新默认 checkpoint 注释，说明具体主线 checkpoint 将在模型检查点与结果参考阶段确认。
+
+明确排除：
+
+- `scrn_brecq/cli/`。
+- `scrn_brecq/configs/`。
+- `scrn_brecq/data/`。
+- `scrn_brecq/tests/`。
+- `scrn_brecq/runs/`。
+- `scrn_brecq/paper_artifacts/`。
+- `__pycache__/`。
+
+验证：
+
+- 旧包名、本机绝对路径和 `smoke_check.py` 扫描无输出。
+- `.npy`、`.pth`、`.jsonl`、`.pyc` 和 `smoke_check.py` 迁入文件扫描无输出。
+- `python -B -c "import ast, pathlib; ..."` 对 `scrn_brecq` 下全部 Python 文件做语法解析，无输出。
+- `conda run -n quant python -B -c "import scrn_brecq; import scrn_brecq.quant; import scrn_brecq.model; import scrn_brecq.utils"` 无输出。
+- `conda run -n quant python -B -c "from scrn_brecq.quant import QuantModule, QuantModel, AdaRoundQuantizer; from scrn_brecq.utils import build_model_size_report"` 无输出。
+- `conda run -n quant python -B -c "from scrn_brecq.model import DEFAULT_RECOMMENDED_SCRN_CHECKPOINT; print(DEFAULT_RECOMMENDED_SCRN_CHECKPOINT)"` 输出 `checkpoints/fp32/paper5/best.pth`。
+- 提交前检查目标仓库 Git 状态和差异统计。
+- 提交前源仓库状态检查无输出，源仓库未被修改。

@@ -56,11 +56,35 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `scrn_repro/utils/misc.py`
 - `tests/test_evaluate_scrn_multi.py`
 
+### 阶段三：BRECQ 核心源码
+
+- `docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md`
+- `scrn_brecq/__init__.py`
+- `scrn_brecq/model/__init__.py`
+- `scrn_brecq/model/scrn_loader.py`
+- `scrn_brecq/quant/__init__.py`
+- `scrn_brecq/quant/activation_diagnostics.py`
+- `scrn_brecq/quant/activation_precision.py`
+- `scrn_brecq/quant/activation_range.py`
+- `scrn_brecq/quant/activation_sensitivity.py`
+- `scrn_brecq/quant/adaptive_rounding.py`
+- `scrn_brecq/quant/block_recon.py`
+- `scrn_brecq/quant/data_utils.py`
+- `scrn_brecq/quant/fold_bn.py`
+- `scrn_brecq/quant/layer_recon.py`
+- `scrn_brecq/quant/quant_block.py`
+- `scrn_brecq/quant/quant_layer.py`
+- `scrn_brecq/quant/quant_model.py`
+- `scrn_brecq/utils/__init__.py`
+- `scrn_brecq/utils/io.py`
+- `scrn_brecq/utils/model_size.py`
+- `scrn_brecq/utils/packed_deployment.py`
+- `scrn_brecq/utils/packed_export.py`
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
 
-- BRECQ 量化源码。
 - 论文表格与图件所需的实验配置。
 - 轻量论文指标与摘要。
 - 精简复现实验报告。
