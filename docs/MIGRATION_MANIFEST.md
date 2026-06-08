@@ -22,3 +22,8 @@
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 将 `docs/MIGRATION_MANIFEST.md` 加入 GitHub 清单 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录本轮协议补全操作 | 记录目标、操作、验证与源仓库只读状态 |
 | 新生成 | `docs/MIGRATION_PLAN.md` | 生成 | 是 | 是 | 建立整体迁移整理计划 | 分阶段描述审计、源码迁移、配置、测试、数据、模型检查点、结果、图件、报告、验证和发布准备 |
+| 源仓库只读审计 | `docs/SOURCE_AUDIT.md` | 生成 | 是 | 是 | 记录阶段一源仓库结构、文件用途和迁移边界 | 本轮未迁移源码、数据、模型检查点或实验输出 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段一审计过程 | 记录只读检查范围、操作、结论和验证要求 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段一新增和修改文件 | 追加本轮审计文档与清单更新记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 `docs/SOURCE_AUDIT.md` 和阶段一公开候选边界 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入阶段一完整包候选边界 |

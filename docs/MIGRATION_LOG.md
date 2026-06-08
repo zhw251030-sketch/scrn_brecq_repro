@@ -134,3 +134,48 @@ Git 记录：
 - 本轮修改只发生在新仓库文档。
 - 提交前检查目标仓库 Git 状态和差异统计。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 - 阶段一：原仓库审计与文件分类
+
+目标：
+
+- 在不修改原仓库的前提下，形成源仓库结构、文件规模、Git 跟踪状态、大文件位置和迁移边界的初步结论。
+- 为后续 SCRN 源码、BRECQ 源码、配置、测试、数据、模型检查点、结果和图件迁移提供候选清单。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查范围：
+
+- `SCRN_BRECQ_app/`
+- `SCRN_BRECQ_app/scrn_repro/`
+- `SCRN_BRECQ_app/scrn_brecq/`
+- `SCRN_BRECQ_app/scrn_repro/datasets/`
+- `SCRN_BRECQ_app/scrn_repro/runs/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/`
+- `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/`
+
+操作：
+
+- 统计源仓库目录结构、文件类型数量、Git 跟踪文件数量和大文件位置。
+- 审计 SCRN FP32 源码、数据准备、训练、评估和非冒烟测试候选。
+- 审计 BRECQ 权重量化、激活量化、混合精度、导出、验证、评估和配置候选。
+- 审计最终主线数据集、论文必要结果、模型检查点、完整 JSONL 和论文图件候选。
+- 审计冒烟测试、缓存、旧兼容入口和历史开发噪音排除项。
+- 新增 `docs/SOURCE_AUDIT.md`。
+- 更新 `docs/MIGRATION_MANIFEST.md`、`MANIFEST_GITHUB.md` 和 `MANIFEST_FULL_BUNDLE.md`，记录阶段一审计产物和初步边界。
+
+结论：
+
+- 源仓库约 `7.4G`，主要体量来自 `scrn_repro/datasets/` 和 `scrn_brecq/runs/`。
+- GitHub 不应整目录复制，只应迁移源码、配置、轻量结果摘要、非冒烟测试和复现说明。
+- 原始 SEG-Y、最终主线 NumPy 数据集、必要模型检查点、完整 JSONL、验证输出和最终图件只进入完整包。
+- 冒烟测试、重复 run、失败 run、临时 probe run、缓存和旧顶层兼容入口继续排除。
+
+验证：
+
+- 本轮只写入新仓库文档，不复制源码或大文件。
+- 提交前检查目标仓库 Git 状态和差异统计。
+- 提交前源仓库状态检查无输出，源仓库未被修改。

@@ -18,6 +18,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/MIGRATION_LOG.md`
 - `docs/MIGRATION_MANIFEST.md`
 - `docs/MIGRATION_PLAN.md`
+- `docs/SOURCE_AUDIT.md`
 - `scrn_repro/`
 - `scrn_brecq/`
 - `configs/`
@@ -30,10 +31,22 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 ## 待分类内容
 
-以下类别将在后续迁移阶段继续分类：
+阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
 
 - SCRN FP32 复现源码。
 - BRECQ 量化源码。
 - 论文表格与图件所需的实验配置。
 - 轻量论文指标与摘要。
 - 精简复现实验报告。
+- 非冒烟测试。
+- 论文图件生成脚本。
+
+以下类别不进入 GitHub：
+
+- 原始 SEG-Y 数据。
+- NumPy 预处理数据集。
+- 模型检查点。
+- 完整 JSONL。
+- checkpoint 验证输出。
+- 最终图件文件。
+- 重复运行、失败运行、临时 probe 运行和冒烟运行。

@@ -31,4 +31,40 @@
 
 ## 待分类内容
 
-具体数据集、模型检查点、JSONL 与图件文件将在源仓库审计和迁移选择阶段完成后列出。
+阶段一审计后，完整包初步候选如下。以下内容仍需在对应迁移阶段逐项确认，确认后再复制和生成校验和。
+
+## 初步完整包候选
+
+### 数据
+
+- 原始 SEG-Y 数据。
+- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
+- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
+- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
+
+### 模型检查点
+
+- FP32 主线模型检查点。
+- W4A32 论文基线必要模型检查点。
+- W4A8、W4A4 激活量化必要模型检查点。
+- NE007 混合精度必要模型检查点。
+- NE009 selector 相关必要模型检查点。
+
+### 结果
+
+- 论文主表对应的必要完整 JSONL。
+- checkpoint 验证输出。
+- 完整复现实验报告。
+
+### 图件
+
+- 最终论文图件。
+- 必要图件选择记录和中间 manifest。
+
+## 初步排除
+
+- 重复运行记录。
+- 失败运行记录。
+- 临时 probe 运行记录。
+- 冒烟测试运行记录。
+- 缓存和 `__pycache__`。
