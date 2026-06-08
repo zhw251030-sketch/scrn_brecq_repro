@@ -179,3 +179,58 @@ Git 记录：
 - 本轮只写入新仓库文档，不复制源码或大文件。
 - 提交前检查目标仓库 Git 状态和差异统计。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 - 阶段二：迁移 SCRN FP32 复现源码
+
+目标：
+
+- 迁移 SCRN FP32 训练、数据准备、测试评估所需的最小源码集合。
+- 不迁移数据集、运行输出、模型检查点、完整 JSONL、冒烟测试或缓存。
+- 将可运行代码中的旧包名和默认路径改为新仓库相对路径。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 扫描 `SCRN_BRECQ_app/scrn_repro/` 的 Python 文件、Git 跟踪文件和候选源码依赖。
+- 检查候选文件中的旧包名、默认路径和冒烟测试引用。
+- 确认源目录中存在大量 `datasets/` 与 `runs/` 内容，本阶段不能整目录复制。
+
+迁移内容：
+
+- 复制 `scrn_repro/model/`、`scrn_repro/data/`、`scrn_repro/training/`、`scrn_repro/utils/`。
+- 复制 `scrn_repro/cli/prepare_patches.py`、`train_scrn.py`、`test_scrn.py`、`evaluate_scrn_multi.py`。
+- 将非冒烟测试 `scrn_repro/tests/test_evaluate_scrn_multi.py` 迁移到 `tests/test_evaluate_scrn_multi.py`。
+
+路径与内容调整：
+
+- 将 `SCRN_BRECQ_app.scrn_repro...` import 改为 `scrn_repro...`。
+- 将 SCRN 训练默认数据目录改为 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750`。
+- 将 SCRN 训练、测试和多模型评估输出根目录改为 `runs/scrn_repro/...`。
+- 将 FP32 多模型评估默认模型检查点改为 `checkpoints/fp32/...` 相对路径。
+- 将 FP32 多模型评估默认测试集改为 `data/full/...` 相对路径。
+- 将单样本测试默认输入改为 `data/intermediate/scrn_main_test/...` 相对路径。
+- 将测试临时目录改为 `tests/tmp/test_evaluate_scrn_multi`，并在 `.gitignore` 中忽略 `tests/tmp/`。
+
+明确排除：
+
+- `scrn_repro/cli/smoke_check.py`。
+- `scrn_repro/datasets/`。
+- `scrn_repro/runs/`。
+- `scrn_repro/__pycache__/` 及其他缓存目录。
+- `scrn_repro/runs/test_multi/` 下的手动评估脚本。
+
+验证：
+
+- 旧包名、本机绝对路径和 `smoke_check.py` 扫描无输出。
+- `.npy`、`.pth`、`.jsonl`、`.pyc` 和 `smoke_check.py` 迁入文件扫描无输出。
+- `python -m compileall -q scrn_repro tests` 无输出。
+- 本轮 `compileall` 生成的 `__pycache__` 属于本地缓存，已清理且不进入 Git。
+- 基础 Python 环境缺少 `torch`，导入检查和单元测试改用 `quant` 环境运行。
+- `conda run -n quant python -B -m unittest discover -s tests -p 'test_evaluate_scrn_multi.py'` 运行 6 个测试，结果为 `OK`。
+- `conda run -n quant python -B -c ...` 完成 SCRN 包和 CLI 入口导入检查，无输出。
+- 提交前检查目标仓库 Git 状态和差异统计。
+- 提交前源仓库状态检查无输出，源仓库未被修改。

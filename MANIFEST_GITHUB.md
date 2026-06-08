@@ -29,11 +29,34 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `results_reference/README.md`
 - `paper_artifacts/README.md`
 
+## 已纳入内容
+
+### 阶段二：SCRN FP32 复现源码
+
+- `scrn_repro/__init__.py`
+- `scrn_repro/cli/__init__.py`
+- `scrn_repro/cli/prepare_patches.py`
+- `scrn_repro/cli/train_scrn.py`
+- `scrn_repro/cli/test_scrn.py`
+- `scrn_repro/cli/evaluate_scrn_multi.py`
+- `scrn_repro/data/__init__.py`
+- `scrn_repro/data/dataset.py`
+- `scrn_repro/data/degradation.py`
+- `scrn_repro/data/patches.py`
+- `scrn_repro/model/__init__.py`
+- `scrn_repro/model/scrn.py`
+- `scrn_repro/training/__init__.py`
+- `scrn_repro/training/checkpoint.py`
+- `scrn_repro/training/run_manager.py`
+- `scrn_repro/utils/__init__.py`
+- `scrn_repro/utils/metrics.py`
+- `scrn_repro/utils/misc.py`
+- `tests/test_evaluate_scrn_multi.py`
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
 
-- SCRN FP32 复现源码。
 - BRECQ 量化源码。
 - 论文表格与图件所需的实验配置。
 - 轻量论文指标与摘要。
