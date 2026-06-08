@@ -178,6 +178,19 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `results_reference/summaries/checkpoint_source_map.md`
 - `results_reference/paper_tables/table_metric_mapping.csv`
 
+### 阶段 7B：轻量结果摘要与来源映射
+
+- `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md`
+- `results_reference/README.md`
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/metrics/main_metrics_summary.json`
+- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/summaries/result_source_map.md`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `results_reference/paper_tables/table_metric_mapping.csv`
+
+阶段 7B 只纳入轻量结果摘要和来源映射，不包含 checkpoint、完整 JSONL、prediction `.npy`、verification 原始文件或完整 run。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

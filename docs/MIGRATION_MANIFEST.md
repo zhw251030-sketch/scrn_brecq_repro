@@ -205,3 +205,17 @@
 | `SCRN_BRECQ_app/scrn_repro/runs/train/*/checkpoints/epoch_*.pth` | 未迁移 | 排除 | 否 | 否 | 重复 epoch checkpoint 不进入复现最小集 | FP32 主线以 `best.pth` 为候选 |
 | `SCRN_BRECQ_app/scrn_brecq/runs/**/smoke*/` | 未迁移 | 排除 | 否 | 否 | 用户明确不迁移 smoke run | NE008/NE009 中含 `smoke` 的半程 run 继续排除 |
 | `SCRN_BRECQ_app/scrn_brecq/runs/**/*.npy` | 未迁移 | 排除 | 否 | 否 | 单样本预测文件不支撑主表复现 | 图件阶段若需要可另行审计 |
+| 源 metrics 只读提取 | `results_reference/metrics/main_metrics_summary.csv` | 生成 | 是 | 是 | 生成论文主表轻量指标摘要 | 不复制源 metrics JSONL 或 checkpoint |
+| 源 metrics 只读提取 | `results_reference/metrics/main_metrics_summary.json` | 生成 | 是 | 是 | 生成论文主表结构化指标摘要 | 记录 paper_reported 与 source_run_measured 口径 |
+| 源 metrics 只读提取 | `results_reference/metrics/ne009_selector_summary.csv` | 生成 | 是 | 是 | 生成 NE009 selector realization 摘要 | 包含理论 peak memory、SNR、SSIM 和完整包策略 |
+| 源仓库只读审计 | `results_reference/summaries/result_source_map.md` | 生成 | 是 | 是 | 记录结果 metrics、JSONL 和完整包目标映射 | 完整 JSONL 留到阶段 10 |
+| 源仓库只读审计 | `results_reference/summaries/checkpoint_source_map.md` | 生成 | 是 | 是 | 记录 checkpoint 源路径和完整包目标映射 | checkpoint 不进入 GitHub |
+| 论文映射整理 | `results_reference/paper_tables/table_metric_mapping.csv` | 生成 | 是 | 是 | 记录论文表格到结果来源映射 | 表格结果可追踪到 source metrics 或 NE008 JSON |
+| 新生成 | `results_reference/README.md` | 修改 | 是 | 是 | 更新参考结果目录说明 | 明确 GitHub 轻量结果和完整包专属区域 |
+| 新生成 | `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 7B 验收结论 | 说明轻量结果已完成，完整包大文件未复制 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 7 状态 | 阶段 7B 标记为已完成，阶段 8 可继续 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 7B 状态 | 阶段 7B 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 7B 过程 | 记录生成文件、验证和排除项 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 7B 文件 | 追加本轮轻量结果和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 7B 轻量结果 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 7B 轻量结果随完整包保留 |

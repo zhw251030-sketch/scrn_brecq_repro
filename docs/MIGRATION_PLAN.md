@@ -438,7 +438,7 @@ GitHub 内容：
 
 ## 阶段 7：整理模型检查点与结果参考
 
-状态：已完成阶段 7A 候选审计，尚未迁移实际结果文件或模型检查点。
+状态：已完成阶段 7A 候选审计和阶段 7B 轻量结果摘要，尚未迁移 checkpoint、完整 JSONL、verification 原始文件或完整 run。
 
 目标：
 
@@ -496,12 +496,21 @@ GitHub 内容：
 
 阶段 7B 建议输出：
 
+阶段 7B 已完成：
+
 - `results_reference/metrics/main_metrics_summary.csv`
 - `results_reference/metrics/main_metrics_summary.json`
 - `results_reference/metrics/ne009_selector_summary.csv`
 - `results_reference/summaries/result_source_map.md`
 - `results_reference/summaries/checkpoint_source_map.md`
 - `results_reference/paper_tables/table_metric_mapping.csv`
+- `results_reference/README.md`
+- `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md`
+
+阶段 7 当前边界：
+
+- GitHub 已具备论文主表和 selector 补充结果的轻量参考。
+- 完整 JSONL、checkpoint、verification 原始输出和 SHA256 仍留到阶段 10。
 
 阶段审查：
 

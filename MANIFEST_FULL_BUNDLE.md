@@ -81,6 +81,7 @@
 - `results_reference/verification/`：W4A32 与 NE009 final checkpoint verification 原始输出。
 - `results_reference/metrics/`：GitHub 轻量指标随完整包保留。
 - `results_reference/summaries/`：结果来源和 checkpoint 来源映射随完整包保留。
+- `results_reference/paper_tables/table_metric_mapping.csv`：论文表格到结果来源映射随完整包保留。
 - NE008 理论 packed memory、memory composition 和 budget search 的必要 summary/JSON。
 - 完整复现实验报告。
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。

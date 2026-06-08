@@ -686,3 +686,51 @@ Git 记录：
 - 本轮只写入新仓库文档和清单，不复制 `.pth`、`.jsonl`、`.npy`、SEG-Y 或 NumPy 数据集。
 - 提交前检查目标仓库 Git 状态和差异统计。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 - 阶段 7B：轻量结果摘要与来源映射
+
+目标：
+
+- 基于阶段 7A 已确认候选，生成 GitHub 可公开的轻量结果摘要。
+- 建立论文表格、结果 metrics、checkpoint 和完整包目标路径之间的来源映射。
+- 继续保持 checkpoint、完整 JSONL、verification 原始文件和完整 run 不进入 GitHub。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 从 FP32 固定网格 `metrics.json` 提取 `output_snr_db_mean` 和 `output_ssim_mean`。
+- 从 W4A32 固定网格 `metrics.json` 提取 `quant_pre_recon_*` 和 `quant_post_recon_*`。
+- 从 NE009 正式 selector realization `metrics.json` 提取 11 个对象的 pre/final SNR 与 SSIM。
+- 从 NE008 theoretical deployment JSON 和 budget search JSON 提取 selector 理论 peak memory。
+- 从 W4A32 verification/metrics 中确认 checkpoint 文件大小和 theoretical packed model size 的区别。
+
+生成内容：
+
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/metrics/main_metrics_summary.json`
+- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/summaries/result_source_map.md`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `results_reference/paper_tables/table_metric_mapping.csv`
+- 更新 `results_reference/README.md`
+- 新增 `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md`
+- 更新阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+
+结论：
+
+- GitHub 现在有足够的轻量指标、selector summary、结果来源映射和 checkpoint 来源映射，用于支撑 README 和论文主表复现说明。
+- 完整 JSONL、checkpoint、verification 原始文件和 SHA256 校验和仍留到阶段 10。
+- W4A8 与 W4A4 的论文报告值和源 run measured 值差异已通过 `paper_reported` 与 `source_run_measured` 分列保留。
+
+验证：
+
+- `results_reference/metrics/main_metrics_summary.json` 通过 `jq empty` 校验。
+- 三个 CSV 分别通过列数一致性检查。
+- 大文件扫描无输出，未发现超过 5 MB 的待发布文件。
+- 实际大文件后缀扫描无输出，未发现 `.pth`、`.jsonl`、`.npy`、`.segy` 或 `.sgy` 文件进入新仓库。
+- `git diff --check` 无输出。
+- 源仓库状态检查无输出，源仓库未被修改。

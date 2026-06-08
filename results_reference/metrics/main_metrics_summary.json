@@ -1,0 +1,123 @@
+{
+  "name": "main_metrics_summary",
+  "stage": "7B",
+  "dataset": "paper5_energy_filtered_perpatch_absmax_478",
+  "sample_count": 11950,
+  "condition_count": 25,
+  "metric_fields": {
+    "fp32": {
+      "final_snr": "output_snr_db_mean",
+      "final_ssim": "output_ssim_mean"
+    },
+    "quantized": {
+      "pre_snr": "quant_pre_recon_snr_db_mean",
+      "pre_ssim": "quant_pre_recon_ssim_mean",
+      "final_snr": "quant_post_recon_snr_db_mean",
+      "final_ssim": "quant_post_recon_ssim_mean"
+    }
+  },
+  "notes": [
+    "GitHub 只保留轻量摘要和来源映射，不包含 checkpoint、完整 JSONL 或 run 目录。",
+    "paper_reported 字段仅记录论文正文报告值；source_run_measured 字段记录源 metrics.json 提取值。",
+    "W4A8 与 W4A4 的论文报告值和 NE009 源 run measured 值存在口径差异，后续 README 需要说明。"
+  ],
+  "rows": [
+    {
+      "object_id": "fp32",
+      "display_name": "FP32 SCRN",
+      "role": "全精度基线",
+      "weight_bits": 32,
+      "activation_bits": 32,
+      "activation_policy": "fp32",
+      "theoretical_peak_mib": null,
+      "source_run_measured": {
+        "pre_snr_db_mean": null,
+        "pre_ssim_mean": null,
+        "final_snr_db_mean": 17.834603923155,
+        "final_ssim_mean": 0.964373455953
+      },
+      "paper_reported": {
+        "final_snr_db": 17.83,
+        "final_ssim": 0.9643
+      },
+      "source_metrics": "SCRN_BRECQ_app/scrn_repro/runs/test_multi/20260508_212429_fp32_nodecay_matching_normalized_grid478_seed20260507/metrics.json"
+    },
+    {
+      "object_id": "w4a32",
+      "display_name": "W4A32",
+      "role": "权重量化基线",
+      "weight_bits": 4,
+      "activation_bits": 32,
+      "activation_policy": "activation_fp32",
+      "theoretical_peak_mib": null,
+      "source_run_measured": {
+        "pre_snr_db_mean": 16.614249799851,
+        "pre_ssim_mean": 0.935462103039,
+        "final_snr_db_mean": 17.737013585546,
+        "final_ssim_mean": 0.963943397018
+      },
+      "paper_reported": null,
+      "source_metrics": "SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json"
+    },
+    {
+      "object_id": "w4a8-fixed",
+      "display_name": "W4A8 fixed",
+      "role": "激活 8 bit 上界/诊断参考",
+      "weight_bits": 4,
+      "activation_bits": 8,
+      "activation_policy": "all_activation_a8",
+      "theoretical_peak_mib": 754.27001953125,
+      "source_run_measured": {
+        "pre_snr_db_mean": 16.653453416945,
+        "pre_ssim_mean": 0.963058655519,
+        "final_snr_db_mean": 17.600942467965,
+        "final_ssim_mean": 0.963345055792
+      },
+      "paper_reported": {
+        "final_snr_db": 17.45,
+        "final_ssim": 0.9629
+      },
+      "source_metrics": "SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json"
+    },
+    {
+      "object_id": "ne007a-fixed",
+      "display_name": "W4A4 + 选择性 A8",
+      "role": "论文选择性 A8 主方案",
+      "weight_bits": 4,
+      "activation_bits": "mixed",
+      "activation_policy": "ne007a_selector",
+      "theoretical_peak_mib": 639.07001953125,
+      "source_run_measured": {
+        "pre_snr_db_mean": 16.046810128084,
+        "pre_ssim_mean": 0.962105077152,
+        "final_snr_db_mean": 17.069269460288,
+        "final_ssim_mean": 0.962187948814
+      },
+      "paper_reported": {
+        "final_snr_db": 17.07,
+        "final_ssim": 0.9622
+      },
+      "source_metrics": "SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/metrics.json"
+    },
+    {
+      "object_id": "w4a4-fixed",
+      "display_name": "W4A4 fixed",
+      "role": "最低 activation memory 基线",
+      "weight_bits": 4,
+      "activation_bits": 4,
+      "activation_policy": "all_activation_a4_g4",
+      "theoretical_peak_mib": 386.26806640625,
+      "source_run_measured": {
+        "pre_snr_db_mean": 11.606094914303,
+        "pre_ssim_mean": 0.942317410114,
+        "final_snr_db_mean": 13.078931926512,
+        "final_ssim_mean": 0.942365199236
+      },
+      "paper_reported": {
+        "final_snr_db": 12.92,
+        "final_ssim": 0.9396
+      },
+      "source_metrics": "SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json"
+    }
+  ]
+}
