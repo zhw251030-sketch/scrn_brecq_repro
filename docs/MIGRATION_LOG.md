@@ -441,3 +441,73 @@ Git 记录：
 
 - 目标仓库 `git status --short` 显示修改 `.gitignore`、`MANIFEST_FULL_BUNDLE.md`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md`、`docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md`，新增 `docs/PAPER_REPRO_MAPPING.md` 和 `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md`。
 - 目标仓库 `git diff --stat` 显示 7 个已跟踪文件变更；新增文档尚未暂存，因此未出现在未暂存 diff stat 中。
+
+## 2026-06-08 - 阶段 4A：迁移主线量化 CLI 与配置
+
+目标：
+
+- 迁移论文复现主线需要的 BRECQ 命令入口、NE009 selector realization 配置、默认权重量化配置，以及直接依赖的轻量辅助源码。
+- 不迁移数据、模型检查点、完整 JSONL、运行输出、冒烟测试或历史失败运行。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 阶段开始前目标仓库 `git diff --stat` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 检查 `SCRN_BRECQ_app/scrn_brecq/cli/` 中主线入口依赖。
+- 检查 `SCRN_BRECQ_app/scrn_brecq/configs/default_quant_config.json`。
+- 检查 `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/` 中 selector manifest 引用的配置闭包。
+- 检查迁移文件中的旧包名、本机绝对路径、旧 `SCRN-main` 路径、冒烟测试引用和大文件后缀。
+
+迁移内容：
+
+- 复制 `scrn_brecq/cli/__init__.py`。
+- 复制 `quantize_scrn.py`、`activation_only_quantize_scrn.py`、`evaluate_quantized_scrn.py`、`evaluate_quantized_scrn_multi.py`、`evaluate_quantized_scrn_grid.py`、`verify_quantized_scrn.py`。
+- 复制 `materialize_ne008h_activation_selectors.py`、`profile_quantized_scrn_memory.py`、`estimate_deployment_memory.py`。
+- 复制 `scrn_brecq/data/calibration_loader.py`，并生成最小 `scrn_brecq/data/__init__.py`。
+- 复制 `configs/default_quant_config.json`。
+- 复制 `configs/activation_quantization/ne009/` 下 `w4a4-fixed.json`、`w4a8-fixed.json`、`ne006r-fixed.json`、`ne007a-fixed.json`、`ne007b-fixed.json`、`ne007c-fixed.json`、`ne007g-fixed.json`、`ne007i-fixed.json`、`budget-500.json`、`budget-640.json`、`budget-680.json` 和 `selector_manifest.json`。
+
+路径与内容调整：
+
+- 将 `SCRN_BRECQ_app.scrn_brecq...` import 改为 `scrn_brecq...`。
+- 将 `SCRN_BRECQ_app.scrn_repro...` import 改为 `scrn_repro...`。
+- 将默认配置路径改为 `configs/default_quant_config.json`。
+- 将量化运行输出路径改为 `runs/scrn_brecq/...`。
+- 将 FP32 checkpoint 默认路径改为 `checkpoints/fp32/paper5/best.pth`。
+- 将 W4A32 权重量化 checkpoint 默认路径改为 `checkpoints/quantized/w4a32/e007_w4a32_nbitsa4_metadata_seed.pth`。
+- 将校准数据默认路径改为 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified`。
+- 将测试数据默认路径改为 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478`。
+- 将原 `SCRN-main/test_data/...` 默认路径改为 `data/intermediate/scrn_main_test/...`。
+
+明确排除：
+
+- 原仓库 `scrn_brecq/runs/`。
+- 数据集、模型检查点、完整 JSONL 和 checkpoint 验证输出。
+- 非 NE009 配置目录中的历史实验配置。
+- 临时 probe、失败运行和冒烟测试相关脚本或产物。
+
+验证：
+
+- 旧包名、本机绝对路径、旧 `SCRN-main` 路径、冒烟测试引用和 `__pycache__` 扫描无输出。
+- `.npy`、`.npz`、`.pth`、`.pt`、`.ckpt`、`.segy`、`.sgy`、`.jsonl` 大文件后缀扫描无输出。
+- `python -B -m py_compile scrn_brecq/cli/*.py scrn_brecq/data/*.py` 通过。
+- 所有 `configs/**/*.json` 可被 `json.loads` 解析。
+- 在 `quant` 环境中完成阶段 4A 主要 CLI 与 `scrn_brecq.data` 导入检查。
+- 已检查主线 CLI 的 `--help`，参数解析正常。
+- 本轮验证产生的 `__pycache__` 已清理，未进入 Git。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+结束状态：
+
+- 目标仓库 `git status --short` 显示新增 `configs/activation_quantization/`、`configs/default_quant_config.json`、`scrn_brecq/cli/`、`scrn_brecq/data/`，并修改阶段文档和清单。
+- 目标仓库 `git diff --stat` 显示已跟踪文档变更；新增源码和配置尚未暂存，因此未出现在未暂存 diff stat 中。
+
+结论：
+
+- 主线量化 CLI、NE009 论文配置和轻量依赖源码已迁移到新仓库。
+- 当前只是阶段 4A，不等于量化实验资产全部完成。
+- 阶段 6/7 仍需迁移或清单化数据、checkpoint、结果和校验信息。

@@ -5,6 +5,7 @@
 ## 状态说明
 
 - 已完成：该阶段已有提交、日志、清单和验收报告。
+- 已完成第一批：该阶段按确认的第一批范围已有提交、日志、清单和验收报告，但同阶段可能仍有后续补充批次。
 - 待补充：阶段已执行但验收报告需要补写或扩展。
 - 未开始：阶段尚未执行。
 - 阻塞：阶段无法继续，需要用户确认或外部条件。
@@ -19,7 +20,7 @@
 | 3 | BRECQ 核心源码 | 已完成 | `docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md` | 核心量化源码层面足够，完整量化实验仍依赖 CLI、configs、校准数据、checkpoint 和结果阶段 |
 | 3A | 量化实验谱系总览 | 已完成 | `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md` | 已梳理权重量化、激活量化、mixed precision、显存分析和 NE009 最终对象，用于指导后续筛选 |
 | 3B | 论文复现映射 | 已完成 | `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md` | 已将论文表格和图件映射到后续 CLI、配置、数据、checkpoint、结果和图件阶段 |
-| 4 | 命令入口、配置和轻量脚本 | 未开始 | 待生成 | 待迁移 |
+| 4 | 命令入口、配置和轻量脚本 | 已完成第一批 | `docs/stage_reviews/STAGE_04_CLI_CONFIGS_BATCH1_REVIEW.md` | 主线量化 CLI、论文必要配置和校准加载辅助源码已迁移；历史消融和诊断脚本是否补充仍待确认 |
 | 5 | 非冒烟测试 | 未开始 | 待生成 | 待迁移或补齐 |
 | 6 | 数据说明与完整包数据清单 | 未开始 | 待生成 | 待确认最终主线数据和原始 SEG-Y |
 | 7 | 模型检查点与结果参考 | 未开始 | 待生成 | 待筛选论文必要 checkpoint、metrics 和 JSONL |

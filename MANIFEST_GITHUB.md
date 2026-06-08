@@ -95,6 +95,37 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 `paper/` 是本地论文参考目录，默认不进入 GitHub。
 
+### 阶段 4A：主线量化 CLI 与配置
+
+- `docs/stage_reviews/STAGE_04_CLI_CONFIGS_BATCH1_REVIEW.md`
+- `scrn_brecq/cli/__init__.py`
+- `scrn_brecq/cli/quantize_scrn.py`
+- `scrn_brecq/cli/activation_only_quantize_scrn.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn_multi.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn_grid.py`
+- `scrn_brecq/cli/verify_quantized_scrn.py`
+- `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`
+- `scrn_brecq/cli/profile_quantized_scrn_memory.py`
+- `scrn_brecq/cli/estimate_deployment_memory.py`
+- `scrn_brecq/data/__init__.py`
+- `scrn_brecq/data/calibration_loader.py`
+- `configs/default_quant_config.json`
+- `configs/activation_quantization/ne009/budget-500.json`
+- `configs/activation_quantization/ne009/budget-640.json`
+- `configs/activation_quantization/ne009/budget-680.json`
+- `configs/activation_quantization/ne009/ne006r-fixed.json`
+- `configs/activation_quantization/ne009/ne007a-fixed.json`
+- `configs/activation_quantization/ne009/ne007b-fixed.json`
+- `configs/activation_quantization/ne009/ne007c-fixed.json`
+- `configs/activation_quantization/ne009/ne007g-fixed.json`
+- `configs/activation_quantization/ne009/ne007i-fixed.json`
+- `configs/activation_quantization/ne009/selector_manifest.json`
+- `configs/activation_quantization/ne009/w4a4-fixed.json`
+- `configs/activation_quantization/ne009/w4a8-fixed.json`
+
+本阶段配置和 CLI 只包含轻量文本源码，不包含模型检查点、完整 JSONL 或运行输出。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

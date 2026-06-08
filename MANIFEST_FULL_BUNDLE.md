@@ -58,6 +58,11 @@
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。
 - `docs/PAPER_REPRO_MAPPING.md` 中确认的论文表格与图件复现映射。
 
+### 命令入口与配置
+
+- GitHub 中的 `scrn_brecq/cli/`、`scrn_brecq/data/calibration_loader.py` 和 `configs/` 会随完整包一起保留。
+- 阶段 4A 配置引用的数据集、模型检查点和历史 source run 目录仅以相对路径记录，实际大文件和必要结果需在阶段 6 与阶段 7 逐项确认后进入完整包。
+
 ### 本地论文参考材料
 
 - `paper/` 目前仅作为整理阶段本地参考材料，不默认进入 GitHub 或完整包。

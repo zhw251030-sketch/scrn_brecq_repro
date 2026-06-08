@@ -10,8 +10,9 @@
 
 - 新仓库骨架已创建。
 - 迁移协议、迁移日志、逐文件迁移清单、GitHub 清单和完整包清单已建立。
-- 已完成原仓库审计、SCRN FP32 复现源码迁移、BRECQ 核心源码迁移。
-- 尚未迁移 BRECQ CLI、配置、数据、模型检查点、结果或图件。
+- 已完成原仓库审计、SCRN FP32 复现源码迁移、BRECQ 核心源码迁移、量化实验谱系总览、论文复现映射。
+- 已完成阶段 4A 主线量化 CLI、论文必要配置和校准数据加载辅助源码迁移。
+- 尚未迁移非冒烟测试、完整数据、模型检查点、结果或图件。
 - 原仓库仍然只读。
 
 ## 总体原则
@@ -256,6 +257,7 @@
 目标：
 
 - 迁移复现实验所需命令入口、配置文件和轻量编排脚本。
+- 本阶段拆分执行，先完成主线量化与论文配置，再按需要补充历史消融、诊断或资源分析脚本。
 
 候选来源：
 
@@ -268,6 +270,27 @@
 - `scrn_brecq/cli/`
 - `configs/`
 - `scripts/`
+
+阶段 4A 已迁移：
+
+- `scrn_brecq/cli/quantize_scrn.py`
+- `scrn_brecq/cli/activation_only_quantize_scrn.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn_multi.py`
+- `scrn_brecq/cli/evaluate_quantized_scrn_grid.py`
+- `scrn_brecq/cli/verify_quantized_scrn.py`
+- `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`
+- `scrn_brecq/cli/profile_quantized_scrn_memory.py`
+- `scrn_brecq/cli/estimate_deployment_memory.py`
+- `scrn_brecq/data/calibration_loader.py`
+- `configs/default_quant_config.json`
+- `configs/activation_quantization/ne009/`
+
+阶段 4A 边界：
+
+- 已覆盖 W4A32、W4A8、W4A4、NE006R、NE007、budget selector 等论文主线配置。
+- 已覆盖 selector manifest 的配置闭包，包括 `budget-640.json`、`budget-680.json` 和 `ne007b-fixed.json`。
+- 未迁移历史临时 probe 脚本、失败运行脚本或大规模结果资产。
 
 明确排除：
 
@@ -519,4 +542,7 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 4：迁移命令入口、配置和轻量脚本”。执行前应先根据 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 和 `docs/PAPER_REPRO_MAPPING.md` 给出 CLI/configs 筛选清单，并等待确认。
+下一步建议先审查阶段 4A 主线 CLI/configs 是否足够。确认后可以二选一：
+
+- 继续阶段 4B，筛选是否还需要补充历史消融、诊断、资源分析或图件辅助脚本。
+- 进入阶段 5，整理非冒烟测试，验证已迁移 CLI/configs 的导入、参数帮助和配置解析。

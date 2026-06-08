@@ -109,3 +109,37 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 3B 新增和修改文件 | 追加本轮文档和忽略规则 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入论文复现映射和阶段 3B 验收报告 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明 `paper/` 不默认进入完整包 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/__init__.py` | `scrn_brecq/cli/__init__.py` | 复制 | 是 | 是 | 建立 BRECQ 命令入口子包 | 无内容改动 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/quantize_scrn.py` | `scrn_brecq/cli/quantize_scrn.py` | 复制并修改 | 是 | 是 | 迁移 W4A32 权重量化主入口 | import 和默认配置、checkpoint、数据、运行路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/activation_only_quantize_scrn.py` | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 复制并修改 | 是 | 是 | 迁移 W4A8/W4A4/NE007 激活量化主入口 | import、默认 W4A32 checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/evaluate_quantized_scrn.py` | `scrn_brecq/cli/evaluate_quantized_scrn.py` | 复制并修改 | 是 | 是 | 迁移单 checkpoint 量化评估入口 | import 和输出路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | `scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | 复制并修改 | 是 | 是 | 迁移多样本量化泛化评估入口 | import、默认测试集和输出路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 复制并修改 | 是 | 是 | 迁移论文噪声/缺失率网格评估入口 | import、默认测试集和输出路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/verify_quantized_scrn.py` | `scrn_brecq/cli/verify_quantized_scrn.py` | 复制并修改 | 是 | 是 | 迁移量化 checkpoint 验证入口 | import 改为新包名 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | 复制并修改 | 是 | 是 | 迁移 NE008H 到 NE009 selector 配置物化入口 | 输出配置目录、source run、checkpoint、数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/profile_quantized_scrn_memory.py` | `scrn_brecq/cli/profile_quantized_scrn_memory.py` | 复制并修改 | 是 | 是 | 迁移 fake quant 显存 profiling 入口 | import、默认测试集和输出路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/estimate_deployment_memory.py` | `scrn_brecq/cli/estimate_deployment_memory.py` | 复制并修改 | 是 | 是 | 迁移 packed deployment memory 理论估计入口 | import、profile run 和输出路径改为相对路径 |
+| 新生成 | `scrn_brecq/data/__init__.py` | 生成 | 是 | 是 | 建立 BRECQ 数据辅助子包最小导出 | 只导出校准 loader，避免整目录迁移数据资产 |
+| `SCRN_BRECQ_app/scrn_brecq/data/calibration_loader.py` | `scrn_brecq/data/calibration_loader.py` | 复制并修改 | 是 | 是 | 迁移 BRECQ 校准数据加载辅助 | 默认校准数据目录改为 `data/full/...` 相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/default_quant_config.json` | `configs/default_quant_config.json` | 复制并修改 | 是 | 是 | 迁移默认 BRECQ 权重量化配置 | 默认 checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a4-fixed.json` | `configs/activation_quantization/ne009/w4a4-fixed.json` | 复制并修改 | 是 | 是 | 迁移论文 W4A4 fixed selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a8-fixed.json` | `configs/activation_quantization/ne009/w4a8-fixed.json` | 复制并修改 | 是 | 是 | 迁移论文 W4A8 fixed selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne006r-fixed.json` | `configs/activation_quantization/ne009/ne006r-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE006R all-A4 g4 baseline 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007a-fixed.json` | `configs/activation_quantization/ne009/ne007a-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE007A selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007b-fixed.json` | `configs/activation_quantization/ne009/ne007b-fixed.json` | 复制并修改 | 是 | 是 | 补齐 selector manifest 引用的 NE007B 配置闭包 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007c-fixed.json` | `configs/activation_quantization/ne009/ne007c-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE007C selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007g-fixed.json` | `configs/activation_quantization/ne009/ne007g-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE007G selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007i-fixed.json` | `configs/activation_quantization/ne009/ne007i-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE007I selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/budget-500.json` | `configs/activation_quantization/ne009/budget-500.json` | 复制并修改 | 是 | 是 | 迁移 budget-500 selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/budget-640.json` | `configs/activation_quantization/ne009/budget-640.json` | 复制并修改 | 是 | 是 | 补齐 selector manifest 引用的 budget-640 配置闭包 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/budget-680.json` | `configs/activation_quantization/ne009/budget-680.json` | 复制并修改 | 是 | 是 | 补齐 selector manifest 引用的 budget-680 配置闭包 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/selector_manifest.json` | `configs/activation_quantization/ne009/selector_manifest.json` | 复制并修改 | 是 | 是 | 保留 NE009 selector realization provenance 和配置索引 | config path、source run path 和 output dir 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/` 中非 NE009 配置 | 未迁移 | 排除本批 | 否 | 待定 | 本批只保留论文主线和 selector manifest 闭包 | 如需补充历史消融，进入阶段 4B 先列清单 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/` | 未迁移 | 排除本批 | 否 | 待定 | 运行输出和 JSONL 不进入阶段 4A | 阶段 7 只筛选论文必要结果 |
+| 新生成 | `docs/stage_reviews/STAGE_04_CLI_CONFIGS_BATCH1_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 4A 验收结论 | 说明主线 CLI/configs 已完成第一批，完整实验仍依赖后续资产 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 4 拆分和下一步 | 标记阶段 4A 已迁移范围，后续可继续 4B 或进入阶段 5 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 4A 状态 | 阶段 4 标记为已完成第一批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 4A 迁移过程 | 记录复制范围、路径适配、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 4A 逐文件来源追踪 | 追加本轮源文件、目标文件和排除项 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 4A CLI、data helper 和配置 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明 CLI/configs 随完整包保留，实际大文件待阶段 6/7 |
