@@ -2,11 +2,11 @@
 
 生成日期：2026-06-09
 
-本报告面向完整离线复现包。它说明完整包应包含哪些资产、如何从原始数据复现最终数据集、如何复现 SCRN FP32 与 BRECQ 量化主线结果，以及阶段 10 还需要完成哪些复制和校验动作。
+本报告面向完整离线复现包。它说明完整包包含哪些资产、如何从原始数据复现最终数据集、如何复现 SCRN FP32 与 BRECQ 量化主线结果，以及阶段 10 后续还需要完成哪些打包和发布准备动作。
 
 ## 完整包目录
 
-完整包应在仓库根目录下补齐以下目录和文件：
+完整包根目录应包含以下目录和文件：
 
 ```text
 data/raw_segy/
@@ -126,7 +126,7 @@ results_reference/full_jsonl/ne009/
 results_reference/verification/
 ```
 
-这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 10 复制后需要写入 `SHA256SUMS.txt`。
+这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 10E 已写入并验证 `SHA256SUMS.txt`。
 
 ## 主表复现指标
 
@@ -269,11 +269,10 @@ conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_re
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 ```
 
-## 阶段 10 待完成事项
+## 阶段 10 状态与待完成事项
 
-- 复制完整包数据、checkpoint、完整 JSONL、verification 输出和最终图件。
-- 对 `.pth`、SEG-Y/SGY、最终数据集清单、关键 JSONL 和最终图件生成 `SHA256SUMS.txt`。
+- 已复制完整包数据、checkpoint、完整 JSONL、verification 输出和最终图件。
+- 已对完整包内 12305 个文件生成并验证 `SHA256SUMS.txt`。
 - 按 `results_reference/summaries/checkpoint_source_map.md` 复核 checkpoint 目标路径。
 - 按 `results_reference/summaries/result_source_map.md` 复核 full JSONL 目标路径。
-- 运行必要的 checkpoint verification 命令并记录结果。
-- 做发布前大文件、绝对路径、忽略规则和 Git 状态最终检查。
+- 做压缩包生成、发布前大文件、绝对路径、忽略规则和 Git 状态最终检查。

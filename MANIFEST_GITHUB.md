@@ -259,6 +259,12 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 10D 只纳入最终图件复制验收文档和图件 manifest 更新。实际最终 PNG 图件写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
 
+### 阶段 10E：完整包 SHA256 与一致性验证
+
+- `docs/stage_reviews/STAGE_10E_FULL_BUNDLE_VERIFICATION_REVIEW.md`
+
+阶段 10E 只纳入 SHA256 与一致性验证验收文档。实际 `SHA256SUMS.txt` 写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

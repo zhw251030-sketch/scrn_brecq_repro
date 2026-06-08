@@ -1140,3 +1140,51 @@ Git 记录：
 
 - 阶段 10D 已完成完整包最终实验图件复制。
 - 下一步进入阶段 10E：生成 SHA256 并做完整包一致性验证。
+
+## 2026-06-09 - 阶段 10E：完整包 SHA256 与一致性验证
+
+目标：
+
+- 在完整包根目录生成 `SHA256SUMS.txt`。
+- 校验完整包内数据、checkpoint、完整 JSONL、verification、资源分析和最终图件的一致性。
+- 确认完整包仍被 Git 忽略，公开仓库区域没有误加入大文件。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 完整包目录大小约 `6.7G`。
+
+生成内容：
+
+- 在 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` 生成完整包校验清单。
+- 校验清单使用相对完整包根目录的 `./...` 路径。
+- `SHA256SUMS.txt` 行数为 12305。
+- 完整包内除 `SHA256SUMS.txt` 自身外的文件数为 12305。
+- `SHA256SUMS.txt` 大小约 `1.8M`。
+
+验证：
+
+- 执行 `sha256sum -c SHA256SUMS.txt`，命令退出码为 0，全部条目校验成功。
+- 原始 SEG-Y/SGY 数量为 5。
+- 最终数据集 `.npy` 数量为 train 10750、calibration 1024、test 478。
+- checkpoint `.pth` 数量为 13。
+- 完整 `per_sample_metrics.jsonl` 数量为 7。
+- 完整评测 `metrics.json` 数量为 7。
+- verification JSON 数量为 6。
+- NE008 资源分析 JSON 数量为 3。
+- 最终实验图件数量为 4。
+- `git status --ignored --short bundles/scrn_brecq_repro_full` 显示完整包目录被忽略。
+- 排除 `paper/` 和 `bundles/` 后，公开仓库区域未发现超过 5MB 的文件。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+边界：
+
+- 本阶段不生成完整包压缩文件，留到阶段 10F。
+- 本阶段不推送 GitHub。
+- 本阶段不运行长时间训练、量化或固定网格评估。
+
+结论：
+
+- 阶段 10E 已完成完整包 SHA256 生成与一致性验证。
+- 下一步进入阶段 10F：生成完整包压缩包、发布前最终检查和远端发布准备。

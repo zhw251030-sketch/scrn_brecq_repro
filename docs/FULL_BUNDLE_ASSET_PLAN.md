@@ -25,7 +25,7 @@ bundles/scrn_brecq_repro_full/
 
 ## 数据资产
 
-阶段 10B 状态：五个原始 SEG-Y/SGY 和三份最终主线数据集已复制到 `bundles/scrn_brecq_repro_full/`；中间数据未复制；SHA256 留到阶段 10E。
+阶段 10B 状态：五个原始 SEG-Y/SGY 和三份最终主线数据集已复制到 `bundles/scrn_brecq_repro_full/`；中间数据未复制；阶段 10E 已生成 SHA256。
 
 ### 必选原始 SEG-Y/SGY
 
@@ -57,7 +57,7 @@ bundles/scrn_brecq_repro_full/
 
 ## 模型检查点资产
 
-阶段 10C 状态：必选 FP32、W4A32 和 NE009 主线 checkpoint 已复制到 `bundles/scrn_brecq_repro_full/`；可选 checkpoint 未复制；SHA256 留到阶段 10E。
+阶段 10C 状态：必选 FP32、W4A32 和 NE009 主线 checkpoint 已复制到 `bundles/scrn_brecq_repro_full/`；可选 checkpoint 未复制；阶段 10E 已生成 SHA256。
 
 ### 必选 checkpoint
 
@@ -104,7 +104,7 @@ quantized_scrn_brecq.pth
 
 ## 结果与 JSONL 资产
 
-阶段 10C 状态：FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl` 已复制到 `bundles/scrn_brecq_repro_full/`；可选 selector 完整结果未复制；SHA256 留到阶段 10E。
+阶段 10C 状态：FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl` 已复制到 `bundles/scrn_brecq_repro_full/`；可选 selector 完整结果未复制；阶段 10E 已生成 SHA256。
 
 ### 必选完整结果
 
@@ -157,7 +157,7 @@ quantized_scrn_brecq.pth
 
 ## 最终图件资产
 
-阶段 10D 状态：四张最终实验图件已从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`；模型结构图和未引用 PDF 未复制；SHA256 留到阶段 10E。
+阶段 10D 状态：四张最终实验图件已从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`；模型结构图和未引用 PDF 未复制；阶段 10E 已生成 SHA256。
 
 ### 建议必选最终图件
 
@@ -179,13 +179,15 @@ quantized_scrn_brecq.pth
 
 ## SHA256 计划
 
-阶段 10E 应在完整包根目录生成：
+阶段 10E 状态：已在完整包根目录生成 `SHA256SUMS.txt`，共 12305 个条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
+
+阶段 10E 已在完整包根目录生成：
 
 ```text
 SHA256SUMS.txt
 ```
 
-至少覆盖：
+实际覆盖包括：
 
 - `data/raw_segy/*`
 - `data/full/*/manifest.json`

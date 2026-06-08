@@ -333,3 +333,16 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10D 图件和文档 | 追加复制资产和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10D 验收文档和图件 manifest 更新 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录最终实验图件已复制到完整包目录 |
+| 新生成 | `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` | 生成 | 否 | 是 | 完整包 SHA256 校验清单 | 12305 个条目，Git 忽略，`sha256sum -c` 全部通过 |
+| 新生成 | `docs/stage_reviews/STAGE_10E_FULL_BUNDLE_VERIFICATION_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 10E SHA256 与一致性验证 | 说明校验范围、数量复核和边界检查 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10E SHA256 状态 | 标记完整包校验清单已生成并通过 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 更新 GitHub 精简报告阶段 10 状态 | 说明完整包资产复制和 SHA256 已完成 |
+| 新生成 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 更新完整包复现实验报告状态 | 说明完整包资产和 SHA256 已完成，剩余打包和发布检查 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10E 状态和下一步 | 下一步进入阶段 10F |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 10E 状态 | 阶段 10 标记为已完成第五批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 10E 过程 | 记录 SHA256 生成、完整校验和边界 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10E 校验清单和文档 | 追加生成资产和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10E 验收文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录 SHA256 已生成并通过验证 |
+| 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 更新图件来源映射 SHA256 状态 | 说明阶段 10E 已生成并验证校验清单 |
+| 新生成 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 修改 | 是 | 是 | 更新最终图件校验状态 | 说明最终图件随完整包 SHA256 记录 |

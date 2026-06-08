@@ -175,4 +175,4 @@ GitHub 保留图件脚本和来源映射，不保留最终 PNG/PDF。图件资�
 - `docs/CHECKPOINT_RESULT_AUDIT.md`
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
 
-完整包资产复制、SHA256 校验、checkpoint verification 复核和发布前最终检查仍属于阶段 10。
+完整包资产复制和 SHA256 校验已在阶段 10E 完成；压缩包生成、远端发布准备和发布前最终检查仍属于阶段 10F。

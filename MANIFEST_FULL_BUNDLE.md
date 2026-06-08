@@ -47,7 +47,7 @@
 - `bundles/scrn_brecq_repro_full/data/raw_segy/`
 - `bundles/scrn_brecq_repro_full/data/full/`
 
-已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；`data/intermediate/` 不默认复制。实际 SHA256 仍留到阶段 10E。
+已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；`data/intermediate/` 不默认复制。阶段 10E 已生成 SHA256。
 
 阶段 10C 已复制模型与结果资产到完整包目录：
 
@@ -56,7 +56,7 @@
 - `bundles/scrn_brecq_repro_full/results_reference/verification/`
 - `bundles/scrn_brecq_repro_full/results_reference/resource_analysis/ne008/`
 
-已复制必选 FP32、W4A32 和 NE009 主线 checkpoint、完整 JSONL、verification 原始输出和 NE008 资源分析 JSON；可选 selector checkpoint 与结果未复制。实际 SHA256 仍留到阶段 10E。
+已复制必选 FP32、W4A32 和 NE009 主线 checkpoint、完整 JSONL、verification 原始输出和 NE008 资源分析 JSON；可选 selector checkpoint 与结果未复制。阶段 10E 已生成 SHA256。
 
 阶段 10D 已复制最终实验图件到完整包目录：
 
@@ -65,7 +65,13 @@
 - `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a8_visual_results.png`
 - `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a4_visual_results.png`
 
-模型结构图和未引用 PDF 未复制。实际 SHA256 仍留到阶段 10E。
+模型结构图和未引用 PDF 未复制。阶段 10E 已生成 SHA256。
+
+阶段 10E 已生成并验证完整包 SHA256：
+
+- `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`
+
+该文件包含 12305 个被校验文件条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
 
 ### 数据
 
@@ -84,11 +90,11 @@
 - `data/manifests/raw_segy_sources.csv`
 - `data/manifests/final_dataset_summary.csv`
 
-阶段 6 已确认最终主线数据集为 energy-filtered + per-patch absmax 三个 split。完整包实际复制大文件后，需要在阶段 10 生成 `SHA256SUMS.txt`。
+阶段 6 已确认最终主线数据集为 energy-filtered + per-patch absmax 三个 split。阶段 10E 已在完整包根目录生成 `SHA256SUMS.txt`。
 
 ### 模型检查点
 
-阶段 7A 已确认以下完整包候选。阶段 10C 已复制必选项，仍需要在阶段 10E 生成 SHA256 校验和。
+阶段 7A 已确认以下完整包候选。阶段 10C 已复制必选项，阶段 10E 已生成 SHA256 校验和。
 
 - `checkpoints/fp32/paper5/best.pth`：FP32 主线模型检查点。
 - `checkpoints/quantized/w4a32/pre_recon.pth`：W4A32 pre-recon 对比。

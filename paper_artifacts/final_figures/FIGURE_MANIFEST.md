@@ -25,7 +25,7 @@ bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/
 
 ## 后续验证
 
-阶段 10E 制作校验清单时需要：
+阶段 10E 已完成：
 
-- 生成 `SHA256SUMS.txt`。
+- 生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
 - 确认最终图件不进入 GitHub 跟踪文件。

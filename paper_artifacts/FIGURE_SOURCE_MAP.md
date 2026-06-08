@@ -54,4 +54,4 @@
 - `paper_artifacts/experiments/**/shortlisted/` 中的候选图件。
 - `paper_artifacts/final_figures/` 中的最终图件本体。
 
-阶段 10D 已将四张最终实验图件从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`。模型结构图和 `empty-resolution.pdf` 未复制。阶段 10E 继续生成 SHA256。
+阶段 10D 已将四张最终实验图件从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`。模型结构图和 `empty-resolution.pdf` 未复制。阶段 10E 已生成并验证 `SHA256SUMS.txt`。
