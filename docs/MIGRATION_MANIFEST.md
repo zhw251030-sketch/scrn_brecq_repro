@@ -316,3 +316,20 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10C 资产和文档 | 追加复制资产和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10C 验收文档 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录模型与结果资产已复制到完整包目录 |
+| `paper/figures/fp32_example.png` | `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/fp32_example.png` | 复制 | 否 | 是 | 完整包 FP32 最终实验图件 | 文件大小 276613，Git 忽略，SHA256 留到阶段 10E |
+| `paper/figures/w4a32_visual_results.png` | `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a32_visual_results.png` | 复制 | 否 | 是 | 完整包 W4A32 最终实验图件 | 文件大小 775876，Git 忽略，SHA256 留到阶段 10E |
+| `paper/figures/w4a8_visual_results.png` | `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a8_visual_results.png` | 复制 | 否 | 是 | 完整包 W4A8 最终实验图件 | 文件大小 787456，Git 忽略，SHA256 留到阶段 10E |
+| `paper/figures/w4a4_visual_results.png` | `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a4_visual_results.png` | 复制 | 否 | 是 | 完整包 W4A4 最终实验图件 | 文件大小 891363，Git 忽略，SHA256 留到阶段 10E |
+| `paper/figures/scrn_network_structure.png` | 未迁移 | 排除本阶段 | 否 | 否 | 用户已明确模型结构图不用管 | 不进入完整包图件目标 |
+| `paper/figures/empty-resolution.pdf` | 未迁移 | 排除本阶段 | 否 | 否 | 未在 `paper/main.tex` 中发现明确引用 | 不进入完整包图件目标 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/**/candidates/` | 未迁移 | 排除本阶段 | 否 | 否 | 候选图不整目录复制 | 若后续需要候选来源，再单独确认 |
+| 新生成 | `docs/stage_reviews/STAGE_10D_FINAL_FIGURES_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 10D 最终图件复制验收 | 说明复制范围、验证结果和未复制内容 |
+| 新生成 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 修改 | 是 | 是 | 更新最终图件完整包状态 | 标记四张最终实验图已复制到完整包 |
+| 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 更新图件来源映射状态 | 说明阶段 10D 已复制四张最终实验图 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10D 图件复制状态 | 标记最终实验图件已复制 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10D 状态和下一步 | 下一步进入阶段 10E |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 10D 状态 | 阶段 10 标记为已完成第四批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 10D 过程 | 记录图件复制、验证和边界 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10D 图件和文档 | 追加复制资产和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10D 验收文档和图件 manifest 更新 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录最终实验图件已复制到完整包目录 |

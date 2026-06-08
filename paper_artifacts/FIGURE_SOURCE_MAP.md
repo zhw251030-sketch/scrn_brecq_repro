@@ -54,4 +54,4 @@
 - `paper_artifacts/experiments/**/shortlisted/` 中的候选图件。
 - `paper_artifacts/final_figures/` 中的最终图件本体。
 
-完整包制作阶段应先由用户确认最终选用图件，再复制到 `paper_artifacts/final_figures/` 并生成 SHA256。
+阶段 10D 已将四张最终实验图件从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`。模型结构图和 `empty-resolution.pdf` 未复制。阶段 10E 继续生成 SHA256。

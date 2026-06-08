@@ -157,6 +157,8 @@ quantized_scrn_brecq.pth
 
 ## 最终图件资产
 
+阶段 10D 状态：四张最终实验图件已从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`；模型结构图和未引用 PDF 未复制；SHA256 留到阶段 10E。
+
 ### 建议必选最终图件
 
 | source 推荐 | target | 分类 | 说明 |

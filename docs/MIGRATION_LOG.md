@@ -1094,3 +1094,49 @@ Git 记录：
 
 - 阶段 10C 已完成完整包模型与结果资产复制。
 - 下一步进入阶段 10D：复制或确认最终论文图件。
+
+## 2026-06-09 - 阶段 10D：完整包最终论文图件复制
+
+目标：
+
+- 从本地论文参考目录 `paper/figures/` 复制最终实验图件到完整包目录。
+- 只处理论文实验图件，不处理模型结构图、未引用 PDF 或候选图目录。
+- 保持最终图件本体被 Git 忽略，不进入 GitHub。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- `paper/figures/` 中存在 `fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`、`scrn_network_structure.png` 和 `empty-resolution.pdf`。
+
+只读检查：
+
+- `paper/main.tex` 引用了四张实验图和一张模型结构图。
+- 用户此前已明确模型结构图不用管。
+- `empty-resolution.pdf` 未在 `paper/main.tex` 中发现明确引用。
+
+复制内容：
+
+- `paper/figures/fp32_example.png` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/fp32_example.png`。
+- `paper/figures/w4a32_visual_results.png` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a32_visual_results.png`。
+- `paper/figures/w4a8_visual_results.png` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a8_visual_results.png`。
+- `paper/figures/w4a4_visual_results.png` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a4_visual_results.png`。
+
+验证：
+
+- 完整包 `final_figures/` 中存在四张 PNG。
+- 文件大小分别为 `276613`、`775876`、`787456` 和 `891363` 字节。
+- `rsync -ain` dry-run 无输出。
+- `git status --ignored --short bundles/scrn_brecq_repro_full/paper_artifacts/final_figures` 显示完整包目录被忽略。
+
+边界：
+
+- 未复制 `scrn_network_structure.png`。
+- 未复制 `empty-resolution.pdf`。
+- 未复制原仓库候选图、候选 manifest 或空 final 目录。
+- 本阶段不生成 SHA256，留到阶段 10E。
+
+结论：
+
+- 阶段 10D 已完成完整包最终实验图件复制。
+- 下一步进入阶段 10E：生成 SHA256 并做完整包一致性验证。

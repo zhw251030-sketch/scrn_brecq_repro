@@ -252,6 +252,13 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 10C 只纳入模型与结果资产复制验收文档。实际 checkpoint、完整 JSONL、verification 和资源分析文件写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
 
+### 阶段 10D：完整包最终论文图件复制
+
+- `docs/stage_reviews/STAGE_10D_FINAL_FIGURES_REVIEW.md`
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+
+阶段 10D 只纳入最终图件复制验收文档和图件 manifest 更新。实际最终 PNG 图件写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

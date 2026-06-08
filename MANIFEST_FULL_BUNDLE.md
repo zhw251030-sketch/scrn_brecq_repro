@@ -58,6 +58,15 @@
 
 已复制必选 FP32、W4A32 和 NE009 主线 checkpoint、完整 JSONL、verification 原始输出和 NE008 资源分析 JSON；可选 selector checkpoint 与结果未复制。实际 SHA256 仍留到阶段 10E。
 
+阶段 10D 已复制最终实验图件到完整包目录：
+
+- `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/fp32_example.png`
+- `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a32_visual_results.png`
+- `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a8_visual_results.png`
+- `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/w4a4_visual_results.png`
+
+模型结构图和未引用 PDF 未复制。实际 SHA256 仍留到阶段 10E。
+
 ### 数据
 
 - `data/raw_segy/1997_2.5D_shots.segy`
@@ -143,7 +152,7 @@
 
 ### 图件
 
-- 最终论文图件。
+- 最终论文实验图件，阶段 10D 已复制四张 PNG。
 - 必要图件选择记录和中间 manifest。
 - GitHub 中的图件脚本、`paper_artifacts/FIGURE_SOURCE_MAP.md` 和 `paper_artifacts/final_figures/FIGURE_MANIFEST.md` 随完整包保留。
 - 原仓库候选 PNG/PDF 不整目录进入完整包；阶段 10 仅复制用户确认的最终图件或重新生成后的最终图件。
