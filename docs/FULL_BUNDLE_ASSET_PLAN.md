@@ -25,6 +25,8 @@ bundles/scrn_brecq_repro_full/
 
 ## 数据资产
 
+阶段 10B 状态：五个原始 SEG-Y/SGY 和三份最终主线数据集已复制到 `bundles/scrn_brecq_repro_full/`；中间数据未复制；SHA256 留到阶段 10E。
+
 ### 必选原始 SEG-Y/SGY
 
 | source | target | 字节数 | 分类 | 用途 |

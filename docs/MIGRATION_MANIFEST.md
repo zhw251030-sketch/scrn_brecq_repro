@@ -278,3 +278,19 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10A 文件 | 追加本轮清单和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10A 完整包资产确认计划 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 指向阶段 10A 复制前基准清单 |
+| `Project/SCRN_quant/data/train/1997_2.5D_shots.segy` | `bundles/scrn_brecq_repro_full/data/raw_segy/1997_2.5D_shots.segy` | 复制 | 否 | 是 | 完整包原始 SEG-Y 必选数据 | 文件大小 175046160，Git 忽略 |
+| `Project/SCRN_quant/data/train/7m_shots_0201_0329.segy` | `bundles/scrn_brecq_repro_full/data/raw_segy/7m_shots_0201_0329.segy` | 复制 | 否 | 是 | 完整包原始 SEG-Y 必选数据 | 文件大小 947884560，Git 忽略 |
+| `Project/SCRN_quant/data/train/Anisotropic_FD_Model_Shots_part1.sgy` | `bundles/scrn_brecq_repro_full/data/raw_segy/Anisotropic_FD_Model_Shots_part1.sgy` | 复制 | 否 | 是 | 完整包原始 SGY 必选数据 | 文件大小 1937603600，Git 忽略 |
+| `Project/SCRN_quant/data/train/Kerry3D.segy` | `bundles/scrn_brecq_repro_full/data/raw_segy/Kerry3D.segy` | 复制 | 否 | 是 | 完整包原始 SEG-Y 必选数据 | 文件大小 1107042960，Git 忽略 |
+| `Project/SCRN_quant/data/train/shots0001_0200.segy` | `bundles/scrn_brecq_repro_full/data/raw_segy/shots0001_0200.segy` | 复制 | 否 | 是 | 完整包原始 SEG-Y 必选数据 | 文件大小 1980212400，Git 忽略 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | 复制 | 否 | 是 | 完整包最终训练数据集 | `.npy` 数量 10750，Git 忽略 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 复制 | 否 | 是 | 完整包最终校准数据集 | `.npy` 数量 1024，Git 忽略 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 复制 | 否 | 是 | 完整包最终测试数据集 | `.npy` 数量 478，Git 忽略 |
+| 新生成 | `docs/stage_reviews/STAGE_10B_DATA_ASSETS_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 10B 数据资产复制验收 | 说明复制范围、验证结果和未复制内容 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10B 数据复制状态 | 标记必选数据已进入完整包目录 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 10B 状态和下一步 | 下一步进入阶段 10C |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 10B 状态 | 阶段 10 标记为已完成第二批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 10B 过程 | 记录复制命令效果、验证和边界 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 10B 数据和文档 | 追加复制资产和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 10B 验收文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录数据资产已复制到完整包目录 |

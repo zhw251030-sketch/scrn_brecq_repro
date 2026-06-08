@@ -648,7 +648,7 @@ README 层级：
 
 ## 阶段 10：最终验证、打包与发布准备
 
-状态：已完成 10A 清单阶段，尚未复制大文件。
+状态：已完成 10A 清单阶段和 10B 数据资产复制。
 
 目标：
 
@@ -667,6 +667,19 @@ README 层级：
 - 只生成清单和验收文档，不复制大文件。
 - 不运行训练、量化、固定网格评估、checkpoint verification 或图件生成。
 - 进入 10B 前需要用户确认可选 checkpoint、可选中间数据和最终图件来源。
+
+阶段 10B 已完成：
+
+- 在 `bundles/scrn_brecq_repro_full/data/raw_segy/` 复制五个原始 SEG-Y/SGY 文件。
+- 在 `bundles/scrn_brecq_repro_full/data/full/` 复制三份最终主线数据集。
+- 验证 train/cali/test `.npy` 数量分别为 `10750`、`1024`、`478`。
+- 保持中间数据不默认复制。
+
+阶段 10B 边界：
+
+- 复制的数据资产仅进入完整包目录，仍受 `.gitignore` 保护，不进入 GitHub。
+- 本阶段不生成 SHA256，留到阶段 10E。
+- 本阶段不复制 checkpoint、完整 JSONL、verification 或最终图件。
 
 验证内容：
 
@@ -696,4 +709,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入阶段 10B：复制原始 SEG-Y/SGY 和最终主线数据集。执行前需要确认中间数据是否不默认复制，以及完整包根目录是否采用 `bundles/scrn_brecq_repro_full/`。
+下一步建议进入阶段 10C：复制 checkpoint、完整 JSONL、verification 和资源分析文件。执行前需要确认 `w4a32-weight` 与补充 selector checkpoint 是否作为可选资产复制。

@@ -998,3 +998,53 @@ Git 记录：
 
 - 阶段 10A 已明确完整包必选、可选和排除资产。
 - 下一步进入阶段 10B 前，需要用户确认中间数据是否不默认复制、可选 selector checkpoint 是否复制、最终图件是否使用 `paper/figures/` 中的四张论文图。
+
+## 2026-06-09 - 阶段 10B：完整包数据资产复制
+
+目标：
+
+- 将完整包必选数据资产复制到 `bundles/scrn_brecq_repro_full/`。
+- 复制五个原始 SEG-Y/SGY 文件和三份最终主线 per-patch absmax 数据集。
+- 验证目标文件大小、数据集 `.npy` 数量和 rsync dry-run 差异。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- `bundles/scrn_brecq_repro_full/` 不存在。
+- 磁盘剩余约 13T。
+
+复制内容：
+
+- 从 `Project/SCRN_quant/data/train/` 复制五个原始 SEG-Y/SGY 到 `bundles/scrn_brecq_repro_full/data/raw_segy/`。
+- 从 `SCRN_BRECQ_app/scrn_repro/datasets/` 复制三份最终主线数据集到 `bundles/scrn_brecq_repro_full/data/full/`。
+
+验证：
+
+- 原始 SEG-Y/SGY 目标文件大小为：
+  - `1997_2.5D_shots.segy`：175046160
+  - `7m_shots_0201_0329.segy`：947884560
+  - `Anisotropic_FD_Model_Shots_part1.sgy`：1937603600
+  - `Kerry3D.segy`：1107042960
+  - `shots0001_0200.segy`：1980212400
+- 最终数据集 `.npy` 数量为：
+  - train：10750
+  - calibration：1024
+  - test：478
+- `rsync -ain` dry-run 对原始 SEG-Y/SGY 无输出。
+- `rsync -ain` dry-run 对三份最终主线数据集无输出。
+- `git status --ignored --short bundles/scrn_brecq_repro_full` 显示该目录被忽略。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+边界：
+
+- 本阶段不复制 `data/intermediate/`。
+- 本阶段不复制 checkpoint、完整 JSONL、verification 或最终图件。
+- 本阶段不生成 SHA256，留到阶段 10E。
+- 完整包大文件写入 `bundles/`，不进入 GitHub。
+
+结论：
+
+- 阶段 10B 已完成完整包数据资产复制。
+- 下一步进入阶段 10C：复制 checkpoint、完整 JSONL、verification 和资源分析文件。

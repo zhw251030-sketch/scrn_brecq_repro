@@ -42,6 +42,13 @@
 
 后续阶段应以 `docs/FULL_BUNDLE_ASSET_PLAN.md` 为复制前基准，先处理必选资产，再由用户确认可选资产。
 
+阶段 10B 已复制数据资产到完整包目录：
+
+- `bundles/scrn_brecq_repro_full/data/raw_segy/`
+- `bundles/scrn_brecq_repro_full/data/full/`
+
+已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；`data/intermediate/` 不默认复制。实际 SHA256 仍留到阶段 10E。
+
 ### 数据
 
 - `data/raw_segy/1997_2.5D_shots.segy`

@@ -240,6 +240,12 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 10A 只纳入完整包资产确认清单和验收文档，不复制任何原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。
 
+### 阶段 10B：完整包数据资产复制
+
+- `docs/stage_reviews/STAGE_10B_DATA_ASSETS_REVIEW.md`
+
+阶段 10B 只纳入数据资产复制验收文档。实际数据写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
