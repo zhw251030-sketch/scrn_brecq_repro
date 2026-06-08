@@ -648,7 +648,7 @@ README 层级：
 
 ## 阶段 10：最终验证、打包与发布准备
 
-状态：已完成 10A 清单阶段和 10B 数据资产复制。
+状态：已完成 10A 清单阶段、10B 数据资产复制和 10C 模型与结果资产复制。
 
 目标：
 
@@ -681,6 +681,20 @@ README 层级：
 - 本阶段不生成 SHA256，留到阶段 10E。
 - 本阶段不复制 checkpoint、完整 JSONL、verification 或最终图件。
 
+阶段 10C 已完成：
+
+- 在 `bundles/scrn_brecq_repro_full/checkpoints/` 复制 FP32、W4A32 和 NE009 五个主线对象的必选 checkpoint。
+- 在 `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/` 复制 FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl`。
+- 在 `bundles/scrn_brecq_repro_full/results_reference/verification/` 复制 W4A32 与 NE009 final checkpoint verification 原始输出。
+- 在 `bundles/scrn_brecq_repro_full/results_reference/resource_analysis/ne008/` 复制 NE008 理论 packed memory 与 budget search 必要 JSON。
+
+阶段 10C 边界：
+
+- 复制的 checkpoint、完整 JSONL、verification 和资源分析文件仅进入完整包目录，仍受 `.gitignore` 保护，不进入 GitHub。
+- 未复制 `w4a32-weight`、`budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007c-fixed` 和 `ne007b-fixed`。
+- 本阶段不生成 SHA256，留到阶段 10E。
+- 本阶段不复制最终图件，留到阶段 10D。
+
 验证内容：
 
 - GitHub 跟踪文件检查。
@@ -709,4 +723,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入阶段 10C：复制 checkpoint、完整 JSONL、verification 和资源分析文件。执行前需要确认 `w4a32-weight` 与补充 selector checkpoint 是否作为可选资产复制。
+下一步建议进入阶段 10D：复制或确认最终论文图件。默认只处理用户复制到 `paper/figures/` 中已确认需要的最终图件，不处理模型结构图。

@@ -27,7 +27,7 @@
 | 7B | 轻量结果摘要与来源映射 | 已完成 | `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md` | 已生成主表 metrics、NE009 selector 摘要、result source map、checkpoint source map 和 paper table mapping |
 | 8 | 论文图件脚本与最终图件 | 已完成 | `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md` | 已迁移图件脚本、轻量元信息和来源映射；最终图件本体仍留到完整包阶段 |
 | 9 | 环境、README 和复现实验报告 | 已完成 | `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`、`docs/stage_reviews/STAGE_09B_README_REVIEW.md`、`docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` | 9A 已完成精简环境依赖，9B 已完成 GitHub README，9C 已完成 GitHub 精简复现报告和完整包复现报告 |
-| 10 | 最终验证、打包与发布准备 | 已完成第二批 | `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`、`docs/stage_reviews/STAGE_10B_DATA_ASSETS_REVIEW.md` | 10A 已完成完整包资产确认计划，10B 已复制完整包数据资产；checkpoint/JSONL、SHA256、最终验证和打包仍待 10C-10F |
+| 10 | 最终验证、打包与发布准备 | 已完成第三批 | `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`、`docs/stage_reviews/STAGE_10B_DATA_ASSETS_REVIEW.md`、`docs/stage_reviews/STAGE_10C_CHECKPOINT_RESULTS_REVIEW.md` | 10A 已完成完整包资产确认计划，10B 已复制完整包数据资产，10C 已复制完整包模型与结果资产；最终图件、SHA256、最终验证和打包仍待 10D-10F |
 
 ## 后续固定要求
 

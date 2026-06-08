@@ -57,6 +57,8 @@ bundles/scrn_brecq_repro_full/
 
 ## 模型检查点资产
 
+阶段 10C 状态：必选 FP32、W4A32 和 NE009 主线 checkpoint 已复制到 `bundles/scrn_brecq_repro_full/`；可选 checkpoint 未复制；SHA256 留到阶段 10E。
+
 ### 必选 checkpoint
 
 | object_id | source | target | 分类 | 用途 |
@@ -102,6 +104,8 @@ quantized_scrn_brecq.pth
 
 ## 结果与 JSONL 资产
 
+阶段 10C 状态：FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl` 已复制到 `bundles/scrn_brecq_repro_full/`；可选 selector 完整结果未复制；SHA256 留到阶段 10E。
+
 ### 必选完整结果
 
 | object_id | source | target | 分类 |
@@ -128,6 +132,8 @@ quantized_scrn_brecq.pth
 
 ## Verification 资产
 
+阶段 10C 状态：W4A32 `verification.json` 与 NE009 五个主线对象的 `verification_final.json` 已复制到 `bundles/scrn_brecq_repro_full/`。
+
 | 类型 | target | 分类 | 后续动作 |
 | --- | --- | --- | --- |
 | W4A32 checkpoint verification | `results_reference/verification/w4a32/` | 必选 | 若源 verification 不完整，则阶段 10C 重新运行并记录 |
@@ -135,6 +141,8 @@ quantized_scrn_brecq.pth
 | NE009 可选 checkpoint verification | `results_reference/verification/ne009/<object_id>/` | 可选 | 与可选 checkpoint 同步 |
 
 ## 资源与显存分析资产
+
+阶段 10C 状态：W4A32 `summary.md`、W4A32 量化 `metrics.json`、NE008 `model_deployment_estimates.json`、`bitwidth_inventory.json` 和 `combined_policy_summary.json` 已复制到完整包目录；memory composition 相关 JSON 仍为可选，未复制。
 
 | source | target | 分类 | 用途 |
 | --- | --- | --- | --- |

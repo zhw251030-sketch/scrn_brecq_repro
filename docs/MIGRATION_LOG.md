@@ -1048,3 +1048,49 @@ Git 记录：
 
 - 阶段 10B 已完成完整包数据资产复制。
 - 下一步进入阶段 10C：复制 checkpoint、完整 JSONL、verification 和资源分析文件。
+
+## 2026-06-09 - 阶段 10C：完整包模型与结果资产复制
+
+目标：
+
+- 将完整包必选的 FP32、W4A32 和 NE009 主线 checkpoint 复制到 `bundles/scrn_brecq_repro_full/`。
+- 将完整包必选的完整 JSONL、metrics、verification 原始输出和 NE008 资源分析 JSON 复制到完整包目录。
+- 保持所有大文件资产被 Git 忽略，不进入 GitHub。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 目标完整包已包含阶段 10B 数据资产。
+
+复制内容：
+
+- 复制 `checkpoints/fp32/paper5/best.pth`。
+- 复制 `checkpoints/quantized/w4a32/pre_recon.pth` 和 `checkpoints/quantized/w4a32/final.pth`。
+- 复制 NE009 必选对象 `w4a4-fixed`、`w4a8-fixed`、`ne007a-fixed`、`ne006r-fixed`、`budget-500` 的 `quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth`。
+- 复制 FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl`。
+- 复制 W4A32 `summary.md`、W4A32 量化 `metrics.json` 到 `quant_metrics.json`。
+- 复制 W4A32 `verification.json` 和 NE009 五个主线对象的 `verification_final.json`。
+- 复制 NE008 `model_deployment_estimates.json`、`bitwidth_inventory.json` 和 `combined_policy_summary.json`。
+
+验证：
+
+- checkpoint `.pth` 数量为 13。
+- 完整 `per_sample_metrics.jsonl` 数量为 7。
+- 完整评测 `metrics.json` 数量为 7。
+- checkpoint verification JSON 数量为 6。
+- NE008 资源分析 JSON 数量为 3。
+- W4A32 `summary.md` 和 `quant_metrics.json` 均存在。
+- `git status --ignored --short bundles/scrn_brecq_repro_full` 显示完整包目录被忽略。
+
+边界：
+
+- 未复制 `w4a32-weight`、`budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007c-fixed` 或 `ne007b-fixed`。
+- 未复制完整 run 目录、重复 run、失败 run、临时 probe run、smoke run、预测 `.npy` 或缓存。
+- 本阶段不生成 SHA256，留到阶段 10E。
+- 本阶段不复制最终图件，留到阶段 10D。
+
+结论：
+
+- 阶段 10C 已完成完整包模型与结果资产复制。
+- 下一步进入阶段 10D：复制或确认最终论文图件。

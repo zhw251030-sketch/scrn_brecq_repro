@@ -49,6 +49,15 @@
 
 已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；`data/intermediate/` 不默认复制。实际 SHA256 仍留到阶段 10E。
 
+阶段 10C 已复制模型与结果资产到完整包目录：
+
+- `bundles/scrn_brecq_repro_full/checkpoints/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/`
+- `bundles/scrn_brecq_repro_full/results_reference/resource_analysis/ne008/`
+
+已复制必选 FP32、W4A32 和 NE009 主线 checkpoint、完整 JSONL、verification 原始输出和 NE008 资源分析 JSON；可选 selector checkpoint 与结果未复制。实际 SHA256 仍留到阶段 10E。
+
 ### 数据
 
 - `data/raw_segy/1997_2.5D_shots.segy`
@@ -70,33 +79,33 @@
 
 ### 模型检查点
 
-阶段 7A 已确认以下完整包候选。实际复制仍留到阶段 10，并需要生成 SHA256 校验和。
+阶段 7A 已确认以下完整包候选。阶段 10C 已复制必选项，仍需要在阶段 10E 生成 SHA256 校验和。
 
 - `checkpoints/fp32/paper5/best.pth`：FP32 主线模型检查点。
 - `checkpoints/quantized/w4a32/pre_recon.pth`：W4A32 pre-recon 对比。
-- `checkpoints/quantized/w4a32/weight_recon.pth`：W4A32 权重重建过程 checkpoint，可选。
+- `checkpoints/quantized/w4a32/weight_recon.pth`：W4A32 权重重建过程 checkpoint，可选，阶段 10C 未复制。
 - `checkpoints/quantized/w4a32/final.pth`：W4A32 final checkpoint。
 - `checkpoints/quantized/ne009/w4a4-fixed/`：W4A4 pre-act-recon 与 final checkpoint。
 - `checkpoints/quantized/ne009/w4a8-fixed/`：W4A8 pre-act-recon 与 final checkpoint。
 - `checkpoints/quantized/ne009/ne006r-fixed/`：低显存全 A4/g4 参考 checkpoint。
 - `checkpoints/quantized/ne009/budget-500/`：500 MiB 预算 mixed checkpoint。
 - `checkpoints/quantized/ne009/ne007a-fixed/`：论文选择性 A8 主方案 checkpoint。
-- `checkpoints/quantized/ne009/budget-640/`：补充预算候选，是否复制待确认。
-- `checkpoints/quantized/ne009/budget-680/`：补充预算候选，是否复制待确认。
-- `checkpoints/quantized/ne009/ne007g-fixed/`：补充 mixed anchor，是否复制待确认。
-- `checkpoints/quantized/ne009/ne007i-fixed/`：与 NE007G realization 后等价，是否复制待确认。
-- `checkpoints/quantized/ne009/ne007c-fixed/`：高质量 mixed anchor，是否复制待确认。
+- `checkpoints/quantized/ne009/budget-640/`：补充预算候选，阶段 10C 未复制。
+- `checkpoints/quantized/ne009/budget-680/`：补充预算候选，阶段 10C 未复制。
+- `checkpoints/quantized/ne009/ne007g-fixed/`：补充 mixed anchor，阶段 10C 未复制。
+- `checkpoints/quantized/ne009/ne007i-fixed/`：与 NE007G realization 后等价，阶段 10C 未复制。
+- `checkpoints/quantized/ne009/ne007c-fixed/`：高质量 mixed anchor，阶段 10C 未复制。
 
 ### 结果
 
-- `results_reference/full_jsonl/fp32/`：FP32 固定网格完整 JSONL。
-- `results_reference/full_jsonl/w4a32/`：W4A32 固定网格完整 JSONL。
-- `results_reference/full_jsonl/ne009/`：W4A4、W4A8、NE006R、budget-500、NE007A 及补充候选的完整 JSONL。
-- `results_reference/verification/`：W4A32 与 NE009 final checkpoint verification 原始输出。
+- `results_reference/full_jsonl/fp32/`：FP32 固定网格完整 JSONL，阶段 10C 已复制。
+- `results_reference/full_jsonl/w4a32/`：W4A32 固定网格完整 JSONL，阶段 10C 已复制。
+- `results_reference/full_jsonl/ne009/`：W4A4、W4A8、NE006R、budget-500、NE007A 的完整 JSONL，阶段 10C 已复制；补充候选未复制。
+- `results_reference/verification/`：W4A32 与 NE009 final checkpoint verification 原始输出，阶段 10C 已复制。
 - `results_reference/metrics/`：GitHub 轻量指标随完整包保留。
 - `results_reference/summaries/`：结果来源和 checkpoint 来源映射随完整包保留。
 - `results_reference/paper_tables/table_metric_mapping.csv`：论文表格到结果来源映射随完整包保留。
-- NE008 理论 packed memory、memory composition 和 budget search 的必要 summary/JSON。
+- NE008 理论 packed memory 和 budget search 的必要 summary/JSON，阶段 10C 已复制；memory composition 仍为可选。
 - 完整复现实验报告。
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。
 - `docs/PAPER_REPRO_MAPPING.md` 中确认的论文表格与图件复现映射。
