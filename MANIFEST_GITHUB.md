@@ -225,6 +225,14 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 9B 只重写公开仓库顶层 README，不生成完整复现实验报告，不复制完整包资产。
 
+### 阶段 9C：复现实验报告
+
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/REPRODUCTION_FULL_REPORT.md`
+- `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md`
+
+阶段 9C 只纳入纯文本复现实验报告和验收文档，不包含原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。`docs/REPRODUCTION_FULL_REPORT.md` 是完整包报告的文本副本，会随完整包保留。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

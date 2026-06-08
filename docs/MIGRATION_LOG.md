@@ -899,3 +899,55 @@ Git 记录：
 
 - 阶段 9B 已完成 GitHub README。
 - 复现实验报告仍留到阶段 9C。
+
+## 2026-06-09 - 阶段 9C：复现实验报告
+
+目标：
+
+- 生成 GitHub 精简复现实验报告和完整离线包复现实验报告。
+- 将公开仓库、完整包、论文主表指标、数据资产、checkpoint 资产、完整 JSONL、verification 输出和最终图件之间的边界写清楚。
+- 明确阶段 10 需要复制和校验的完整包资产。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+参考依据：
+
+- `README.md`
+- `data/manifests/DATA_PREPARATION.md`
+- `results_reference/metrics/main_metrics_summary.csv`
+- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/summaries/result_source_map.md`
+- `results_reference/summaries/checkpoint_source_map.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `docs/CHECKPOINT_RESULT_AUDIT.md`
+
+生成内容：
+
+- 新增 `docs/REPRODUCTION_REPORT.md`。
+- 新增 `docs/REPRODUCTION_FULL_REPORT.md`。
+- 新增 `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md`。
+- 更新 `README.md`、阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+
+边界：
+
+- 本阶段只生成纯文本报告和记录文档。
+- 不复制原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 原始输出或最终图件。
+- 不运行长时间训练、量化、固定网格评估或图件生成。
+- 不参考其它无关项目。
+
+验证：
+
+- 报告和 README 中本机绝对路径扫描无匹配。
+- 报告和 README 中无关项目引用扫描无匹配。
+- 排除本地参考 `paper/` 后，大文件扫描无输出。
+- `git diff --check` 无输出。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+
+结论：
+
+- 阶段 9 环境、README 和复现实验报告已完成。
+- 下一步进入阶段 10：完整包资产复制、SHA256 校验、最终验证、打包与发布准备。

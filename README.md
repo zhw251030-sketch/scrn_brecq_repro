@@ -252,4 +252,7 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
 - `docs/MIGRATION_MANIFEST.md`：逐文件迁移清单。
 - `docs/STAGE_REVIEW_INDEX.md`：阶段验收索引。
 
-当前 README 对应阶段 9B。完整复现实验报告将在后续阶段补充。
+当前 README 对应阶段 9B，复现实验报告对应阶段 9C：
+
+- `docs/REPRODUCTION_REPORT.md`：GitHub 精简复现实验报告。
+- `docs/REPRODUCTION_FULL_REPORT.md`：完整离线包复现实验报告。

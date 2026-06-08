@@ -17,6 +17,7 @@
 - 已完成阶段 7A 模型检查点与结果候选只读审计。
 - 已完成阶段 7B 轻量结果摘要、结果来源映射和 checkpoint 来源映射。
 - 已完成阶段 8 论文图件脚本、图件来源映射和完整包最终图件边界。
+- 已完成阶段 9A 精简环境依赖、阶段 9B GitHub README 和阶段 9C 复现实验报告。
 - 尚未迁移完整数据大文件、模型检查点、完整 JSONL、verification 原始文件或最终图件本体。
 - 原仓库仍然只读。
 
@@ -578,7 +579,7 @@ GitHub 内容：
 
 ## 阶段 9：环境、README 和复现实验报告
 
-状态：已完成第一批。
+状态：已完成。
 
 目标：
 
@@ -604,18 +605,29 @@ GitHub 内容：
 - 重写 `README.md`
 - 新增 `docs/stage_reviews/STAGE_09B_README_REVIEW.md`
 
+阶段 9C 已完成：
+
+- 新增 `docs/REPRODUCTION_REPORT.md`
+- 新增 `docs/REPRODUCTION_FULL_REPORT.md`
+- 新增 `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md`
+
 阶段 9A 边界：
 
 - 环境文件基于当前新仓库源码 import 审计生成。
 - 不导出原开发环境 `quant` 的完整包列表。
 - 不参考其它无关项目的环境文件、Makefile 或复现报告。
-- README 重写和复现实验报告仍留到阶段 9B/9C。
+- README 和复现实验报告已分别在阶段 9B/9C 完成。
 
 阶段 9B 边界：
 
 - README 已作为 GitHub 公开入口完成。
 - README 中依赖完整包的命令只作为复现流程说明，本阶段不运行长时间训练、量化、固定网格评估或图件生成。
-- 复现实验报告仍留到阶段 9C。
+
+阶段 9C 边界：
+
+- GitHub 精简报告和完整包报告均为纯文本说明，不包含数据、checkpoint、完整 JSONL、verification 原始文件或最终图件。
+- `docs/REPRODUCTION_FULL_REPORT.md` 会随 GitHub 保留一份纯文本副本，完整包也应保留同一文件。
+- 阶段 9C 不运行长时间训练、量化、固定网格评估或图件生成。
 
 README 层级：
 
@@ -627,7 +639,7 @@ README 层级：
 
 - README 命令使用相对路径。
 - 环境文件不绑定本机绝对路径。
-- GitHub 放精简报告，完整包放全文报告。
+- GitHub 放精简报告；完整包保留全文报告；纯文本全文报告在 GitHub 中保留一份副本以便提前审阅完整包边界。
 
 阶段审查：
 
@@ -667,4 +679,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议继续阶段 9C：生成 GitHub 精简复现实验报告和完整包全文报告。执行前需要确认报告是否只汇总已迁移结果，还是同时包含完整包打包前的待补资产清单。
+下一步建议进入阶段 10：完整包资产复制、SHA256 校验、最终验证、打包与发布准备。执行前需要先确认哪些补充 selector checkpoint 和最终图件进入完整包。

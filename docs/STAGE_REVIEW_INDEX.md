@@ -26,7 +26,7 @@
 | 7A | 模型检查点与结果候选审计 | 已完成 | `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md` | 已明确 GitHub 轻量结果、完整包 checkpoint/JSONL/verification 候选和排除边界 |
 | 7B | 轻量结果摘要与来源映射 | 已完成 | `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md` | 已生成主表 metrics、NE009 selector 摘要、result source map、checkpoint source map 和 paper table mapping |
 | 8 | 论文图件脚本与最终图件 | 已完成 | `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md` | 已迁移图件脚本、轻量元信息和来源映射；最终图件本体仍留到完整包阶段 |
-| 9 | 环境、README 和复现实验报告 | 已完成第一批 | `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`、`docs/stage_reviews/STAGE_09B_README_REVIEW.md` | 9A 已完成精简环境依赖，9B 已完成 GitHub README；复现实验报告仍待 9C |
+| 9 | 环境、README 和复现实验报告 | 已完成 | `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`、`docs/stage_reviews/STAGE_09B_README_REVIEW.md`、`docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` | 9A 已完成精简环境依赖，9B 已完成 GitHub README，9C 已完成 GitHub 精简复现报告和完整包复现报告 |
 | 10 | 最终验证、打包与发布准备 | 未开始 | 待生成 | 待最终发布检查 |
 
 ## 后续固定要求

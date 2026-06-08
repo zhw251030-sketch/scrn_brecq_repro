@@ -260,3 +260,13 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9B 文件 | 追加 README 和阶段验收记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9B README |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | README 随完整包保留 |
+| 已迁移轻量结果、数据清单和图件映射审计 | `docs/REPRODUCTION_REPORT.md` | 生成 | 是 | 是 | 生成 GitHub 精简复现实验报告 | 说明公开仓库边界、轻量指标、数据生成命令、训练/量化/评估命令和完整包依赖 |
+| 已迁移轻量结果、数据清单和完整包候选审计 | `docs/REPRODUCTION_FULL_REPORT.md` | 生成 | 是 | 是 | 生成完整离线包复现实验报告 | 纯文本报告，列出完整包数据、checkpoint、完整 JSONL、verification、图件和 SHA256 待办 |
+| 新生成 | `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 9C 验收结论 | 说明报告层面已完成，完整包资产复制和校验仍留到阶段 10 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 增加阶段 9C 报告入口 | 指向 GitHub 精简报告和完整包报告 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 9C 状态和下一步 | 下一步进入阶段 10 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 9C 状态 | 阶段 9 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 9C 过程 | 记录报告生成、边界和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 9C 文件 | 追加本轮报告和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 9C 复现实验报告 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 报告随完整包保留 |

@@ -104,7 +104,9 @@
 
 - `README.md` 随完整包保留，作为公开入口和命令索引。
 - `docs/stage_reviews/STAGE_09B_README_REVIEW.md` 随完整包保留。
-- GitHub 精简复现实验报告和完整包全文报告留到阶段 9C。
+- `docs/REPRODUCTION_REPORT.md` 随完整包保留，作为 GitHub 精简复现实验报告。
+- `docs/REPRODUCTION_FULL_REPORT.md` 随完整包保留，作为完整离线包复现实验报告。
+- `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` 随完整包保留。
 
 ### 测试
 
