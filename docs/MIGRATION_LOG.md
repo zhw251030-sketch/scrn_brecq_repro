@@ -734,3 +734,65 @@ Git 记录：
 - 实际大文件后缀扫描无输出，未发现 `.pth`、`.jsonl`、`.npy`、`.segy` 或 `.sgy` 文件进入新仓库。
 - `git diff --check` 无输出。
 - 源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 - 阶段 8：论文图件脚本与最终图件边界
+
+目标：
+
+- 迁移论文第 4 章图件生成脚本和轻量元信息。
+- 建立论文图件、生成脚本、完整包资产和最终图件目标之间的映射。
+- 明确候选图、最终图件、完整 JSONL、checkpoint 和数据集不进入 GitHub。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app/scrn_brecq/paper_artifacts` 无输出。
+
+只读检查：
+
+- 审计 `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/`。
+- 确认七个图件实验目录均有 `scripts/`、`candidates/`、`shortlisted/` 和 `final/`。
+- 确认原仓库 `final/` 目录只有 README，没有最终 PNG/PDF 本体。
+- 统计原仓库候选 PNG/PDF 共 250 个，本阶段不复制。
+
+迁移内容：
+
+- 复制并适配七个图件实验目录中的脚本、README 和 `experiment_info.json`。
+- 复制并适配 `scrn_brecq/cli/visualize_quantized_scrn_grid.py`，作为图件脚本共享辅助入口。
+- 新增 `paper_artifacts/FIGURE_SOURCE_MAP.md`。
+- 新增 `paper_artifacts/scripts/README.md`。
+- 新增 `paper_artifacts/final_figures/FIGURE_MANIFEST.md`。
+- 新增 `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md`。
+- 更新 `paper_artifacts/README.md`、阶段计划、阶段索引、迁移清单、GitHub 清单和完整包清单。
+- 更新 `.gitignore`，允许 `paper_artifacts/final_figures/FIGURE_MANIFEST.md` 进入 Git，同时继续忽略最终图件本体。
+
+路径与内容调整：
+
+- 将图件脚本 import 从 `SCRN_BRECQ_app.scrn_brecq...` 改为 `scrn_brecq...`。
+- 将图件脚本 import 从 `SCRN_BRECQ_app.scrn_repro...` 改为 `scrn_repro...`。
+- 将图件脚本仓库根目录层级推断改为新仓库结构。
+- 将默认数据、checkpoint、完整 JSONL、原始 SEG-Y 和输出 cache 路径改为新仓库相对路径。
+
+明确排除：
+
+- 不复制候选 PNG/PDF。
+- 不复制候选 manifest。
+- 不复制最终图件本体。
+- 不复制完整 JSONL、checkpoint、NumPy 数据集或 SEG-Y。
+- 不迁移图件脚本测试目录，因为它依赖候选图和完整资产。
+- 不处理用户已说明不用管的 `scrn_network_structure.png`。
+
+验证：
+
+- 阶段 8 脚本和图件目录中旧包名、本机绝对路径、`SCRN-main` 和旧仓库根目录层级扫描无匹配。
+- `paper_artifacts/experiments/` 未发现 `.png`、`.pdf`、`.pyc`、`.npy`、`.pth`、`.jsonl`、`.segy` 或 `.sgy`。
+- 对图件脚本和 `visualize_quantized_scrn_grid.py` 运行语法检查。
+- 对七个图件相关命令运行 `--help` 检查。
+- 大文件扫描无输出。
+- `git diff --check` 无输出。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+结论：
+
+- GitHub 现在具备论文图件复现所需的脚本、元信息和来源映射。
+- 完整包仍需在阶段 10 由用户确认最终选用图件后复制或重新生成，并生成 SHA256。

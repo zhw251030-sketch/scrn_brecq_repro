@@ -191,6 +191,24 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 7B 只纳入轻量结果摘要和来源映射，不包含 checkpoint、完整 JSONL、prediction `.npy`、verification 原始文件或完整 run。
 
+### 阶段八：论文图件脚本与来源映射
+
+- `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md`
+- `paper_artifacts/README.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `paper_artifacts/scripts/README.md`
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+- `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/`
+- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/`
+- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/`
+- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/`
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/`
+- `scrn_brecq/cli/visualize_quantized_scrn_grid.py`
+
+阶段八只纳入图件脚本、README 和 `experiment_info.json` 等轻量文本文件，不包含候选 PNG/PDF、候选 manifest、最终图件、checkpoint、完整 JSONL 或数据集。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

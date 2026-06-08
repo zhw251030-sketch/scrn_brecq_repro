@@ -25,7 +25,7 @@
 | 6 | 数据说明与完整包数据清单 | 已完成 | `docs/stage_reviews/STAGE_06_DATA_MANIFEST_REVIEW.md` | 已确认五个原始 SEG-Y、三份最终主线数据集、生成命令和完整包数据边界；大文件未进入 GitHub |
 | 7A | 模型检查点与结果候选审计 | 已完成 | `docs/stage_reviews/STAGE_07A_CHECKPOINT_RESULT_AUDIT_REVIEW.md` | 已明确 GitHub 轻量结果、完整包 checkpoint/JSONL/verification 候选和排除边界 |
 | 7B | 轻量结果摘要与来源映射 | 已完成 | `docs/stage_reviews/STAGE_07B_RESULTS_SUMMARY_REVIEW.md` | 已生成主表 metrics、NE009 selector 摘要、result source map、checkpoint source map 和 paper table mapping |
-| 8 | 论文图件脚本与最终图件 | 未开始 | 待生成 | 待筛选脚本和完整包图件 |
+| 8 | 论文图件脚本与最终图件 | 已完成 | `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md` | 已迁移图件脚本、轻量元信息和来源映射；最终图件本体仍留到完整包阶段 |
 | 9 | 环境、README 和复现实验报告 | 未开始 | 待生成 | 待形成可执行复现说明 |
 | 10 | 最终验证、打包与发布准备 | 未开始 | 待生成 | 待最终发布检查 |
 

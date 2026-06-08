@@ -15,7 +15,9 @@
 - 已完成阶段 5 非冒烟测试迁移与补齐。
 - 已完成阶段 6 数据说明、数据生成源码、数据测试和完整包数据清单。
 - 已完成阶段 7A 模型检查点与结果候选只读审计。
-- 尚未迁移完整数据大文件、模型检查点、结果或图件。
+- 已完成阶段 7B 轻量结果摘要、结果来源映射和 checkpoint 来源映射。
+- 已完成阶段 8 论文图件脚本、图件来源映射和完整包最终图件边界。
+- 尚未迁移完整数据大文件、模型检查点、完整 JSONL、verification 原始文件或最终图件本体。
 - 原仓库仍然只读。
 
 ## 总体原则
@@ -519,6 +521,8 @@ GitHub 内容：
 
 ## 阶段 8：整理论文图件脚本与最终图件
 
+状态：已完成。
+
 目标：
 
 - 迁移论文图件生成脚本，并区分 GitHub 脚本与完整包最终图件。
@@ -531,6 +535,7 @@ GitHub 内容：
 
 目标位置：
 
+- `paper_artifacts/experiments/`
 - `paper_artifacts/scripts/`
 - `paper_artifacts/final_figures/`
 
@@ -538,11 +543,28 @@ GitHub 内容：
 
 - 图件生成脚本。
 - 图件生成说明。
+- 图件来源映射。
+- 图件实验轻量元信息。
 
 完整包内容：
 
 - 最终图件。
 - 必要中间结果。
+
+已完成内容：
+
+- 迁移 `scrn_brecq/cli/visualize_quantized_scrn_grid.py`。
+- 迁移七个 `paper_artifacts/experiments/` 图件实验目录的脚本、README 和 `experiment_info.json`。
+- 新增 `paper_artifacts/FIGURE_SOURCE_MAP.md`。
+- 新增 `paper_artifacts/final_figures/FIGURE_MANIFEST.md`。
+- 新增 `paper_artifacts/scripts/README.md`。
+- 新增 `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md`。
+
+阶段 8 当前边界：
+
+- 原仓库 `final/` 目录只有 README，没有最终 PNG/PDF 本体。
+- GitHub 不包含候选 PNG/PDF、候选 manifest、完整 JSONL、checkpoint 或最终图件。
+- 完整包阶段需要用户确认最终选用图件后再复制或重新生成，并生成 SHA256。
 
 验证：
 
@@ -618,4 +640,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 7：整理模型检查点与结果参考”。执行前需要先列出论文主表、图件和验证必须的 checkpoint、metrics、summary、JSONL 与 verification 输出，不直接整目录复制历史 run。
+下一步建议进入“阶段 9：环境、README 和复现实验报告”。执行前需要先统一 README 层级、环境文件来源、命令路径、GitHub 精简报告和完整包全文报告边界。

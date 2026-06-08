@@ -1,0 +1,40 @@
+{
+  "experiment_id": "ch4_common_exp03_shots0001_full_shot_recovery",
+  "paper_usage": {
+    "chapter": "chapter_4",
+    "purpose": "full_shot_visual_recovery_figure",
+    "is_final_thesis_figure": false
+  },
+  "source": {
+    "name": "Shots0001",
+    "filename": "shots0001_0200.segy",
+    "kind": "shot_gather",
+    "samples": 900,
+    "traces": 1201,
+    "train_shots_before_test": 3,
+    "selected_shot_index": 3,
+    "selection_reason": "first_post_training_test_shot_and_highest_clean_window_score_among_shot_index_3_to_7",
+    "segy_path": "data/raw_segy/shots0001_0200.segy"
+  },
+  "full_shot_protocol": {
+    "patch_size": [128, 128],
+    "stride": [48, 48],
+    "degradation": {
+      "condition_index": 12,
+      "snr_setting_db": 1.0,
+      "missing_rate": 0.18
+    },
+    "seed": 20260507,
+    "fusion": "hann_window_with_positive_floor",
+    "normalization": "shot_absmax_after_crop_then_patch_absmax_before_model"
+  },
+  "source_artifacts": {
+    "w4a32_experiment_info": "paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/experiment_info.json"
+  },
+  "generated_result_policy": {
+    "commit_generated_png_pdf": false,
+    "commit_generated_manifest": false,
+    "commit_generated_metrics": false,
+    "commit_generated_selection_summary": false
+  }
+}

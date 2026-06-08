@@ -82,4 +82,6 @@ bundles/**
 !paper_artifacts/README.md
 !paper_artifacts/scripts/
 !paper_artifacts/scripts/**
+!paper_artifacts/final_figures/
 !paper_artifacts/final_figures/.gitkeep
+!paper_artifacts/final_figures/FIGURE_MANIFEST.md

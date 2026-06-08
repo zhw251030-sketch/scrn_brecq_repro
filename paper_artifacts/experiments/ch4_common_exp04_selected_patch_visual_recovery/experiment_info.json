@@ -1,0 +1,78 @@
+{
+  "experiment_id": "ch4_common_exp04_selected_patch_visual_recovery",
+  "paper_usage": {
+    "chapter": "chapter_4",
+    "purpose": "manual_selected_patch_visual_recovery_candidates",
+    "is_final_thesis_figure": false
+  },
+  "selected_samples": {
+    "selection_source": "user_manual_selection_from_clean_patch_atlas",
+    "patch_files": [
+      "test_000376.npy",
+      "test_000388.npy",
+      "test_000397.npy"
+    ],
+    "patch_indices_zero_based": [
+      375,
+      387,
+      396
+    ],
+    "source": "Shots0001"
+  },
+  "condition": {
+    "condition_index": 12,
+    "snr_setting_db": 1.0,
+    "missing_rate": 0.18
+  },
+  "figure_sets": {
+    "w4a32": {
+      "candidate_dir": "candidates/w4a32_selected_patches",
+      "columns": [
+        "Clean",
+        "Degraded input",
+        "FP32",
+        "W4A32 pre",
+        "W4A32 final"
+      ]
+    },
+    "w4a8": {
+      "candidate_dir": "candidates/w4a8_selected_patches",
+      "columns": [
+        "Clean",
+        "Degraded input",
+        "FP32",
+        "W4A32 final",
+        "W4A8 pre-act",
+        "W4A8 final"
+      ]
+    },
+    "w4a4": {
+      "candidate_dir": "candidates/w4a4_selected_patches",
+      "columns": [
+        "Clean",
+        "Degraded input",
+        "FP32",
+        "W4A32 final",
+        "W4A4 pre-act",
+        "W4A4 final"
+      ]
+    }
+  },
+  "output_policy": {
+    "figures_per_figure_set": 4,
+    "combined_figure": true,
+    "single_row_figures": 3,
+    "colorbar_style": "per_row"
+  },
+  "source_artifacts": {
+    "w4a32_experiment_info": "paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/experiment_info.json",
+    "w4a8_experiment_info": "paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/experiment_info.json",
+    "w4a4_experiment_info": "paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/experiment_info.json",
+    "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478"
+  },
+  "generated_result_policy": {
+    "commit_generated_png_pdf": false,
+    "commit_generated_manifest": false,
+    "commit_generated_selection_summary": false
+  }
+}

@@ -219,3 +219,26 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 7B 文件 | 追加本轮轻量结果和文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 7B 轻量结果 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 7B 轻量结果随完整包保留 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/visualize_quantized_scrn_grid.py` | `scrn_brecq/cli/visualize_quantized_scrn_grid.py` | 复制并修改 | 是 | 是 | 迁移图件脚本共享辅助入口 | import、默认数据、输出和本地示例路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/` | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/` | 复制并修改 | 是 | 是 | 迁移 W4A32 视觉恢复图件脚本和元信息 | 只复制脚本、README 和 `experiment_info.json`，不复制候选图 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/` | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/` | 复制并修改 | 是 | 是 | 迁移 W4A8/W4A4 激活量化图件统一脚本和 W4A8 元信息 | W4A4 复用该脚本，路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/` | `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/` | 复制并修改 | 是 | 是 | 迁移 W4A4 图件元信息 | 无独立脚本，复用 W4A8/W4A4 激活图件脚本 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/` | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/` | 复制并修改 | 是 | 是 | 迁移测试集 clean patch atlas 脚本和元信息 | 默认数据路径改为 `data/full/...` |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/` | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/` | 复制并修改 | 是 | 是 | 迁移 shot/window 可视化脚本和元信息 | 默认 SEG-Y 改为 `data/raw_segy/shots0001_0200.segy` |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/` | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/` | 复制并修改 | 是 | 是 | 迁移整 shot 恢复图脚本和元信息 | 默认 SEG-Y、checkpoint 和输出路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/` | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/` | 复制并修改 | 是 | 是 | 迁移指定 patch W4A32/W4A8/W4A4 对比图脚本和元信息 | 复用 W4A32 与激活图件脚本 |
+| 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 生成 | 是 | 是 | 建立论文图件到脚本和完整包资产的映射 | 明确候选图和最终图件不进入 GitHub |
+| 新生成 | `paper_artifacts/scripts/README.md` | 生成 | 是 | 是 | 记录图件脚本统一说明和帮助命令 | 不运行长时间图件生成 |
+| 新生成 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 生成 | 是 | 是 | 记录最终图件完整包目标 | 阶段 10 复制或生成最终图件后补 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 8 验收结论 | 说明脚本已迁移，最终图件本体仍未迁入 |
+| 新生成 | `paper_artifacts/README.md` | 修改 | 是 | 是 | 更新论文产物目录说明 | 增加图件来源映射和阶段 8 边界 |
+| 新生成 | `.gitignore` | 修改 | 是 | 是 | 允许最终图件清单进入 Git | 继续忽略 `paper_artifacts/final_figures/` 中的图片本体 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 8 状态和下一步 | 下一步进入阶段 9 环境、README 和复现实验报告 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 8 状态 | 阶段 8 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 8 过程 | 记录只读检查、迁移内容、路径适配、排除项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 8 文件 | 追加本轮图件脚本、元信息和文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 8 图件脚本和来源映射 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明最终图件、候选图和 SHA256 后续处理 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/**/candidates/**/*.{png,pdf}` | 未迁移 | 排除 GitHub，待完整包确认 | 否 | 待定 | 候选图数量多且不宜公开整目录 | 阶段 10 只复制用户确认的最终图件 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/**/candidates/**/manifest_v*.json` | 未迁移 | 排除 GitHub，待完整包确认 | 否 | 待定 | 候选 manifest 属于生成产物 | 阶段 10 如需追踪最终图来源再复制必要文件 |
+| `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/tests/` | 未迁移 | 排除本阶段 | 否 | 待定 | 依赖候选图和完整资产 | 若阶段 10 要验证最终图件，可单独审查 |

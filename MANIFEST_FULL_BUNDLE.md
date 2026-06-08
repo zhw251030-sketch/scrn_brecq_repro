@@ -107,6 +107,9 @@
 
 - 最终论文图件。
 - 必要图件选择记录和中间 manifest。
+- GitHub 中的图件脚本、`paper_artifacts/FIGURE_SOURCE_MAP.md` 和 `paper_artifacts/final_figures/FIGURE_MANIFEST.md` 随完整包保留。
+- 原仓库候选 PNG/PDF 不整目录进入完整包；阶段 10 仅复制用户确认的最终图件或重新生成后的最终图件。
+- 原仓库 `paper_artifacts/experiments/*/final/` 目前只有 README，没有最终 PNG/PDF 本体。
 
 ## 初步排除
 
