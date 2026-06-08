@@ -56,6 +56,12 @@
 - checkpoint 验证输出。
 - 完整复现实验报告。
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。
+- `docs/PAPER_REPRO_MAPPING.md` 中确认的论文表格与图件复现映射。
+
+### 本地论文参考材料
+
+- `paper/` 目前仅作为整理阶段本地参考材料，不默认进入 GitHub 或完整包。
+- 若后续需要将论文 LaTeX 源文件纳入完整包，必须单独确认。
 
 ### 图件
 

@@ -18,6 +18,7 @@
 | 2 | SCRN FP32 复现源码 | 已完成 | `docs/stage_reviews/STAGE_02_SCRN_FP32_REVIEW.md` | 源码层面足够，完整复现实验仍依赖数据、环境、模型检查点和结果阶段 |
 | 3 | BRECQ 核心源码 | 已完成 | `docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md` | 核心量化源码层面足够，完整量化实验仍依赖 CLI、configs、校准数据、checkpoint 和结果阶段 |
 | 3A | 量化实验谱系总览 | 已完成 | `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md` | 已梳理权重量化、激活量化、mixed precision、显存分析和 NE009 最终对象，用于指导后续筛选 |
+| 3B | 论文复现映射 | 已完成 | `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md` | 已将论文表格和图件映射到后续 CLI、配置、数据、checkpoint、结果和图件阶段 |
 | 4 | 命令入口、配置和轻量脚本 | 未开始 | 待生成 | 待迁移 |
 | 5 | 非冒烟测试 | 未开始 | 待生成 | 待迁移或补齐 |
 | 6 | 数据说明与完整包数据清单 | 未开始 | 待生成 | 待确认最终主线数据和原始 SEG-Y |

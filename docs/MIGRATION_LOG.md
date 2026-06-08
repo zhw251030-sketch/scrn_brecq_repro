@@ -375,3 +375,69 @@ Git 记录：
 
 - 目标仓库 `git status --short` 显示修改 `MANIFEST_FULL_BUNDLE.md`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md`、`docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md`、`docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md`，新增 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 和 `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md`。
 - 目标仓库 `git diff --stat` 显示 7 个已跟踪文件变更；新增文档尚未暂存，因此未出现在未暂存 diff stat 中。
+
+## 2026-06-08 20:29:57 CST - 阶段 3B：论文复现映射
+
+目标：
+
+- 使用用户复制到 `paper/` 的论文正文和图件作为本地参考，建立论文表格、图件和复现资产之间的映射。
+- 保护 `paper/` 不被误提交到 GitHub。
+
+开始状态：
+
+- 目标仓库 `git status --short` 显示 `?? paper/`。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+本地参考检查：
+
+- `paper/main.tex` 大小约 95 KB。
+- `paper/figures/` 包含 `fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`、`scrn_network_structure.png` 和 `empty-resolution.pdf`。
+- `scrn_network_structure.png` 为模型结构图，用户已说明不用处理。
+
+只读检查：
+
+- 从 `paper/main.tex` 抽取章节、表格、图件和第 4 章实验设置。
+- 只读列出源仓库 `SCRN_BRECQ_app/scrn_brecq/cli/`、`tests/` 和 `paper_artifacts/tests/` 候选文件。
+- 源仓库未被修改。
+
+处理动作：
+
+- 将 `paper/` 加入 `.gitignore`，作为本地论文参考材料。
+- 新增 `docs/PAPER_REPRO_MAPPING.md`。
+- 新增 `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md`。
+- 更新 `docs/MIGRATION_PLAN.md`，新增阶段 3B。
+- 更新 `docs/STAGE_REVIEW_INDEX.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+是否进入 GitHub：
+
+- `.gitignore` 和本轮新增/修改文档进入 GitHub。
+- `paper/` 不进入 GitHub。
+
+是否进入完整包：
+
+- 本轮新增/修改文档进入完整包。
+- `paper/` 不默认进入完整包，后续若需要必须单独确认。
+
+明确未做：
+
+- 未迁移 CLI、配置、测试、checkpoint、results、JSONL 或图件脚本。
+- 未提交 `paper/main.tex` 或 `paper/figures/`。
+- 未运行训练、量化、评估或图件生成。
+
+验证：
+
+- 后续提交前检查 `paper/` 是否被忽略。
+- 后续提交前检查暂存区不包含 `paper/` 文件。
+- 后续提交前检查目标仓库状态、差异统计和源仓库状态。
+- `git check-ignore -v paper/main.tex paper/figures/w4a32_visual_results.png paper/figures/scrn_network_structure.png` 显示三者均由 `.gitignore` 中 `paper/` 规则忽略。
+- `git ls-files paper` 无输出，说明 `paper/` 没有被 Git 跟踪。
+- `git status --ignored --short paper` 输出 `!! paper/`，说明该目录作为忽略项存在。
+- `git diff --check` 无输出。
+- `git ls-files | rg '\.(npy|npz|pth|pt|ckpt|jsonl|segy|sgy)$'` 无匹配，退出码为 1，表示当前 Git 跟踪文件中没有这些大文件类型。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+结束状态：
+
+- 目标仓库 `git status --short` 显示修改 `.gitignore`、`MANIFEST_FULL_BUNDLE.md`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md`、`docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md`，新增 `docs/PAPER_REPRO_MAPPING.md` 和 `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md`。
+- 目标仓库 `git diff --stat` 显示 7 个已跟踪文件变更；新增文档尚未暂存，因此未出现在未暂存 diff stat 中。

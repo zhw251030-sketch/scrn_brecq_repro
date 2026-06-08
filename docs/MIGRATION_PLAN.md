@@ -209,6 +209,48 @@
 - 是否明确说明阶段三只完成核心源码，不等于完整量化实验整理完成。
 - 是否把 NE008 理论 packed memory 与真实 packed backend 实测边界说清楚。
 
+## 阶段 3B：论文复现映射
+
+目标：
+
+- 基于用户复制到 `paper/` 的论文正文和图件，建立论文内容到新仓库代码、配置、数据、checkpoint、结果和图件脚本的映射。
+- 明确论文中每个表格和图件后续需要哪些复现资产支撑。
+- 识别论文表格数值与原仓库实验日志之间可能存在的口径差异，避免后续阶段误选结果。
+
+阶段性质：
+
+- 本阶段是补充审计阶段，不复制源仓库资产。
+- `paper/` 作为本地参考材料使用，默认忽略，不进入 GitHub。
+- 本阶段生成公开可追踪的复现映射文档。
+
+本地参考：
+
+- `paper/main.tex`
+- `paper/figures/`
+
+计划新增或更新：
+
+- `.gitignore`
+- `docs/PAPER_REPRO_MAPPING.md`
+- `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+
+验证：
+
+- 确认 `paper/` 未进入 Git 跟踪。
+- 确认本阶段只提交文档和忽略规则。
+- 确认源仓库状态不变。
+
+阶段审查：
+
+- 论文表格和图件是否均有后续复现资产映射。
+- 是否明确需要阶段 7 核对的指标口径差异。
+- 是否足以指导阶段 4 的 CLI/configs 筛选。
+
 ## 阶段 4：迁移命令入口、配置和轻量脚本
 
 目标：
@@ -477,4 +519,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 4：迁移命令入口、配置和轻量脚本”。执行前应先根据 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 给出 CLI/configs 筛选清单，并等待确认。
+下一步建议进入“阶段 4：迁移命令入口、配置和轻量脚本”。执行前应先根据 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 和 `docs/PAPER_REPRO_MAPPING.md` 给出 CLI/configs 筛选清单，并等待确认。

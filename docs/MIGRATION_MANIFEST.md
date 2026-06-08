@@ -100,3 +100,12 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 3A 新增和修改文件 | 追加本轮文档和清单更新记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入量化实验总览和阶段 3A 验收报告 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明完整包保留量化实验谱系摘要 |
+| 本地参考 `paper/` | `.gitignore` | 修改 | 是 | 是 | 防止论文正文和图件误提交 | `paper/` 仅作为本地参考材料，默认不进入 GitHub |
+| 本地参考 `paper/main.tex` | `docs/PAPER_REPRO_MAPPING.md` | 生成 | 是 | 是 | 建立论文表格、图件和复现资产映射 | 不提交论文正文，仅提交映射文档 |
+| 新生成 | `docs/stage_reviews/STAGE_03B_PAPER_REPRO_MAPPING_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 3B 验收结论 | 说明本阶段只做论文映射，不迁移实验资产 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 新增阶段 3B | 将论文复现映射作为阶段四前的补充审计 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 3B 状态 | 阶段 3B 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 3B 文档审计 | 记录本地论文参考、只读检查和未做事项 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 3B 新增和修改文件 | 追加本轮文档和忽略规则 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入论文复现映射和阶段 3B 验收报告 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明 `paper/` 不默认进入完整包 |
