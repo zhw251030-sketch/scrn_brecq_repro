@@ -317,3 +317,61 @@ Git 记录：
 - `conda run -n quant python -B -c "from scrn_brecq.model import DEFAULT_RECOMMENDED_SCRN_CHECKPOINT; print(DEFAULT_RECOMMENDED_SCRN_CHECKPOINT)"` 输出 `checkpoints/fp32/paper5/best.pth`。
 - 提交前检查目标仓库 Git 状态和差异统计。
 - 提交前源仓库状态检查无输出，源仓库未被修改。
+
+## 2026-06-08 20:15:12 CST - 阶段 3A：量化实验谱系总览
+
+目标：
+
+- 在迁移 CLI、配置、checkpoint、结果和图件前，先梳理原仓库量化实验谱系。
+- 明确阶段三只完成 BRECQ 核心源码，不代表完整量化实验体系已经整理完成。
+
+开始状态：
+
+- 目标仓库 `git status --short` 无输出。
+- 目标仓库 `git diff --stat` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+只读检查：
+
+- 阅读 `docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md` 和阶段三验收报告，确认当前阶段边界。
+- 只读检查源仓库 `SCRN_BRECQ_app/scrn_brecq/runs/`、`configs/activation_quantization/`、`DEVELOPMENT_LOG.md`、`NE008_MEMORY_PROFILING_LOG.md`、`paper_artifacts/ARTIFACTS_LOG.md`。
+- 识别权重量化、E001-E006、NE000-NE009、paper artifacts 等实验线。
+
+处理动作：
+
+- 新增阶段 3A 到 `docs/MIGRATION_PLAN.md`。
+- 新增 `docs/QUANT_EXPERIMENT_OVERVIEW.md`。
+- 新增 `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md`。
+- 更新 `docs/STAGE_REVIEW_INDEX.md`。
+- 更新阶段三验收报告，说明量化实验谱系另见阶段 3A。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+是否进入 GitHub：
+
+- 本轮新增和修改的文档均进入 GitHub。
+
+是否进入完整包：
+
+- 本轮新增和修改的文档均进入完整包。
+
+明确未做：
+
+- 未迁移 CLI。
+- 未迁移配置。
+- 未迁移 checkpoint。
+- 未迁移 data、runs、JSONL、verification 输出或图件。
+- 未运行训练、量化、verification 或 grid eval。
+
+验证：
+
+- 本轮仅修改新仓库 Markdown 文档。
+- 后续提交前检查大文件、缓存、目标仓库状态、差异统计和源仓库状态。
+- `git diff --check` 无输出。
+- 大文件扫描无输出，未发现 `.npy`、`.npz`、`.pth`、`.pt`、`.ckpt`、`.jsonl`、`.segy` 或 `.sgy`。
+- 缓存扫描无输出，未发现 `__pycache__` 或 `matplotlib_cache`。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+结束状态：
+
+- 目标仓库 `git status --short` 显示修改 `MANIFEST_FULL_BUNDLE.md`、`MANIFEST_GITHUB.md`、`docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md`、`docs/MIGRATION_PLAN.md`、`docs/STAGE_REVIEW_INDEX.md`、`docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md`，新增 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 和 `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md`。
+- 目标仓库 `git diff --stat` 显示 7 个已跟踪文件变更；新增文档尚未暂存，因此未出现在未暂存 diff stat 中。

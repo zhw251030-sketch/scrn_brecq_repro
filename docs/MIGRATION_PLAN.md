@@ -10,7 +10,8 @@
 
 - 新仓库骨架已创建。
 - 迁移协议、迁移日志、逐文件迁移清单、GitHub 清单和完整包清单已建立。
-- 尚未迁移原仓库源码、配置、数据、模型检查点、结果或图件。
+- 已完成原仓库审计、SCRN FP32 复现源码迁移、BRECQ 核心源码迁移。
+- 尚未迁移 BRECQ CLI、配置、数据、模型检查点、结果或图件。
 - 原仓库仍然只读。
 
 ## 总体原则
@@ -164,6 +165,49 @@
 
 - BRECQ 核心文件是否可解释其论文贡献。
 - 是否包含过多历史实验分支。
+
+## 阶段 3A：量化实验谱系总览
+
+目标：
+
+- 在迁移 CLI、配置、结果和 checkpoint 之前，先整理原仓库量化实验主线。
+- 明确权重量化、激活量化、mixed precision、显存分析和最终 selector realization 之间的关系。
+- 区分论文主线、诊断探索、负结果、历史运行和后续应排除内容。
+
+阶段性质：
+
+- 本阶段是补充审计阶段，不复制源码、数据、模型检查点、JSONL 或图件。
+- 本阶段只生成文档，用于指导阶段 4、阶段 7 和阶段 8 的筛选。
+
+只读来源：
+
+- `SCRN_BRECQ_app/scrn_brecq/DEVELOPMENT_LOG.md`
+- `SCRN_BRECQ_app/scrn_brecq/ACTIVATION_QUANTIZATION_LOG.md`
+- `SCRN_BRECQ_app/scrn_brecq/NE008_MEMORY_PROFILING_LOG.md`
+- `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/`
+- `SCRN_BRECQ_app/scrn_brecq/runs/`
+- `SCRN_BRECQ_app/scrn_brecq/paper_artifacts/ARTIFACTS_LOG.md`
+
+计划新增或更新：
+
+- `docs/QUANT_EXPERIMENT_OVERVIEW.md`
+- `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `MANIFEST_GITHUB.md`
+
+验证：
+
+- 确认本阶段没有迁入大文件。
+- 确认本阶段没有迁入 generated runs、checkpoint、JSONL、图件或缓存。
+- 确认源仓库状态不变。
+
+阶段审查：
+
+- 量化实验谱系是否足以指导后续 CLI/configs/results/checkpoints 筛选。
+- 是否明确说明阶段三只完成核心源码，不等于完整量化实验整理完成。
+- 是否把 NE008 理论 packed memory 与真实 packed backend 实测边界说清楚。
 
 ## 阶段 4：迁移命令入口、配置和轻量脚本
 
@@ -433,4 +477,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 1：原仓库审计与文件分类”。执行前应先给出阶段 1 的具体只读检查清单，并等待确认。
+下一步建议进入“阶段 4：迁移命令入口、配置和轻量脚本”。执行前应先根据 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 给出 CLI/configs 筛选清单，并等待确认。

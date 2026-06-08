@@ -84,6 +84,7 @@ scrn_brecq/
 
 - 对“BRECQ 核心源码迁移”而言，当前文件集合是核心量化逻辑的最小闭包。
 - 对“可重新跑论文量化实验”而言，当前还不够，需要后续 CLI、configs、校准数据、checkpoint 和结果阶段补齐。
+- 量化实验谱系不属于阶段三已完成内容，已在阶段 3A 的 `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中单独整理。
 
 ## 当前可验证内容
 

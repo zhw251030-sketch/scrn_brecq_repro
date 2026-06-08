@@ -91,3 +91,12 @@
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段三迁移过程 | 记录复制范围、路径适配、排除项和验证 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段三逐文件来源追踪 | 追加本轮源文件、目标文件和排除项 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段三已迁移 BRECQ 核心源码 |
+| 源仓库只读审计 | `docs/QUANT_EXPERIMENT_OVERVIEW.md` | 生成 | 是 | 是 | 整理量化实验谱系 | 记录权重量化、激活量化、mixed precision、显存分析和 NE009 最终对象 |
+| 新生成 | `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 3A 验收结论 | 说明本阶段只做文档审计，不迁移 CLI、配置、结果或 checkpoint |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 新增阶段 3A | 将量化实验谱系总览作为阶段三与阶段四之间的补充审计 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 3A 状态 | 阶段 3A 标记为已完成 |
+| 新生成 | `docs/stage_reviews/STAGE_03_BRECQ_CORE_REVIEW.md` | 修改 | 是 | 是 | 校准阶段三边界 | 增加量化实验谱系另见阶段 3A 的说明 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 3A 文档审计 | 记录只读检查范围、操作、未做事项和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 3A 新增和修改文件 | 追加本轮文档和清单更新记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入量化实验总览和阶段 3A 验收报告 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明完整包保留量化实验谱系摘要 |

@@ -19,6 +19,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/MIGRATION_MANIFEST.md`
 - `docs/MIGRATION_PLAN.md`
 - `docs/SOURCE_AUDIT.md`
+- `docs/QUANT_EXPERIMENT_OVERVIEW.md`
 - `docs/STAGE_REVIEW_INDEX.md`
 - `docs/STAGE_REVIEW_TEMPLATE.md`
 - `scrn_repro/`
@@ -80,6 +81,11 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `scrn_brecq/utils/model_size.py`
 - `scrn_brecq/utils/packed_deployment.py`
 - `scrn_brecq/utils/packed_export.py`
+
+### 阶段 3A：量化实验谱系总览
+
+- `docs/QUANT_EXPERIMENT_OVERVIEW.md`
+- `docs/stage_reviews/STAGE_03A_QUANT_EXPERIMENT_OVERVIEW_REVIEW.md`
 
 ## 待分类内容
 

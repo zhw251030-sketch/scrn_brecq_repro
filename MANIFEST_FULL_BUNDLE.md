@@ -55,6 +55,7 @@
 - 论文主表对应的必要完整 JSONL。
 - checkpoint 验证输出。
 - 完整复现实验报告。
+- `docs/QUANT_EXPERIMENT_OVERVIEW.md` 中确认的量化实验谱系摘要。
 
 ### 图件
 
