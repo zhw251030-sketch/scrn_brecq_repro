@@ -568,3 +568,76 @@ Git 记录：
 
 - 新仓库已有阶段 5 非冒烟测试集合。
 - 当前测试可验证迁移源码、配置解析和轻量算法逻辑，不替代阶段 6/7/8 的数据、checkpoint、结果和图件验证。
+
+## 2026-06-08 - 阶段六：数据说明与完整包数据清单
+
+目标：
+
+- 明确 GitHub 不包含大数据，但完整包可包含原始 SEG-Y 和最终主线数据集。
+- 迁移生成最终主线数据集所需的轻量源码和命令入口。
+- 生成数据准备说明、原始 SEG-Y 清单和最终数据集摘要。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库状态检查无输出。
+
+只读检查：
+
+- 审计 `SCRN_BRECQ_app/scrn_repro/datasets/` 下最终主线数据集。
+- 审计 `Project/SCRN_quant/data/train/` 下五个原始 SEG-Y/SGY 文件。
+- 读取最终三份数据集的 `manifest.json`，确认 `dataset_type`、样本数、source 配比、energy filter 和 manifest 大小。
+- 检查 `scrn_brecq/data/paper_scrn_datasets.py`、`scrn_brecq/data/per_patch_normalization.py` 以及对应 CLI 和测试。
+
+迁移内容：
+
+- 复制并适配 `scrn_brecq/data/paper_scrn_datasets.py`。
+- 复制并适配 `scrn_brecq/data/per_patch_normalization.py`。
+- 复制并适配 `scrn_brecq/cli/prepare_scrn_paper_datasets.py`。
+- 复制并适配 `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py`。
+- 更新 `scrn_brecq/data/__init__.py`，导出数据生成和 per-patch absmax 主线入口。
+- 复制并适配 `tests/test_paper_scrn_datasets.py` 和 `tests/test_per_patch_normalization.py`。
+- 更新 `data/README.md`。
+- 新增 `data/manifests/README.md`、`DATA_PREPARATION.md`、`raw_segy_sources.csv` 和 `final_dataset_summary.csv`。
+
+路径与内容调整：
+
+- 将旧 import 改为 `scrn_brecq...` 和 `scrn_repro...`。
+- 将原始 SEG-Y 默认路径改为 `data/raw_segy`。
+- 将 paper-style energy-filtered 中间数据默认路径改为 `data/intermediate/...`。
+- 将最终主线 per-patch absmax 数据默认路径改为 `data/full/...`。
+- 将数据测试临时目录改为 `tests/tmp/...`。
+- 数据清单中的源位置只保留项目相对审计来源，不写入本机绝对路径作为可运行路径。
+
+完整包数据边界：
+
+- 原始 SEG-Y：五个文件进入 `data/raw_segy/`。
+- 最终主线数据集：三份 energy-filtered + per-patch absmax 数据集进入 `data/full/`。
+- 中间 energy-filtered 数据：如完整包需要支持从中间数据继续生成最终数据集，可进入 `data/intermediate/`。
+- `SHA256SUMS.txt` 在阶段 10 实际复制大文件后生成。
+
+明确排除：
+
+- 不复制任何 `.segy`、`.sgy` 或 `.npy`。
+- 不复制完整大 `manifest.json`。
+- 不迁移 `stratified_scrn_datasets.py` 和对应测试，因为它不是最终主线数据路线。
+- 不运行长时间 SEG-Y 数据生成。
+
+验证：
+
+- 迁移源码和测试中旧包名、本机绝对路径、`SCRN-main` 和 `smoke_check` 扫描无匹配。
+- 数据准备源码和测试通过静态编译检查。
+- 本轮 `py_compile` 生成的 `__pycache__` 已清理。
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'` 运行 96 个测试，结果为 `OK`。
+- 两个新增数据 CLI 的 `--help` 检查通过。
+- 数据生成模块和 CLI 导入检查通过。
+- 大文件扫描无输出，未发现超过 5 MB 的待发布文件。
+- 缓存扫描无输出，未发现 `__pycache__`。
+- `git diff --check` 无输出。
+- 源仓库状态检查无输出，源仓库未被修改。
+
+结论：
+
+- 阶段 6 已完成数据说明、生成代码、轻量测试和完整包数据清单。
+- 当前 GitHub 仓库仍不包含真实大数据。
+- 下一阶段应进入模型检查点与结果参考筛选。

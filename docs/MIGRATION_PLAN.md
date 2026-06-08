@@ -13,7 +13,8 @@
 - 已完成原仓库审计、SCRN FP32 复现源码迁移、BRECQ 核心源码迁移、量化实验谱系总览、论文复现映射。
 - 已完成阶段 4A 主线量化 CLI、论文必要配置和校准数据加载辅助源码迁移。
 - 已完成阶段 5 非冒烟测试迁移与补齐。
-- 尚未迁移完整数据、模型检查点、结果或图件。
+- 已完成阶段 6 数据说明、数据生成源码、数据测试和完整包数据清单。
+- 尚未迁移完整数据大文件、模型检查点、结果或图件。
 - 原仓库仍然只读。
 
 ## 总体原则
@@ -371,6 +372,8 @@
 
 ## 阶段 6：整理数据说明与完整包数据清单
 
+状态：已完成。
+
 目标：
 
 - 明确 GitHub 不含大数据，但完整包可离线复现数据准备流程。
@@ -387,6 +390,21 @@
 - `data/manifests/`
 - `MANIFEST_FULL_BUNDLE.md`
 - `SHA256SUMS.txt`
+
+已完成文件：
+
+- `data/README.md`
+- `data/manifests/README.md`
+- `data/manifests/DATA_PREPARATION.md`
+- `data/manifests/raw_segy_sources.csv`
+- `data/manifests/final_dataset_summary.csv`
+- `scrn_brecq/data/paper_scrn_datasets.py`
+- `scrn_brecq/data/per_patch_normalization.py`
+- `scrn_brecq/cli/prepare_scrn_paper_datasets.py`
+- `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py`
+- `tests/test_paper_scrn_datasets.py`
+- `tests/test_per_patch_normalization.py`
+- `docs/stage_reviews/STAGE_06_DATA_MANIFEST_REVIEW.md`
 
 GitHub 内容：
 
@@ -405,6 +423,12 @@ GitHub 内容：
 - 大文件不进入 Git。
 - 完整包数据列清单后再复制。
 - 关键数据生成校验和。
+
+当前结论：
+
+- GitHub 只包含轻量源码、说明和小型清单。
+- 完整包目标已明确为五个原始 SEG-Y、三份最终主线数据集和可选中间 energy-filtered 数据。
+- `SHA256SUMS.txt` 需要在阶段 10 实际复制完整包资产后生成。
 
 阶段审查：
 
@@ -565,4 +589,4 @@ README 层级：
 
 ## 当前下一步
 
-下一步建议进入“阶段 6：整理数据说明与完整包数据清单”。执行前需要先列出原始 SEG-Y、最终主线训练/校准/测试数据集、数据 manifest 和完整包归属，不直接复制大文件。
+下一步建议进入“阶段 7：整理模型检查点与结果参考”。执行前需要先列出论文主表、图件和验证必须的 checkpoint、metrics、summary、JSONL 与 verification 输出，不直接整目录复制历史 run。

@@ -1,0 +1,6 @@
+file,bytes,observed_source,full_bundle_target,used_by,github,full_bundle,notes
+1997_2.5D_shots.segy,175046160,Project/SCRN_quant/data/train/1997_2.5D_shots.segy,data/raw_segy/1997_2.5D_shots.segy,train+cali,no,yes,五源 paper-style 训练来源
+7m_shots_0201_0329.segy,947884560,Project/SCRN_quant/data/train/7m_shots_0201_0329.segy,data/raw_segy/7m_shots_0201_0329.segy,train+cali,no,yes,五源 paper-style 训练来源
+Anisotropic_FD_Model_Shots_part1.sgy,1937603600,Project/SCRN_quant/data/train/Anisotropic_FD_Model_Shots_part1.sgy,data/raw_segy/Anisotropic_FD_Model_Shots_part1.sgy,train+cali+test,no,yes,训练与测试均使用
+Kerry3D.segy,1107042960,Project/SCRN_quant/data/train/Kerry3D.segy,data/raw_segy/Kerry3D.segy,train+cali+test,no,yes,训练与测试均使用
+shots0001_0200.segy,1980212400,Project/SCRN_quant/data/train/shots0001_0200.segy,data/raw_segy/shots0001_0200.segy,train+cali+test,no,yes,训练与测试均使用

@@ -37,10 +37,22 @@
 
 ### 数据
 
-- 原始 SEG-Y 数据。
-- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
-- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
-- `scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
+- `data/raw_segy/1997_2.5D_shots.segy`
+- `data/raw_segy/7m_shots_0201_0329.segy`
+- `data/raw_segy/Anisotropic_FD_Model_Shots_part1.sgy`
+- `data/raw_segy/Kerry3D.segy`
+- `data/raw_segy/shots0001_0200.segy`
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
+- `data/intermediate/scrn_paper5_energy_filtered_train_10750/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
+- `data/intermediate/scrn_paper5_energy_filtered_cali_1024_stratified/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
+- `data/intermediate/scrn_paper5_energy_filtered_test_478/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
+- `data/manifests/DATA_PREPARATION.md`
+- `data/manifests/raw_segy_sources.csv`
+- `data/manifests/final_dataset_summary.csv`
+
+阶段 6 已确认最终主线数据集为 energy-filtered + per-patch absmax 三个 split。完整包实际复制大文件后，需要在阶段 10 生成 `SHA256SUMS.txt`。
 
 ### 模型检查点
 

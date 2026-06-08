@@ -171,3 +171,26 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 5 逐文件来源追踪 | 追加本轮测试文件和排除项 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 5 非冒烟测试 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明测试随完整包保留，checkpoint verification 后续补充 |
+| `SCRN_BRECQ_app/scrn_brecq/data/paper_scrn_datasets.py` | `scrn_brecq/data/paper_scrn_datasets.py` | 复制并修改 | 是 | 是 | 迁移 paper-style energy-filtered 数据生成主线源码 | import 改为 `scrn_repro...`，不复制真实数据 |
+| `SCRN_BRECQ_app/scrn_brecq/data/per_patch_normalization.py` | `scrn_brecq/data/per_patch_normalization.py` | 复制 | 是 | 是 | 迁移 per-patch absmax 最终主线数据归一化源码 | 无包名路径依赖 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/prepare_scrn_paper_datasets.py` | `scrn_brecq/cli/prepare_scrn_paper_datasets.py` | 复制并修改 | 是 | 是 | 迁移从原始 SEG-Y 生成 paper-style energy-filtered 数据的入口 | import 改为 `scrn_brecq...`，默认 raw/intermediate 路径改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 复制并修改 | 是 | 是 | 迁移从中间数据生成最终 per-patch absmax 数据的入口 | import 改为 `scrn_brecq...`，最终主线输出改为 `data/full/...` |
+| 新生成 | `scrn_brecq/data/__init__.py` | 修改 | 是 | 是 | 补充数据子包公开导出 | 导出校准加载、paper-style 数据生成和 per-patch absmax 主线入口 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_paper_scrn_datasets.py` | `tests/test_paper_scrn_datasets.py` | 复制并修改 | 是 | 是 | 迁移 paper-style 数据生成轻量测试 | import 和临时目录改为新仓库路径 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_per_patch_normalization.py` | `tests/test_per_patch_normalization.py` | 复制并修改 | 是 | 是 | 迁移 per-patch absmax 归一化轻量测试 | import 和临时目录改为新仓库路径 |
+| 新生成 | `data/README.md` | 修改 | 是 | 是 | 明确 GitHub 与完整包数据边界 | 记录最终主线数据集和相对路径生成命令 |
+| 新生成 | `data/manifests/README.md` | 生成 | 是 | 是 | 说明数据清单目录用途 | 小型文档，不含大数据 |
+| 新生成 | `data/manifests/DATA_PREPARATION.md` | 生成 | 是 | 是 | 记录从原始 SEG-Y 到最终数据集的生成流程 | 命令使用相对路径，校验和留到阶段 10 |
+| 新生成 | `data/manifests/raw_segy_sources.csv` | 生成 | 是 | 是 | 记录完整包需要的五个原始 SEG-Y/SGY 文件 | 只记录项目相对审计来源和完整包目标路径 |
+| 新生成 | `data/manifests/final_dataset_summary.csv` | 生成 | 是 | 是 | 记录最终主线 train/cali/test 数据集摘要 | 记录样本数、源配比、大小和完整包目标路径 |
+| 新生成 | `docs/stage_reviews/STAGE_06_DATA_MANIFEST_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 6 验收结论 | 说明数据清单足够，但大文件尚未进入完整包 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 更新阶段 6 状态和下一步 | 下一步进入阶段 7 checkpoint 和结果参考 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 6 状态 | 阶段 6 标记为已完成 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 6 迁移过程 | 记录只读审计、迁移源码、数据边界和验证 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 6 逐文件来源追踪 | 追加本轮源码、测试、文档、清单和排除项 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 6 轻量源码、测试和数据清单 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入原始 SEG-Y、最终主线数据集和可选中间数据 |
+| `Project/SCRN_quant/data/train/*.segy`、`*.sgy` | `data/raw_segy/` | 排除 GitHub，列入完整包 | 否 | 是 | 原始大数据不进入 GitHub | 阶段 10 实际复制后生成 SHA256 |
+| `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_*` | `data/full/` | 排除 GitHub，列入完整包 | 否 | 是 | 最终主线 NumPy 数据集不进入 GitHub | 阶段 10 实际复制后验证样本数和 SHA256 |
+| `SCRN_BRECQ_app/scrn_brecq/data/stratified_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 否 | 非最终主线数据路线 | 若后续确认需要历史数据路线再单独审查 |
+| `SCRN_BRECQ_app/scrn_brecq/tests/test_stratified_scrn_datasets.py` | 未迁移 | 排除本阶段 | 否 | 否 | 对应源码未进入当前主线 | 不为历史路线增加测试 |

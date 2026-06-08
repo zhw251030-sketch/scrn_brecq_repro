@@ -1,4 +1,4 @@
-"""BRECQ calibration data helpers."""
+"""BRECQ calibration and paper-style SCRN dataset helpers."""
 
 from .calibration_loader import (
     DEFAULT_CALIBRATION_DATASET_DIR,
@@ -8,6 +8,29 @@ from .calibration_loader import (
     collect_calibration_inputs,
     load_calibration_data,
 )
+from .paper_scrn_datasets import (
+    DEFAULT_CALIBRATION_QUOTAS,
+    DEFAULT_ENERGY_FILTER,
+    DEFAULT_SEED,
+    PAPER_TEST_SOURCES,
+    PAPER_TRAIN_SOURCES,
+    EnergyFilter,
+    build_training_patch_hashes,
+    prepare_calibration_dataset,
+    prepare_energy_filtered_test_dataset_from_segy_dir,
+    prepare_energy_filtered_train_dataset_from_segy_dir,
+    prepare_test_dataset_from_segy_dir,
+    prepare_train_dataset_from_segy_dir,
+)
+from .per_patch_normalization import (
+    DEFAULT_NORMALIZATION_EPS,
+    NORMALIZATION_METHOD,
+    RESTORATION_FORMULA,
+    normalize_patch_absmax,
+    prepare_per_patch_absmax_calibration_dataset,
+    prepare_per_patch_absmax_dataset,
+    restore_per_patch_absmax,
+)
 
 __all__ = [
     "DEFAULT_CALIBRATION_DATASET_DIR",
@@ -16,4 +39,23 @@ __all__ = [
     "build_calibration_loader",
     "collect_calibration_inputs",
     "load_calibration_data",
+    "DEFAULT_CALIBRATION_QUOTAS",
+    "DEFAULT_ENERGY_FILTER",
+    "DEFAULT_SEED",
+    "PAPER_TEST_SOURCES",
+    "PAPER_TRAIN_SOURCES",
+    "EnergyFilter",
+    "build_training_patch_hashes",
+    "prepare_calibration_dataset",
+    "prepare_energy_filtered_test_dataset_from_segy_dir",
+    "prepare_energy_filtered_train_dataset_from_segy_dir",
+    "prepare_test_dataset_from_segy_dir",
+    "prepare_train_dataset_from_segy_dir",
+    "DEFAULT_NORMALIZATION_EPS",
+    "NORMALIZATION_METHOD",
+    "RESTORATION_FORMULA",
+    "normalize_patch_absmax",
+    "prepare_per_patch_absmax_calibration_dataset",
+    "prepare_per_patch_absmax_dataset",
+    "restore_per_patch_absmax",
 ]

@@ -144,6 +144,23 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段五测试均为短时间非冒烟测试，不依赖真实大数据、模型检查点或历史完整 run。
 
+### 阶段六：数据说明、数据生成源码和完整包数据清单
+
+- `docs/stage_reviews/STAGE_06_DATA_MANIFEST_REVIEW.md`
+- `data/README.md`
+- `data/manifests/README.md`
+- `data/manifests/DATA_PREPARATION.md`
+- `data/manifests/raw_segy_sources.csv`
+- `data/manifests/final_dataset_summary.csv`
+- `scrn_brecq/cli/prepare_scrn_paper_datasets.py`
+- `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py`
+- `scrn_brecq/data/paper_scrn_datasets.py`
+- `scrn_brecq/data/per_patch_normalization.py`
+- `tests/test_paper_scrn_datasets.py`
+- `tests/test_per_patch_normalization.py`
+
+阶段六只纳入轻量源码、说明和小型 CSV 清单，不包含原始 SEG-Y、NumPy 数据集或完整数据集 manifest。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
