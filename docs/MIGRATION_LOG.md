@@ -1391,7 +1391,7 @@ GitHub 轻量更新：
 SHA256：
 
 - 重新生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
-- 当前条目数为 12392。
+- 阶段 11C 后续完成时条目数为 12392。
 - 执行 `sha256sum -c --quiet SHA256SUMS.txt`，退出码为 0，校验通过。
 
 GitHub 轻量更新：
@@ -1418,3 +1418,60 @@ GitHub 轻量更新：
 - 阶段 11C 后续模型资产补齐已完成。
 - 当前完整包已包含用户确认的 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录。
 - 下一步可进入阶段 11D：完整包审计。
+
+## 2026-06-10 - 阶段 11D：核心复现支撑与完整包审计
+
+目标：
+
+- 按数据链路、环境链路和结果映射三个支撑审计复现仓库。
+- 检查完整包资产、关键配置输入路径、主包导入、CLI 帮助入口和图件脚本帮助入口。
+- 原仓库继续只读。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 目标仓库上一提交为 `f115134 补齐完整包论文模型资产`。
+
+检查结果：
+
+- 完整包原始 SEG-Y/SGY 数量为 5。
+- train/cali/test `.npy` 数量为 10750 / 1024 / 478。
+- checkpoint `.pth` 数量为 30。
+- packed `.bin` 数量为 6。
+- 完整 `metrics.json` 和 `per_sample_metrics.jsonl` 数量均为 14。
+- verification JSON 数量为 15。
+- NE008 资源 JSON 数量为 3。
+- 最终实验图件数量为 4。
+- 主包导入检查通过。
+- 数据生成、训练、量化、评估、验证和图件脚本的 `--help` 均通过。
+- 配置关键输入字段共检查 30 个，均能在 GitHub 仓库或完整包中找到。
+
+修复：
+
+- 从原仓库只读复制 `SCRN-main/test_data/clear.npy` 到完整包 `data/intermediate/scrn_main_test/clear.npy`。
+- 从原仓库只读复制 `SCRN-main/test_data/noise_and_miss.npy` 到完整包 `data/intermediate/scrn_main_test/noise_and_miss.npy`。
+- 将 `configs/activation_quantization/ne009/*.json` 中旧 W4A32 输入 checkpoint 改为 `checkpoints/quantized/w4a32-single/weight_recon.pth`。
+- 将 `scrn_brecq/cli/activation_only_quantize_scrn.py` 和 `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` 中的默认 W4A32 输入路径同步为 `checkpoints/quantized/w4a32-single/weight_recon.pth`。
+
+SHA256：
+
+- 重新生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
+- 当前条目数为 12394。
+- 执行 `sha256sum -c --quiet SHA256SUMS.txt`，退出码为 0，校验通过。
+
+文档：
+
+- 新增 `docs/repro_audit/FULL_BUNDLE_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md`。
+- 更新 README、完整包清单、GitHub 清单、复现报告、完整包资产计划、迁移计划和阶段索引。
+
+边界：
+
+- 本阶段不运行长时间训练、量化、全量 fixed-grid eval 或图件生成。
+- 新增 `.npy` 仅进入完整包，受 `.gitignore` 保护，不进入 GitHub。
+- 未删除任何完整包资产。
+
+结论：
+
+- 数据链路、环境链路和结果映射三个支撑已通过阶段 11D 审计。
+- 下一步可进入阶段 11E 文档一致性审计，或由用户确认后进入阶段 11G 低成本分层复现实跑。

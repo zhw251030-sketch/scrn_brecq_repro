@@ -422,11 +422,30 @@
 | 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 同步完整包资产计划 | 标记阶段 11C 后续补齐和新数量基准 |
 | 新生成 | `docs/CHECKPOINT_RESULT_AUDIT.md` | 修改 | 是 | 是 | 同步 checkpoint/result 审计 | W4A32 主来源改为单卡，原始 NE006r/NE007 补齐 |
 | 新生成 | `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` | 修改 | 是 | 是 | 更新阶段 11C 审计执行状态 | 记录用户确认后已补齐大文件和 SHA256 通过 |
-| 新生成 | `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` | 修改 | 是 | 是 | 同步 SHA256 当前条目数 | 当前条目数更新为 12392 |
+| 新生成 | `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` | 修改 | 是 | 是 | 同步 SHA256 阶段状态 | 阶段 11C 后续条目数更新为 12392 |
 | 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11C 执行状态 | 下一步进入阶段 11D 完整包审计 |
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11C 后续补齐状态 | 阶段 11 标记为已完成第四批 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11C 后续过程 | 记录复制内容、数量、SHA256、边界和结论 |
-| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 同步 SHA256 当前状态 | 记录阶段 11C 后续条目数为 12392 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 同步 SHA256 阶段状态 | 记录阶段 11C 后续条目数为 12392 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11C 后续资产和文档 | 本轮追加大文件分组与轻量文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11C 后续验收文档 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入新完整包目录和 SHA256 当前条目数 |
+| `SCRN-main/test_data/clear.npy` | `bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy` | 复制 | 否 | 是 | 完整包默认量化评估 clean 输入 | 阶段 11D 补齐，Git 忽略 |
+| `SCRN-main/test_data/noise_and_miss.npy` | `bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy` | 复制 | 否 | 是 | 完整包默认量化评估 degraded 输入 | 阶段 11D 补齐，Git 忽略 |
+| 新生成 | `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` | 重新生成 | 否 | 是 | 阶段 11D 新增默认评估样本后的校验清单 | 12394 个条目，Git 忽略，`sha256sum -c --quiet` 通过 |
+| 新生成 | `docs/repro_audit/FULL_BUNDLE_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11D 核心复现支撑与完整包审计 | 围绕数据链路、环境链路和结果映射 |
+| 新生成 | `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11D 验收结论 | 说明发现并修复的两个 P1 闭合问题 |
+| 新生成 | `configs/activation_quantization/ne009/*.json` | 修改 | 是 | 是 | 修正 NE009 配置 W4A32 输入 checkpoint | 改为 `checkpoints/quantized/w4a32-single/weight_recon.pth` |
+| 新生成 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 修改 | 是 | 是 | 修正 activation-only CLI 默认 W4A32 输入 | 改为完整包实际存在的单卡 weight_recon checkpoint |
+| 新生成 | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | 修改 | 是 | 是 | 修正 NE009 config materialize 默认 W4A32 输入 | 后续生成配置不再写入旧缺失路径 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步默认评估样本说明 | 说明 `data/intermediate/scrn_main_test/` 用途 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11D 完成状态 | 11D 定位改为三项核心支撑审计 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 同步数据资产和 SHA 状态 | 记录默认评估样本和 12394 条 SHA |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步 GitHub 精简报告 | 当前 SHA 条目数更新为 12394 |
+| 新生成 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 同步完整包复现报告 | 当前 SHA 条目数更新为 12394 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11D 状态 | 阶段 11 标记为已完成第五批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11D 过程 | 记录检查、修复、SHA 和边界 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11 当前状态 | 下一步建议更新为 11E 或 11G |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11D 资产和文档 | 本轮追加默认评估样本与轻量文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11D 审计文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入默认评估样本和 12394 条 SHA |

@@ -33,7 +33,7 @@ bundles/scrn_brecq_repro_full/
 
 ## 数据资产
 
-阶段 10B 状态：五个原始 SEG-Y/SGY 和三份最终主线数据集已复制到 `bundles/scrn_brecq_repro_full/`；中间数据未复制；阶段 10E 已生成 SHA256。
+阶段 10B 状态：五个原始 SEG-Y/SGY 和三份最终主线数据集已复制到 `bundles/scrn_brecq_repro_full/`；阶段 11D 已补入默认量化评估样本 `data/intermediate/scrn_main_test/`；阶段 11D 已重新生成 SHA256。
 
 ### 必选原始 SEG-Y/SGY
 
@@ -53,6 +53,13 @@ bundles/scrn_brecq_repro_full/
 | `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 1024 | 必选 | BRECQ 校准 |
 | `SCRN_BRECQ_app/scrn_repro/datasets/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 478 | 必选 | 固定网格评估与图件 |
 
+### 必选默认评估样本
+
+| source | target | 分类 | 用途 |
+| --- | --- | --- | --- |
+| `SCRN-main/test_data/clear.npy` | `data/intermediate/scrn_main_test/clear.npy` | 必选 | W4A32/激活量化默认单样本评估 clean 输入 |
+| `SCRN-main/test_data/noise_and_miss.npy` | `data/intermediate/scrn_main_test/noise_and_miss.npy` | 必选 | W4A32/激活量化默认单样本评估 degraded 输入 |
+
 ### 可选中间数据
 
 | target | 分类 | 判断 |
@@ -61,7 +68,7 @@ bundles/scrn_brecq_repro_full/
 | `data/intermediate/scrn_paper5_energy_filtered_cali_1024_stratified/` | 可选 | 同上 |
 | `data/intermediate/scrn_paper5_energy_filtered_test_478/` | 可选 | 同上 |
 
-建议：完整包默认保留原始 SEG-Y 和最终主线数据集即可；中间数据不默认复制，以减少体积和重复。
+建议：完整包默认保留原始 SEG-Y、最终主线数据集和 `scrn_main_test` 默认评估样本即可；其它中间数据不默认复制，以减少体积和重复。
 
 ## 模型检查点资产
 
@@ -218,7 +225,7 @@ quantized_scrn_brecq.pth
 
 ## SHA256 计划
 
-阶段 11C 后续状态：补齐 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录后，已重新生成并校验 `SHA256SUMS.txt`。当前条目数为 12392；数量基准为 checkpoint `.pth` 30 个、packed `.bin` 6 个、完整 JSONL 14 个、完整 metrics 14 个、verification JSON 15 个。
+阶段 11D 状态：补齐默认量化评估样本后，已重新生成并校验 `SHA256SUMS.txt`。当前条目数为 12394；数量基准为 checkpoint `.pth` 30 个、packed `.bin` 6 个、完整 JSONL 14 个、完整 metrics 14 个、verification JSON 15 个、默认评估 `.npy` 2 个。
 
 阶段 10E 已在完整包根目录生成：
 

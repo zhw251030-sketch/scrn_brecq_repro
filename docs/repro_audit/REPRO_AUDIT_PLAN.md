@@ -96,7 +96,7 @@ git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
 
 目标：根据论文正文、图件来源和用户确认的模型路径，重新检查完整包是否保留了论文复现真正需要的模型、结果和 packed 部署资产。
 
-阶段 11C 后续执行状态：用户已确认补齐清单，已将 W4A32 单卡主来源、原始 NE006r rerun2、原始 NE007a/b/c 和 W4A32/W4A8/W4A4 packed 部署格式补入完整包；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12392。下一步可进入阶段 11D 完整包审计。
+阶段 11C 后续执行状态：用户已确认补齐清单，已将 W4A32 单卡主来源、原始 NE006r rerun2、原始 NE007a/b/c 和 W4A32/W4A8/W4A4 packed 部署格式补入完整包；`SHA256SUMS.txt` 已重新生成并校验通过，当时条目数为 12392。阶段 11D 已继续补入默认评估样本并再次生成校验清单，当前条目数为 12394。
 
 检查内容：
 
@@ -114,9 +114,11 @@ git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
 - `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md`
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md`
 
-## 阶段 11D：完整包审计
+## 阶段 11D：核心复现支撑与完整包审计
 
-目标：确认完整包资产与阶段 10 清单一致，并能离线校验。
+目标：按数据链路、环境链路和结果映射三个支撑，确认完整包和公开仓库能支撑论文源码交付。
+
+执行状态：已完成。详见 `docs/repro_audit/FULL_BUNDLE_AUDIT.md` 和 `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md`。
 
 检查内容：
 
@@ -129,6 +131,8 @@ git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
 - verification JSON 数量是否与阶段 11C 确认后的完整包验证清单一致。
 - NE008 资源分析 JSON 数量是否为 3。
 - 最终实验图件数量是否为 4。
+- 数据生成入口、训练入口、量化入口、评估入口和图件入口的 `--help` 是否通过。
+- `configs/` 中关键输入路径是否能在 GitHub 仓库或完整包中找到。
 
 建议命令：
 

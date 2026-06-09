@@ -339,5 +339,5 @@
   "scale_method": "mse",
   "seed": 1005,
   "skip_act_recon": false,
-  "weight_recon_checkpoint": "checkpoints/quantized/w4a32/e007_w4a32_nbitsa4_metadata_seed.pth"
+  "weight_recon_checkpoint": "checkpoints/quantized/w4a32-single/weight_recon.pth"
 }

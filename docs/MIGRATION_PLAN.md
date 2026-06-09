@@ -713,7 +713,7 @@ README 层级：
 阶段 10E 已完成：
 
 - 在 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` 生成完整包校验清单。
-- 阶段 11B 新增论文原始 W4A8/W4A4 资产后，校验清单已重新生成并覆盖完整包内除自身外的 12329 个文件；阶段 11C 后续补齐 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 资产后，当前条目数更新为 12392。
+- 阶段 11B 新增论文原始 W4A8/W4A4 资产后，校验清单已重新生成并覆盖完整包内除自身外的 12329 个文件；阶段 11C 后续补齐 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 资产后，条目数更新为 12392；阶段 11D 补齐默认评估样本后，当前条目数更新为 12394。
 - 执行 `sha256sum -c SHA256SUMS.txt`，所有条目校验成功。
 - 复核完整包资产数量、Git 忽略状态、公开区大文件边界和源仓库只读状态。
 
@@ -751,7 +751,7 @@ README 层级：
 
 ## 阶段 11：复现审计、试运行与仓库改进
 
-状态：已完成 11A 公开仓库边界审计。
+状态：已完成 11A 公开仓库边界审计、11B 论文激活量化口径修正、11C 论文模型资产补齐审计和 11D 核心复现支撑审计。
 
 目标：
 
@@ -777,6 +777,23 @@ README 层级：
 - 本阶段不修改源码、配置、数据、checkpoint、完整 JSONL、verification、图件或完整包资产。
 - 本阶段不运行训练、量化、固定网格评估或压缩打包。
 
+阶段 11B 已完成：
+
+- 将论文 W4A8/W4A4 主实验口径对齐到 NE000 原始激活量化结果。
+- 补齐完整包中的原始 W4A8/W4A4 checkpoint、完整 JSONL 和 verification。
+
+阶段 11C 已完成：
+
+- 根据用户确认的论文模型路径补齐 W4A32 单卡主来源、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录。
+- 将 W4A32 主表来源切换为单卡 run，分布式 run 保留为旁证。
+
+阶段 11D 已完成：
+
+- 按数据链路、环境链路和结果映射三个支撑审计完整包。
+- 补入 `data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}`。
+- 将 NE009 配置和相关 CLI 默认 W4A32 输入统一改为 `checkpoints/quantized/w4a32-single/weight_recon.pth`。
+- 重新生成并验证完整包 `SHA256SUMS.txt`，当前条目数为 12394。
+
 ## 当前下一步
 
-下一步建议进入阶段 11B：完整包审计，复核 `bundles/scrn_brecq_repro_full/` 的 SHA256、数据、checkpoint、完整 JSONL、verification、资源分析和最终图件数量。
+下一步建议进入阶段 11E：文档一致性审计；也可以在用户确认后进入阶段 11G 的低成本分层复现实跑。

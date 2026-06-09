@@ -47,9 +47,7 @@ NE009_RUN_ROOT = (
     "NE009_selector_realization_quality_eval/quant"
 )
 NE009_WEIGHT_RECON_CHECKPOINT = (
-    "runs/scrn_brecq/activation_quantization/"
-    "NE000_2_normalized_w4a4_activation_reconstruction_probe/inputs/"
-    "e007_w4a32_nbitsa4_metadata_seed.pth"
+    "checkpoints/quantized/w4a32-single/weight_recon.pth"
 )
 NE009_CALIBRATION_DATASET_DIR = (
     "data/full/"

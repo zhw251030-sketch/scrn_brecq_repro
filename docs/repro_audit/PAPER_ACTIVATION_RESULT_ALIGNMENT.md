@@ -39,7 +39,7 @@
 
 阶段 11B 验证结果：
 
-- `SHA256SUMS.txt` 已在阶段 11C 后续补齐大文件后再次重新生成，当前条目数为 12392。
+- `SHA256SUMS.txt` 已在阶段 11C 后续补齐大文件后再次重新生成，当时条目数为 12392；阶段 11D 补齐默认评估样本后，当前条目数为 12394。
 - `sha256sum -c SHA256SUMS.txt` 全部通过。
 - 完整包当前包含 checkpoint `.pth` 19 个、完整 `per_sample_metrics.jsonl` 9 个、评测 `metrics.json` 9 个、verification JSON 10 个。
 

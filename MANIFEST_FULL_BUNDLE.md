@@ -47,7 +47,7 @@
 - `bundles/scrn_brecq_repro_full/data/raw_segy/`
 - `bundles/scrn_brecq_repro_full/data/full/`
 
-已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；`data/intermediate/` 不默认复制。阶段 10E 已生成 SHA256。
+已复制五个原始 SEG-Y/SGY 文件和三份最终主线数据集；阶段 11D 已补入 W4A32/激活量化默认评估样本 `data/intermediate/scrn_main_test/`。阶段 10E 已生成 SHA256，阶段 11D 已再次更新。
 
 阶段 10C 已复制模型与结果资产到完整包目录：
 
@@ -105,7 +105,7 @@
 
 - `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`
 
-阶段 11C 后续新增大文件后已重新生成该文件；当前包含 12392 个被校验文件条目，`sha256sum -c --quiet SHA256SUMS.txt` 已通过。
+阶段 11D 新增默认评估样本后已重新生成该文件；当前包含 12394 个被校验文件条目，`sha256sum -c --quiet SHA256SUMS.txt` 已通过。
 
 ### 数据
 
@@ -117,6 +117,8 @@
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
+- `data/intermediate/scrn_main_test/clear.npy`：W4A32/激活量化默认评估 clean 输入。
+- `data/intermediate/scrn_main_test/noise_and_miss.npy`：W4A32/激活量化默认评估 degraded 输入。
 - `data/intermediate/scrn_paper5_energy_filtered_train_10750/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
 - `data/intermediate/scrn_paper5_energy_filtered_cali_1024_stratified/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
 - `data/intermediate/scrn_paper5_energy_filtered_test_478/`：若完整包需要支持从中间数据继续生成最终数据集，则保留。
@@ -196,11 +198,13 @@
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md` 随完整包保留，作为阶段 11A 公开仓库边界审计报告。
 - `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` 随完整包保留，作为阶段 11B 论文激活量化结果口径修正记录。
 - `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` 随完整包保留，作为阶段 11C 论文模型资产补齐审计记录。
+- `docs/repro_audit/FULL_BUNDLE_AUDIT.md` 随完整包保留，作为阶段 11D 核心复现支撑与完整包审计记录。
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。
 - `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md` 随完整包保留，作为阶段 11C 后续模型资产补齐验收记录。
-- 阶段 11C 后续已补齐完整包大文件；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12392。
+- `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11D 验收记录。
+- 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 
 ### 测试
 

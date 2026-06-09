@@ -125,6 +125,13 @@ results_reference/metrics/ne009_selector_summary.csv
 results_reference/paper_tables/table_metric_mapping.csv
 ```
 
+完整包还应包含 W4A32/激活量化命令默认使用的单样本评估输入：
+
+```text
+data/intermediate/scrn_main_test/clear.npy
+data/intermediate/scrn_main_test/noise_and_miss.npy
+```
+
 固定网格量化评估示例：
 
 ```bash

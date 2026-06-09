@@ -162,7 +162,7 @@ results_reference/full_jsonl/ne009/
 results_reference/verification/
 ```
 
-这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 11C 后续补齐大文件后已重新生成并验证 `SHA256SUMS.txt`，当前条目数为 12392。
+这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 11D 补齐默认评估样本后已重新生成并验证 `SHA256SUMS.txt`，当前条目数为 12394。
 
 ## 主表复现指标
 
@@ -309,7 +309,7 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
 ## 阶段 10 状态与待完成事项
 
 - 已复制完整包数据、checkpoint、完整 JSONL、verification 输出和最终图件。
-- 阶段 11C 后续补齐大文件后已对完整包内 12392 个文件生成并验证 `SHA256SUMS.txt`。
+- 阶段 11D 补齐默认评估样本后已对完整包内 12394 个文件生成并验证 `SHA256SUMS.txt`。
 - 按 `results_reference/summaries/checkpoint_source_map.md` 复核 checkpoint 目标路径。
 - 按 `results_reference/summaries/result_source_map.md` 复核 full JSONL 目标路径。
 - 做压缩包生成、发布前大文件、绝对路径、忽略规则和 Git 状态最终检查。

@@ -66,7 +66,7 @@ packed 部署格式：
 bundles/scrn_brecq_repro_full/SHA256SUMS.txt
 ```
 
-当前条目数：12392。
+阶段 11C 后续完成时条目数：12392。阶段 11D 补齐默认评估样本后，当前条目数为 12394。
 
 校验命令：
 
