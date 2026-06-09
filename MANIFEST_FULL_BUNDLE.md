@@ -69,6 +69,29 @@
 
 阶段 11B 新增资产后已重新生成并验证 `SHA256SUMS.txt`。
 
+阶段 11C 后续已按用户确认补齐论文模型资产：
+
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single/`
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_granularity/ne006r-rerun2/`
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007a-original/`
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007b-original/`
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007c-original/`
+- `bundles/scrn_brecq_repro_full/checkpoints/packed/w4a32/`
+- `bundles/scrn_brecq_repro_full/checkpoints/packed/w4a8/`
+- `bundles/scrn_brecq_repro_full/checkpoints/packed/w4a4/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/w4a32-single/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/mixed_precision/ne007a-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/mixed_precision/ne007b-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/mixed_precision/ne007c-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/w4a32-single/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/activation_granularity/ne006r-rerun2/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/mixed_precision/ne007a-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/mixed_precision/ne007b-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/mixed_precision/ne007c-original/`
+
+当前 W4A32 主来源为单卡 run，原 `checkpoints/quantized/w4a32/` 和 `results_reference/full_jsonl/w4a32/` 保留为分布式重跑旁证。
+
 阶段 10D 已复制最终实验图件到完整包目录：
 
 - `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/fp32_example.png`
@@ -82,7 +105,7 @@
 
 - `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`
 
-该文件包含 12329 个被校验文件条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
+阶段 11C 后续新增大文件后已重新生成该文件；当前包含 12392 个被校验文件条目，`sha256sum -c --quiet SHA256SUMS.txt` 已通过。
 
 ### 数据
 
@@ -108,11 +131,17 @@
 阶段 7A 已确认以下完整包候选。阶段 10C 已复制必选项，阶段 10E 已生成 SHA256 校验和。
 
 - `checkpoints/fp32/paper5/best.pth`：FP32 主线模型检查点。
-- `checkpoints/quantized/w4a32/pre_recon.pth`：W4A32 pre-recon 对比。
-- `checkpoints/quantized/w4a32/weight_recon.pth`：W4A32 权重重建过程 checkpoint，可选，阶段 10C 未复制。
-- `checkpoints/quantized/w4a32/final.pth`：W4A32 final checkpoint。
+- `checkpoints/quantized/w4a32-single/pre_recon.pth`：W4A32 单卡主来源 pre-recon checkpoint。
+- `checkpoints/quantized/w4a32-single/weight_recon.pth`：W4A32 单卡权重重建过程 checkpoint。
+- `checkpoints/quantized/w4a32-single/final.pth`：W4A32 单卡 final checkpoint。
+- `checkpoints/quantized/w4a32/`：W4A32 分布式重跑旁证 pre/final checkpoint。
 - `checkpoints/quantized/activation_baseline/w4a8-original/`：论文原始 W4A8 input、pre-act-recon 与 final checkpoint，阶段 11B 已复制。
 - `checkpoints/quantized/activation_baseline/w4a4-original/`：论文原始 W4A4 input、pre-act-recon 与 final checkpoint，阶段 11B 已复制。
+- `checkpoints/quantized/activation_granularity/ne006r-rerun2/`：原始 A4-G4 低显存参考 checkpoint。
+- `checkpoints/quantized/mixed_precision/ne007a-original/`：人工 mixed precision NE007a checkpoint。
+- `checkpoints/quantized/mixed_precision/ne007b-original/`：人工 mixed precision NE007b checkpoint。
+- `checkpoints/quantized/mixed_precision/ne007c-original/`：人工 mixed precision NE007c checkpoint。
+- `checkpoints/packed/w4a32/`、`checkpoints/packed/w4a8/`、`checkpoints/packed/w4a4/`：packed 部署格式文件。
 - `checkpoints/quantized/ne009/w4a4-fixed/`：NE009 selector realization pre-act-recon 与 final checkpoint。
 - `checkpoints/quantized/ne009/w4a8-fixed/`：NE009 selector realization pre-act-recon 与 final checkpoint。
 - `checkpoints/quantized/ne009/ne006r-fixed/`：低显存全 A4/g4 参考 checkpoint。
@@ -127,11 +156,14 @@
 ### 结果
 
 - `results_reference/full_jsonl/fp32/`：FP32 固定网格完整 JSONL，阶段 10C 已复制。
-- `results_reference/full_jsonl/w4a32/`：W4A32 固定网格完整 JSONL，阶段 10C 已复制。
+- `results_reference/full_jsonl/w4a32-single/`：W4A32 单卡固定网格完整 JSONL，阶段 11C 后续已复制。
+- `results_reference/full_jsonl/w4a32/`：W4A32 分布式固定网格完整 JSONL，阶段 10C 已复制并保留为旁证。
 - `results_reference/full_jsonl/activation_baseline/w4a8-original/`：论文原始 W4A8 完整 JSONL，阶段 11B 已复制。
 - `results_reference/full_jsonl/activation_baseline/w4a4-original/`：论文原始 W4A4 完整 JSONL，阶段 11B 已复制。
+- `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`：原始 NE006r 完整 JSONL。
+- `results_reference/full_jsonl/mixed_precision/ne007a-original/`、`ne007b-original/`、`ne007c-original/`：原始 NE007 人工 mixed precision 完整 JSONL。
 - `results_reference/full_jsonl/ne009/`：W4A4、W4A8、NE006R、budget-500、NE007A 的完整 JSONL，阶段 10C 已复制；补充候选未复制。
-- `results_reference/verification/`：W4A32、论文原始 W4A8/W4A4 与 NE009 final checkpoint verification 原始输出，阶段 10C/11B 已复制。
+- `results_reference/verification/`：W4A32、论文原始 W4A8/W4A4、原始 NE006r、原始 NE007a/b/c 与 NE009 final checkpoint verification 原始输出，阶段 10C/11B/11C 后续已复制。
 - `results_reference/metrics/`：GitHub 轻量指标随完整包保留。
 - `results_reference/summaries/`：结果来源和 checkpoint 来源映射随完整包保留。
 - `results_reference/paper_tables/table_metric_mapping.csv`：论文表格到结果来源映射随完整包保留。
@@ -167,7 +199,8 @@
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。
-- 阶段 11C 只新增轻量审计文档，未改变完整包大文件；当前 `SHA256SUMS.txt` 仍对应阶段 11B 后的大文件状态，后续补复制或删除大文件后必须重新生成。
+- `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md` 随完整包保留，作为阶段 11C 后续模型资产补齐验收记录。
+- 阶段 11C 后续已补齐完整包大文件；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12392。
 
 ### 测试
 

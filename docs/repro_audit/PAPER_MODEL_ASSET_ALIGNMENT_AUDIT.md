@@ -10,7 +10,7 @@
 
 ## 审计结论
 
-当前完整包还不能视为最终论文模型资产闭包。阶段 11B 已修正 W4A8/W4A4 主实验来源，但根据用户提供的最终模型路径，还需要在后续补齐或调整以下内容：
+阶段 11C 审计时，当前完整包还不能视为最终论文模型资产闭包。阶段 11B 已修正 W4A8/W4A4 主实验来源，但根据用户提供的最终模型路径，还需要在后续补齐或调整以下内容：
 
 1. W4A32 应优先切换为论文图件和源日志反复引用的单卡 run `20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1`。
 2. W4A32 完整包当前只保留 `pre_recon.pth` 和 `final.pth`，缺少 `quantized_scrn_brecq_weight_recon.pth`。
@@ -20,6 +20,26 @@
 6. corrected `w4a8-fixed` 必须使用 `20260518_173854` run；第一次 `20260518_171000` run 只应作为无效 run 记录，不应进入最终完整包。
 7. W4A32/W4A8/W4A4 packed 部署格式目录在源仓库存在，但当前完整包未复制。若论文保留模型大小、packed 导出或恢复一致性表，应补入完整包。
 8. 诊断表和附加图件除 checkpoint 外，还依赖 diagnostics/eval JSON、summary 和开发日志，需要在后续文档一致性审计中继续核对。
+
+## 用户确认后的补齐执行状态
+
+用户已确认按推荐清单补齐完整包模型资产，且暂不删除已有 NE009 fixed 资产。阶段 11C 后续已完成以下补齐：
+
+- 新增 W4A32 单卡主来源：`checkpoints/quantized/w4a32-single/`、`results_reference/full_jsonl/w4a32-single/`、`results_reference/verification/w4a32-single/`。
+- 保留原 W4A32 分布式 run 资产为旁证：`checkpoints/quantized/w4a32/`、`results_reference/full_jsonl/w4a32/`。
+- 新增原始 NE006r rerun2：`checkpoints/quantized/activation_granularity/ne006r-rerun2/`、`results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`、`results_reference/verification/activation_granularity/ne006r-rerun2/`。
+- 新增原始 NE007a/b/c：`checkpoints/quantized/mixed_precision/ne007a-original/`、`ne007b-original/`、`ne007c-original/` 及对应 full JSONL 和 verification。
+- 新增 W4A32/W4A8/W4A4 packed 部署格式：`checkpoints/packed/w4a32/`、`w4a8/`、`w4a4/`。
+
+补齐后的完整包数量基准：
+
+- checkpoint `.pth`：30 个。
+- packed `.bin`：6 个。
+- 完整 `per_sample_metrics.jsonl`：14 个。
+- 完整 `metrics.json`：14 个。
+- verification JSON：15 个。
+
+`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12392。下一步可进入完整包审计。
 
 ## 源仓库只读核对结果
 
@@ -67,43 +87,41 @@
 
 | 对象 | 源路径 | 当前完整包状态 | 建议 |
 | --- | --- | --- | --- |
-| W4A32 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a32_packed/e007_normalized_w4a32_single_gpu1_final/` | 未复制 | 若论文保留 W4A32 存储组成或 packed 恢复一致性，补入完整包 |
-| W4A8 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a8_packed/ne000_normalized_w4a8_tensor_a5000_final/` | 未复制 | 若论文保留 packed 对比，补入完整包 |
-| W4A4 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a4_packed/ne000_2_normalized_w4a4_tensor_a5000_final/` | 未复制 | 若论文保留 packed 对比，补入完整包 |
+| W4A32 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a32_packed/e007_normalized_w4a32_single_gpu1_final/` | 已复制 | `checkpoints/packed/w4a32/` |
+| W4A8 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a8_packed/ne000_normalized_w4a8_tensor_a5000_final/` | 已复制 | `checkpoints/packed/w4a8/` |
+| W4A4 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a4_packed/ne000_2_normalized_w4a4_tensor_a5000_final/` | 已复制 | `checkpoints/packed/w4a4/` |
 
 ## 当前完整包缺口
 
 当前完整包已包含：
 
 - FP32 `checkpoints/fp32/paper5/best.pth`
-- W4A32 `checkpoints/quantized/w4a32/pre_recon.pth` 与 `final.pth`
+- W4A32 单卡主来源 `checkpoints/quantized/w4a32-single/pre_recon.pth`、`weight_recon.pth` 与 `final.pth`
+- W4A32 分布式旁证 `checkpoints/quantized/w4a32/pre_recon.pth` 与 `final.pth`
 - 原始 W4A8/W4A4 `checkpoints/quantized/activation_baseline/{w4a8-original,w4a4-original}/`
 - NE009 `budget-500`、`ne006r-fixed`、`ne007a-fixed`、`w4a4-fixed`、`w4a8-fixed`
 - 对应部分 full JSONL 与 verification
 
-当前完整包未包含：
+阶段 11C 审计时发现当前完整包未包含，用户确认后已补齐：
 
 - W4A32 单卡 run 的 `quantized_scrn_brecq_weight_recon.pth`。
 - 原始 NE006r rerun2 checkpoint、verification 和 full JSONL。
 - 原始 NE007a/NE007b/NE007c checkpoint、verification 和 full JSONL。
-- NE009 `ne007c-fixed` checkpoint 和 full JSONL。
 - W4A32/W4A8/W4A4 packed 部署格式文件。
 
-当前完整包需要重新确认：
+阶段 11C 后续仍未补齐：
 
-- 是否用 W4A32 单卡 run 替换当前分布式 W4A32 run，或同时保留单卡主来源与分布式重跑旁证。
-- 是否继续保留 NE009 `w4a4-fixed` 与 `w4a8-fixed` 的完整大文件，还是降级为轻量摘要和可选完整包资产。
-- SHA256 需要在任何大文件补复制、替换或删除之后重新生成。
+- NE009 `ne007c-fixed` checkpoint 和 full JSONL。该对象仍按可选高质量 anchor 处理，未进入本轮推荐清单。
+
+阶段 11C 后续已确认：
+
+- 使用 W4A32 单卡 run 作为主来源，同时保留分布式重跑旁证。
+- 暂不删除 NE009 `w4a4-fixed` 与 `w4a8-fixed` 的完整大文件，但文档口径保持为 selector/search realization 参考或诊断 anchor。
+- SHA256 已在本轮大文件补复制之后重新生成并校验通过，当前条目数为 12392。
 
 ## 后续建议
 
-下一轮不应直接进入完整包数量审计，而应先执行一次“完整包论文模型资产补齐”：
+阶段 11C 后续已完成完整包论文模型资产补齐。下一步应：
 
-1. 用户确认是否以 W4A32 单卡 run 为主来源。
-2. 用户确认原始 NE006r、NE007a、NE007b、NE007c 是否全部进入完整包。
-3. 用户确认 packed 三类目录是否进入完整包。
-4. 按确认清单复制大文件，只写入 `bundles/scrn_brecq_repro_full/`。
-5. 更新 `MANIFEST_FULL_BUNDLE.md`、`docs/FULL_BUNDLE_ASSET_PLAN.md`、`docs/MIGRATION_MANIFEST.md` 和复现报告。
-6. 重新生成并校验 `SHA256SUMS.txt`。
-
-本轮没有执行上述复制动作，因此当前完整包 SHA256 仍对应阶段 11B 之后的状态。
+1. 更新迁移日志、迁移清单和阶段验收报告。
+2. 进入完整包数量和目录结构审计。

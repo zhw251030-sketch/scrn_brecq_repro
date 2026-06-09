@@ -86,7 +86,7 @@ GitHub 保留 `results_reference/metrics/main_metrics_summary.csv` 和 `results_
 | 对象 | 说明 | source final SNR/dB | source final SSIM | 论文报告值 |
 | --- | --- | ---: | ---: | --- |
 | FP32 SCRN | 全精度基线 | 17.8346 | 0.96437 | 17.83 / 0.9643 |
-| W4A32 | 权重量化基线 | 17.7370 | 0.96394 | 同源 run measured |
+| W4A32 | 权重量化基线，单卡主来源 | 17.7856 | 0.96414 | 同源 run measured |
 | W4A8 original | 论文原始全激活 A8 主实验 | 17.4495 | 0.96287 | 17.45 / 0.9629 |
 | W4A4 + 选择性 A8 | 论文 mixed precision 主方案 | 17.0693 | 0.96219 | 17.07 / 0.9622 |
 | W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 | 12.92 / 0.9396 |
@@ -175,4 +175,4 @@ GitHub 保留图件脚本和来源映射，不保留最终 PNG/PDF。图件资�
 - `docs/CHECKPOINT_RESULT_AUDIT.md`
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
 
-完整包资产复制和 SHA256 校验已在阶段 10E 完成；压缩包生成、远端发布准备和发布前最终检查仍属于阶段 10F。
+完整包资产复制和 SHA256 校验已在阶段 11C 后续补齐后再次完成；当前完整包 SHA256 条目数为 12392。压缩包生成、远端发布准备和发布前最终检查仍属于后续发布阶段。

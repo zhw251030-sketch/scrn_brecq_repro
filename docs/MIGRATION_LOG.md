@@ -1352,3 +1352,69 @@ GitHub 轻量更新：
 
 - 当前完整包不能直接视为最终论文模型资产闭包。
 - 下一轮应先由用户确认 W4A32 来源、原始 NE006r、原始 NE007a/b/c、packed 三类目录和 NE009 可选对象的保留级别，然后再补复制大文件并重新生成 SHA256。
+
+## 2026-06-09 - 阶段 11C 后续：完整包模型资产补齐
+
+目标：
+
+- 根据用户确认的推荐清单补齐完整包模型资产。
+- 写入范围仅限 `bundles/scrn_brecq_repro_full/` 和公开轻量文档。
+- 原仓库继续只读。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 目标仓库上一提交为 `7475eba 记录论文模型资产补齐审计`。
+
+完整包新增：
+
+- 复制 W4A32 单卡主来源到 `checkpoints/quantized/w4a32-single/`。
+- 复制 W4A32 单卡 fixed-grid eval 到 `results_reference/full_jsonl/w4a32-single/`。
+- 复制 W4A32 单卡 verification 到 `results_reference/verification/w4a32-single/`。
+- 复制原始 NE006r rerun2 到 `checkpoints/quantized/activation_granularity/ne006r-rerun2/`、`results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` 和 `results_reference/verification/activation_granularity/ne006r-rerun2/`。
+- 复制原始 NE007a、NE007b、NE007c 到 `checkpoints/quantized/mixed_precision/`、`results_reference/full_jsonl/mixed_precision/` 和 `results_reference/verification/mixed_precision/`。
+- 复制 W4A32、W4A8、W4A4 packed 部署格式到 `checkpoints/packed/{w4a32,w4a8,w4a4}/`。
+
+数量复核：
+
+- 原始 SEG-Y/SGY：5。
+- train/cali/test `.npy`：10750 / 1024 / 478。
+- checkpoint `.pth`：30。
+- packed `.bin`：6。
+- 完整 `per_sample_metrics.jsonl`：14。
+- 完整 `metrics.json`：14。
+- verification JSON：15。
+- NE008 资源 JSON：3。
+- 最终实验图件：4。
+
+SHA256：
+
+- 重新生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
+- 当前条目数为 12392。
+- 执行 `sha256sum -c --quiet SHA256SUMS.txt`，退出码为 0，校验通过。
+
+GitHub 轻量更新：
+
+- W4A32 主表来源从 E009 分布式 run 切换为 E007 单卡 run。
+- 更新 `results_reference/metrics/main_metrics_summary.csv` 与 `.json`。
+- 更新 `results_reference/paper_tables/table_metric_mapping.csv`。
+- 更新 `results_reference/summaries/result_source_map.md` 与 `checkpoint_source_map.md`。
+- 更新 W4A32/W4A8/W4A4 图件实验元信息，将 W4A32 参考 checkpoint、JSONL 和 metrics 来源同步为 `w4a32-single`。
+- 更新 `paper_artifacts/FIGURE_SOURCE_MAP.md`，将 W4A32 图件来源同步为单卡主 run。
+- 更新 README、复现实验报告、完整包资产计划、完整包 manifest、阶段索引和阶段 11 审计计划。
+- 新增 `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md`。
+
+边界：
+
+- 未删除当前完整包中的 W4A32 分布式 run 资产，保留为旁证。
+- 未删除 NE009 `w4a4-fixed` 或 `w4a8-fixed`。
+- 未复制 NE009 `ne007c-fixed` checkpoint 或完整 JSONL，该对象仍为可选高质量 anchor。
+- 未复制 `budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007b-fixed` checkpoint 或完整 JSONL。
+- 未复制完整 run 目录、预测 `.npy`、失败 run、临时 probe run、smoke run 或缓存。
+
+结论：
+
+- 阶段 11C 后续模型资产补齐已完成。
+- 当前完整包已包含用户确认的 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录。
+- 下一步可进入阶段 11D：完整包审计。

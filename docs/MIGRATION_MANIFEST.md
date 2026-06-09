@@ -394,3 +394,39 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11C 文档和清单更新 | 本阶段不记录任何新增大文件复制 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11C 审计文档和验收记录 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 11C 为轻量审计，未改变完整包大文件和 SHA256 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single/` | 复制并重命名 | 否 | 是 | 完整包 W4A32 单卡主来源 checkpoint | 复制 pre、weight、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E007_normalized_w4a32_baseline/eval/20260509_153415_normalized_w4a32_single_gpu1_grid478_seed20260507/` | `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/w4a32-single/` | 复制 | 否 | 是 | 完整包 W4A32 单卡完整结果 | 复制 metrics、per_sample_metrics、summary 和 eval config；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/verification.json` | `bundles/scrn_brecq_repro_full/results_reference/verification/w4a32-single/verification.json` | 复制 | 否 | 是 | 完整包 W4A32 单卡 checkpoint verification | Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/quant/20260512_194621_ne006r_w4a4_g4_stage145_conv2d_a5000_1024cali_gpu1_rerun2/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_granularity/ne006r-rerun2/` | 复制并重命名 | 否 | 是 | 完整包原始 NE006r checkpoint | 复制 pre、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/eval/20260512_202217_ne006r_w4a4_g4_stage145_conv2d_grid478_seed20260507/` | `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` | 复制 | 否 | 是 | 完整包原始 NE006r 完整结果 | 复制 metrics、per_sample_metrics、summary 和 eval config；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/quant/20260512_194621_ne006r_w4a4_g4_stage145_conv2d_a5000_1024cali_gpu1_rerun2/verification_final.json` | `bundles/scrn_brecq_repro_full/results_reference/verification/activation_granularity/ne006r-rerun2/verification_final.json` | 复制 | 否 | 是 | 完整包原始 NE006r verification | Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_161909_ne007a_w4a4_stage145_conv2d_a8_group4_a5000_1024cali_gpu1/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007a-original/` | 复制并重命名 | 否 | 是 | 完整包原始 NE007a checkpoint | 复制 pre、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194239_ne007b_w4a4_stage145_g4_stage23_a8_group4_a5000_1024cali_gpu2/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007b-original/` | 复制并重命名 | 否 | 是 | 完整包原始 NE007b checkpoint | 复制 pre、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194135_ne007c_w4a4_all_conv2d_except_head_a8_group4_a5000_1024cali_gpu3/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/mixed_precision/ne007c-original/` | 复制并重命名 | 否 | 是 | 完整包原始 NE007c checkpoint | 复制 pre、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/<ne007a,b,c>_grid478_seed20260507/` | `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/mixed_precision/<object_id>/` | 复制 | 否 | 是 | 完整包原始 NE007a/b/c 完整结果 | 每个对象复制 metrics、per_sample_metrics、summary 和 eval config；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/<ne007a,b,c>/verification_final.json` | `bundles/scrn_brecq_repro_full/results_reference/verification/mixed_precision/<object_id>/verification_final.json` | 复制 | 否 | 是 | 完整包原始 NE007a/b/c verification | Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/{w4a32_packed,w4a8_packed,w4a4_packed}/.../` | `bundles/scrn_brecq_repro_full/checkpoints/packed/{w4a32,w4a8,w4a4}/` | 复制 | 否 | 是 | 完整包 packed 部署格式 | 每个对象复制 weights.bin、aux_fp32.bin、manifest.json、summary.json；Git 忽略 |
+| 新生成 | `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` | 重新生成 | 否 | 是 | 阶段 11C 后续新增完整包资产后的校验清单 | 12392 个条目，Git 忽略，`sha256sum -c --quiet` 通过 |
+| 新生成 | `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11C 后续模型资产补齐验收 | 说明新增资产、数量复核、SHA256 和未复制内容 |
+| 新生成 | `results_reference/metrics/main_metrics_summary.*` | 修改 | 是 | 是 | 将 W4A32 主表切换到单卡 run | 分布式 W4A32 保留为完整包旁证 |
+| 新生成 | `results_reference/summaries/result_source_map.md` | 修改 | 是 | 是 | 更新结果来源映射 | 增加 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 来源 |
+| 新生成 | `results_reference/summaries/checkpoint_source_map.md` | 修改 | 是 | 是 | 更新 checkpoint 来源映射 | 增加 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 目标 |
+| 新生成 | `results_reference/paper_tables/table_metric_mapping.csv` | 修改 | 是 | 是 | 更新论文表格来源映射 | W4A32 表格改用单卡 run |
+| 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 更新图件来源映射 | W4A32 图件来源从分布式旁证目录改为 `w4a32-single` |
+| 新生成 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 更新 W4A32 图件实验来源 | checkpoint、JSONL 和 metrics 路径改为 `w4a32-single` |
+| 新生成 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 更新 W4A8 图件中的 W4A32 对照来源 | W4A32 final 对照 checkpoint 改为 `w4a32-single/final.pth` |
+| 新生成 | `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 更新 W4A4 图件中的 W4A32 对照来源 | W4A32 final 对照 checkpoint 改为 `w4a32-single/final.pth` |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步 W4A32 主表指标 | W4A32 final 改为单卡 run measured |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步 GitHub 精简报告 | 更新 W4A32 指标和 SHA256 当前条目数 |
+| 新生成 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 同步完整包报告 | 更新 W4A32 路径、补充原始 NE006r/NE007/packed、SHA256 当前条目数 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 同步完整包资产计划 | 标记阶段 11C 后续补齐和新数量基准 |
+| 新生成 | `docs/CHECKPOINT_RESULT_AUDIT.md` | 修改 | 是 | 是 | 同步 checkpoint/result 审计 | W4A32 主来源改为单卡，原始 NE006r/NE007 补齐 |
+| 新生成 | `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` | 修改 | 是 | 是 | 更新阶段 11C 审计执行状态 | 记录用户确认后已补齐大文件和 SHA256 通过 |
+| 新生成 | `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` | 修改 | 是 | 是 | 同步 SHA256 当前条目数 | 当前条目数更新为 12392 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11C 执行状态 | 下一步进入阶段 11D 完整包审计 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11C 后续补齐状态 | 阶段 11 标记为已完成第四批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11C 后续过程 | 记录复制内容、数量、SHA256、边界和结论 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 同步 SHA256 当前状态 | 记录阶段 11C 后续条目数为 12392 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11C 后续资产和文档 | 本轮追加大文件分组与轻量文档记录 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11C 后续验收文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入新完整包目录和 SHA256 当前条目数 |

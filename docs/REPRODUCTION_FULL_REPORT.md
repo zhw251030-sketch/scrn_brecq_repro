@@ -80,12 +80,12 @@ checkpoints/fp32/paper5/best.pth
 W4A32：
 
 ```text
-checkpoints/quantized/w4a32/pre_recon.pth
-checkpoints/quantized/w4a32/final.pth
-checkpoints/quantized/w4a32/weight_recon.pth
+checkpoints/quantized/w4a32-single/pre_recon.pth
+checkpoints/quantized/w4a32-single/weight_recon.pth
+checkpoints/quantized/w4a32-single/final.pth
 ```
 
-其中 `weight_recon.pth` 是权重重建过程 checkpoint，可按完整包体积策略选择保留。
+阶段 11C 后续已将 W4A32 主来源切换为单卡 run，并保留 `weight_recon.pth`。原 `checkpoints/quantized/w4a32/` 仍保留为分布式重跑旁证。
 
 论文原始激活量化主实验：
 
@@ -115,6 +115,27 @@ checkpoints/quantized/ne009/ne007a-fixed/quantized_scrn_brecq.pth
 
 补充 selector 候选 `budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed` 和 `ne007c-fixed` 是否进入完整包，阶段 10 需要再次确认。
 
+原始粒度和人工 mixed precision 实验：
+
+```text
+checkpoints/quantized/activation_granularity/ne006r-rerun2/pre_act_recon.pth
+checkpoints/quantized/activation_granularity/ne006r-rerun2/final.pth
+checkpoints/quantized/mixed_precision/ne007a-original/pre_act_recon.pth
+checkpoints/quantized/mixed_precision/ne007a-original/final.pth
+checkpoints/quantized/mixed_precision/ne007b-original/pre_act_recon.pth
+checkpoints/quantized/mixed_precision/ne007b-original/final.pth
+checkpoints/quantized/mixed_precision/ne007c-original/pre_act_recon.pth
+checkpoints/quantized/mixed_precision/ne007c-original/final.pth
+```
+
+packed 部署格式：
+
+```text
+checkpoints/packed/w4a32/
+checkpoints/packed/w4a8/
+checkpoints/packed/w4a4/
+```
+
 ## 结果资产
 
 GitHub 轻量结果随完整包保留：
@@ -132,20 +153,23 @@ results_reference/summaries/checkpoint_source_map.md
 
 ```text
 results_reference/full_jsonl/fp32/
+results_reference/full_jsonl/w4a32-single/
 results_reference/full_jsonl/w4a32/
 results_reference/full_jsonl/activation_baseline/
+results_reference/full_jsonl/activation_granularity/
+results_reference/full_jsonl/mixed_precision/
 results_reference/full_jsonl/ne009/
 results_reference/verification/
 ```
 
-这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 10E 已写入并验证 `SHA256SUMS.txt`。
+这些文件用于复核每个 checkpoint 的完整 per-sample 结果、固定网格聚合指标和 checkpoint verification 输出。阶段 11C 后续补齐大文件后已重新生成并验证 `SHA256SUMS.txt`，当前条目数为 12392。
 
 ## 主表复现指标
 
 | 对象 | source final SNR/dB | source final SSIM | 论文报告值 | 备注 |
 | --- | ---: | ---: | --- | --- |
 | FP32 SCRN | 17.8346 | 0.96437 | 17.83 / 0.9643 | 全精度基线 |
-| W4A32 | 17.7370 | 0.96394 | 同源 run measured | 权重量化基线 |
+| W4A32 | 17.7856 | 0.96414 | 同源 run measured | 权重量化基线，阶段 11C 后续切换为单卡 run |
 | W4A8 original | 17.4495 | 0.96287 | 17.45 / 0.9629 | 论文原始全激活 A8 主实验 |
 | W4A4 + 选择性 A8 | 17.0693 | 0.96219 | 17.07 / 0.9622 | 论文 mixed precision 主方案 |
 | W4A4 original | 12.9150 | 0.93956 | 12.92 / 0.9396 | 论文原始全激活 A4 主实验 |
@@ -159,7 +183,7 @@ results_reference/verification/
 2. 检查 `data/raw_segy/` 和 `data/full/` 是否齐全。
 3. 如只提供原始 SEG-Y，则运行数据生成命令。
 4. 使用 `checkpoints/fp32/paper5/best.pth` 复核 FP32 评估。
-5. 运行 W4A32 权重量化，或直接用完整包 W4A32 checkpoint 复核。
+5. 运行 W4A32 权重量化，或直接用完整包 W4A32 单卡 checkpoint 复核。
 6. 运行原始 W4A8、原始 W4A4 和 `ne007a-fixed` 激活量化，或直接用完整包 checkpoint 复核。
 7. 运行固定网格评估并与 `results_reference/metrics/main_metrics_summary.csv` 对照。
 8. 运行图件脚本或使用完整包最终图件。
@@ -211,8 +235,8 @@ W4A32 固定网格评估：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.evaluate_quantized_scrn_grid \
-  --checkpoint checkpoints/quantized/w4a32/final.pth \
-  --pre-recon-checkpoint checkpoints/quantized/w4a32/pre_recon.pth \
+  --checkpoint checkpoints/quantized/w4a32-single/final.pth \
+  --pre-recon-checkpoint checkpoints/quantized/w4a32-single/pre_recon.pth \
   --eval-dataset-dir data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478 \
   --run-root runs/scrn_brecq/eval \
   --run-name w4a32_grid478
@@ -285,7 +309,7 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
 ## 阶段 10 状态与待完成事项
 
 - 已复制完整包数据、checkpoint、完整 JSONL、verification 输出和最终图件。
-- 已对完整包内 12329 个文件生成并验证 `SHA256SUMS.txt`。
+- 阶段 11C 后续补齐大文件后已对完整包内 12392 个文件生成并验证 `SHA256SUMS.txt`。
 - 按 `results_reference/summaries/checkpoint_source_map.md` 复核 checkpoint 目标路径。
 - 按 `results_reference/summaries/result_source_map.md` 复核 full JSONL 目标路径。
 - 做压缩包生成、发布前大文件、绝对路径、忽略规则和 Git 状态最终检查。

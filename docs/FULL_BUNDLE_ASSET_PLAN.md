@@ -7,12 +7,13 @@
 
 本文件用于在复制任何大文件之前确认完整离线复现包的最终资产范围。阶段 10A 只生成清单，不复制原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、verification 输出或最终图件。
 
-阶段 11C 后续修订提示：
+阶段 11C 后续补齐状态：
 
 - 本文件的阶段 10C 表格保留当时的完整包复制决策，用于追踪历史。
-- 阶段 11C 已确认论文模型资产闭包仍需重新审查：W4A32 可能需要切换到单卡 run，原始 NE006r rerun2、原始 NE007a/b/c 和 packed 三类目录可能需要补入完整包。
-- 在用户确认阶段 11C 的取舍前，本文件不应被视为最终完整包模型资产清单。
-- 若后续复制或删除大文件，必须同步重写本文件相关表格并重新生成 `SHA256SUMS.txt`。
+- 阶段 11C 后续已按用户确认补入 W4A32 单卡 run、原始 NE006r rerun2、原始 NE007a/b/c 和 packed 三类目录。
+- 当前 W4A32 主来源为单卡 run；原分布式 run 保留为旁证。
+- 已复制后数量基准：checkpoint `.pth` 为 30 个，packed `.bin` 为 6 个，完整 `per_sample_metrics.jsonl` 为 14 个，完整 `metrics.json` 为 14 个，verification JSON 为 15 个。
+- 若后续继续复制或删除大文件，必须同步重写本文件相关表格并重新生成 `SHA256SUMS.txt`。
 
 完整包建议根目录：
 
@@ -64,17 +65,23 @@ bundles/scrn_brecq_repro_full/
 
 ## 模型检查点资产
 
-阶段 10C 状态：必选 FP32、W4A32 和 NE009 主线 checkpoint 已复制到 `bundles/scrn_brecq_repro_full/`；可选 checkpoint 未复制；阶段 10E 已生成 SHA256。阶段 11B 已追加论文原始 W4A8/W4A4 激活量化 checkpoint，并准备重新生成 SHA256。
+阶段 10C 状态：必选 FP32、W4A32 和 NE009 主线 checkpoint 已复制到 `bundles/scrn_brecq_repro_full/`；可选 checkpoint 未复制；阶段 10E 已生成 SHA256。阶段 11B 已追加论文原始 W4A8/W4A4 激活量化 checkpoint 并重新生成 SHA256。阶段 11C 后续已补入 W4A32 单卡主 run、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录。
 
 ### 必选 checkpoint
 
 | object_id | source | target | 分类 | 用途 |
 | --- | --- | --- | --- | --- |
 | `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/checkpoints/best.pth` | `checkpoints/fp32/paper5/best.pth` | 必选 | FP32 主线模型 |
-| `w4a32-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32/pre_recon.pth` | 必选 | W4A32 pre/final 对比 |
-| `w4a32-final` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32/final.pth` | 必选 | W4A32 final |
+| `w4a32-single-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32-single/pre_recon.pth` | 必选 | W4A32 单卡主来源 pre/final 对比 |
+| `w4a32-single-weight` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/quantized_scrn_brecq_weight_recon.pth` | `checkpoints/quantized/w4a32-single/weight_recon.pth` | 必选 | W4A32 权重重建过程 checkpoint |
+| `w4a32-single-final` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32-single/final.pth` | 必选 | W4A32 单卡 final |
+| `w4a32-dist4` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/` | `checkpoints/quantized/w4a32/` | 必选 | 分布式重跑旁证，保留 pre/final |
 | `w4a8-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/checkpoints/` | `checkpoints/quantized/activation_baseline/w4a8-original/` | 必选 | 论文原始 W4A8 主实验 |
 | `w4a4-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/checkpoints/` | `checkpoints/quantized/activation_baseline/w4a4-original/` | 必选 | 论文原始 W4A4 主实验 |
+| `ne006r-rerun2` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/quant/20260512_194621_ne006r_w4a4_g4_stage145_conv2d_a5000_1024cali_gpu1_rerun2/checkpoints/` | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | 必选 | 原始 A4-G4 低显存参考 |
+| `ne007a-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_161909_ne007a_w4a4_stage145_conv2d_a8_group4_a5000_1024cali_gpu1/checkpoints/` | `checkpoints/quantized/mixed_precision/ne007a-original/` | 必选 | 人工 mixed precision 结构组合实验 |
+| `ne007b-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194239_ne007b_w4a4_stage145_g4_stage23_a8_group4_a5000_1024cali_gpu2/checkpoints/` | `checkpoints/quantized/mixed_precision/ne007b-original/` | 必选 | 人工 mixed precision 结构组合实验 |
+| `ne007c-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194135_ne007c_w4a4_all_conv2d_except_head_a8_group4_a5000_1024cali_gpu3/checkpoints/` | `checkpoints/quantized/mixed_precision/ne007c-original/` | 必选 | 人工 mixed precision 结构组合实验 |
 | `w4a4-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/w4a4-fixed/` | 必选 | NE009 selector realization 参考 |
 | `w4a8-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_173854_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/w4a8-fixed/` | 必选 | NE009 selector realization 参考 |
 | `ne007a-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_ne007a_fixed_selector_realization_g4_a5000_1024cali/checkpoints/` | `checkpoints/quantized/ne009/ne007a-fixed/` | 必选 | 论文选择性 A8 主方案 |
@@ -105,7 +112,6 @@ quantized_scrn_brecq.pth
 
 | object_id | target | 分类 | 复制条件 |
 | --- | --- | --- | --- |
-| `w4a32-weight` | `checkpoints/quantized/w4a32/weight_recon.pth` | 可选 | 若论文或补充材料需要展示权重重建过程，则复制 |
 | `budget-640` | `checkpoints/quantized/ne009/budget-640/` | 可选 | 若保留预算填充表或补充曲线，则复制 |
 | `budget-680` | `checkpoints/quantized/ne009/budget-680/` | 可选 | 同上 |
 | `ne007g-fixed` | `checkpoints/quantized/ne009/ne007g-fixed/` | 可选 | 若需要 677 MiB 高质量折中点，则复制 |
@@ -124,16 +130,21 @@ quantized_scrn_brecq.pth
 
 ## 结果与 JSONL 资产
 
-阶段 10C 状态：FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl` 已复制到 `bundles/scrn_brecq_repro_full/`；可选 selector 完整结果未复制；阶段 10E 已生成 SHA256。阶段 11B 已追加论文原始 W4A8/W4A4 完整结果。
+阶段 10C 状态：FP32、W4A32 和 NE009 五个主线对象的完整 `metrics.json` 与 `per_sample_metrics.jsonl` 已复制到 `bundles/scrn_brecq_repro_full/`；可选 selector 完整结果未复制；阶段 10E 已生成 SHA256。阶段 11B 已追加论文原始 W4A8/W4A4 完整结果。阶段 11C 后续已追加 W4A32 单卡、原始 NE006r 和原始 NE007a/b/c 完整结果。
 
 ### 必选完整结果
 
 | object_id | source | target | 分类 |
 | --- | --- | --- | --- |
 | `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/test_multi/20260508_212429_fp32_nodecay_matching_normalized_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/fp32/` | 必选 |
-| `w4a32` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/w4a32/` | 必选 |
+| `w4a32-single` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E007_normalized_w4a32_baseline/eval/20260509_153415_normalized_w4a32_single_gpu1_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/w4a32-single/` | 必选 |
+| `w4a32-dist4` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/w4a32/` | 必选，分布式重跑旁证 |
 | `w4a8-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/eval/20260509_221644_normalized_w4a8_tensor_a5000_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | 必选 |
 | `w4a4-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/eval/20260509_234948_normalized_w4a4_tensor_a5000_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | 必选 |
+| `ne006r-rerun2` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/eval/20260512_202217_ne006r_w4a4_g4_stage145_conv2d_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` | 必选 |
+| `ne007a-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_165845_ne007a_w4a4_stage145_conv2d_a8_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/mixed_precision/ne007a-original/` | 必选 |
+| `ne007b-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_204456_ne007b_w4a4_stage145_g4_stage23_a8_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/mixed_precision/ne007b-original/` | 必选 |
+| `ne007c-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_204456_ne007c_w4a4_all_conv2d_except_head_a8_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/mixed_precision/ne007c-original/` | 必选 |
 | `w4a4-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a4-fixed/` | 必选 |
 | `w4a8-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a8-fixed/` | 必选 |
 | `ne007a-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/metrics.json` 与 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/ne007a-fixed/` | 必选 |
@@ -154,23 +165,28 @@ quantized_scrn_brecq.pth
 
 ## Verification 资产
 
-阶段 10C 状态：W4A32 `verification.json` 与 NE009 五个主线对象的 `verification_final.json` 已复制到 `bundles/scrn_brecq_repro_full/`。阶段 11B 已追加论文原始 W4A8/W4A4 的 `verification_pre_act_recon.json` 与 `verification_final.json`。
+阶段 10C 状态：W4A32 `verification.json` 与 NE009 五个主线对象的 `verification_final.json` 已复制到 `bundles/scrn_brecq_repro_full/`。阶段 11B 已追加论文原始 W4A8/W4A4 的 `verification_pre_act_recon.json` 与 `verification_final.json`。阶段 11C 后续已追加 W4A32 单卡、原始 NE006r 和原始 NE007a/b/c verification。
 
 | 类型 | target | 分类 | 后续动作 |
 | --- | --- | --- | --- |
 | W4A32 checkpoint verification | `results_reference/verification/w4a32/` | 必选 | 若源 verification 不完整，则阶段 10C 重新运行并记录 |
+| W4A32 单卡 checkpoint verification | `results_reference/verification/w4a32-single/` | 必选 | 论文 W4A32 主来源 verification |
 | 原始 W4A8/W4A4 checkpoint verification | `results_reference/verification/activation_baseline/<object_id>/` | 必选 | 覆盖 `w4a8-original` 与 `w4a4-original` 的 pre/final verification |
+| 原始 NE006r checkpoint verification | `results_reference/verification/activation_granularity/ne006r-rerun2/` | 必选 | 原始 A4-G4 低显存参考 verification |
+| 原始 NE007a/b/c checkpoint verification | `results_reference/verification/mixed_precision/<object_id>/` | 必选 | 人工 mixed precision 结构组合实验 verification |
 | NE009 必选 checkpoint verification | `results_reference/verification/ne009/<object_id>/` | 必选 | 覆盖 `w4a4-fixed`、`w4a8-fixed`、`ne007a-fixed`、`ne006r-fixed`、`budget-500` |
 | NE009 可选 checkpoint verification | `results_reference/verification/ne009/<object_id>/` | 可选 | 与可选 checkpoint 同步 |
 
 ## 资源与显存分析资产
 
-阶段 10C 状态：W4A32 `summary.md`、W4A32 量化 `metrics.json`、NE008 `model_deployment_estimates.json`、`bitwidth_inventory.json` 和 `combined_policy_summary.json` 已复制到完整包目录；memory composition 相关 JSON 仍为可选，未复制。
+阶段 10C 状态：W4A32 `summary.md`、W4A32 量化 `metrics.json`、NE008 `model_deployment_estimates.json`、`bitwidth_inventory.json` 和 `combined_policy_summary.json` 已复制到完整包目录；memory composition 相关 JSON 仍为可选，未复制。阶段 11C 后续已补入 W4A32/W4A8/W4A4 packed 部署格式文件。
 
 | source | target | 分类 | 用途 |
 | --- | --- | --- | --- |
-| `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/summary.md` | `results_reference/full_jsonl/w4a32/summary.md` | 必选 | W4A32 存储/模型大小说明 |
-| 同 run 的 `metrics.json` | `results_reference/full_jsonl/w4a32/quant_metrics.json` | 必选 | W4A32 资源统计 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/summary.md` | `checkpoints/quantized/w4a32-single/quant_summary.md` | 必选 | W4A32 单卡存储/模型大小说明 |
+| 同 run 的 `metrics.json` | `checkpoints/quantized/w4a32-single/quant_metrics.json` | 必选 | W4A32 单卡资源统计 |
+| W4A32/W4A8/W4A4 packed 目录 | `checkpoints/packed/<object_id>/` | 必选 | packed 导出、恢复一致性和存储组成 |
+| W4A32 分布式重跑 summary/metrics | `results_reference/full_jsonl/w4a32/` | 必选，旁证 | 保留阶段 10C 已复制内容 |
 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE008_memory_profiling/deployment_estimates/20260518_004624_ne008h_existing_ne007_all_candidate_deployment_estimate/model_deployment_estimates.json` | `results_reference/resource_analysis/ne008/model_deployment_estimates.json` | 必选 | 理论 packed memory 来源 |
 | 同目录 `bitwidth_inventory.json` | `results_reference/resource_analysis/ne008/bitwidth_inventory.json` | 必选 | bitwidth inventory 来源 |
 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE008_memory_profiling/multi_baseline_a8_search/20260518_132947_ne008h_2_budget_sweep_protocol_v1_budget_fill_final/combined_policy_summary.json` | `results_reference/resource_analysis/ne008/combined_policy_summary.json` | 必选 | budget search 来源 |
@@ -202,7 +218,7 @@ quantized_scrn_brecq.pth
 
 ## SHA256 计划
 
-阶段 11B 状态：已在完整包根目录重新生成 `SHA256SUMS.txt`，共 12329 个条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
+阶段 11C 后续状态：补齐 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 三类目录后，已重新生成并校验 `SHA256SUMS.txt`。当前条目数为 12392；数量基准为 checkpoint `.pth` 30 个、packed `.bin` 6 个、完整 JSONL 14 个、完整 metrics 14 个、verification JSON 15 个。
 
 阶段 10E 已在完整包根目录生成：
 

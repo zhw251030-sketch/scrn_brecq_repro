@@ -217,7 +217,7 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 | 对象 | 说明 | final SNR/dB | final SSIM |
 | --- | --- | ---: | ---: |
 | FP32 SCRN | 全精度基线 | 17.8346 | 0.96437 |
-| W4A32 | 权重量化基线 | 17.7370 | 0.96394 |
+| W4A32 | 权重量化基线，单卡主来源 | 17.7856 | 0.96414 |
 | W4A8 original | 论文原始全激活 A8 主实验 | 17.4495 | 0.96287 |
 | W4A4 + 选择性 A8 | 论文 mixed precision 主方案 | 17.0693 | 0.96219 |
 | W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 |

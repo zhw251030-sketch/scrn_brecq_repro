@@ -53,3 +53,13 @@
 - NE009 `w4a4-fixed`、`w4a8-fixed`、`ne007c-fixed` 的完整大文件保留级别。
 
 确认后再执行大文件补复制，并在复制后重新生成 SHA256。
+
+## 后续更新
+
+用户确认补齐清单后，阶段 11C 后续已执行大文件补复制：
+
+- W4A32 主来源已补齐为单卡 run，并保留分布式 run 为旁证。
+- 原始 NE006r rerun2、原始 NE007a/b/c 和 W4A32/W4A8/W4A4 packed 目录已进入完整包。
+- 完整包 `SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12392。
+
+执行详情见 `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md`。

@@ -23,7 +23,7 @@
     "per_sample_metrics": "results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
     "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
     "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
-    "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth"
+    "w4a32_final_checkpoint": "checkpoints/quantized/w4a32-single/final.pth"
   },
   "status": "initialized_for_candidate_generation"
 }
