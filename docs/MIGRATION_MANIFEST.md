@@ -501,3 +501,12 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入 11F 环境审计文档并说明环境缓存不入包 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11F 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11F 文档变更 | 本轮仅新增和修改轻量文档 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 生成 | 是 | 是 | 记录阶段 11G-L3 测试复现命令计划 | 明确不训练、不量化、不重建，第一批为三个量化模型小样本 fixed-grid eval |
+| 新生成 | `docs/stage_reviews/STAGE_11G_TEST_REPRO_COMMAND_PLAN_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G-L3 命令计划验收 | 说明计划范围、发现的 FP32/图件限制和后续执行条件 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步测试复现后续状态 | 指向 `TEST_REPRO_COMMAND_PLAN.md`，说明第一批测试复现对象 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G-L3 计划状态 | 增加测试复现命令计划产物和建议执行顺序 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G-L3 计划状态 | 阶段 11 标记为已完成第十批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入测试复现命令计划和验收文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留测试复现命令计划，但本轮不新增大文件 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 计划生成 | 本轮未运行测试复现命令，未生成 runs 输出 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 文档变更 | 本轮仅新增和修改轻量文档 |

@@ -1712,3 +1712,51 @@ SHA256：
 - 精简依赖可以支撑当前仓库导入、测试、核心 CLI 和图件脚本入口。
 - 未发现 P0/P1 环境问题。
 - 下一步可进入阶段 11I 发布前总审计，或在用户确认后执行 L3 小样本评估/图件小范围生成。
+
+## 2026-06-10 - 阶段 11G-L3：测试复现命令计划
+
+目标：
+
+- 将“测试复现”从训练/量化/重建复现中单独拆出。
+- 先计划如何使用完整包已有模型和数据复现测试指标、表格和图件链路。
+- 明确第一批小样本 fixed-grid eval 命令、输出目录和 GitHub/完整包边界。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+
+执行内容：
+
+- 读取 `evaluate_quantized_scrn_grid.py`、`verify_quantized_scrn.py`、`evaluate_scrn_multi.py` 和 selected patch 图件脚本参数。
+- 检查完整包当前本地嵌套路径 `bundles/scrn_brecq_repro_full/` 中的 checkpoint、test 数据和 full JSONL。
+- 明确量化测试第一批命令：W4A32 single、W4A8 original、W4A4 original，各取 2 个样本、1 个退化条件、CPU 运行。
+- 记录 FP32 测试复现现有限制：`evaluate_scrn_multi.py` 当前 preset 路径固定，暂不作为第一批直接实跑对象。
+- 记录图件脚本现有限制：`experiment_info.json` 假设完整包资产位于仓库根目录，当前本地嵌套完整包模式下需先确认 staging 或 ignored 资产挂载方案。
+
+新增文档：
+
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/stage_reviews/STAGE_11G_TEST_REPRO_COMMAND_PLAN_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮只生成测试复现命令计划。
+- 未运行训练、量化、重建、fixed-grid eval 或图件生成。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 未产生 `runs/repro_audit/test_repro/` 输出。
+
+结论：
+
+- 测试复现建议优先从三个量化模型小样本 fixed-grid eval 开始。
+- FP32 测试和图件脚本需要后续单独处理路径/参数前置条件。
+- 下一步可由用户确认后执行第一批三个量化模型测试复现命令。

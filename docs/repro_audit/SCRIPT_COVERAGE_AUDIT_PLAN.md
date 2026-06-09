@@ -24,6 +24,16 @@ docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md
 docs/repro_audit/ISSUES_AND_FIXES.md
 ```
 
+## 后续状态
+
+阶段 11G-L3 已将“测试复现”从训练、量化和重建复现中单独拆出，并生成：
+
+```text
+docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md
+```
+
+该计划优先复核使用完整包已有 checkpoint 和 test 数据进行测试/评估的链路；第一批建议执行 W4A32 single、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval。FP32 测试和图件脚本因路径/参数前置条件单独记录，不直接并入第一批实跑。
+
 ## 审计边界
 
 本计划阶段只记录后续怎么检查，不立即执行耗时任务。
@@ -290,4 +300,3 @@ runs/repro_audit/script_coverage/
 - `MANIFEST_FULL_BUNDLE.md`
 - `docs/MIGRATION_LOG.md`
 - `docs/MIGRATION_MANIFEST.md`
-

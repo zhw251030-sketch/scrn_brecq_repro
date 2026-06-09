@@ -205,6 +205,7 @@
 - `docs/repro_audit/ISSUES_AND_FIXES.md` 随完整包保留，作为阶段 11 问题与修复记录。
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md` 随完整包保留，作为阶段 11E 文档一致性审计记录。
 - `docs/repro_audit/ENVIRONMENT_AUDIT.md` 随完整包保留，作为阶段 11F 环境与依赖复核记录。
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` 随完整包保留，作为阶段 11G-L3 测试复现命令计划。
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。
@@ -214,9 +215,11 @@
 - `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11E 文档一致性审计验收记录。
 - `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md` 随完整包保留，作为阶段 11 L4 最小 checkpoint verification 验收记录。
 - `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11F 环境与依赖复核验收记录。
+- `docs/stage_reviews/STAGE_11G_TEST_REPRO_COMMAND_PLAN_REVIEW.md` 随完整包保留，作为阶段 11G-L3 测试复现命令计划验收记录。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；conda 环境目录和 pip 缓存不属于完整包资产。
+- 阶段 11G-L3 已生成测试复现命令计划，下一步优先使用完整包已有 W4A32、W4A8 original、W4A4 original checkpoint 和 test 数据做小样本 fixed-grid eval；计划本身不新增完整包大文件，也未重新生成 SHA256。
 
 ### 测试
 

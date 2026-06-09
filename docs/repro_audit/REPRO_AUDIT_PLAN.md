@@ -45,6 +45,7 @@ docs/repro_audit/
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md`
 - `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
 - `docs/repro_audit/REPRO_RUN_LOG.md`
 - `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
 - `docs/repro_audit/ISSUES_AND_FIXES.md`
@@ -253,6 +254,8 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 
 阶段 11G 不应直接从全量训练开始，应按成本分层。
 
+阶段 11G-L3 测试复现命令计划已生成，详见 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`。该计划明确当前只优先复核“给定完整包模型和数据后的测试链路”，不训练、不量化、不重建；第一批建议执行 W4A32、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval。
+
 ### 第 1 层：快速命令检查
 
 目标：确认仓库基础可用。
@@ -369,7 +372,7 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 8. 执行阶段 11E 文档一致性审计。
 9. 执行阶段 11F 环境与依赖复核，已完成。
 10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成，环境与依赖复核已完成。
-11. 根据用户确认决定是否继续执行 L3 小样本评估、图件小范围生成或第 4 层完整复现。
+11. 根据 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`，先执行 L3 测试复现小样本评估，或继续由用户确认图件小范围生成。
 12. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
 13. 执行阶段 11I 发布前总审计。
 
