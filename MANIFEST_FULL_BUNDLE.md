@@ -146,6 +146,8 @@
 - `docs/REPRODUCTION_FULL_REPORT.md` 随完整包保留，作为完整离线包复现实验报告。
 - `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` 随完整包保留。
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md` 随完整包保留，作为后续复现审计、试运行与仓库改进计划。
+- `docs/repro_audit/REPO_BOUNDARY_AUDIT.md` 随完整包保留，作为阶段 11A 公开仓库边界审计报告。
+- `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 
 ### 测试
 

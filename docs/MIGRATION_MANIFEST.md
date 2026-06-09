@@ -352,3 +352,10 @@
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11 计划状态 | 标记为计划已生成，正式审计尚未开始 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11 计划生成过程 | 说明新增计划、边界和下一步 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11 计划文档 | 追加本轮计划文档和日志记录 |
+| 新生成 | `docs/repro_audit/REPO_BOUNDARY_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11A 公开仓库边界审计 | 未发现 P0/P1 边界问题，记录 ignored 缓存和 smoke 字样待确认项 |
+| 新生成 | `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11A 验收结论 | 说明公开仓库边界审计通过，下一步进入完整包审计 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11A 审计报告和验收记录 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 11A 审计报告随完整包保留 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11A 状态 | 阶段 11 标记为已完成第一批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11A 审计过程 | 记录扫描范围、验证结果、边界和结论 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11A 文档和清单更新 | 追加本轮审计文档和同步清单 |

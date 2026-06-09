@@ -1213,3 +1213,45 @@ Git 记录：
 
 - 阶段 11 已形成执行计划。
 - 下一步可按计划从阶段 11A 公开仓库边界审计开始。
+
+## 2026-06-09 - 阶段 11A：公开仓库边界审计
+
+目标：
+
+- 检查 GitHub 公开仓库是否误包含大文件、受禁扩展、完整包资产、论文本地目录、运行产物、本机绝对路径、旧包名运行依赖或 smoke/失败/临时 run。
+- 验证 `.gitignore` 对完整包、论文目录、数据、checkpoint、完整 JSONL 和最终图件的保护。
+- 生成公开仓库边界审计报告和阶段验收记录。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 目标仓库 Git 跟踪文件数为 210。
+
+检查结果：
+
+- 排除 `paper/` 和 `bundles/` 后，公开仓库区域未发现超过 5MB 的文件。
+- Git 跟踪文件中未发现 `.npy`、`.npz`、`.pth`、`.pt`、`.ckpt`、`.segy`、`.sgy`、`.jsonl`、`.png`、`.pdf` 或 `.log`。
+- `paper/`、`bundles/` 和 `runs/` 没有进入 Git 跟踪。
+- 公开 README、配置、源码、测试和复现实验报告未发现 `/home/data1/...` 本机绝对路径。
+- `SCRN_BRECQ_app` 只作为 source path 或迁移说明出现，不构成可运行依赖。
+- 未发现 `*smoke*` 文件；未发现 `__pycache__`、`.pytest_cache`、`outputs/` 或 `logs/` 进入公开仓库。
+- 工作区存在 ignored 的 `runs/paper_artifacts/matplotlib_cache/fontlist-v390.json`，大小约 124K，不进入 GitHub。
+- `.gitignore` 成功忽略 `bundles/**`、`paper/`、`.segy`、`.pth` 和 `.jsonl` 等关键目标。
+
+新增内容：
+
+- 新增 `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+边界：
+
+- 本阶段只做公开仓库边界审计和文档记录，不删除 ignored 缓存。
+- 本阶段不修改源码、配置、数据、checkpoint、完整 JSONL、verification、图件或完整包资产。
+- 本阶段不运行训练、量化、固定网格评估、checkpoint verification 或压缩打包。
+
+结论：
+
+- 阶段 11A 公开仓库边界审计通过，未发现 P0/P1 问题。
+- 下一步进入阶段 11B：完整包审计。

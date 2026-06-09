@@ -268,8 +268,10 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 ### 阶段 11：复现审计、试运行与仓库改进
 
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+- `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md`
 
-阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11 的实际审计报告和修复记录将在执行后继续补充。
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11A 已纳入公开仓库边界审计报告和验收记录；后续审计报告和修复记录将在执行后继续补充。
 
 ## 待分类内容
 

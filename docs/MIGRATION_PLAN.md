@@ -748,6 +748,34 @@ README 层级：
 - 是否可以生成完整包。
 - 是否需要继续删减公开仓库内容。
 
+## 阶段 11：复现审计、试运行与仓库改进
+
+状态：已完成 11A 公开仓库边界审计。
+
+目标：
+
+- 将当前仓库当作论文源码交付物审计，而不是继续无选择地迁移文件。
+- 检查公开仓库边界、完整包资产、文档一致性、环境依赖和分层复现实跑。
+- 将发现的问题形成清单，并按影响级别修复。
+
+阶段 11 计划已完成：
+
+- 新增 `docs/repro_audit/REPRO_AUDIT_PLAN.md`。
+- 明确 11A 到 11G 的审计、试运行和修复路线。
+
+阶段 11A 已完成：
+
+- 新增 `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md`。
+- 检查 Git 跟踪文件、大文件、受禁扩展、本机绝对路径、旧包名、smoke/失败/临时 run 痕迹、缓存和 `.gitignore` 保护。
+- 未发现 P0/P1 公开仓库边界问题。
+
+阶段 11A 边界：
+
+- 本阶段不删除 ignored 缓存。
+- 本阶段不修改源码、配置、数据、checkpoint、完整 JSONL、verification、图件或完整包资产。
+- 本阶段不运行训练、量化、固定网格评估或压缩打包。
+
 ## 当前下一步
 
-下一步建议进入阶段 10F：生成完整包压缩包，执行发布前最终检查，并处理远端发布准备。
+下一步建议进入阶段 11B：完整包审计，复核 `bundles/scrn_brecq_repro_full/` 的 SHA256、数据、checkpoint、完整 JSONL、verification、资源分析和最终图件数量。
