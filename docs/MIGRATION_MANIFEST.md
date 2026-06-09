@@ -346,3 +346,9 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 记录 SHA256 已生成并通过验证 |
 | 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 更新图件来源映射 SHA256 状态 | 说明阶段 10E 已生成并验证校验清单 |
 | 新生成 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 修改 | 是 | 是 | 更新最终图件校验状态 | 说明最终图件随完整包 SHA256 记录 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 生成 | 是 | 是 | 记录阶段 11 复现审计、试运行与仓库改进计划 | 本轮只生成计划，不执行审计或复现实跑 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11 计划文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 11 计划文档随完整包保留 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11 计划状态 | 标记为计划已生成，正式审计尚未开始 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11 计划生成过程 | 说明新增计划、边界和下一步 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11 计划文档 | 追加本轮计划文档和日志记录 |

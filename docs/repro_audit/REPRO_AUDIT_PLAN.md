@@ -1,0 +1,300 @@
+# 阶段 11：复现审计、试运行与仓库改进计划
+
+日期：2026-06-09
+
+## 定位
+
+阶段 0 到阶段 10 的主要目标是迁移、筛选、整理、打包和记录。阶段 11 的目标不是继续搬文件，而是把当前仓库当作论文源码交付物来审计：检查公开仓库是否干净，完整包是否可用，README 和报告命令是否可执行，并通过分层复现实跑发现问题、修复问题、记录问题。
+
+阶段 11 应作为一个新的工作阶段执行。它可以在阶段 10F 打包发布前进行，也可以与 10F 的发布前检查相互配合；但阶段 11 的重点是“复现可用性与改进”，不是单纯压缩打包。
+
+## 总体目标
+
+- 确认 GitHub 公开仓库不包含不该公开的大文件、历史噪音或本机路径依赖。
+- 确认完整包 `bundles/scrn_brecq_repro_full/` 具备离线校验和复现所需资产。
+- 按 README、复现报告和 manifest 中的命令逐层试运行。
+- 将发现的问题整理成明确的问题清单，并按影响级别修复。
+- 形成发布前可审查的总报告和最终检查清单。
+
+## 继续遵守的约束
+
+- 原仓库 `Project/SCRN_Quant/SCRN_BRECQ_app` 仍然只读，不修改、不删除、不移动、不格式化。
+- 新仓库 `Project/scrn_brecq_repro` 是唯一写入目标。
+- 所有新增说明、日志和提交信息使用中文。
+- 每一轮审计或修复前后记录 `git status --short`，完成后记录 `git diff --stat`。
+- 不自动删除新仓库文件；如需删除，先列出候选并等待确认。
+- 不运行 SCRN 全量训练、BRECQ 长时间量化或全量 grid eval，除非用户明确确认。
+- `bundles/`、数据、checkpoint、完整 JSONL、最终图件和压缩包不进入 GitHub。
+- 公开 README、configs 和可运行命令不得依赖本机绝对路径。
+
+## 输出目录
+
+阶段 11 新增审计文档建议统一放在：
+
+```text
+docs/repro_audit/
+```
+
+计划产物：
+
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+- `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
+- `docs/repro_audit/DOCUMENTATION_AUDIT.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/repro_audit/REPRO_RUN_LOG.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/repro_audit/FINAL_RELEASE_CHECKLIST.md`
+- `docs/stage_reviews/STAGE_11_REPRO_AUDIT_REVIEW.md`
+
+## 阶段 11A：公开仓库边界审计
+
+目标：确认 GitHub 公开仓库只包含源码、配置、轻量结果、文档和短时间测试。
+
+检查内容：
+
+- 是否误包含 `.npy`、`.pth`、`.pt`、`.ckpt`、`.segy`、`.sgy`、完整 `.jsonl`、最终 PNG/PDF。
+- 是否存在本机绝对路径 `/home/data1/...`，重点检查 README、configs、CLI 默认参数和报告。
+- 是否存在旧包名依赖 `SCRN_BRECQ_app`。
+- 是否存在 smoke test、smoke run、失败 run、临时 probe run 或缓存。
+- 是否存在不该进入 GitHub 的 `paper/`、`bundles/`、`runs/` 产物。
+
+建议命令：
+
+```bash
+git status --short
+find . -path ./.git -prune -o -path ./paper -prune -o -path ./bundles -prune -o -type f -size +5M -print
+rg -n "/home/data1|SCRN_BRECQ_app|smoke|__pycache__" README.md configs docs scrn_repro scrn_brecq tests results_reference paper_artifacts
+git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
+```
+
+产物：
+
+- `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+
+## 阶段 11B：完整包审计
+
+目标：确认完整包资产与阶段 10 清单一致，并能离线校验。
+
+检查内容：
+
+- `SHA256SUMS.txt` 是否存在，是否能 `sha256sum -c` 通过。
+- 原始 SEG-Y/SGY 数量是否为 5。
+- train、calibration、test 三个最终数据集样本数是否分别为 10750、1024、478。
+- checkpoint `.pth` 数量是否为 13。
+- 完整 `per_sample_metrics.jsonl` 数量是否为 7。
+- 完整评测 `metrics.json` 数量是否为 7。
+- verification JSON 数量是否为 6。
+- NE008 资源分析 JSON 数量是否为 3。
+- 最终实验图件数量是否为 4。
+
+建议命令：
+
+```bash
+cd bundles/scrn_brecq_repro_full
+sha256sum -c SHA256SUMS.txt
+find data/raw_segy -maxdepth 1 -type f | wc -l
+find data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750 -type f -name "*.npy" | wc -l
+find data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified -type f -name "*.npy" | wc -l
+find data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478 -type f -name "*.npy" | wc -l
+find checkpoints -type f -name "*.pth" | wc -l
+find results_reference/full_jsonl -type f -name "per_sample_metrics.jsonl" | wc -l
+find results_reference/full_jsonl -type f -name "metrics.json" | wc -l
+find results_reference/verification -type f -name "*.json" | wc -l
+find results_reference/resource_analysis/ne008 -type f -name "*.json" | wc -l
+find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
+```
+
+产物：
+
+- `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
+
+## 阶段 11C：文档一致性审计
+
+目标：确认 README、复现报告、manifest 和阶段计划之间没有互相矛盾。
+
+检查对象：
+
+- `README.md`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/REPRODUCTION_FULL_REPORT.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/FULL_BUNDLE_ASSET_PLAN.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+
+重点问题：
+
+- 文档是否还写“SHA256 待生成”，但阶段 10E 已完成。
+- 文档是否还写“最终图件未复制”，但阶段 10D 已完成。
+- README 命令是否和实际目录一致。
+- GitHub 边界和完整包边界是否一致。
+- 论文报告值和 source run measured 值是否区分清楚。
+
+产物：
+
+- `docs/repro_audit/DOCUMENTATION_AUDIT.md`
+
+## 阶段 11D：环境与依赖复核
+
+目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
+
+检查内容：
+
+- `environment.yml` 与 `requirements.txt` 是否只包含当前仓库直接依赖。
+- `python -m unittest discover` 是否通过。
+- 核心包导入是否通过。
+- 关键 CLI 的 `--help` 是否通过。
+- 图件脚本的 `--help` 是否通过。
+
+建议命令：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p "test_*.py"
+conda run -n quant python -B -c "import scrn_repro, scrn_brecq"
+conda run -n quant python -m scrn_repro.cli.train_scrn --help
+conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi --help
+conda run -n quant python -m scrn_brecq.cli.quantize_scrn --help
+conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn --help
+conda run -n quant python -m scrn_brecq.cli.evaluate_quantized_scrn_multi --help
+conda run -n quant python -m scrn_brecq.cli.verify_quantized_scrn --help
+conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
+```
+
+产物：
+
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+
+## 阶段 11E：分层复现实跑
+
+阶段 11E 不应直接从全量训练开始，应按成本分层。
+
+### 第 1 层：快速命令检查
+
+目标：确认仓库基础可用。
+
+内容：
+
+- import 检查。
+- CLI `--help`。
+- 单元测试。
+- `SHA256SUMS.txt` 校验。
+
+### 第 2 层：已有资产复核
+
+目标：使用完整包现有资产复核结果来源。
+
+内容：
+
+- 用完整包 checkpoint 做 verification。
+- 使用完整包 full JSONL 和轻量 metrics 对照。
+- 检查最终图件存在、文件名与 `FIGURE_MANIFEST.md` 一致。
+
+### 第 3 层：中等成本复现
+
+目标：实际运行部分评估命令，但不启动全量训练或长时间量化。
+
+候选内容：
+
+- 对少量样本运行固定网格评估。
+- 对一个已确认 checkpoint 运行 verification。
+- 对图件脚本运行小范围输入。
+
+执行前需明确记录命令、预期耗时、GPU、输出目录和是否写入 Git。
+
+### 第 4 层：完整复现
+
+目标：从头复现实验主线。
+
+内容：
+
+- SCRN FP32 训练。
+- W4A32 权重量化。
+- W4A8、W4A4、NE007A 激活量化或 mixed precision realization。
+- 全量 fixed-grid eval。
+
+边界：
+
+- 第 4 层默认不运行。
+- 必须由用户明确确认 GPU、预计耗时、输出目录和是否保留结果。
+
+产物：
+
+- `docs/repro_audit/REPRO_RUN_LOG.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+
+## 阶段 11F：问题清单与改进
+
+目标：把审计和复现实跑发现的问题转化为可追踪修复项。
+
+问题分级：
+
+| 等级 | 含义 | 处理要求 |
+| --- | --- | --- |
+| P0 | 导致仓库不能安装、不能导入、完整包不能校验或主流程无法运行 | 立即修复 |
+| P1 | 导致关键复现命令失败、结果无法追踪或论文主表/图件无法对应 | 本阶段修复 |
+| P2 | 文档不清楚、路径不一致、说明过时、用户体验差 | 本阶段尽量修复 |
+| P3 | 可选优化或补充说明 | 记录，视时间处理 |
+
+每个问题记录字段：
+
+- 问题编号。
+- 等级。
+- 发现命令或发现位置。
+- 问题描述。
+- 影响范围。
+- 修复方案。
+- 修改文件。
+- 验证命令。
+- 对应 commit。
+- 当前状态。
+
+产物：
+
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+
+## 阶段 11G：发布前总审计
+
+目标：阶段 11 完成后判断是否可以进入最终打包发布。
+
+检查内容：
+
+- `git status --short` 是否干净。
+- 提交信息是否为中文。
+- GitHub 公开仓库是否无大文件。
+- 完整包是否能通过 `sha256sum -c`。
+- README 命令是否和实际目录一致。
+- 复现报告、manifest、阶段计划是否互相一致。
+- 远端 GitHub 地址是否正确。
+- 是否需要生成 release 附件，或只保留本地完整包。
+
+产物：
+
+- `docs/repro_audit/FINAL_RELEASE_CHECKLIST.md`
+- `docs/stage_reviews/STAGE_11_REPRO_AUDIT_REVIEW.md`
+
+## 建议执行顺序
+
+1. 创建 `docs/repro_audit/` 并提交本计划。
+2. 执行阶段 11A 公开仓库边界审计。
+3. 执行阶段 11B 完整包审计。
+4. 执行阶段 11C 文档一致性审计。
+5. 执行阶段 11D 环境与依赖复核。
+6. 执行阶段 11E 第 1 层和第 2 层复现实跑。
+7. 根据用户确认决定是否执行第 3 层或第 4 层。
+8. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
+9. 执行阶段 11G 发布前总审计。
+
+## 阶段 11 完成标准
+
+- 所有 P0、P1 问题已修复。
+- P2 问题已修复或明确记录为暂缓。
+- 完整包 SHA256 校验通过。
+- 公开仓库无误提交大文件。
+- README、复现报告、manifest 和阶段计划无关键矛盾。
+- 短时间单元测试和核心 CLI `--help` 通过。
+- 是否执行长时间完整复现已有明确决策记录。

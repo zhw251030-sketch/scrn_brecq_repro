@@ -28,6 +28,7 @@
 | 8 | 论文图件脚本与最终图件 | 已完成 | `docs/stage_reviews/STAGE_08_PAPER_ARTIFACTS_REVIEW.md` | 已迁移图件脚本、轻量元信息和来源映射；最终图件本体仍留到完整包阶段 |
 | 9 | 环境、README 和复现实验报告 | 已完成 | `docs/stage_reviews/STAGE_09A_ENVIRONMENT_REVIEW.md`、`docs/stage_reviews/STAGE_09B_README_REVIEW.md`、`docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` | 9A 已完成精简环境依赖，9B 已完成 GitHub README，9C 已完成 GitHub 精简复现报告和完整包复现报告 |
 | 10 | 最终验证、打包与发布准备 | 已完成第五批 | `docs/stage_reviews/STAGE_10A_FULL_BUNDLE_ASSET_PLAN_REVIEW.md`、`docs/stage_reviews/STAGE_10B_DATA_ASSETS_REVIEW.md`、`docs/stage_reviews/STAGE_10C_CHECKPOINT_RESULTS_REVIEW.md`、`docs/stage_reviews/STAGE_10D_FINAL_FIGURES_REVIEW.md`、`docs/stage_reviews/STAGE_10E_FULL_BUNDLE_VERIFICATION_REVIEW.md` | 10A 已完成完整包资产确认计划，10B 已复制完整包数据资产，10C 已复制完整包模型与结果资产，10D 已复制最终实验图件，10E 已生成 SHA256 并完成一致性验证；压缩包生成和发布前最终检查仍待 10F |
+| 11 | 复现审计、试运行与仓库改进 | 计划已生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 已形成公开仓库审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复计划；正式审计尚未开始 |
 
 ## 后续固定要求
 

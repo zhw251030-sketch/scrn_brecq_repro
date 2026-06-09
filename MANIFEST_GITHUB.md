@@ -265,6 +265,12 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 10E 只纳入 SHA256 与一致性验证验收文档。实际 `SHA256SUMS.txt` 写入 `bundles/scrn_brecq_repro_full/`，受 `.gitignore` 保护，不进入 GitHub。
 
+### 阶段 11：复现审计、试运行与仓库改进
+
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11 的实际审计报告和修复记录将在执行后继续补充。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
