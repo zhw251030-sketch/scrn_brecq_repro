@@ -2374,3 +2374,53 @@ SHA256：
 
 - 阶段 11K 已将论文表格复现从人工结果对照提升为仓库级可执行验证脚本。
 - 当前仓库加完整包资产能够证明论文主质量表和主汇总表来自完整 478 x 25 固定退化协议。
+
+## 2026-06-10 - 阶段 12A：仓库结构瘦身审计
+
+目标：
+
+- 进入第二部分“整理”，按论文复现目标重新审计当前仓库结构。
+- 明确每个顶层目录和关键子目录的职责。
+- 区分必须保留、可合并、可归档和删除候选。
+- 先列候选，不直接删除文件。
+
+执行内容：
+
+- 检查新仓库 Git 状态，开始时无未提交变更。
+- 统计 Git 跟踪文件数量和体量：
+  - Git 跟踪文件数为 249。
+  - Git 跟踪文件总体量约 2.6 MiB。
+- 统计本地工作区主要目录体量：
+  - `bundles/` 约 6.9 GiB，属于 ignored 完整包资产。
+  - `paper_artifacts/` 约 63 MiB，主要来自 ignored 候选图件输出。
+  - `paper/` 约 9.1 MiB，当前被 `.gitignore` 忽略。
+- 读取 `paper/main.tex` 的图表 label，确认除质量主表外，还存在资源、诊断、敏感性、粒度优化、mixed precision 和显存约束表需要支撑。
+- 读取 `results_reference/paper_tables/table_metric_mapping.csv`、`results_reference/summaries/result_source_map.md` 和 `paper_artifacts/FIGURE_SOURCE_MAP.md`，避免误删仍支撑论文表格或最终图件的内容。
+
+新增文档：
+
+- `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md`
+- `docs/stage_reviews/STAGE_12A_REPO_STRUCTURE_SLIMMING_AUDIT_REVIEW.md`
+
+同步文档：
+
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_LOG.md`
+
+主要结论：
+
+- 当前 GitHub 跟踪内容没有大文件误入，公开仓库体量不大。
+- 臃肿感主要来自历史迁移文档和非最终图件脚本。
+- 最终图件脚本只必须保留 `ch4_common_exp04_selected_patch_visual_recovery`；其它图件脚本应作为删除或归档候选。
+- `results_reference/` 中的轻量摘要和来源映射仍需要保留，因为论文不仅有质量主表，也有资源、诊断、敏感性、粒度优化、mixed precision 和显存约束表。
+- `paper/` 当前不进入 GitHub；第三阶段需要决定是否将其作为论文源码正式纳入。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名新仓库既有文件。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。

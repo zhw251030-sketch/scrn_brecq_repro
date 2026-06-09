@@ -239,6 +239,7 @@
 - 阶段 11H 已按 `paper-final` patch preset 复现 W4A32、W4A8 original、W4A4 original 三张 selected-patch 量化图，生成 PNG 与最终论文 PNG 的 SHA256 一致；`v003` 候选 PNG/PDF/manifest/summary 输出位于本地 ignored candidates 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11I 已使用 `scrn_repro.cli.test_scrn --save-figure` 复现 `fp32_example.png`，生成 PNG 与最终论文 PNG 的 SHA256 一致；`comparison.png`、`prediction.npy`、metrics 和 summary 输出位于本地 ignored `runs/` 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11K 已使用 `scripts/verify_paper_tables.py` 验证论文固定退化质量表和主汇总表；输出 JSON 位于本地 ignored `runs/repro_audit/test_repro/table_metrics/`，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 12A 已新增仓库结构瘦身审计文档，随完整包保留为整理依据；本阶段未新增或删除完整包大文件，未重新生成 SHA256。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试

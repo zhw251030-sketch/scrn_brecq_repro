@@ -670,3 +670,13 @@
 | 修改 | `results_reference/README.md`、`paper_artifacts/scripts/README.md` | 修改 | 是 | 是 | 同步结果和图件脚本说明 | 表格验证脚本与最终图件脚本边界保持一致 |
 | 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11K 状态 | 阶段 11 标记为已完成第二十批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11K 操作 | 本轮未运行训练、量化、重建或全量 fixed-grid eval |
+
+## 阶段 12A：仓库结构瘦身审计
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 生成 | 是 | 是 | 记录仓库结构、目录职责和瘦身候选 | 只列保留/删除/归档候选，不直接删除文件 |
+| 新生成 | `docs/stage_reviews/STAGE_12A_REPO_STRUCTURE_SLIMMING_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12A 验收 | 写明审计依据、主要结论、删除候选和后续验证 |
+| 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 12A 状态 | 阶段 12 标记为已完成第一批 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步公开仓库和完整包清单 | 阶段 12A 未新增大文件或 SHA256 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12A 操作 | 本轮未运行训练、量化、重建或图件生成 |
