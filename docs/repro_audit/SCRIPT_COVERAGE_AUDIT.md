@@ -4,7 +4,7 @@
 
 ## 结论
 
-阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现和第五批 selected-patch 三样本图件复现：
+阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现、第五批 selected-patch 三样本图件复现和第六批 common atlas/full-shot 图件复现：
 
 - L0：脚本、配置、README/报告命令清单已核对。
 - L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
@@ -14,14 +14,20 @@
 - 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
 - FP32 单样本测试：`scrn_repro.cli.test_scrn` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑。
 - selected-patch 图件：`make_selected_patch_visual_recovery.py` 使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三样本候选图。
+- common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图。
+
+复现口径：
+
+- 表格结果以完整 test set 固定退化协议为准，即 478 个 test patch 乘以 25 个退化条件，共 11950 条样本条件组合。阶段 11G 的 2 样本、1 条件 fixed-grid eval 只证明脚本链路可用，不替代论文表格结果。
+- 图件结果以论文指定对象为准，即指定 test patch、shot/window 和 full-shot 设置。阶段 11G 已生成的 selected-patch、clean atlas、shot window atlas 和 W4A32 full-shot 候选图属于论文图件目标的测试复现；仍未执行的专用视觉脚本需继续按其 `experiment_info.json` 指定对象运行。
 
 本轮未执行 L5，也未执行 FP32 fixed-grid eval 或完整图件复现：
 
 - 未做完整训练、量化或全量 fixed-grid eval。
 - 未运行 FP32 fixed-grid eval。
-- 未运行 atlas/full-shot 等其他图件脚本。
+- W4A32 专用视觉脚本和 W4A8/W4A4 activation 专用视觉脚本仍只做 `--help`，尚未生成候选图。
 
-原因：L5 属于高成本完整复现；FP32 fixed-grid eval 仍存在路径/参数前置条件；其他图件脚本需后续逐项确认输入资产、耗时和输出边界。
+原因：L5 属于高成本完整复现；FP32 fixed-grid eval 仍存在路径/参数前置条件；专用视觉脚本需后续逐项确认输入资产、耗时和输出边界。
 
 ## 执行摘要
 
@@ -44,6 +50,7 @@
 | 结果资产对照 | 5 个主表对象，全部通过 |
 | FP32 单样本测试复现 | 1 个 FP32 checkpoint，默认样本通过 |
 | selected-patch 图件复现 | 3 个 figure set，三样本全部通过 |
+| common atlas/full-shot 图件复现 | 3 个脚本，全部通过 |
 
 ## L0 脚本和配置清单
 
@@ -86,9 +93,9 @@
 | --- | --- | --- |
 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | W4A32 视觉恢复 | L1 通过 |
 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | W4A8/W4A4 激活量化视觉恢复 | L1 通过 |
-| `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | L1 通过 |
-| `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过 |
-| `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | L1 通过；阶段 11G 第六批已完成 478 样本、10 页图册 CPU 实跑 |
+| `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过；阶段 11G 第六批已完成 Shots0001 五炮、175 个窗口、8 页图册 CPU 实跑 |
+| `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过；阶段 11G 第六批已完成 W4A32 full-shot CPU 实跑 |
 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过；阶段 11G 第四批已完成 W4A32/W4A8/W4A4 单 patch CPU 实跑，第五批已完成三样本 CPU 实跑 |
 
 ## 配置覆盖
@@ -120,7 +127,7 @@
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
 | W4A32 图件 | `make_selected_patch_visual_recovery.py`、`make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 selected-patch 三样本 | 部分通过 | selected-patch W4A32 三样本已生成候选图；专用 W4A32 脚本仍只做 `--help` |
 | W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py`、`make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 selected-patch 三样本 | 部分通过 | selected-patch W4A8/W4A4 original 三样本已生成候选图；original/fixed 口径保持分离 |
-| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L3 selected-patch 三样本 | 部分通过 | selected-patch 脚本三样本已实跑；atlas/full-shot 脚本仍只做 `--help` |
+| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L3 common + selected-patch | 通过 | selected-patch 三样本、clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；专用视觉脚本仍待继续 |
 
 ## L2 路径闭合结果
 
@@ -254,9 +261,29 @@
 - 新生成 PNG/PDF/manifest/summary 位于 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，均被 `.gitignore` 忽略。
 - 本轮图件候选输出未纳入完整包 `SHA256SUMS.txt`。
 
+## common atlas 与 full-shot 图件复现
+
+本轮继续运行三个 common 图件脚本，输出均写入 `paper_artifacts/experiments/*/candidates/`，受 `.gitignore` 保护，不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
+| 脚本 | version | 输出摘要 | PNG 检查 | 结论 |
+| --- | --- | --- | --- | --- |
+| `make_testset_clean_atlas.py` | `v001` | 478 个 test patch，10 页 clean atlas | page 001 `(3784, 2640, 4)`，pixel std 0.154034；page 010 `(3784, 2640, 4)`，pixel std 0.172252 | 通过 |
+| `make_shot_window_atlas.py` | `v001` | Shots0001 的 shot 3-7，175 个窗口，8 页 atlas | page 001 `(1980, 2970, 4)`，pixel std 0.124188；page 008 `(1980, 2970, 4)`，pixel std 0.072197 | 通过 |
+| `make_full_shot_recovery.py` | `v001` | Shots0001 shot 3，432 个 patch，W4A32 full-shot 图 | combined PNG `(1245, 5400, 4)`，pixel std 0.066969 | 通过 |
+
+执行中修复的问题：
+
+- `make_full_shot_recovery.py` 原先默认 `--cuda-device-index=1`，导致 `--device cpu` 运行仍传入 CUDA index 并失败。
+- 新增 `cuda_device_index_for_eval()`，非 CUDA 设备返回 `None`；新增 `tests/test_paper_artifact_full_shot_recovery.py` 覆盖 CPU/auto/CUDA 参数转发。
+
+边界：
+
+- full-shot `v001` 本轮只覆盖 W4A32 full-shot 图件，不代表 W4A8/W4A4 专用视觉脚本已完成。
+- 本轮生成的 PNG/PDF/manifest/metrics/CSV/summary 都是 ignored 本地审计产物。
+
 ## 问题与后续处理
 
-本轮未保留未修复的 P0/P1 问题。阶段 11G-L3 第一批小样本 fixed-grid eval 发现一个 P1 级 CPU 参数问题，已修复并补充测试。
+本轮未保留未修复的 P0/P1 问题。阶段 11G-L3 第一批小样本 fixed-grid eval 发现一个 P1 级 CPU 参数问题，已修复并补充测试；阶段 11G 第六批 full-shot 图件复现又发现一个同类 P1 级 CPU 参数问题，也已修复并补充测试。
 
 已记录两个非阻塞问题：
 
@@ -271,7 +298,7 @@
 
 1. 决定 FP32 测试复现采用补 CLI 参数还是仅做结果资产对照。
 2. 如果要进一步确认 FP32 fixed-grid eval，先为 `evaluate_scrn_multi.py` 补显式路径/样本参数，或在正式完整包根目录模式下补齐 preset 路径。
-3. 如果要进一步确认图件链路，可运行 atlas/full-shot 等其他图件脚本。
+3. 如果要进一步确认图件链路，可继续运行 W4A32 专用视觉脚本和 W4A8/W4A4 activation 专用视觉脚本。
 4. 完成全部测试和图件链路后，再进入阶段 11I 发布前总审计。
 
 FP32 fixed-grid eval、完整图件复现和 L5 完整复现执行前，仍需确认设备、预计耗时、输出目录和是否保留结果。

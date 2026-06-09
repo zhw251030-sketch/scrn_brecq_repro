@@ -49,7 +49,7 @@ conda activate quant
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-阶段 9A 和阶段 9B 的验证结果均为 96 个测试通过；阶段 11G 新增 1 个回归测试后，当前完整测试集合为 97 个测试通过。阶段 9C 只生成报告，不运行长时间训练、量化、固定网格评估或图件生成。
+阶段 9A 和阶段 9B 的验证结果均为 96 个测试通过；阶段 11G 新增 3 个回归测试后，当前完整测试集合为 99 个测试通过。阶段 9C 只生成报告，不运行长时间训练、量化、固定网格评估或图件生成。
 
 ## 数据复现边界
 

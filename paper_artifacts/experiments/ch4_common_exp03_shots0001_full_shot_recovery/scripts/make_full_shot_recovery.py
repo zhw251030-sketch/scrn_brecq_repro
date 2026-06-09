@@ -127,6 +127,12 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def cuda_device_index_for_eval(device_arg: str, cuda_device_index: int) -> int | None:
+    if device_arg != "cuda":
+        return None
+    return int(cuda_device_index)
+
+
 def main() -> None:
     args = build_parser().parse_args()
     started = time.time()
@@ -141,7 +147,10 @@ def main() -> None:
     if int(args.batch_size) <= 0:
         raise ValueError("--batch-size must be positive")
 
-    device = select_eval_device(str(args.device), int(args.cuda_device_index))
+    device = select_eval_device(
+        str(args.device),
+        cuda_device_index_for_eval(str(args.device), int(args.cuda_device_index)),
+    )
     if device.type == "cuda":
         torch.cuda.set_device(device)
 

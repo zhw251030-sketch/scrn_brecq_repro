@@ -1783,7 +1783,7 @@ SHA256：
 - 汇总三个 `metrics.json` 的 sample/patch/condition 数量、SNR 和 SSIM。
 - 修复 `evaluate_quantized_scrn_grid.py` 的 CPU 参数默认值问题：`--cuda-device-index` 默认值由 `1` 改为 `None`。
 - 新增单元测试 `test_parser_allows_cpu_without_cuda_device_index`。
-- 重新运行完整单元测试，当前测试集合为 97 个测试通过，并同步当前-facing 文档中的测试数量口径。
+- 重新运行完整单元测试，当时测试集合为 97 个测试通过，并同步当时 current-facing 文档中的测试数量口径。
 
 新增文档：
 
@@ -2064,3 +2064,65 @@ SHA256：
 - 阶段 11G 第五批 selected-patch 三样本图件复现已完成。
 - 新仓库可用完整包资产生成三类 selected-patch 三样本候选图，且输出文件、manifest 与 PNG 非空白检查均通过。
 - 下一步应继续检查其他论文图件脚本，或处理 FP32 fixed-grid eval。
+
+## 2026-06-10 - 阶段 11G：第六批 common atlas 与 full-shot 图件复现
+
+目标：
+
+- 按论文图件目标继续验证 common 图件脚本，而不是任意抽样可视化。
+- 运行 clean patch atlas、shot window atlas 和 W4A32 full-shot recovery。
+- 继续保持表格/图件口径分离：表格复现以 478 个 test patch 乘以 25 个退化条件的完整固定协议为准；图件复现以论文指定 test patch、shot/window、full-shot 对象为准。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_Quant` 状态无输出。
+- 本地 ignored 软链接仍可解析完整包数据、checkpoint 和 full JSONL。
+- 新增 `data/raw_segy/shots0001_0200.segy` ignored 软链接，用于当前嵌套完整包模式下运行 shot/window 与 full-shot 图件脚本。
+
+执行内容：
+
+- 运行 `make_testset_clean_atlas.py`，生成 478 个 test patch、10 页 clean atlas。
+- 运行 `make_shot_window_atlas.py`，生成 Shots0001 的 shot 3-7、175 个窗口、8 页 shot/window atlas。
+- 运行 `make_full_shot_recovery.py --device cpu` 前发现 CPU 参数问题：默认 `--cuda-device-index=1` 会阻塞 CPU 模式。
+- 新增 `cuda_device_index_for_eval()`，非 CUDA 设备返回 `None`，CUDA 设备保留 index。
+- 新增 `tests/test_paper_artifact_full_shot_recovery.py`，覆盖 CPU/auto 不转发 CUDA index、CUDA 保留 index。
+- 运行 W4A32 full-shot recovery，生成 Shots0001 shot 3、condition index 12、432 个 patch 的 `v001` 候选图和 metrics。
+- 检查 atlas/full-shot manifest、PNG 尺寸、像素方差和 PDF 文件存在性，确认不是空白输出。
+- 更新阶段 11G 文档，明确小样本 fixed-grid eval 只验证脚本链路，论文表格结果仍以完整 test set 固定退化协议和 full JSONL/metrics 为准。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md`
+- `tests/test_paper_artifact_full_shot_recovery.py`
+
+同步文档：
+
+- `README.md`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建或全量 fixed-grid eval。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 新生成 PNG/PDF/manifest/metrics/CSV/summary 只作为本地审计输出，不进入 GitHub，也未纳入完整包。
+- 新建 raw SEG-Y 软链接只用于当前本地嵌套完整包模式；正式完整包根目录模式下不需要该软链接。
+
+结论：
+
+- 阶段 11G 第六批 common atlas 与 full-shot 图件复现已完成。
+- clean patch atlas、shot window atlas 和 W4A32 full-shot recovery 均可用完整包资产生成论文目标候选图件。
+- 当前完整测试集合为 99 个测试通过。
+- 下一步应继续检查 W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本，或处理 FP32 fixed-grid eval。

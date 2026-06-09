@@ -6,6 +6,14 @@
 
 本计划只关注“测试复现”，即使用完整包中已经保存的数据、checkpoint、完整 JSONL 和图件脚本，验证论文表格、指标和图件的测试链路是否可运行。
 
+## 论文复现口径
+
+本阶段所有测试复现都以论文目标为准，不能用泛化的“能跑通”替代论文结果：
+
+- 表格复现：目标是论文主表指标，必须对应完整 test set 和固定退化协议。当前主表协议为 478 个 test patch 乘以 25 个退化条件，即 11950 条样本条件组合。阶段 11G 的 2 样本、1 条件 fixed-grid eval 只用于验证测试脚本链路，不替代论文表格复现结果；论文表格当前由完整包 full JSONL/metrics 与 GitHub 轻量摘要对照闭合。
+- 图件复现：目标是论文中指定的 test patch、shot/window 或 full-shot 图件，而不是任意抽样图。selected-patch 图件应使用 `experiment_info.json` 中记录的 `test_000376.npy`、`test_000388.npy`、`test_000397.npy` 等手选样本；common atlas/full-shot 图件应使用对应脚本和元信息指定的 test set、Shots0001、shot index、window 或 condition 设置。
+- 后续扩大复现时，若目标是“表”，优先补全量 fixed-grid eval 或核对 full JSONL；若目标是“图”，优先运行论文图件脚本中指定的图件对象。
+
 本阶段不做：
 
 - 不训练 FP32 SCRN。
@@ -327,6 +335,33 @@ conda run -n test python -B \
 
 每个 figure set 均生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。输出均被 `.gitignore` 忽略，不进入 GitHub。
 
+第六批已继续运行 common atlas 与 full-shot 图件脚本：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py
+
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py
+
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py \
+  --device cpu
+```
+
+执行结果：
+
+| 图件脚本 | version | 输出摘要 | 结论 |
+| --- | --- | --- | --- |
+| clean patch atlas | `v001` | 478 个 test patch，10 页 PNG/PDF 图册 | 通过 |
+| shot window atlas | `v001` | Shots0001 shot 3-7，175 个窗口，8 页 PNG/PDF 图册 | 通过 |
+| W4A32 full-shot recovery | `v001` | Shots0001 shot 3，432 个 patch，combined PNG/PDF 和 metrics | 通过 |
+
+执行中发现 `make_full_shot_recovery.py` 与第一批量化 grid eval 类似的 CPU 参数问题：默认 `--cuda-device-index=1` 会阻塞 `--device cpu`。已新增 `cuda_device_index_for_eval()`，并新增 2 个单元测试覆盖 CPU/auto 不转发 CUDA index、CUDA 保留 index。
+
 ## 建议执行顺序
 
 1. 第一批三个量化模型小样本 fixed-grid eval 已完成。
@@ -335,7 +370,8 @@ conda run -n test python -B \
 4. 第三批 FP32 单样本测试复现已完成，`scrn_repro.cli.test_scrn` 可使用完整包 FP32 checkpoint 和默认样本生成指标。
 5. 第四批 selected-patch 单 patch 最小图件复现已完成，W4A32、W4A8 original、W4A4 original 均可生成候选 PNG/PDF 和 manifest。
 6. 第五批 selected-patch 三样本图件复现已完成，三个 figure set 均生成 `v002` combined 图、single-row 图和 manifest。
-7. 后续可选择运行其他图件脚本，或处理 FP32 fixed-grid eval。
+7. 第六批 common atlas 与 W4A32 full-shot 图件复现已完成，clean patch atlas、shot window atlas 和 full-shot recovery 均生成 `v001` 候选输出。
+8. 后续可选择运行 W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本，或处理 FP32 fixed-grid eval。
 
 ## 成功标准
 
@@ -345,14 +381,15 @@ conda run -n test python -B \
 - 第三批 FP32 单样本测试命令退出码为 0，已完成。
 - 第四批三个 selected-patch 图件命令退出码为 0，已完成。
 - 第五批 selected-patch 三样本图件命令退出码为 0，已完成。
+- 第六批 common atlas 和 full-shot 图件命令退出码为 0，已完成。
 - 图件候选输出均被 Git 忽略，已确认。
 - W4A8/W4A4 original 口径不与 NE009 fixed 混写。
-- FP32 fixed-grid eval 和完整论文图件复现的现有限制被清楚记录，不伪装成已完成全量复现。
+- FP32 fixed-grid eval、W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本和完整论文图件复现的现有限制被清楚记录，不伪装成已完成全量复现。
 
 ## 需用户确认的执行点
 
 后续扩大执行范围前，需要确认：
 
 - 是否继续使用 `test` 环境和 CPU，或切换到指定 GPU。
-- 是否继续运行其他图件脚本。
+- 是否继续运行 W4A32 专用视觉脚本和 W4A8/W4A4 activation 专用视觉脚本。
 - 是否为 FP32 fixed-grid eval 修改 `evaluate_scrn_multi.py`，补显式路径和小样本参数。

@@ -521,10 +521,10 @@
 | 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 L3 第一批已通过 | 将 `evaluate_quantized_scrn_grid.py` 覆盖级别更新为 L3 第一批通过 |
 | 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步 L3 执行状态 | 说明第一批量化小样本 fixed-grid eval 已完成 |
 | 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 修改 | 是 | 是 | 记录 `TR-P1-001` | CPU 模式 fixed-grid eval 参数问题已修复 |
-| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当前测试数量 | 阶段 11G 新增回归测试后当前完整测试集合为 97 个 |
-| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当前测试数量 | 保留阶段 9A/9B 历史 96 个测试，同时说明当前为 97 个 |
-| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步环境复核测试数量 | 保留阶段 11F 96 个测试，同时说明当前为 97 个 |
-| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步环境审计测试数量 | 写入阶段 11G 复跑完整测试 97 个通过 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当时测试数量 | 阶段 11G 第一批新增回归测试后，当时完整测试集合为 97 个 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当时测试数量 | 保留阶段 9A/9B 历史 96 个测试，同时说明当时为 97 个 |
+| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步当时环境复核测试数量 | 保留阶段 11F 96 个测试，同时说明当时为 97 个 |
+| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当时环境审计测试数量 | 写入阶段 11G 第一批复跑完整测试 97 个通过 |
 | 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G-L3 实跑状态 | 记录第一批量化小样本 eval 已完成，FP32/图件/L5 仍待确认 |
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G-L3 第一批实跑状态 | 阶段 11 标记为已完成第十一批 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 增加阶段 11G-L3 小样本验收文档和代码修复边界 |
@@ -588,3 +588,24 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 selected-patch 三样本图件复现 | 本轮未运行其他图件脚本或新增完整包大文件 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第五批清单 | 区分 GitHub 文档和 ignored 图件候选输出 |
+| `bundles/scrn_brecq_repro_full/data/raw_segy/shots0001_0200.segy` | `data/raw_segy/shots0001_0200.segy` | 创建本地软链接 | 否 | 否 | 阶段 11G 第六批 common 图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478` | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/candidates/clean_patch_atlas/` | 运行生成图件候选 | 否 | 否 | clean patch atlas 图件复现 | ignored `v001` PNG/PDF/manifest/CSV 输出，未纳入完整包 SHA256 |
+| `data/raw_segy/shots0001_0200.segy` | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/candidates/shot_window_atlas/` | 运行生成图件候选 | 否 | 否 | shot window atlas 图件复现 | ignored `v001` PNG/PDF/manifest/CSV 输出，未纳入完整包 SHA256 |
+| `data/raw_segy/shots0001_0200.segy` + `checkpoints/fp32/paper5` + `checkpoints/quantized/w4a32-single` | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/candidates/w4a32_full_shot/` | 运行生成图件候选 | 否 | 否 | W4A32 full-shot recovery 图件复现 | ignored `v001` PNG/PDF/manifest/metrics/summary 输出，未纳入完整包 SHA256 |
+| 新生成 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 修改 | 是 | 是 | 修复阶段 11G 第六批 CPU 图件复现参数问题 | 新增 `cuda_device_index_for_eval()`，避免 `--device cpu` 被默认 CUDA index 阻塞 |
+| 新生成 | `tests/test_paper_artifact_full_shot_recovery.py` | 生成 | 是 | 是 | 增加 full-shot CPU 参数回归测试 | 覆盖 CPU/auto 不转发 CUDA index，CUDA 保留 index |
+| 新生成 | `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G 第六批 common atlas 与 full-shot 图件验收 | 写明命令、输出文件、manifest 指标、PNG 检查、论文复现口径和边界 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录第六批 common 图件命令和结果 | 写入 clean atlas、shot window atlas、full-shot 命令、manifest 指标和 ignored 输出边界 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第六批执行状态和论文复现口径 | 明确表格复现用完整 test set 固定退化协议，图件复现用论文指定对象 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 common atlas/full-shot 覆盖状态 | 三个 common 图件脚本从 L1 help 提升为 L3 图件实跑通过 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第六批状态 | 记录第六批已完成和表格/图件复现口径 |
+| 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 修改 | 是 | 是 | 记录 `TR-P1-002` | full-shot CPU 模式图件复现参数问题已修复 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当前测试数量 | 阶段 11G 新增 3 个回归测试后当前完整测试集合为 99 个 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当前测试数量 | 保留阶段 9A/9B 历史 96 个测试，同时说明当前为 99 个 |
+| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境复核测试数量 | 保留阶段 11F 96 个测试，同时说明当前为 99 个 |
+| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境审计测试数量 | 写入阶段 11G 当前完整测试集合 99 个通过 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第六批状态 | 阶段 11 标记为已完成第十六批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入第六批验收文档，明确候选图件和完整输出不进 GitHub |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 common atlas 与 full-shot 图件复现 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第六批清单 | 区分 GitHub 文档/源码、ignored 软链接和 ignored 图件候选输出 |

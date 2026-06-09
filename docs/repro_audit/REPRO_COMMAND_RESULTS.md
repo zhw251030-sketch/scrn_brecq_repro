@@ -4,7 +4,12 @@
 
 ## 阶段 11 脚本覆盖审计
 
-已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification、阶段 11G-L3 第一批小样本 fixed-grid eval、第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现和第五批 selected-patch 三样本图件复现；未运行训练、量化或全量 fixed-grid eval。
+已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification、阶段 11G-L3 第一批小样本 fixed-grid eval、第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现、第五批 selected-patch 三样本图件复现和第六批 common atlas/full-shot 图件复现；未运行训练、量化或全量 fixed-grid eval。
+
+口径说明：
+
+- 表格复现以论文固定退化协议的完整 test set 为准，当前完整结果由 `results_reference/full_jsonl/*/metrics.json` 和 `per_sample_metrics.jsonl` 支撑，行数应为 478 x 25 = 11950。小样本 fixed-grid eval 只是链路验证。
+- 图件复现以论文指定的样本、shot/window 和 full-shot 对象为准；本记录中的 selected-patch、clean atlas、shot window atlas 和 full-shot 输出均按对应脚本/元信息指定目标生成。
 
 ## L1 导入与帮助入口
 
@@ -90,7 +95,7 @@
 | `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
 | 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
-| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增回归测试后复跑通过，97 个测试 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
 | 6 个图件脚本 `--help` | 全部通过 |
 
@@ -115,7 +120,7 @@
 收尾验证：
 
 - `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_brecq_evaluate_quantized_scrn_grid`：通过，7 个测试。
-- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：通过，97 个测试。
+- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：通过，99 个测试。
 
 | 命令 | 结果 |
 | --- | --- |
@@ -331,3 +336,96 @@ PNG 文件检查：
 - 每个 figure set 生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。
 - `git status --ignored --short paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates` 显示新生成 `v002` 文件均为 `!!`。
 - 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
+## 阶段 11G 第六批 common atlas 与 full-shot 图件复现
+
+本轮继续运行三个 common 图件脚本：clean patch atlas、shot window atlas、W4A32 full-shot recovery。输出均位于 `paper_artifacts/experiments/*/candidates/`，受 `.gitignore` 保护。
+
+### clean patch atlas
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py
+```
+
+结果：
+
+```text
+atlas_version=v001 samples=478 pages=10
+```
+
+| 检查 | 数值 |
+| --- | --- |
+| sample_count | 478 |
+| page_count | 10 |
+| png_pages | 10 |
+| page 001 pixel std | 0.154034 |
+| page 010 pixel std | 0.172252 |
+
+### shot window atlas
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py
+```
+
+结果：
+
+```text
+atlas_version=v001 source=Shots0001 shots=3,4,5,6,7 windows=175 pages=8
+```
+
+| 检查 | 数值 |
+| --- | --- |
+| shot_indices | `3,4,5,6,7` |
+| window_count | 175 |
+| page_count | 8 |
+| png_pages | 8 |
+| page 001 pixel std | 0.124188 |
+| page 008 pixel std | 0.072197 |
+
+### W4A32 full-shot recovery
+
+执行前发现并修复 `TR-P1-002`：`make_full_shot_recovery.py` 在 `--device cpu` 下仍传默认 CUDA index，导致命令失败。已新增 `cuda_device_index_for_eval()`，并新增 `tests/test_paper_artifact_full_shot_recovery.py`。
+
+正式命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py \
+  --device cpu
+```
+
+结果：
+
+```text
+figure_set=w4a32 version=v001 source=Shots0001 shot_index=3 patches=432 tiny_scale=255 elapsed=158.80s
+```
+
+metrics 抽查：
+
+| panel | snr_db | ssim |
+| --- | --- | --- |
+| degraded | 5.641513 | 0.999397 |
+| fp32 | 1.899893 | 0.985890 |
+| w4a32_pre | -0.796735 | 0.974306 |
+| w4a32_final | 2.995478 | 0.989142 |
+
+PNG 检查：
+
+| PNG | 尺寸 | pixel std |
+| --- | --- | --- |
+| full-shot combined | `(1245, 5400, 4)` | 0.066969 |
+
+输出边界：
+
+- clean atlas、shot window atlas、full-shot recovery 的 PNG/PDF/manifest/metrics/CSV/summary 均为 ignored 本地审计产物。
+- 新增 raw SEG-Y 软链接 `data/raw_segy/shots0001_0200.segy` 为 ignored，不进入 GitHub。
+- 本轮未修改完整包大文件，也未重新生成 `SHA256SUMS.txt`。
