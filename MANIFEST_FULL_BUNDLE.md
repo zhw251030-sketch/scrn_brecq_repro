@@ -217,10 +217,17 @@
 - `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11F 环境与依赖复核验收记录。
 - `docs/stage_reviews/STAGE_11G_TEST_REPRO_COMMAND_PLAN_REVIEW.md` 随完整包保留，作为阶段 11G-L3 测试复现命令计划验收记录。
 - `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md` 随完整包保留，作为阶段 11G-L3 第一批测试复现小样本 fixed-grid eval 验收记录。
+- `docs/stage_reviews/STAGE_11G_RESULT_ASSET_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11G 第二批结果资产对照验收记录。
+- `docs/stage_reviews/STAGE_11G_FP32_SINGLE_SAMPLE_REVIEW.md` 随完整包保留，作为阶段 11G 第三批 FP32 单样本测试复现验收记录。
+- `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md` 随完整包保留，作为阶段 11G 第四批 selected-patch 图件最小复现验收记录。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；阶段 11G 新增回归测试后，当前完整测试集合为 97 个测试通过；conda 环境目录和 pip 缓存不属于完整包资产。
 - 阶段 11G-L3 已生成测试复现命令计划，并完成 W4A32 single、W4A8 original、W4A4 original 三个量化对象的小样本 fixed-grid eval；输出位于本地 `runs/repro_audit/test_repro/grid_eval/`，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 11G 第二批结果资产对照已确认 5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合；本轮不新增完整包大文件，也未重新生成 SHA256。
+- 阶段 11G 第三批已完成 FP32 单样本测试复现；输出位于本地 `runs/repro_audit/test_repro/fp32_single/`，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 11G 第四批已完成 selected-patch 图件最小复现；W4A32、W4A8 original、W4A4 original 候选图输出位于本地 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试
 

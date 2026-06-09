@@ -165,6 +165,8 @@ conda run -n test python -B -m scrn_brecq.cli.evaluate_quantized_scrn_grid \
 
 第二批不重新推理，只读取 GitHub 轻量摘要和完整包 full JSONL/metrics，确认论文主表对象的结果来源闭合。
 
+执行状态：已完成。实际检查对象扩展为 `main_metrics_summary.json` 中的全部 5 个主表对象：`fp32`、`w4a32`、`w4a8-original`、`ne007a-fixed`、`w4a4-original`。
+
 建议检查对象：
 
 | 对象 | GitHub 轻量摘要 | 完整包 metrics |
@@ -176,7 +178,46 @@ conda run -n test python -B -m scrn_brecq.cli.evaluate_quantized_scrn_grid \
 
 后续可新增一个轻量对照脚本或直接用一次性 Python 命令读取上述 JSON，检查 `final_snr_db_mean` / `final_ssim_mean` 与轻量摘要一致。
 
+本轮检查结果：
+
+| 对象 | sample_count | condition_count | JSONL 行数 | final_snr_db_mean | final_ssim_mean | 结论 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fp32` | 11950 | 25 | 11950 | 17.834603923155 | 0.964373455953 | 通过 |
+| `w4a32` | 11950 | 25 | 11950 | 17.785581718901 | 0.964137083526 | 通过 |
+| `w4a8-original` | 11950 | 25 | 11950 | 17.449507172027 | 0.962868417905 | 通过 |
+| `ne007a-fixed` | 11950 | 25 | 11950 | 17.069269460288 | 0.962187948814 | 通过 |
+| `w4a4-original` | 11950 | 25 | 11950 | 12.914963390392 | 0.939563063795 | 通过 |
+
+同时已确认 `main_metrics_summary.csv` 与 `main_metrics_summary.json` 的 5 行轻量摘要一致。
+
 ## 第三批：FP32 测试复现
+
+执行状态：已完成 FP32 单样本测试复现；FP32 fixed-grid eval 尚未运行。
+
+本轮已使用 `scrn_repro.cli.test_scrn` 验证完整包 FP32 `paper5` checkpoint 可加载，并可对默认 clean/degraded 输入生成指标和预测结果。
+
+运行命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B -m scrn_repro.cli.test_scrn \
+  --checkpoint bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth \
+  --clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy \
+  --input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy \
+  --run-root runs/repro_audit/test_repro/fp32_single \
+  --run-name fp32_paper5_default_sample_cpu \
+  --device cpu
+```
+
+运行结果：
+
+| run_dir | before_snr_db | after_snr_db | before_ssim | after_ssim | inference_seconds |
+| --- | --- | --- | --- | --- | --- |
+| `runs/repro_audit/test_repro/fp32_single/20260610_024936_fp32_paper5_default_sample_cpu/` | 3.969324 | 13.880677 | 0.605276 | 0.932394 | 0.107889 |
+
+输出目录包含 `config.json`、`metrics.json`、`prediction.npy` 和 `summary.md`，并受 `.gitignore` 的 `runs/` 规则忽略。
+
+需要注意：上述命令只验证 FP32 单样本测试链路，不替代论文主表的 fixed-grid eval。
 
 当前 `scrn_repro.cli.evaluate_scrn_multi` 支持 `--preset fp32-two-model-two-testset-478`，但模型和数据路径由脚本内 preset 固定：
 
@@ -194,7 +235,7 @@ bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth
 bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478
 ```
 
-因此，FP32 测试复现暂不作为第一批直接实跑对象。后续有两种处理方式：
+因此，FP32 fixed-grid eval 仍未作为当前批次直接实跑对象。后续有两种处理方式：
 
 1. 在正式完整包根目录模式下补齐 preset 所需路径，直接运行现有 preset。
 2. 修改 `evaluate_scrn_multi.py`，增加显式 `--checkpoint`、`--eval-dataset-dir`、`--num-eval-samples`、`--snr-settings`、`--missing-rates` 参数，使其和量化 grid eval 一样支持小样本测试复现。
@@ -202,6 +243,8 @@ bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_abs
 在未做上述处理前，FP32 主表先通过完整包已有 `fp32/metrics.json` 和 GitHub 轻量摘要做结果资产对照。
 
 ## 第四批：图件脚本小范围复现
+
+执行状态：已完成 selected-patch 最小图件复现。
 
 图件脚本使用 `experiment_info.json`，其中资产路径是完整包根目录模式下的相对路径：
 
@@ -211,19 +254,26 @@ data/full/...
 results_reference/full_jsonl/...
 ```
 
-因此图件脚本不建议在当前本地嵌套完整包模式下直接运行。后续执行前应先确认一种方式：
+当前本地工作区的完整包资产位于 `bundles/scrn_brecq_repro_full/`，因此本轮采用第 3 种方式：在仓库根目录建立被 Git 忽略的资产软链接，模拟正式完整包根目录模式。
 
-1. 在正式完整包根目录中运行图件脚本。
-2. 在 `runs/repro_audit/test_repro/` 下建立临时 staging 目录，使源码和完整包资产处于同一根目录。
-3. 临时在仓库根目录建立被 Git 忽略的资产软链接；执行后保留或删除需用户确认。
+已建立的本地 ignored 软链接：
 
-建议优先试运行一个最小图件命令：
+```text
+data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478
+checkpoints/fp32/paper5
+checkpoints/quantized/w4a32-single
+checkpoints/quantized/activation_baseline
+results_reference/full_jsonl/w4a32-single
+results_reference/full_jsonl/activation_baseline
+```
+
+已完成三个最小图件命令，统一使用 patch `test_000376.npy`、`condition_index=12`、`snr_setting_db=1.0`、`missing_rate=0.18` 和 CPU：
 
 ```bash
 MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
 conda run -n test python -B \
   paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
-  --figure-set w4a32 \
+  --figure-set <w4a32|w4a8|w4a4> \
   --patch-files test_000376.npy \
   --condition-index 12 \
   --snr-setting-db 1.0 \
@@ -231,40 +281,53 @@ conda run -n test python -B \
   --device cpu
 ```
 
-预期输出位于：
+执行结果：
+
+| figure_set | elapsed | version | final_snr_db | final_ssim | 结论 |
+| --- | --- | --- | --- | --- | --- |
+| W4A32 | 15.49s | `v001` | 12.219497 | 0.898370 | 通过 |
+| W4A8 original | 3.69s | `v001` | 12.193595 | 0.897408 | 通过 |
+| W4A4 original | 3.70s | `v001` | 11.524003 | 0.883540 | 通过 |
+
+输出位于：
 
 ```text
 paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/
 ```
 
-该目录下 PNG/PDF/manifest 不进入 GitHub。由于该输出位置不在 `runs/` 下，执行前需要再次确认是否允许生成这些本地 ignored 图件候选。
+每个 figure set 均生成 combined PNG/PDF、single-row PNG/PDF、`manifest_v001.json` 和 `selection_summary_v001.md`。`git status --ignored --short` 确认这些输出均为 `!!`，不进入 GitHub。
+
+边界：
+
+- 本轮只验证 selected patch 一个样本和一个退化条件，不替代全部论文图件复现。
+- 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+- 正式完整包解压后应直接具备这些相对路径；当前软链接只是本地嵌套完整包模式下的审计辅助。
 
 ## 建议执行顺序
 
 1. 第一批三个量化模型小样本 fixed-grid eval 已完成。
 2. 三个 `metrics.json` 已解析，并记录 `sample_count`、`patch_count`、`condition_count`、`quant_post_recon_snr_db_mean`、`quant_post_recon_ssim_mean`。
-3. `docs/repro_audit/REPRO_COMMAND_RESULTS.md` 和阶段验收文档已更新。
-4. 下一步可执行第二批结果资产对照，确认轻量摘要与完整包 metrics 来源一致。
-5. 决定 FP32 测试复现采用“补 CLI 参数”还是“只做结果资产对照”。
-6. 决定图件脚本执行模式，再运行一个最小图件脚本。
+3. 第二批结果资产对照已完成，5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合。
+4. 第三批 FP32 单样本测试复现已完成，`scrn_repro.cli.test_scrn` 可使用完整包 FP32 checkpoint 和默认样本生成指标。
+5. 第四批 selected-patch 最小图件复现已完成，W4A32、W4A8 original、W4A4 original 均可生成候选 PNG/PDF 和 manifest。
+6. 后续可选择扩大到三个 selected patch、其他图件脚本，或处理 FP32 fixed-grid eval。
 
 ## 成功标准
 
 - 第一批三个量化小样本 fixed-grid eval 命令退出码为 0，已完成。
 - 第一批三个输出目录均在 `runs/repro_audit/test_repro/` 下，并被 Git 忽略，已确认。
 - 第一批输出 `metrics.json` 结构完整，且 sample/patch/condition 数量符合计划，已确认。
+- 第三批 FP32 单样本测试命令退出码为 0，已完成。
+- 第四批三个 selected-patch 图件命令退出码为 0，已完成。
+- 图件候选输出均被 Git 忽略，已确认。
 - W4A8/W4A4 original 口径不与 NE009 fixed 混写。
-- FP32 和图件脚本的现有限制被清楚记录，不伪装成已完成测试复现。
+- FP32 fixed-grid eval 和完整论文图件复现的现有限制被清楚记录，不伪装成已完成全量复现。
 
 ## 需用户确认的执行点
 
-执行第一批量化小样本评估前，需要确认：
+后续扩大执行范围前，需要确认：
 
-- 是否继续使用 `test` 环境。
-- 是否接受 CPU 运行。
-- 是否允许输出写入 `runs/repro_audit/test_repro/grid_eval/`。
-
-执行图件脚本前，需要额外确认：
-
-- 是否允许在 `paper_artifacts/experiments/.../candidates/` 生成本地图件候选。
-- 或是否先建立临时 staging/软链接方案。
+- 是否继续使用 `test` 环境和 CPU，或切换到指定 GPU。
+- 是否扩大 selected-patch 图件到 3 个样本和全部 figure set。
+- 是否继续运行其他图件脚本。
+- 是否为 FP32 fixed-grid eval 修改 `evaluate_scrn_multi.py`，补显式路径和小样本参数。

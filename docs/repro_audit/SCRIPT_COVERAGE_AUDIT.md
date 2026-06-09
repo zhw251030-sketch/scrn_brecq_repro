@@ -4,21 +4,24 @@
 
 ## 结论
 
-阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification 和 L3 第一批小样本 fixed-grid eval：
+阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现和第四批 selected-patch 图件最小复现：
 
 - L0：脚本、配置、README/报告命令清单已核对。
 - L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
 - L2：配置和图件元信息的关键输入路径已闭合到 GitHub 仓库或完整包。
 - L4：W4A32 single final、W4A8 original final、W4A4 original final 三个论文主线 checkpoint 的 CPU 最小 verification 已通过。
 - L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
+- 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
+- FP32 单样本测试：`scrn_repro.cli.test_scrn` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑。
+- selected-patch 图件：`make_selected_patch_visual_recovery.py` 使用完整包资产生成 W4A32、W4A8 original、W4A4 original 最小候选图。
 
-本轮未执行 L5，也未执行 FP32 小样本 eval 或图件生成：
+本轮未执行 L5，也未执行 FP32 fixed-grid eval 或完整图件复现：
 
 - 未做完整训练、量化或全量 fixed-grid eval。
-- 未运行 FP32 小样本 eval。
-- 未运行图件脚本生成候选图。
+- 未运行 FP32 fixed-grid eval。
+- 未运行完整 selected-patch 三样本图件复现，也未运行 atlas/full-shot 等其他图件脚本。
 
-原因：L5 属于高成本完整复现；FP32 eval 和图件脚本仍存在路径/参数或输出目录前置条件，需后续单独处理。
+原因：L5 属于高成本完整复现；FP32 fixed-grid eval 仍存在路径/参数前置条件；其他图件脚本需后续逐项确认输入资产、耗时和输出边界。
 
 ## 执行摘要
 
@@ -38,6 +41,9 @@
 | 完整包 verification JSON | 15 个 |
 | L4 最小 checkpoint verification | 3 个 checkpoint，全部通过 |
 | L3 第一批小样本 fixed-grid eval | 3 个量化对象，全部通过 |
+| 结果资产对照 | 5 个主表对象，全部通过 |
+| FP32 单样本测试复现 | 1 个 FP32 checkpoint，默认样本通过 |
+| selected-patch 图件最小复现 | 3 个 figure set，全部通过 |
 
 ## L0 脚本和配置清单
 
@@ -48,7 +54,7 @@
 | `scrn_repro/cli/prepare_patches.py` | 数据准备辅助 | 从 SEG-Y 准备基础 SCRN patch | L1 通过，辅助入口 |
 | `scrn_repro/cli/train_scrn.py` | FP32 训练 | 训练 FP32 SCRN checkpoint | L1 通过，长时间训练未运行 |
 | `scrn_repro/cli/evaluate_scrn_multi.py` | FP32 测试 | 多 checkpoint/测试集评估 | L1 通过，实跑未运行 |
-| `scrn_repro/cli/test_scrn.py` | FP32 单模型测试 | 单 checkpoint 测试 | L1 通过，辅助入口 |
+| `scrn_repro/cli/test_scrn.py` | FP32 单模型测试 | 单 checkpoint 测试 | L1 通过；阶段 11G 第三批已完成默认样本 CPU 实跑 |
 
 ### BRECQ 脚本
 
@@ -83,7 +89,7 @@
 | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | L1 通过 |
 | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过 |
 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过；阶段 11G 第四批已完成 W4A32/W4A8/W4A4 单 patch CPU 实跑 |
 
 ## 配置覆盖
 
@@ -101,7 +107,7 @@
 | 原始 SEG-Y 到论文数据集 | `scrn_brecq/cli/prepare_scrn_paper_datasets.py` | 命令参数 | 完整包 `data/raw_segy/` | train/cali/test clean patch 数据 | L2 | 通过 | 已有完整包数据；未重新生成 |
 | per-patch absmax 数据集 | `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 命令参数 | paper5 数据集 | per-patch normalized train/cali/test 数据 | L2 | 通过 | 完整包已有 10750/1024/478 |
 | FP32 SCRN 训练 | `scrn_repro/cli/train_scrn.py` | 命令参数 | train 数据集 | `checkpoints/fp32/paper5/best.pth` | L2 | 通过 | 全量训练未运行 |
-| FP32 SCRN 测试 | `scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L2 | 通过 | 实跑未运行 |
+| FP32 SCRN 测试 | `scrn_repro/cli/test_scrn.py`、`scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L3 单样本 | 部分通过 | `test_scrn` 已完成默认样本实跑；`evaluate_scrn_multi.py` fixed-grid eval 仍未运行 |
 | W4A32 权重量化 | `scrn_brecq/cli/quantize_scrn.py` | `configs/default_quant_config.json` | FP32 checkpoint、cali 数据、默认评估样本 | W4A32 pre/weight/final checkpoint | L2 | 通过 | 长时间量化未运行；完整包已有单卡主 run |
 | W4A32 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | W4A32 checkpoint、test 数据 | metrics、per-sample JSONL | L3 | 通过 | 完整包已有 full JSONL；本轮完成 2 样本、1 条件小样本实跑 |
 | W4A8 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a8-original.json` | W4A32 input checkpoint、cali 数据 | W4A8 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a8-fixed` 作为论文主实验 |
@@ -112,9 +118,9 @@
 | NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
 | checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L4 | 通过 | W4A32 single final、W4A8 original final、W4A4 original final 已做 CPU 最小 verification |
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
-| W4A32 图件 | `make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | `--help` 通过；未生成图 |
-| W4A8/W4A4 图件 | `make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | original/fixed 口径已分离 |
-| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L2 | 通过 | `--help` 通过；未生成图 |
+| W4A32 图件 | `make_selected_patch_visual_recovery.py`、`make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 最小图件 | 部分通过 | selected-patch W4A32 单 patch 已生成候选图；专用 W4A32 脚本仍只做 `--help` |
+| W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py`、`make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 最小图件 | 部分通过 | selected-patch W4A8/W4A4 original 单 patch 已生成候选图；original/fixed 口径保持分离 |
+| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L3 selected-patch | 部分通过 | selected-patch 脚本单 patch 已实跑；atlas/full-shot 脚本仍只做 `--help` |
 
 ## L2 路径闭合结果
 
@@ -200,6 +206,54 @@
 - 三个输出目录均包含 `config.json`、`metrics.json`、`per_sample_metrics.jsonl` 和 `summary.md`，但不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 - 运行时 PyTorch 输出 `Can't initialize NVML` 警告；命令退出码均为 0，CPU 测试复现结论不受影响。
 
+## 结果资产对照
+
+本轮不重新推理，只读取 GitHub 轻量摘要和完整包 full JSONL/metrics，确认论文主表 5 个对象的结果来源闭合。
+
+| object_id | GitHub 轻量摘要 | 完整包 metrics | JSONL 行数 | final_snr_db_mean | final_ssim_mean | 结论 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fp32` | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/fp32/metrics.json` | 11950 | 17.834603923155 | 0.964373455953 | 通过 |
+| `w4a32` | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/w4a32-single/metrics.json` | 11950 | 17.785581718901 | 0.964137083526 | 通过 |
+| `w4a8-original` | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json` | 11950 | 17.449507172027 | 0.962868417905 | 通过 |
+| `ne007a-fixed` | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/ne009/ne007a-fixed/metrics.json` | 11950 | 17.069269460288 | 0.962187948814 | 通过 |
+| `w4a4-original` | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json` | 11950 | 12.914963390392 | 0.939563063795 | 通过 |
+
+结论：
+
+- GitHub JSON/CSV 轻量摘要一致。
+- 轻量摘要中的 pre/final 指标与完整包 `metrics.json` 的 `groups.overall[0]` 一致。
+- 每个对象的 `per_sample_metrics.jsonl` 行数均为 11950，与 478 个 test patch 乘以 25 个退化条件一致。
+
+## FP32 单样本测试复现
+
+本轮使用完整包已有 FP32 `paper5` checkpoint 和默认评估样本执行 `scrn_repro.cli.test_scrn`。输出写入 `runs/repro_audit/test_repro/fp32_single/`，受 `.gitignore` 的 `runs/` 规则忽略，不进入 GitHub。
+
+| checkpoint | clean/degraded 输入 | run_dir | before_snr_db | after_snr_db | before_ssim | after_ssim | 结论 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `checkpoints/fp32/paper5/best.pth` | `data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | `20260610_024936_fp32_paper5_default_sample_cpu` | 3.969324 | 13.880677 | 0.605276 | 0.932394 | FP32 单模型测试链路通过 |
+
+边界：
+
+- 本轮只验证 FP32 单样本推理，不替代论文主表 full metrics。
+- FP32 主表 full metrics 仍由结果资产对照确认来源闭合。
+- 若后续需要 FP32 fixed-grid 小样本实跑，应先处理 `evaluate_scrn_multi.py` preset 路径与当前完整包主线路径不一致的问题。
+
+## selected-patch 图件最小复现
+
+本轮在 Git 忽略范围内建立本地软链接，将当前嵌套完整包资产挂载到图件脚本期望的根目录相对路径。随后运行 `make_selected_patch_visual_recovery.py`，对 `test_000376.npy`、`condition_index=12`、`snr_setting_db=1.0`、`missing_rate=0.18` 生成 W4A32、W4A8 original、W4A4 original 三组候选图。
+
+| figure_set | version | patch | final_snr_db | final_ssim | PNG 尺寸 | pixel std | 结论 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W4A32 | `v001` | `test_000376.npy` | 12.219497 | 0.898370 | `(795, 4260, 4)` | 0.152248 | 通过 |
+| W4A8 original | `v001` | `test_000376.npy` | 12.193595 | 0.897408 | `(765, 5040, 4)` | 0.151353 | 通过 |
+| W4A4 original | `v001` | `test_000376.npy` | 11.524003 | 0.883540 | `(765, 5040, 4)` | 0.149834 | 通过 |
+
+边界：
+
+- 本轮只验证 selected-patch 单 patch、单退化条件的图件链路，不替代完整论文图件复现。
+- 新生成 PNG/PDF/manifest/summary 位于 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，均被 `.gitignore` 忽略。
+- 本轮图件候选输出未纳入完整包 `SHA256SUMS.txt`。
+
 ## 问题与后续处理
 
 本轮未保留未修复的 P0/P1 问题。阶段 11G-L3 第一批小样本 fixed-grid eval 发现一个 P1 级 CPU 参数问题，已修复并补充测试。
@@ -215,8 +269,9 @@
 
 建议下一步按成本选择：
 
-1. 执行第二批结果资产对照，检查 GitHub 轻量摘要与完整包 full JSONL/metrics 是否一致。
-2. 决定 FP32 测试复现采用补 CLI 参数还是仅做结果资产对照。
-3. 如果要进一步确认图件链路，再选择一个 selected-patch 图件脚本做小范围生成。
+1. 决定 FP32 测试复现采用补 CLI 参数还是仅做结果资产对照。
+2. 如果要进一步确认 FP32 fixed-grid eval，先为 `evaluate_scrn_multi.py` 补显式路径/样本参数，或在正式完整包根目录模式下补齐 preset 路径。
+3. 如果要进一步确认图件链路，可扩大到三个 selected patch 或运行 atlas/full-shot 等其他图件脚本。
+4. 完成全部测试和图件链路后，再进入阶段 11I 发布前总审计。
 
-FP32 eval、图件脚本和 L5 完整复现执行前，仍需确认设备、预计耗时、输出目录和是否保留结果。
+FP32 fixed-grid eval、完整图件复现和 L5 完整复现执行前，仍需确认设备、预计耗时、输出目录和是否保留结果。

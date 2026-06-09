@@ -48,11 +48,11 @@
 - 本阶段结果只是小样本测试复现，不替代论文主表的完整 478 样本 fixed-grid eval。
 - 本阶段输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 - 运行时 PyTorch 输出 `Can't initialize NVML` 警告；三条命令退出码均为 0，不影响 CPU 测试复现结论。
-- FP32 测试复现仍未实跑；当前 `evaluate_scrn_multi.py` 的 preset 路径固定，后续需要补显式参数或仅做结果资产对照。
+- FP32 单样本测试复现已在后续第三批完成；当前 `evaluate_scrn_multi.py` 的 preset 路径固定，FP32 fixed-grid eval 后续需要补显式参数或仅做结果资产对照。
 - 图件脚本仍未生成候选图；执行前需要确认完整包根目录模式、staging 或 ignored 资产挂载方案。
 
 ## 结论
 
 阶段 11G-L3 第一批测试复现已完成。三个论文主线量化对象在新仓库中均可使用完整包 checkpoint 和 test 数据完成小样本 fixed-grid eval。
 
-下一步可继续执行第二批结果资产对照，或单独处理 FP32 小样本 eval 与图件脚本小范围生成。
+阶段 11G 第二批结果资产对照和第三批 FP32 单样本测试复现已在后续完成。当前下一步应进入图件脚本 staging/根目录模式验证，或继续处理 FP32 fixed-grid eval。

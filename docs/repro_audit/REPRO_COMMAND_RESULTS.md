@@ -4,7 +4,7 @@
 
 ## 阶段 11 脚本覆盖审计
 
-已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification 和阶段 11G-L3 第一批小样本 fixed-grid eval；未运行训练、量化、全量 fixed-grid eval 或图件生成。
+已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification、阶段 11G-L3 第一批小样本 fixed-grid eval、第二批结果资产对照、第三批 FP32 单样本测试复现和第四批 selected-patch 图件最小复现；未运行训练、量化或全量 fixed-grid eval。
 
 ## L1 导入与帮助入口
 
@@ -135,3 +135,144 @@
 - `git status --ignored --short runs/repro_audit/test_repro/grid_eval` 显示 `!! runs/`，确认输出受 `.gitignore` 保护。
 - 本轮小样本输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 - 运行时 PyTorch 在 CPU 模式下输出 `Can't initialize NVML` 警告，但命令退出码为 0，不影响本轮 CPU 测试复现结论。
+
+## 阶段 11G 第二批结果资产对照
+
+本轮不重新推理，只读取 GitHub 轻量摘要和完整包 full JSONL/metrics，确认论文主表对象的结果来源闭合。
+
+检查对象：
+
+- `fp32`
+- `w4a32`
+- `w4a8-original`
+- `ne007a-fixed`
+- `w4a4-original`
+
+运行方式：
+
+- 使用一次性 Python JSON 对照脚本读取 `results_reference/metrics/main_metrics_summary.json`。
+- 对照完整包中 5 个 `metrics.json` 的 `groups.overall[0]` 聚合指标。
+- 统计对应 `per_sample_metrics.jsonl` 行数。
+- 再读取 `results_reference/metrics/main_metrics_summary.csv`，确认 CSV 与 JSON 轻量摘要一致。
+
+完整命令输出结论：
+
+```text
+fp32,PASS,11950,11950,11950,25,25,None,None,17.834603923155,17.834603923155008,0.964373455953,0.9643734559525579
+w4a32,PASS,11950,11950,11950,25,25,16.614249799851,16.614249799851173,17.785581718901,17.785581718901433,0.964137083526,0.9641370835256929
+w4a8-original,PASS,11950,11950,11950,25,25,17.372734291369,17.372734291368758,17.449507172027,17.449507172027232,0.962868417905,0.9628684179046055
+ne007a-fixed,PASS,11950,11950,11950,25,25,16.046810128084,16.046810128083816,17.069269460288,17.069269460288115,0.962187948814,0.9621879488141319
+w4a4-original,PASS,11950,11950,11950,25,25,11.172732549756,11.172732549755858,12.914963390392,12.914963390391554,0.939563063795,0.939563063795463
+ALL_ASSET_ALIGNMENT_CHECKS_PASS
+```
+
+CSV/JSON 轻量摘要对照：
+
+```text
+json_rows 5 csv_rows 5
+CSV_JSON_SUMMARY_ALIGNMENT_PASS
+```
+
+边界：
+
+- 本轮未生成新的运行输出。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 本轮只证明现有轻量摘要、完整包 `metrics.json` 和完整包 `per_sample_metrics.jsonl` 行数闭合，不替代后续 FP32 fixed-grid eval 或图件生成。
+
+## 阶段 11G 第三批 FP32 单样本测试复现
+
+本轮使用完整包已有 FP32 `paper5` checkpoint 和默认 clean/degraded 输入，运行 `scrn_repro.cli.test_scrn`。该命令验证 FP32 单模型测试入口，不替代论文主表 fixed-grid eval。
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B -m scrn_repro.cli.test_scrn \
+  --checkpoint bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth \
+  --clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy \
+  --input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy \
+  --run-root runs/repro_audit/test_repro/fp32_single \
+  --run-name fp32_paper5_default_sample_cpu \
+  --device cpu
+```
+
+命令输出摘要：
+
+```text
+before_snr=3.9693 after_snr=13.8807 before_ssim=0.6053 after_ssim=0.9324 seconds=0.1079
+```
+
+输出目录：
+
+```text
+runs/repro_audit/test_repro/fp32_single/20260610_024936_fp32_paper5_default_sample_cpu/
+```
+
+| 指标 | 数值 |
+| --- | --- |
+| `before_snr_db` | 3.969324 |
+| `after_snr_db` | 13.880677 |
+| `before_ssim` | 0.605276 |
+| `after_ssim` | 0.932394 |
+| `inference_seconds` | 0.107889 |
+
+输出边界：
+
+- 输出目录包含 `config.json`、`metrics.json`、`prediction.npy` 和 `summary.md`。
+- `git status --ignored --short runs/repro_audit/test_repro/fp32_single` 显示 `!! runs/`，确认输出受 `.gitignore` 保护。
+- 本轮输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
+## 阶段 11G 第四批 selected-patch 图件最小复现
+
+本轮使用 ignored 软链接模拟正式完整包根目录模式，使图件脚本可直接读取 `checkpoints/...`、`data/full/...` 和 `results_reference/full_jsonl/...`。软链接和生成图件均受 `.gitignore` 保护，不进入 GitHub。
+
+本轮统一输入：
+
+- patch：`test_000376.npy`
+- condition：`condition_index=12`
+- degradation：`snr_setting_db=1.0`、`missing_rate=0.18`
+- device：CPU
+
+运行命令按 figure set 分三次执行，均使用：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --figure-set <w4a32|w4a8|w4a4> \
+  --patch-files test_000376.npy \
+  --condition-index 12 \
+  --snr-setting-db 1.0 \
+  --missing-rate 0.18 \
+  --device cpu
+```
+
+命令输出摘要：
+
+| figure_set | elapsed | version | combined_png |
+| --- | --- | --- | --- |
+| W4A32 | 15.49s | `v001` | `candidates/w4a32_selected_patches/fig_ch4_selected_patches_w4a32_v001.png` |
+| W4A8 original | 3.69s | `v001` | `candidates/w4a8_selected_patches/fig_ch4_selected_patches_w4a8_v001.png` |
+| W4A4 original | 3.70s | `v001` | `candidates/w4a4_selected_patches/fig_ch4_selected_patches_w4a4_v001.png` |
+
+manifest 指标抽查：
+
+| figure_set | fp32_snr_db | pre_snr_db | final_snr_db | final_ssim |
+| --- | --- | --- | --- | --- |
+| W4A32 | 12.241252 | 11.742296 | 12.219497 | 0.898370 |
+| W4A8 original | 12.241252 | 12.205172 | 12.193595 | 0.897408 |
+| W4A4 original | 12.241252 | 10.930588 | 11.524003 | 0.883540 |
+
+PNG 文件和像素检查：
+
+| figure_set | PNG 尺寸 | pixel std |
+| --- | --- | --- |
+| W4A32 | `(795, 4260, 4)` | 0.152248 |
+| W4A8 original | `(765, 5040, 4)` | 0.151353 |
+| W4A4 original | `(765, 5040, 4)` | 0.149834 |
+
+输出边界：
+
+- 每个 figure set 生成 combined PNG/PDF、single-row PNG/PDF、`manifest_v001.json` 和 `selection_summary_v001.md`。
+- `git status --ignored --short paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates` 显示新生成文件均为 `!!`。
+- 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。

@@ -1817,4 +1817,193 @@ SHA256：
 
 - 阶段 11G-L3 第一批测试复现已完成。
 - 三个论文主线量化对象均可使用完整包 checkpoint 和 test 数据完成小样本 fixed-grid eval。
-- 当前仍未完成 FP32 小样本 eval、图件脚本小范围生成和 L5 完整复现。
+- 当前仍未完成 FP32 单样本 eval、图件脚本小范围生成和 L5 完整复现；后续第三批已完成 FP32 单样本测试复现，FP32 fixed-grid eval 仍未执行。
+
+## 2026-06-10 - 阶段 11G：第二批结果资产对照
+
+目标：
+
+- 使用 GitHub 轻量摘要和完整包 full metrics/JSONL 做结果资产对照。
+- 确认论文主表对象的结果来源闭合，而不重新推理、不训练、不量化、不生成图件。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+
+执行内容：
+
+- 读取 `results_reference/metrics/main_metrics_summary.json` 和 `main_metrics_summary.csv`。
+- 读取完整包中 5 个对象的 `metrics.json`：`fp32`、`w4a32-single`、`w4a8-original`、`ne007a-fixed`、`w4a4-original`。
+- 统计对应 `per_sample_metrics.jsonl` 行数。
+- 检查 `sample_count=11950`、`condition_count=25`、final SNR/SSIM、量化对象 pre SNR/SSIM。
+- 检查 CSV 与 JSON 轻量摘要一致。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_RESULT_ASSET_ALIGNMENT_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建、推理评估或图件生成。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 未生成新的 `runs/` 输出。
+
+结论：
+
+- 5 个主表对象全部通过结果资产对照。
+- GitHub 轻量摘要、完整包 `metrics.json` 和完整包 `per_sample_metrics.jsonl` 行数闭合。
+- 下一步当时建议处理 FP32 小样本 eval 入口，或进入图件脚本 staging/根目录模式验证；后续第三批已完成 FP32 单样本测试复现，FP32 fixed-grid eval 仍未执行。
+
+## 2026-06-10 - 阶段 11G：图件候选输出边界准备
+
+目标：
+
+- 在运行图件脚本前，先保护 `paper_artifacts/experiments/*/candidates/` 和 `final/` 下可能生成的 PNG/PDF/manifest 等候选输出。
+- 避免后续图件小范围复现时误将候选图件或最终图件加入 GitHub。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 显示阶段 11G 第二批结果资产对照文档已有未提交修改。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+
+执行内容：
+
+- 修改 `.gitignore`，新增忽略 `paper_artifacts/experiments/**/candidates/**`。
+- 修改 `.gitignore`，新增忽略 `paper_artifacts/experiments/**/final/**`。
+- 保留 `paper_artifacts/experiments/**/candidates/**/README.md` 和 `paper_artifacts/experiments/**/final/**/README.md` 可进入 GitHub，用于目录锚点和说明。
+
+边界：
+
+- 本轮只修改 `.gitignore`，未生成图件，未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 后续若生成候选图件，默认仍只作为本地审计输出；如需纳入完整包，必须重新确认最终文件并重新生成 SHA256。
+
+结论：
+
+- 图件脚本候选输出边界已提前加固，可支撑后续 selected-patch 图件小范围复现。
+
+## 2026-06-10 - 阶段 11G：第三批 FP32 单样本测试复现
+
+目标：
+
+- 使用完整包已有 FP32 `paper5` checkpoint 和默认 clean/degraded 输入，验证 FP32 单模型测试入口。
+- 只运行低成本单样本测试，不运行 FP32 全量 fixed-grid eval。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 显示阶段 11G 第二批文档和图件输出忽略规则仍未提交。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- `runs/repro_audit/test_repro/fp32_single/` 受 `.gitignore` 的 `runs/` 规则忽略。
+
+执行内容：
+
+- 运行 `scrn_repro.cli.test_scrn`，输入：
+  - checkpoint：`bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth`
+  - clean：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy`
+  - degraded：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy`
+- 输出目录：`runs/repro_audit/test_repro/fp32_single/20260610_024936_fp32_paper5_default_sample_cpu/`
+- 记录指标：
+  - `before_snr_db=3.969324`
+  - `after_snr_db=13.880677`
+  - `before_ssim=0.605276`
+  - `after_ssim=0.932394`
+  - `inference_seconds=0.107889`
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_FP32_SINGLE_SAMPLE_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建、FP32 full fixed-grid eval 或图件生成。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 本地输出包含 `prediction.npy`，但位于 Git 忽略的 `runs/` 下，不进入 GitHub，也未纳入完整包。
+
+结论：
+
+- 阶段 11G 第三批 FP32 单样本测试复现已完成。
+- 新仓库可使用完整包 FP32 checkpoint 和默认样本通过 `scrn_repro.cli.test_scrn` 生成指标与预测结果。
+- FP32 fixed-grid eval 仍未执行，后续需要处理 `evaluate_scrn_multi.py` preset 路径或补显式参数。
+
+## 2026-06-10 - 阶段 11G：第四批 selected-patch 图件最小复现
+
+目标：
+
+- 使用完整包已有 checkpoint、test 数据和完整 JSONL，验证 selected-patch 图件脚本能否生成论文相关候选图。
+- 只运行一个 patch、一个退化条件的低成本图件生成，不运行完整图件复现。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 显示阶段 11G 第二批、第三批文档和 `.gitignore` 修改仍未提交。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- `paper_artifacts/experiments/**/candidates/**` 已由 `.gitignore` 保护。
+
+执行内容：
+
+- 在 Git 忽略范围内建立本地软链接，模拟正式完整包根目录模式：
+  - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478`
+  - `checkpoints/fp32/paper5`
+  - `checkpoints/quantized/w4a32-single`
+  - `checkpoints/quantized/activation_baseline`
+  - `results_reference/full_jsonl/w4a32-single`
+  - `results_reference/full_jsonl/activation_baseline`
+- 运行 `make_selected_patch_visual_recovery.py --figure-set w4a32`，patch 为 `test_000376.npy`，结果通过，耗时 15.49s。
+- 运行 `make_selected_patch_visual_recovery.py --figure-set w4a8`，patch 为 `test_000376.npy`，结果通过，耗时 3.69s。
+- 运行 `make_selected_patch_visual_recovery.py --figure-set w4a4`，patch 为 `test_000376.npy`，结果通过，耗时 3.70s。
+- 检查三个 manifest 的 patch、condition 和 final SNR/SSIM。
+- 检查三张 combined PNG 的尺寸和像素方差，确认不是空白图。
+- 检查 `git status --ignored --short`，确认软链接和候选图件输出均为 `!!`。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或完整图件复现。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 新生成 PNG/PDF/manifest/summary 只作为本地审计输出，不进入 GitHub，也未纳入完整包。
+- 本轮建立的软链接只用于当前本地嵌套完整包模式；正式完整包根目录模式下不需要这些软链接。
+
+结论：
+
+- 阶段 11G 第四批 selected-patch 图件最小复现已完成。
+- W4A32、W4A8 original、W4A4 original 三类论文相关图件链路均可使用完整包资产生成候选图。
+- 后续可扩大到三个 selected patch、其他图件脚本，或继续处理 FP32 fixed-grid eval。

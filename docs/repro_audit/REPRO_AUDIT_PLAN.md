@@ -161,7 +161,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：在真正进行分层复现实跑前，先确认论文需要的两条核心链路是否闭合：模型如何生成，以及模型如何测试。
 
-执行状态：已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification 和 L3 第一批小样本 fixed-grid eval。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`、`docs/repro_audit/REPRO_COMMAND_RESULTS.md`、`docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md` 和 `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md`。FP32 小样本 eval、图件脚本生成和 L5 尚未执行，需用户确认设备、预计耗时、输出目录和是否保留结果。
+执行状态：已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现和第四批 selected-patch 图件最小复现。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`、`docs/repro_audit/REPRO_COMMAND_RESULTS.md`、`docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md`、`docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md`、`docs/stage_reviews/STAGE_11G_RESULT_ASSET_ALIGNMENT_REVIEW.md`、`docs/stage_reviews/STAGE_11G_FP32_SINGLE_SAMPLE_REVIEW.md` 和 `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md`。FP32 fixed-grid eval、完整 selected-patch 三样本图件、atlas/full-shot 等其他图件脚本和 L5 尚未执行，需后续确认设备、预计耗时、输出目录和是否保留结果。
 
 检查内容：
 
@@ -182,7 +182,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 边界：
 
 - 本专项计划本身不运行长时间训练、量化或全量 fixed-grid eval。
-- 后续低成本试运行统一写入 `runs/repro_audit/` 下的审计目录，不进入 GitHub。阶段 11 L4 已将三个最小 checkpoint verification 输出写入 `runs/repro_audit/script_coverage/`；阶段 11G-L3 第一批已将三个小样本 fixed-grid eval 输出写入 `runs/repro_audit/test_repro/grid_eval/`，均确认被 `.gitignore` 忽略。
+- 后续低成本试运行统一写入 Git 忽略的审计目录或候选图件目录，不进入 GitHub。阶段 11 L4 已将三个最小 checkpoint verification 输出写入 `runs/repro_audit/script_coverage/`；阶段 11G-L3 第一批已将三个小样本 fixed-grid eval 输出写入 `runs/repro_audit/test_repro/grid_eval/`；阶段 11G 第三批已将 FP32 单样本测试输出写入 `runs/repro_audit/test_repro/fp32_single/`；阶段 11G 第四批已将 selected-patch 候选图写入 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，均确认被 `.gitignore` 忽略。
 - 原仓库继续只读。
 
 ## 阶段 11E：文档一致性审计
@@ -254,7 +254,7 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 
 阶段 11G 不应直接从全量训练开始，应按成本分层。
 
-阶段 11G-L3 测试复现命令计划已生成，详见 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`。该计划明确当前只优先复核“给定完整包模型和数据后的测试链路”，不训练、不量化、不重建；第一批 W4A32、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval 已执行通过。
+阶段 11G-L3 测试复现命令计划已生成，详见 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`。该计划明确当前只优先复核“给定完整包模型和数据后的测试链路”，不训练、不量化、不重建；第一批 W4A32、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval 已执行通过，第二批结果资产对照也已通过。
 
 ### 第 1 层：快速命令检查
 
@@ -294,7 +294,8 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 - W4A32 single、W4A8 original、W4A4 original 三个量化对象已完成 2 样本、1 个退化条件的小样本 fixed-grid eval。
 - 输出写入 `runs/repro_audit/test_repro/grid_eval/`，不进入 GitHub 或完整包。
 - 执行中发现的 CPU 参数默认值问题已修复，并记录为 `TR-P1-001`。
-- FP32 小样本 eval 与图件脚本小范围生成仍待后续单独处理。
+- 结果资产对照已完成，5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合。
+- FP32 单样本测试复现已完成；selected-patch 单 patch 图件最小复现已完成；FP32 fixed-grid eval、完整 selected-patch 三样本图件和其他图件脚本仍待后续单独处理。
 
 ### 第 4 层：完整复现
 
@@ -380,9 +381,10 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 9. 执行阶段 11F 环境与依赖复核，已完成。
 10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成，环境与依赖复核已完成。
 11. 根据 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`，已完成第一批 L3 测试复现小样本评估。
-12. 后续可继续执行第二批结果资产对照，或由用户确认 FP32 小样本 eval/图件小范围生成。
-13. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
-14. 执行阶段 11I 发布前总审计。
+12. 第二批结果资产对照已完成。
+13. FP32 单样本测试复现和 selected-patch 单 patch 图件最小复现已完成；后续可继续处理 FP32 fixed-grid eval，或扩大图件脚本复现范围。
+14. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
+15. 执行阶段 11I 发布前总审计。
 
 ## 阶段 11 完成标准
 

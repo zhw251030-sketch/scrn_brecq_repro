@@ -531,3 +531,47 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不纳入本地 `runs/` 输出 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 第一批实跑 | 记录三组命令、修复、边界和结论 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 第一批实跑清单 | 区分 GitHub 文档/源码和本地 ignored 输出 |
+| `results_reference/metrics/main_metrics_summary.json` + `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/*/metrics.json` | 无新输出 | 读取对照 | 是 | 是 | 阶段 11G 第二批结果资产对照 | 5 个主表对象均通过，未生成新大文件 |
+| `results_reference/metrics/main_metrics_summary.csv` + `results_reference/metrics/main_metrics_summary.json` | 无新输出 | 读取对照 | 是 | 是 | GitHub 轻量摘要 CSV/JSON 对照 | 5 行摘要一致 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_RESULT_ASSET_ALIGNMENT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G 第二批结果资产对照验收 | 写明 5 个对象的 sample/condition/JSONL 行数和 final 指标 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录第二批结果资产对照 | 写入对照命令方式和通过结果 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第二批执行状态 | 标记结果资产对照已完成 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步结果资产对照状态 | 增加 5 个主表对象闭合表 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第二批状态 | 下一步当时改为 FP32 单样本测试或图件脚本验证；后续第三批已完成 FP32 单样本测试 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md` | 修改 | 是 | 是 | 同步阶段 11G 第一批验收后续状态 | 下一步说明改为 FP32 或图件链路 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第二批状态 | 阶段 11 标记为已完成第十二批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入第二批结果资产对照验收文档 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增大文件或 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录第二批结果资产对照 | 本轮未运行推理评估或生成新输出 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录第二批结果资产对照清单 | 记录读取对照和文档变更 |
+| 新生成 | `.gitignore` | 修改 | 是 | 是 | 阶段 11G 图件候选输出边界准备 | 忽略 `paper_artifacts/experiments/**/candidates/**` 与 `final/**`，保留 README 锚点 |
+| `bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth` + `bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | `runs/repro_audit/test_repro/fp32_single/20260610_024936_fp32_paper5_default_sample_cpu/` | 运行生成 FP32 单样本测试输出 | 否 | 否 | 阶段 11G 第三批 FP32 单样本测试复现 | 本地 ignored 输出，包含 config/metrics/prediction/summary，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_FP32_SINGLE_SAMPLE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G 第三批 FP32 单样本测试验收 | 写明命令、指标、输出边界和 fixed-grid 未完成事项 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录 FP32 单样本测试命令和结果 | 写入 `test_scrn` 命令、指标和 ignored 输出边界 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第三批执行状态 | FP32 单样本已完成，FP32 fixed-grid 仍待处理 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 FP32 单样本覆盖状态 | `test_scrn` 从 L1 help 提升为 L3 单样本实跑通过 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第三批状态 | 记录 FP32 单样本输出位于 ignored `runs/` |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第三批状态 | 阶段 11 标记为已完成第十三批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 FP32 单样本验收文档和图件输出忽略边界 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增大文件或 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录图件输出边界准备和 FP32 单样本测试 | 本轮未运行 full fixed-grid eval 或图件生成 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第三批清单 | 区分 GitHub 文档和本地 ignored 输出 |
+| `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478` | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5` | `checkpoints/fp32/paper5` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single` | `checkpoints/quantized/w4a32-single` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline` | `checkpoints/quantized/activation_baseline` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/w4a32-single` | `results_reference/full_jsonl/w4a32-single` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline` | `results_reference/full_jsonl/activation_baseline` | 创建本地软链接 | 否 | 否 | 阶段 11G 第四批图件脚本根目录模式审计 | ignored 软链接，不进入 GitHub 或完整包 SHA256 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a32_selected_patches/` | 运行生成 selected-patch 图件候选 | 否 | 否 | W4A32 单 patch 候选图最小复现 | ignored 输出，生成 PNG/PDF/manifest/summary，未纳入完整包 SHA256 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a8_selected_patches/` | 运行生成 selected-patch 图件候选 | 否 | 否 | W4A8 original 单 patch 候选图最小复现 | ignored 输出，生成 PNG/PDF/manifest/summary，未纳入完整包 SHA256 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a4_selected_patches/` | 运行生成 selected-patch 图件候选 | 否 | 否 | W4A4 original 单 patch 候选图最小复现 | ignored 输出，生成 PNG/PDF/manifest/summary，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G 第四批 selected-patch 图件验收 | 写明软链接挂载、命令、指标、像素检查和边界 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录第四批图件命令和结果 | 写入三条 figure set 命令、manifest 指标和 ignored 输出边界 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第四批执行状态 | 图件脚本小范围复现已完成 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 selected-patch 图件覆盖状态 | `make_selected_patch_visual_recovery.py` 从 L1 help 提升为 L3 单 patch 图件实跑通过 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第四批状态 | 记录图件候选输出位于 ignored candidates 目录 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第四批状态 | 阶段 11 标记为已完成第十四批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 selected-patch 图件验收文档，明确候选图不进 GitHub |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 selected-patch 图件最小复现 | 本轮未运行完整图件复现或新增完整包大文件 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第四批清单 | 区分 GitHub 文档、ignored 软链接和 ignored 图件候选输出 |
