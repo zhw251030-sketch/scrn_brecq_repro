@@ -1,0 +1,166 @@
+# 脚本覆盖审计报告
+
+日期：2026-06-10
+
+## 结论
+
+阶段 11 脚本覆盖审计已完成 L0 到 L2：
+
+- L0：脚本、配置、README/报告命令清单已核对。
+- L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
+- L2：配置和图件元信息的关键输入路径已闭合到 GitHub 仓库或完整包。
+
+本轮未执行 L3 到 L5：
+
+- 未做小样本评估。
+- 未做 checkpoint verification 实跑。
+- 未做完整训练、量化或 fixed-grid eval。
+
+原因：L3/L4/L5 涉及实际运行、GPU/CPU 耗时和输出目录，需用户进一步确认后执行。
+
+## 执行摘要
+
+| 项目 | 结果 |
+| --- | --- |
+| 包导入检查 | 通过，`import scrn_repro, scrn_brecq` 成功 |
+| SCRN CLI `--help` | 4 个通过 |
+| BRECQ CLI `--help` | 12 个通过 |
+| 图件脚本 `--help` | 6 个通过 |
+| JSON 配置/元信息文件 | 22 个 |
+| 关键输入路径检查 | 56 个，缺失 0 个 |
+| 本机绝对路径命中 | 0 |
+| 旧包名依赖命中 | 0 |
+| 完整包 checkpoint `.pth` | 30 个 |
+| 完整包 packed `.bin` | 6 个 |
+| 完整包 `metrics.json` + `per_sample_metrics.jsonl` | 28 个 |
+| 完整包 verification JSON | 15 个 |
+
+## L0 脚本和配置清单
+
+### SCRN 脚本
+
+| 脚本 | 分类 | 作用 | 状态 |
+| --- | --- | --- | --- |
+| `scrn_repro/cli/prepare_patches.py` | 数据准备辅助 | 从 SEG-Y 准备基础 SCRN patch | L1 通过，辅助入口 |
+| `scrn_repro/cli/train_scrn.py` | FP32 训练 | 训练 FP32 SCRN checkpoint | L1 通过，长时间训练未运行 |
+| `scrn_repro/cli/evaluate_scrn_multi.py` | FP32 测试 | 多 checkpoint/测试集评估 | L1 通过，实跑未运行 |
+| `scrn_repro/cli/test_scrn.py` | FP32 单模型测试 | 单 checkpoint 测试 | L1 通过，辅助入口 |
+
+### BRECQ 脚本
+
+| 脚本 | 分类 | 作用 | 状态 |
+| --- | --- | --- | --- |
+| `scrn_brecq/cli/prepare_scrn_paper_datasets.py` | 数据准备 | 生成论文主线数据集 | L1 通过 |
+| `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 数据准备 | 生成 per-patch absmax 数据集 | L1 通过 |
+| `scrn_brecq/cli/quantize_scrn.py` | 权重量化 | 生成 W4A32 pre/weight/final checkpoint | L1 通过，长时间量化未运行 |
+| `scrn_brecq/cli/activation_only_quantize_scrn.py` | 激活量化 | 生成 W4A8/W4A4/NE006/NE007/NE009 激活量化 checkpoint | L1 通过，长时间量化未运行 |
+| `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 主评估 | 生成固定网格主表 metrics 和完整 JSONL | L1 通过，实跑未运行 |
+| `scrn_brecq/cli/verify_quantized_scrn.py` | checkpoint 验证 | 检查量化 checkpoint 可加载和前向一致性 | L1 通过，实跑未运行 |
+| `scrn_brecq/cli/evaluate_quantized_scrn.py` | 辅助评估 | 单 checkpoint 默认样本评估 | L1 通过，辅助入口 |
+| `scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | 辅助评估 | 多样本量化评估 | L1 通过，辅助入口 |
+| `scrn_brecq/cli/visualize_quantized_scrn_grid.py` | 可视化辅助 | 量化模型固定网格可视化 | L1 通过 |
+| `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | selector 配置 | 从 NE008H selector 生成 NE009 configs | L1 通过 |
+| `scrn_brecq/cli/estimate_deployment_memory.py` | 资源估计 | 生成 theoretical ideal_packed protocol-v1 估计 | L1 通过 |
+| `scrn_brecq/cli/profile_quantized_scrn_memory.py` | 资源 profiling | PyTorch fake-quant memory profiling | L1 通过，辅助诊断 |
+
+### packed 模块
+
+| 模块 | 分类 | 作用 | 状态 |
+| --- | --- | --- | --- |
+| `scrn_brecq/utils/packed_export.py` | packed 导出 | 导出 `weights.bin`、`aux_fp32.bin`、`manifest.json`、`summary.json` | 模块存在；无独立 CLI |
+| `scrn_brecq/utils/packed_deployment.py` | packed 恢复 | 从 packed 目录恢复部署权重 | 模块存在；无独立 CLI |
+
+### 图件脚本
+
+| 脚本 | 对应图件/任务 | 状态 |
+| --- | --- | --- |
+| `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | W4A32 视觉恢复 | L1 通过 |
+| `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | W4A8/W4A4 激活量化视觉恢复 | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过 |
+| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过 |
+
+## 配置覆盖
+
+| 配置类别 | 文件数量 | 状态 |
+| --- | --- | --- |
+| `configs/default_quant_config.json` | 1 | L2 通过 |
+| `configs/activation_quantization/baseline/*.json` | 2 | W4A8/W4A4 original 主实验配置，L2 通过 |
+| `configs/activation_quantization/ne009/*.json` | 12 | NE009 fixed/budget 配置与 selector manifest，L2 通过 |
+| `paper_artifacts/experiments/*/experiment_info.json` | 7 | 图件元信息，L2 通过 |
+
+## 论文任务覆盖矩阵
+
+| paper_item | script | config | input_assets | output_assets | verification_level | status | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 原始 SEG-Y 到论文数据集 | `scrn_brecq/cli/prepare_scrn_paper_datasets.py` | 命令参数 | 完整包 `data/raw_segy/` | train/cali/test clean patch 数据 | L2 | 通过 | 已有完整包数据；未重新生成 |
+| per-patch absmax 数据集 | `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 命令参数 | paper5 数据集 | per-patch normalized train/cali/test 数据 | L2 | 通过 | 完整包已有 10750/1024/478 |
+| FP32 SCRN 训练 | `scrn_repro/cli/train_scrn.py` | 命令参数 | train 数据集 | `checkpoints/fp32/paper5/best.pth` | L2 | 通过 | 全量训练未运行 |
+| FP32 SCRN 测试 | `scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L2 | 通过 | 实跑未运行 |
+| W4A32 权重量化 | `scrn_brecq/cli/quantize_scrn.py` | `configs/default_quant_config.json` | FP32 checkpoint、cali 数据、默认评估样本 | W4A32 pre/weight/final checkpoint | L2 | 通过 | 长时间量化未运行；完整包已有单卡主 run |
+| W4A32 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | W4A32 checkpoint、test 数据 | metrics、per-sample JSONL | L2 | 通过 | 完整包已有 full JSONL |
+| W4A8 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a8-original.json` | W4A32 input checkpoint、cali 数据 | W4A8 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a8-fixed` 作为论文主实验 |
+| W4A4 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a4-original.json` | W4A32 input checkpoint、cali 数据 | W4A4 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a4-fixed` 作为论文主实验 |
+| W4A8/W4A4 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | original checkpoint、test 数据 | metrics、per-sample JSONL | L2 | 通过 | 完整包已有 full JSONL |
+| NE006r A4-G4 低显存参考 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE006r pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE006r original 配置；完整包已保留 `quant_config.json` |
+| NE007a/b/c 人工 mixed precision | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE007a/b/c pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE007 original 配置；完整包已保留 `quant_config.json` |
+| NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
+| checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L1 | 待 L4 | `--help` 通过；本轮未运行 verification |
+| packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
+| W4A32 图件 | `make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | `--help` 通过；未生成图 |
+| W4A8/W4A4 图件 | `make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | original/fixed 口径已分离 |
+| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L2 | 通过 | `--help` 通过；未生成图 |
+
+## L2 路径闭合结果
+
+结构化 JSON 检查范围：
+
+- `configs/default_quant_config.json`
+- `configs/activation_quantization/baseline/*.json`
+- `configs/activation_quantization/ne009/*.json`
+- `paper_artifacts/experiments/*/experiment_info.json`
+
+结果：
+
+- JSON 文件：22 个。
+- 关键输入路径：56 个。
+- 缺失路径：0 个。
+- `/home/data1` 或 `/home/hanwen`：0 个。
+- `SCRN_BRECQ_app`：0 个。
+
+文本扫描范围：
+
+- `README.md`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/REPRODUCTION_FULL_REPORT.md`
+- `configs/`
+- `scrn_repro/`
+- `scrn_brecq/`
+
+结果：
+
+- 公开 README、报告、配置和源码中没有本机绝对路径。
+- 公开 README、报告、配置和源码中没有旧包名依赖。
+- W4A8/W4A4 original 与 NE009 `fixed` realization 在 README、报告和图件元信息中保持分离。
+
+## 问题与后续处理
+
+本轮未发现 P0/P1 问题。
+
+已记录两个非阻塞问题：
+
+- `SC-P2-001`：NE006r 与 NE007a/b/c original 的精确配置目前保存在完整包 checkpoint 目录 `quant_config.json`，但 GitHub `configs/` 下没有单独公开配置。
+- `SC-P3-001`：packed 导出/恢复当前是模块级工具，无独立 CLI。
+
+详见 `docs/repro_audit/ISSUES_AND_FIXES.md`。
+
+## 下一步
+
+建议下一步按成本选择：
+
+1. 先执行阶段 11E 文档一致性审计。
+2. 或者执行 L4 最小 verification：选 W4A32、W4A8 original、W4A4 original 各一个 checkpoint，输出到 `runs/repro_audit/script_coverage/`。
+3. 如果要进一步确认图件链路，再选择一个 selected-patch 图件脚本做小范围生成。
+
+L4/L5 执行前需确认设备、预计耗时、输出目录和是否保留结果。

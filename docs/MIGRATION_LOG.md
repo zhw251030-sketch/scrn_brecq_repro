@@ -1506,3 +1506,56 @@ SHA256：
 
 - 脚本覆盖确认的后续做法已成文。
 - 下一步可按该计划生成 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`，或先执行阶段 11E 文档一致性审计。
+
+## 2026-06-10 - 阶段 11 后续：脚本覆盖审计执行
+
+目标：
+
+- 按 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` 执行 L0、L1、L2。
+- 形成正式脚本覆盖审计报告、命令结果记录和问题清单。
+- 原仓库继续只读。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+
+执行内容：
+
+- L0：核对 `scrn_repro/cli/`、`scrn_brecq/cli/`、`paper_artifacts/experiments/*/scripts/`、`configs/` 和 README/报告命令引用。
+- L1：执行包导入、4 个 SCRN CLI、12 个 BRECQ CLI 和 6 个图件脚本 `--help`，全部通过。
+- L2：结构化检查 22 个 JSON 文件中的 56 个关键输入路径，缺失 0 个。
+- L2：公开 README、复现报告、配置和源码中未发现本机绝对路径或旧包名依赖。
+- L2：确认 `runs/repro_audit/script_coverage/` 被 `.gitignore` 的 `runs/` 规则忽略。
+
+新增文档：
+
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+问题记录：
+
+- 未发现 P0/P1。
+- 记录 `SC-P2-001`：NE006r 与 NE007a/b/c original 的精确配置主要保存在完整包 checkpoint 目录 `quant_config.json`，GitHub `configs/` 下无单独公开配置。
+- 记录 `SC-P3-001`：packed 导出/恢复是模块级工具，无独立 CLI。
+
+边界：
+
+- 本轮未运行训练、量化、checkpoint verification、fixed-grid eval 或图件生成。
+- 未新增或修改完整包大文件。
+- 未修改完整包 `SHA256SUMS.txt`。
+
+结论：
+
+- 脚本覆盖审计 L0-L2 已完成。
+- 下一步可进入阶段 11E 文档一致性审计，或由用户确认后执行 L4 最小 checkpoint verification。

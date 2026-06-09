@@ -160,7 +160,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：在真正进行分层复现实跑前，先确认论文需要的两条核心链路是否闭合：模型如何生成，以及模型如何测试。
 
-执行状态：已新增计划文档。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`。
+执行状态：已完成 L0 到 L2。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` 和 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`。L3 到 L5 尚未执行，需用户确认设备、预计耗时、输出目录和是否保留结果。
 
 检查内容：
 
@@ -176,6 +176,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
 - `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
 - `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md`
 
 边界：
 

@@ -455,3 +455,13 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留脚本覆盖确认计划，用于解释后续复现脚本审计边界 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录脚本覆盖确认计划更新 | 本轮未运行训练、量化、评估或图件生成 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮计划文档变更 | 本轮不修改完整包资产和 SHA256 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11 脚本覆盖审计结论 | L0-L2 已完成，L3-L5 待用户确认 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 生成 | 是 | 是 | 记录低成本命令检查结果 | 包导入、CLI `--help`、图件脚本 `--help` 和路径闭合检查 |
+| 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 生成 | 是 | 是 | 记录脚本覆盖审计发现的问题 | 未发现 P0/P1，记录 P2/P3 非阻塞问题 |
+| 新生成 | `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录脚本覆盖审计验收 | L0-L2 通过，L3-L5 未执行 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步脚本覆盖审计执行状态 | 记录 L0-L2 已完成 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记脚本覆盖审计状态 | 阶段 11 标记为已完成第六批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入脚本覆盖审计报告、命令结果和问题清单 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留脚本覆盖审计相关轻量文档 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录脚本覆盖审计执行 | 本轮未运行训练、量化、verification、fixed-grid eval 或图件生成 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮审计文档变更 | 未修改完整包大文件和 SHA256 |
