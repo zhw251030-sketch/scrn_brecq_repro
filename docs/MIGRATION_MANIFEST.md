@@ -680,3 +680,14 @@
 | 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 12A 状态 | 阶段 12 标记为已完成第一批 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步公开仓库和完整包清单 | 阶段 12A 未新增大文件或 SHA256 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12A 操作 | 本轮未运行训练、量化、重建或图件生成 |
+
+## 阶段 12B：文件职责总表与瘦身执行计划
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 生成 | 是 | 是 | 记录目录和关键文件职责 | 覆盖源码、配置、结果、图件、测试、文档和 ignored 本地内容 |
+| 新生成 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 生成 | 是 | 是 | 固化后续实际瘦身批次 | 包含 `.gitkeep`、图件脚本、历史文档、结果配置和论文源码格式整理 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FILE_RESPONSIBILITY_AND_SLIMMING_PLAN_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B 验收 | 本阶段只新增文档，不删除文件 |
+| 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 12B 状态 | 阶段 12 标记为已完成第二批 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步公开仓库和完整包清单 | 阶段 12B 未新增大文件或 SHA256 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B 操作 | 本轮未运行训练、量化、重建或图件生成 |

@@ -1,0 +1,198 @@
+# 仓库瘦身执行计划
+
+日期：2026-06-10
+
+## 目标
+
+把当前复现仓库从“迁移整理过程仓库”整理成“论文复现源码仓库”。执行顺序必须保护已经闭合的论文图表复现能力：
+
+- 不破坏四张最终图件复现。
+- 不破坏论文质量主表和主汇总表验证。
+- 不混淆 W4A8/W4A4 original 与 NE009 fixed realization。
+- 不让数据、checkpoint、JSONL、runs 或候选图误入 GitHub。
+
+## 执行约束
+
+- 原仓库 `/home/data1/hanwen/project/Project/SCRN_Quant` 继续只读。
+- 新仓库文件删除或移动前，先有候选清单和确认。
+- 每批操作单独提交，提交信息使用中文。
+- 每批操作后至少运行：
+
+```bash
+git status --short
+git diff --check
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -v
+```
+
+若删除或移动图件脚本，还必须运行对应图件脚本测试或删除对应测试。
+
+## 批次 12B-1：低风险 `.gitkeep` 清理
+
+目的：删除已有实际文件的目录锚点，降低无意义文件数量。
+
+候选文件：
+
+- `configs/.gitkeep`
+- `data/manifests/.gitkeep`
+- `results_reference/metrics/.gitkeep`
+- `results_reference/paper_tables/.gitkeep`
+- `results_reference/summaries/.gitkeep`
+- `paper_artifacts/scripts/.gitkeep`
+- `paper_artifacts/final_figures/.gitkeep`
+- `scripts/.gitkeep`
+
+保留不删：
+
+- `checkpoints/fp32/.gitkeep`
+- `checkpoints/quantized/.gitkeep`
+- `checkpoints/packed/.gitkeep`
+- `data/raw_segy/.gitkeep`
+- `data/full/.gitkeep`
+- `data/intermediate/.gitkeep`
+- `results_reference/full_jsonl/.gitkeep`
+- `results_reference/verification/.gitkeep`
+
+原因：这些目录当前没有其它 Git 跟踪文件，仍需要作为完整包挂载位置。
+
+需要同步：
+
+- `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md`
+- `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`
+- `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/stage_reviews/STAGE_12B_GITKEEP_CLEANUP_REVIEW.md`
+
+风险：低。该批次不影响源码、测试或复现命令。
+
+## 批次 12B-2：非最终图件脚本删除或归档
+
+目的：只保留最终论文图件所需图件脚本，降低 `paper_artifacts/experiments/` 复杂度。
+
+必须保留：
+
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/`
+
+删除或归档候选：
+
+- `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/`
+- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/`
+- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/`
+- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/`
+
+需要同步：
+
+- 删除或改写 `tests/test_paper_artifact_full_shot_recovery.py`。
+- 更新 `paper_artifacts/FIGURE_SOURCE_MAP.md`，只保留最终图件脚本和辅助历史说明。
+- 更新 `paper_artifacts/README.md`。
+- 更新 `paper_artifacts/scripts/README.md`。
+- 更新 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`，不再把辅助图件脚本作为当前公开仓库覆盖项。
+- 更新 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` 和 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`，保留历史命令记录但标明已归档。
+- 更新 README 中图件复现章节。
+
+风险：中。必须确认这些脚本不再作为论文源码仓库公开内容。如果希望保留“如何选择 patch”的完整过程，可将它们移入完整包附录或 `docs/archive/figure_selection/`，但不作为主仓库入口。
+
+## 批次 12B-3：历史迁移文档归档
+
+目的：把公开仓库从迁移过程说明转为复现用户入口。
+
+保留为公开核心文档：
+
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/PAPER_REPRO_MAPPING.md` 或压缩后的替代文档
+- `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` 的最终压缩版
+
+归档候选：
+
+- `docs/MIGRATION_LOG.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_PLAN.md`
+- `docs/MIGRATION_PROTOCOL.md`
+- `docs/SOURCE_AUDIT.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/STAGE_REVIEW_TEMPLATE.md`
+- `docs/stage_reviews/*.md`
+- `docs/repro_audit/*_PLAN.md`
+- `docs/repro_audit/DOCUMENTATION_AUDIT.md`
+- `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+- `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+
+可选策略：
+
+- 策略 A：移入 `docs/archive/`，仍在 GitHub 保留历史透明度。
+- 策略 B：从 GitHub 发布版移除，只放完整包。
+
+风险：中。若归档过度，可能降低整理过程可追溯性；若不归档，公开仓库入口会过重。
+
+## 批次 12B-4：结果与配置压缩
+
+目的：避免保留无法连接论文表格的探索性配置或摘要。
+
+保留：
+
+- `main_metrics_summary.*`
+- `ne009_selector_summary.csv`
+- `table_metric_mapping.csv`
+- `result_source_map.md`
+- `checkpoint_source_map.md`
+- 论文主线 baseline 和 NE009 主线配置。
+
+需复核后处理：
+
+- `budget-640.json`
+- `budget-680.json`
+- `ne007b-fixed.json`
+- `ne007c-fixed.json`
+- `ne007g-fixed.json`
+- `ne007i-fixed.json`
+
+当前不建议删除原因：
+
+- 论文正文中 mixed precision 和显存约束表不仅包含主质量表对象。
+- 部分补充对象用于解释预算搜索轨迹和 selector 结果。
+
+风险：中。删除前需要逐项对照 `paper/main.tex` 表格内容。
+
+## 批次 12C：论文源码格式整理
+
+目的：决定是否将 `paper/` 纳入 GitHub，并形成论文源码仓库结构。
+
+当前状态：
+
+- `paper/` 被 `.gitignore` 忽略。
+- 本地存在 `paper/main.tex` 和若干图件。
+- 缺少是否完整编译所需的 `.bib`、模板、样式文件的公开决策。
+
+可选策略：
+
+- 策略 A：GitHub 只作为复现源码仓库，`paper/` 不进入 GitHub，最终图件只在完整包。
+- 策略 B：GitHub 同时作为论文源码仓库，纳入 `paper/main.tex`、必要图件、参考文献和模板文件。
+
+执行前需要确认：
+
+- 是否公开论文正文。
+- 是否公开模型结构图 `scrn_network_structure.png`。
+- 是否需要可编译 LaTeX 工程，还是仅保留论文正文参考。
+
+## 当前推荐顺序
+
+1. 执行 12B-1 `.gitkeep` 清理。
+2. 决定 12B-2 图件脚本是删除还是归档。
+3. 执行 12B-2，并同步测试和 README。
+4. 执行 12B-3 文档归档或压缩。
+5. 复核 12B-4 配置和结果摘要。
+6. 决定并执行 12C 论文源码格式。
+
+## 当前待确认项
+
+执行删除前需要用户确认：
+
+- 是否允许先删除 12B-1 的 8 个冗余 `.gitkeep` 文件。
+- 非最终图件脚本采用“删除”还是“归档”。
+- 历史迁移文档采用“移入 `docs/archive/`”还是“完整包保留、GitHub 删除”。
+- `paper/` 是否最终纳入 GitHub。

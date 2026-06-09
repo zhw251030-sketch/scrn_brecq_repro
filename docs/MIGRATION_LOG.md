@@ -2424,3 +2424,37 @@ SHA256：
 - 本轮未删除、移动或重命名新仓库既有文件。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+## 2026-06-10 - 阶段 12B：文件职责总表与瘦身执行计划
+
+目标：
+
+- 将阶段 12A 的结构审计转化为更具体的文件职责总表。
+- 给后续实际瘦身提供可执行批次计划。
+- 在未得到删除确认前，不删除或移动任何文件。
+
+执行内容：
+
+- 新增 `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`。
+  - 记录顶层文件、资产挂载目录、`scrn_repro/`、`scrn_brecq/`、`configs/`、`results_reference/`、`paper_artifacts/`、`scripts/`、`tests/`、`docs/` 和 ignored 本地内容的职责。
+  - 标记保留、暂保留、归档候选、删除候选、完整包资产和本地忽略内容。
+- 新增 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`。
+  - 将后续整理拆分为 `.gitkeep` 清理、非最终图件脚本删除或归档、历史迁移文档归档、结果与配置压缩、论文源码格式整理。
+  - 明确每批候选文件、同步文档、测试要求和风险。
+- 新增 `docs/stage_reviews/STAGE_12B_FILE_RESPONSIBILITY_AND_SLIMMING_PLAN_REVIEW.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md`、`docs/MIGRATION_LOG.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+当前待确认项：
+
+- 是否允许先删除 12B-1 中 8 个冗余 `.gitkeep` 文件。
+- 非最终图件脚本采用删除还是归档。
+- 历史迁移文档采用移入 `docs/archive/` 还是完整包保留、GitHub 删除。
+- `paper/` 是否最终纳入 GitHub。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名新仓库既有文件。
+- 本轮未修改源码、配置或测试。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。

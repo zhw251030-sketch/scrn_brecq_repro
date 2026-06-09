@@ -240,6 +240,7 @@
 - 阶段 11I 已使用 `scrn_repro.cli.test_scrn --save-figure` 复现 `fp32_example.png`，生成 PNG 与最终论文 PNG 的 SHA256 一致；`comparison.png`、`prediction.npy`、metrics 和 summary 输出位于本地 ignored `runs/` 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11K 已使用 `scripts/verify_paper_tables.py` 验证论文固定退化质量表和主汇总表；输出 JSON 位于本地 ignored `runs/repro_audit/test_repro/table_metrics/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 12A 已新增仓库结构瘦身审计文档，随完整包保留为整理依据；本阶段未新增或删除完整包大文件，未重新生成 SHA256。
+- 阶段 12B 已新增文件职责总表和瘦身执行计划，随完整包保留为整理依据；本阶段仍未新增或删除完整包大文件，未重新生成 SHA256。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试

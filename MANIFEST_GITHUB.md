@@ -310,6 +310,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12A 新增 `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` 和 `docs/stage_reviews/STAGE_12A_REPO_STRUCTURE_SLIMMING_AUDIT_REVIEW.md`，用于指导后续公开仓库瘦身。当前结论是 Git 跟踪内容体量约 2.6 MiB，大文件未误入 GitHub；真正需要瘦身的是历史文档和非最终图件脚本。阶段 12A 只列候选，不删除文件。
 
+阶段 12B 新增 `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`、`docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` 和 `docs/stage_reviews/STAGE_12B_FILE_RESPONSIBILITY_AND_SLIMMING_PLAN_REVIEW.md`。这三份文档把当前文件职责和后续删除/归档批次固化为可执行计划；本阶段仍不删除文件。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：
