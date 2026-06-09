@@ -127,9 +127,9 @@
 | 目录 | 作用 | 当前复现证据 | 瘦身判断 |
 | --- | --- | --- | --- |
 | `ch4_common_exp04_selected_patch_visual_recovery/` | 生成三张最终量化视觉图 | 阶段 11H/11J SHA256 一致 | 必须保留 |
-| `ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本 | 最终图不使用该脚本闭合 | 删除或归档候选 |
-| `ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本 | 最终图不使用该脚本闭合 | 删除或归档候选 |
-| `ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录，无独立脚本 | 最终图不使用 | 删除或归档候选 |
+| `ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本 | 不是最终图公开入口，但当前提供最终 selected-patch 脚本所需 helper | 先保留最小 helper，或重构后删除 |
+| `ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本 | 不是最终图公开入口，但当前提供最终 selected-patch 脚本所需 helper | 先保留最小 helper，或重构后删除 |
+| `ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录，无独立脚本 | 不是最终图公开入口，但当前提供 W4A4 默认元信息 | 先保留最小元信息，或重构后删除 |
 | `ch4_common_exp01_testset_clean_patch_atlas/` | 测试集 clean atlas | 辅助挑样，不是最终图 | 从 GitHub 删除或放入 `docs/archive/figure_selection/` |
 | `ch4_common_exp02_shot_window_visualization/` | shot/window atlas | 辅助定位，不是最终图 | 从 GitHub 删除或放入 `docs/archive/figure_selection/` |
 | `ch4_common_exp03_shots0001_full_shot_recovery/` | full-shot 候选图 | 明确未进入最终论文图 | 从 GitHub 删除或放入完整包附录 |
@@ -140,6 +140,8 @@
 - `paper_artifacts/FIGURE_SOURCE_MAP.md` 中对应辅助脚本章节
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` 中 common atlas/full-shot 覆盖结论
 - README 中关于候选/历史图件脚本的说明
+
+阶段 12B 后续复核更正：`ch4_2_exp01`、`ch4_3_exp01` 和 `ch4_3_exp02` 虽不是最终论文图公开入口，但当前仍是 `ch4_common_exp04_selected_patch_visual_recovery` 的 helper 或元信息依赖。它们不能作为低风险整目录删除项；删除前必须先重构最终图脚本，或保留最小 helper/元信息。
 
 ## 文档瘦身判断
 
@@ -186,7 +188,7 @@
 当前仓库在功能上已经覆盖论文复现所需的主要链路，但公开仓库结构还没有达到最终论文源码仓库的简洁状态：
 
 - 源码、配置、轻量结果和测试整体应保留。
-- 最终图件脚本只需要 `ch4_common_exp04_selected_patch_visual_recovery`；其它图件脚本应删除或归档。
+- 最终图件公开入口只需要 `ch4_common_exp04_selected_patch_visual_recovery`；但当前该脚本仍依赖 W4A32/W4A8/W4A4 历史 helper 和元信息，删除这些历史目录前必须先重构或最小保留。
 - 文档需要从“迁移过程记录”转为“复现用户入口”，历史阶段记录应归档或移出公开版。
 - `paper/` 是否纳入 GitHub 是第三阶段必须确认的发布格式问题。若目标是完整论文源码仓库，应解除忽略并只纳入 `main.tex`、必要 `.bib`、必要最终图，不纳入中间候选图。
 

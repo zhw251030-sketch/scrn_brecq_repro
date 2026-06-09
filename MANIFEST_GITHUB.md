@@ -312,6 +312,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B 新增 `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`、`docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` 和 `docs/stage_reviews/STAGE_12B_FILE_RESPONSIBILITY_AND_SLIMMING_PLAN_REVIEW.md`。这三份文档把当前文件职责和后续删除/归档批次固化为可执行计划；本阶段仍不删除文件。
 
+阶段 12B 补充新增 `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_SCRIPT_DEPENDENCY_REVIEW.md`。本轮复核确认：单炮/full-shot 图件不属于最终论文图目标，但最终 selected-patch 图脚本当前仍动态依赖 W4A32/W4A8/W4A4 历史 helper 和元信息；因此相关历史图件目录不能整目录直接删除，必须先重构或最小保留。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

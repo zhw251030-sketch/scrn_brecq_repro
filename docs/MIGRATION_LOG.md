@@ -2458,3 +2458,36 @@ SHA256：
 - 本轮未修改源码、配置或测试。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+## 2026-06-10 - 阶段 12B 补充：图件脚本瘦身依赖复核
+
+目标：
+
+- 根据最新确认的图件和表格复现口径，复核阶段 12A/12B 中图件脚本瘦身计划是否会误删最终图脚本依赖。
+- 将“最终论文图公开入口”和“最终图脚本当前代码依赖”区分开。
+
+执行内容：
+
+- 只读检查 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`。
+- 确认该脚本当前通过 `BASE_SCRIPT_PATH` 动态导入 `ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py`。
+- 确认该脚本当前通过 `ACTIVATION_SCRIPT_PATH` 动态导入 `ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py`。
+- 确认该脚本默认读取 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`、`ch4_3_exp01_w4a8_visual_recovery/experiment_info.json` 和 `ch4_3_exp02_w4a4_visual_recovery/experiment_info.json`。
+- 新增 `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_12B_FIGURE_SCRIPT_DEPENDENCY_REVIEW.md`。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`、`docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` 和 `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md`，将历史 helper 目录从“可直接删除候选”改为“先重构或最小保留”。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+主要结论：
+
+- 单炮/full-shot 图件不属于最终论文图目标，可以从公开主链路降级。
+- `ch4_common_exp01`、`ch4_common_exp02` 和 `ch4_common_exp03` 不被最终 selected-patch 图脚本依赖，仍可作为删除或归档候选。
+- `ch4_2_exp01`、`ch4_3_exp01` 和 `ch4_3_exp02` 虽不是最终论文图公开入口，但当前仍是最终 selected-patch 图脚本的 helper 或元信息依赖。
+- 后续如果要删除这些历史 helper 目录，必须先执行最终图脚本独立化，并重新验证三张最终量化图 SHA256 一致；否则应保留最小 helper/元信息。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名新仓库既有文件。
+- 本轮未修改源码、配置或测试。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。

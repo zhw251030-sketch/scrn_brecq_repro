@@ -691,3 +691,15 @@
 | 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 12B 状态 | 阶段 12 标记为已完成第二批 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步公开仓库和完整包清单 | 阶段 12B 未新增大文件或 SHA256 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B 操作 | 本轮未运行训练、量化、重建或图件生成 |
+
+## 阶段 12B 补充：图件脚本瘦身依赖复核
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md` | 生成 | 是 | 是 | 记录图件脚本瘦身依赖关系 | 确认最终 selected-patch 脚本仍依赖历史 W4A32/W4A8 helper 和 W4A4 元信息 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_SCRIPT_DEPENDENCY_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B 补充验收 | 明确 full-shot 可降级，但历史 helper 目录不能直接删除 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 修正图件脚本瘦身策略 | 将 `ch4_2_exp01`、`ch4_3_exp01`、`ch4_3_exp02` 调整为先重构或最小保留 |
+| 修改 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 修改 | 是 | 是 | 同步文件职责判断 | 将历史 helper 目录标记为当前最终图脚本依赖 |
+| 修改 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 修改 | 是 | 是 | 同步结构瘦身判断 | 避免把“非最终入口”误写为“可直接删除” |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第三批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B 补充操作 | 本轮未删除文件，未修改完整包大文件 |

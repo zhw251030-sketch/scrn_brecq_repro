@@ -72,14 +72,25 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 - `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/`
 
+阶段 12B 后续复核更正：该批次不能直接整目录删除所有“非最终入口”图件目录。`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` 当前仍动态导入 W4A32 和 activation 历史 helper，并默认读取三个历史 `experiment_info.json`。因此，`ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/` 和 `ch4_3_exp02_w4a4_visual_recovery/` 必须先重构或最小保留。
+
 删除或归档候选：
+
+- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/`
+- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/`
+- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/`
+
+需先重构或最小保留：
 
 - `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/`
 - `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/`
 - `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/`
-- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/`
-- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/`
-- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/`
+
+可选策略：
+
+- 策略 A：将最终 selected-patch 脚本独立化，把所需 helper 和 W4A32/W4A8/W4A4 source artifacts 元信息移入最终图脚本目录；重新验证三张量化图 SHA256 一致后再删除历史 helper 目录。
+- 策略 B：保留历史目录中的最小 helper 脚本和 `experiment_info.json`，删除或归档候选说明和旧 README。
+- 策略 C：先清理不被最终图脚本依赖的 `ch4_common_exp01/02/03`，暂不处理历史 helper 目录。
 
 需要同步：
 
@@ -91,7 +102,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 - 更新 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` 和 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`，保留历史命令记录但标明已归档。
 - 更新 README 中图件复现章节。
 
-风险：中。必须确认这些脚本不再作为论文源码仓库公开内容。如果希望保留“如何选择 patch”的完整过程，可将它们移入完整包附录或 `docs/archive/figure_selection/`，但不作为主仓库入口。
+风险：中。必须确认这些脚本不再作为论文源码仓库公开内容。如果希望保留“如何选择 patch”的完整过程，可将它们移入完整包附录或 `docs/archive/figure_selection/`，但不作为主仓库入口。若选择策略 A，风险来自图件 helper 重构，验收必须包括 `tests/test_paper_artifact_selected_patch_visual_recovery.py` 和三张最终量化图 SHA256 一致复核；若选择策略 C，风险较低但公开仓库仍会保留部分历史 helper 目录。
 
 ## 批次 12B-3：历史迁移文档归档
 
