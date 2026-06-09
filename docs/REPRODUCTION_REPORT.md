@@ -161,7 +161,7 @@ GitHub 保留图件脚本和来源映射，不保留最终 PNG/PDF。图件资�
 - `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
 - `paper_artifacts/scripts/README.md`
 
-阶段 8 已验证图件脚本的 `--help` 可运行。最终图件复制或重新生成留到阶段 10。
+阶段 10D 已将四张最终实验图件复制到完整包；阶段 11 脚本覆盖审计已再次确认图件脚本 `--help` 可运行。GitHub 只保留图件脚本、来源映射和最终图件 manifest，不保留 PNG/PDF 本体。
 
 ## 来源追踪
 

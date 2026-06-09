@@ -203,12 +203,14 @@
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` 随完整包保留，作为阶段 11 脚本覆盖审计报告。
 - `docs/repro_audit/REPRO_COMMAND_RESULTS.md` 随完整包保留，作为阶段 11 低成本命令检查结果记录。
 - `docs/repro_audit/ISSUES_AND_FIXES.md` 随完整包保留，作为阶段 11 问题与修复记录。
+- `docs/repro_audit/DOCUMENTATION_AUDIT.md` 随完整包保留，作为阶段 11E 文档一致性审计记录。
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。
 - `docs/stage_reviews/STAGE_11C_FULL_BUNDLE_MODEL_ASSET_COMPLETION_REVIEW.md` 随完整包保留，作为阶段 11C 后续模型资产补齐验收记录。
 - `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11D 验收记录。
 - `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11 脚本覆盖审计验收记录。
+- `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11E 文档一致性审计验收记录。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 
 ### 测试

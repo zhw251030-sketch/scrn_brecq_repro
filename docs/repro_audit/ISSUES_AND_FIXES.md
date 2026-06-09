@@ -4,9 +4,9 @@
 
 ## 当前结论
 
-阶段 11 脚本覆盖审计未发现 P0/P1 问题。
+阶段 11 脚本覆盖审计和阶段 11E 文档一致性审计均未发现 P0/P1 问题。
 
-当前仅记录两个非阻塞问题，均不影响已有完整包资产的使用，也不影响 L0-L2 脚本覆盖结论。
+当前保留两个脚本覆盖非阻塞问题；阶段 11E 发现的文档一致性问题已在本轮修正。
 
 ## 问题分级
 
@@ -23,7 +23,11 @@
 | --- | --- | --- | --- | --- | --- |
 | SC-P2-001 | P2 | 待确认 | NE006r 与 NE007a/b/c original 的精确配置目前保存在完整包 checkpoint 目录的 `quant_config.json`，GitHub `configs/` 下没有单独公开配置 | 完整包复现链路可追踪；GitHub-only 查看时不够直观 | 后续可考虑从完整包 `quant_config.json` 提炼轻量配置到 `configs/activation_quantization/activation_granularity/` 和 `configs/activation_quantization/mixed_precision/` |
 | SC-P3-001 | P3 | 记录 | packed 导出和恢复目前是 `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` 模块级工具，没有独立 CLI | 不影响已有 packed 资产和论文结果；若复现者要重新导出 packed，需要读模块接口 | 后续可考虑增加 README 示例或新增 packed export/restore CLI |
+| DOC-P2-001 | P2 | 已修复 | 精简复现报告仍写最终图件复制留到阶段 10 | 可能误导读者认为最终图件尚未复制 | 已改为阶段 10D 已复制，阶段 11 脚本覆盖审计已确认图件脚本 `--help` |
+| DOC-P2-002 | P2 | 已修复 | 最终图件 manifest 中“后续完整包应放入”与已复制状态冲突 | 可能误导读者认为完整包图件仍未闭合 | 已改为阶段 10D 已按用户确认复制 |
+| DOC-P2-003 | P2 | 已修复 | 完整包资产计划仍有“复制前再次确认”和阶段 10 前置确认语气 | 当前状态与历史计划混杂 | 已改为已复制最终图件和完整包阶段执行状态 |
+| DOC-P2-004 | P2 | 已修复 | 迁移计划当前下一步仍写建议进入 11E | 与当前 11E 执行状态不一致 | 已改为 11E 执行后建议 L4 或 11F |
 
 ## 已完成修复
 
-暂无。本轮只记录问题，不修改代码逻辑。
+- `DOC-P2-001` 至 `DOC-P2-004` 已在阶段 11E 文档一致性审计中修复。

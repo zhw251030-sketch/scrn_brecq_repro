@@ -1559,3 +1559,57 @@ SHA256：
 
 - 脚本覆盖审计 L0-L2 已完成。
 - 下一步可进入阶段 11E 文档一致性审计，或由用户确认后执行 L4 最小 checkpoint verification。
+
+## 2026-06-10 - 阶段 11E：文档一致性审计
+
+目标：
+
+- 检查 README、复现报告、manifest、阶段计划、完整包资产计划和图件来源文档之间是否仍有口径冲突。
+- 修正当前-facing 文档中的过时状态表述。
+- 原仓库继续只读。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+
+执行内容：
+
+- 扫描 `待生成`、`待复制`、`未复制`、`未完成`、`待确认`、`TODO`、`TBD` 等状态词。
+- 扫描 `/home/data1`、`/home/hanwen` 和 `SCRN_BRECQ_app`，区分公开命令问题与历史来源追踪。
+- 扫描 W4A8/W4A4 original 与 NE009 fixed 的口径。
+- 扫描 `SHA256SUMS`、`12329`、`12392`、`12394`、`final_figures` 和最终图件状态。
+
+修正：
+
+- `docs/REPRODUCTION_REPORT.md`：将图件复现状态从“留到阶段 10”改为阶段 10D 已复制，阶段 11 脚本覆盖审计已确认图件脚本 `--help`。
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`：将“后续完整包应放入”改为阶段 10D 已按用户确认放入，并补充阶段 11D SHA256 当前状态。
+- `docs/FULL_BUNDLE_ASSET_PLAN.md`：将最终图件表改为“已复制必选最终图件”，将阶段顺序改为当前执行状态。
+- `docs/MIGRATION_PLAN.md`：将当前下一步从进入 11E 改为 11E 后建议 L4 或 11F，并将阶段 10A 历史前置确认改成历史语境。
+
+新增文档：
+
+- `docs/repro_audit/DOCUMENTATION_AUDIT.md`
+- `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、checkpoint verification、fixed-grid eval 或图件生成。
+- 未新增或修改完整包大文件。
+- 未重新生成 `SHA256SUMS.txt`。
+
+结论：
+
+- 阶段 11E 文档一致性审计已完成。
+- 未发现 P0/P1 文档问题。
+- 4 处 P2 级当前-facing 文档过时表述已修正。
+- 下一步可由用户确认后执行 L4 最小 checkpoint verification，或先进入阶段 11F 环境与依赖复核。

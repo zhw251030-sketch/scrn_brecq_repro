@@ -14,7 +14,7 @@ bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/
 
 ## 完整包目标
 
-后续完整包应在用户确认最终图件后，放入以下目标：
+阶段 10D 已按用户确认将以下四张论文图件放入完整包目标目录：
 
 | 目标文件 | 对应论文图件 | 来源候选 | 当前状态 |
 | --- | --- | --- | --- |
@@ -27,7 +27,8 @@ bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/
 
 ## 后续验证
 
-阶段 10E 已完成：
+阶段 10E 和阶段 11D 已完成：
 
 - 生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
+- 阶段 11D 补齐默认评估样本后重新生成并校验 `SHA256SUMS.txt`，当前条目数为 12394。
 - 确认最终图件不进入 GitHub 跟踪文件。

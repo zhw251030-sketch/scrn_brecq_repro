@@ -465,3 +465,16 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留脚本覆盖审计相关轻量文档 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录脚本覆盖审计执行 | 本轮未运行训练、量化、verification、fixed-grid eval 或图件生成 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮审计文档变更 | 未修改完整包大文件和 SHA256 |
+| 新生成 | `docs/repro_audit/DOCUMENTATION_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11E 文档一致性审计 | 检查 README、报告、manifest、阶段计划、图件和 SHA256 口径 |
+| 新生成 | `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11E 验收 | 说明修正 4 处当前-facing 过时表述，未发现 P0/P1 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 修正文档一致性问题 | 图件复现状态改为阶段 10D 已复制、阶段 11 已复核脚本帮助入口 |
+| 新生成 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 修改 | 是 | 是 | 修正文档一致性问题 | 完整包目标改为已按用户确认复制，补充阶段 11D SHA256 状态 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 修正文档一致性问题 | 最终图件表和完整包阶段顺序改为当前状态 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 修正文档一致性问题 | 当前下一步改为 L4 或 11F，阶段 10A 前置确认改为历史语境 |
+| 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 修改 | 是 | 是 | 记录 11E 已修复问题 | 新增 DOC-P2-001 至 DOC-P2-004 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11E 状态 | 记录文档一致性审计已完成 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11E 状态 | 阶段 11 标记为已完成第七批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 11E 文档一致性审计报告和验收记录 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留 11E 文档一致性审计轻量文档 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11E 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11E 文档变更 | 本轮仅修改轻量文档 |

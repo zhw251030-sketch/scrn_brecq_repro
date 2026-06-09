@@ -188,6 +188,8 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：确认 README、复现报告、manifest 和阶段计划之间没有互相矛盾。
 
+执行状态：已完成。详见 `docs/repro_audit/DOCUMENTATION_AUDIT.md` 和 `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md`。
+
 检查对象：
 
 - `README.md`
@@ -213,6 +215,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 产物：
 
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md`
+- `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md`
 
 ## 阶段 11F：环境与依赖复核
 

@@ -205,14 +205,14 @@ quantized_scrn_brecq.pth
 
 阶段 10D 状态：四张最终实验图件已从 `paper/figures/` 复制到 `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/`；模型结构图和未引用 PDF 未复制；阶段 10E 已生成 SHA256。
 
-### 建议必选最终图件
+### 已复制必选最终图件
 
-| source 推荐 | target | 分类 | 说明 |
+| source | target | 分类 | 说明 |
 | --- | --- | --- | --- |
-| `paper/figures/fp32_example.png` | `paper_artifacts/final_figures/fp32_example.png` | 必选 | 用户本地论文图件参考；复制前再次确认 |
-| `paper/figures/w4a32_visual_results.png` | `paper_artifacts/final_figures/w4a32_visual_results.png` | 必选 | 论文 W4A32 图 |
-| `paper/figures/w4a8_visual_results.png` | `paper_artifacts/final_figures/w4a8_visual_results.png` | 必选 | 论文 W4A8 图 |
-| `paper/figures/w4a4_visual_results.png` | `paper_artifacts/final_figures/w4a4_visual_results.png` | 必选 | 论文 W4A4 图 |
+| `paper/figures/fp32_example.png` | `paper_artifacts/final_figures/fp32_example.png` | 必选 | 已按用户确认复制到完整包 |
+| `paper/figures/w4a32_visual_results.png` | `paper_artifacts/final_figures/w4a32_visual_results.png` | 必选 | 已按用户确认复制到完整包 |
+| `paper/figures/w4a8_visual_results.png` | `paper_artifacts/final_figures/w4a8_visual_results.png` | 必选 | 已按用户确认复制到完整包，来源口径为论文原始 W4A8 |
+| `paper/figures/w4a4_visual_results.png` | `paper_artifacts/final_figures/w4a4_visual_results.png` | 必选 | 已按用户确认复制到完整包，来源口径为论文原始 W4A4 |
 
 ### 图件排除与待确认
 
@@ -244,19 +244,22 @@ SHA256SUMS.txt
 - `results_reference/resource_analysis/**/*.json`
 - `paper_artifacts/final_figures/*`
 
-## 后续阶段顺序
+## 完整包阶段执行状态
 
-| 阶段 | 动作 | 复制大文件 |
+| 阶段 | 动作 | 当前状态 |
 | --- | --- | --- |
-| 10B | 复制原始 SEG-Y 和最终主线数据集 | 是 |
-| 10C | 复制 checkpoint、完整 JSONL、verification 和资源分析文件 | 是 |
-| 10D | 复制或确认最终图件 | 是 |
-| 10E | 生成 SHA256、做完整包验证和 Git 忽略检查 | 是 |
-| 10F | 生成压缩包、发布前检查和远端发布准备 | 是 |
+| 10B | 复制原始 SEG-Y 和最终主线数据集 | 已完成 |
+| 10C | 复制 checkpoint、完整 JSONL、verification 和资源分析文件 | 已完成 |
+| 10D | 复制或确认最终图件 | 已完成 |
+| 10E | 生成 SHA256、做完整包验证和 Git 忽略检查 | 已完成 |
+| 11B | 补齐论文原始 W4A8/W4A4 资产 | 已完成 |
+| 11C | 补齐 W4A32 单卡、原始 NE006r、原始 NE007a/b/c 和 packed 资产 | 已完成 |
+| 11D | 补齐默认评估样本并重新校验完整包 | 已完成 |
+| 10F | 生成压缩包、发布前检查和远端发布准备 | 待执行 |
 
-进入 10B 前需要用户确认：
+已确认并执行：
 
-1. 中间数据是否不默认复制。
-2. `w4a32-weight` 是否作为可选 checkpoint 复制。
-3. `budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007c-fixed` 是否复制。
-4. 最终图件是否直接使用 `paper/figures/` 中的四张论文图。
+1. 中间 energy-filtered 数据不默认复制，仅保留最终主线数据集和默认评估样本。
+2. W4A32 单卡 `weight_recon.pth` 已作为必选 checkpoint 复制。
+3. `budget-640`、`budget-680`、`ne007g-fixed`、`ne007i-fixed`、`ne007c-fixed` 不进入当前必选完整包。
+4. 最终图件直接使用 `paper/figures/` 中的四张论文图，阶段 10D 已复制。
