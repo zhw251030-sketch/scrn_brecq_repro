@@ -575,3 +575,16 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 selected-patch 图件最小复现 | 本轮未运行完整图件复现或新增完整包大文件 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第四批清单 | 区分 GitHub 文档、ignored 软链接和 ignored 图件候选输出 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a32_selected_patches/` | 运行生成 selected-patch 三样本图件候选 | 否 | 否 | W4A32 三样本候选图复现 | ignored `v002` 输出，生成 combined/single-row PNG/PDF、manifest、summary，未纳入完整包 SHA256 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a8_selected_patches/` | 运行生成 selected-patch 三样本图件候选 | 否 | 否 | W4A8 original 三样本候选图复现 | ignored `v002` 输出，生成 combined/single-row PNG/PDF、manifest、summary，未纳入完整包 SHA256 |
+| `checkpoints/`、`data/full/`、`results_reference/full_jsonl/` ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a4_selected_patches/` | 运行生成 selected-patch 三样本图件候选 | 否 | 否 | W4A4 original 三样本候选图复现 | ignored `v002` 输出，生成 combined/single-row PNG/PDF、manifest、summary，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G 第五批 selected-patch 三样本图件验收 | 写明命令、输出文件、manifest 指标、PNG 检查和边界 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录第五批三样本图件命令和结果 | 写入命令、manifest 指标、PNG 检查和 ignored 输出边界 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第五批执行状态 | selected-patch 三样本图件复现已完成 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 selected-patch 三样本覆盖状态 | `make_selected_patch_visual_recovery.py` 更新为 L3 三样本图件实跑通过 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第五批状态 | 记录 selected-patch 三样本候选图已完成 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第五批状态 | 阶段 11 标记为已完成第十五批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入三样本图件验收文档，明确候选图不进 GitHub |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 selected-patch 三样本图件复现 | 本轮未运行其他图件脚本或新增完整包大文件 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第五批清单 | 区分 GitHub 文档和 ignored 图件候选输出 |

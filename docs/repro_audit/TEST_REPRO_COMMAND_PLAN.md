@@ -244,7 +244,7 @@ bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_abs
 
 ## 第四批：图件脚本小范围复现
 
-执行状态：已完成 selected-patch 最小图件复现。
+执行状态：已完成 selected-patch 单 patch 最小图件复现，并进一步完成计划中的三样本图件复现。
 
 图件脚本使用 `experiment_info.json`，其中资产路径是完整包根目录模式下的相对路径：
 
@@ -303,14 +303,39 @@ paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/cand
 - 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 - 正式完整包解压后应直接具备这些相对路径；当前软链接只是本地嵌套完整包模式下的审计辅助。
 
+第五批已继续运行三样本完整 selected-patch 候选图命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --figure-set all \
+  --patch-files test_000376.npy test_000388.npy test_000397.npy \
+  --condition-index 12 \
+  --snr-setting-db 1.0 \
+  --missing-rate 0.18 \
+  --device cpu
+```
+
+执行结果：
+
+| figure_set | elapsed | version | patches | 结论 |
+| --- | --- | --- | --- | --- |
+| W4A32 | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
+| W4A8 original | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
+| W4A4 original | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
+
+每个 figure set 均生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。输出均被 `.gitignore` 忽略，不进入 GitHub。
+
 ## 建议执行顺序
 
 1. 第一批三个量化模型小样本 fixed-grid eval 已完成。
 2. 三个 `metrics.json` 已解析，并记录 `sample_count`、`patch_count`、`condition_count`、`quant_post_recon_snr_db_mean`、`quant_post_recon_ssim_mean`。
 3. 第二批结果资产对照已完成，5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合。
 4. 第三批 FP32 单样本测试复现已完成，`scrn_repro.cli.test_scrn` 可使用完整包 FP32 checkpoint 和默认样本生成指标。
-5. 第四批 selected-patch 最小图件复现已完成，W4A32、W4A8 original、W4A4 original 均可生成候选 PNG/PDF 和 manifest。
-6. 后续可选择扩大到三个 selected patch、其他图件脚本，或处理 FP32 fixed-grid eval。
+5. 第四批 selected-patch 单 patch 最小图件复现已完成，W4A32、W4A8 original、W4A4 original 均可生成候选 PNG/PDF 和 manifest。
+6. 第五批 selected-patch 三样本图件复现已完成，三个 figure set 均生成 `v002` combined 图、single-row 图和 manifest。
+7. 后续可选择运行其他图件脚本，或处理 FP32 fixed-grid eval。
 
 ## 成功标准
 
@@ -319,6 +344,7 @@ paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/cand
 - 第一批输出 `metrics.json` 结构完整，且 sample/patch/condition 数量符合计划，已确认。
 - 第三批 FP32 单样本测试命令退出码为 0，已完成。
 - 第四批三个 selected-patch 图件命令退出码为 0，已完成。
+- 第五批 selected-patch 三样本图件命令退出码为 0，已完成。
 - 图件候选输出均被 Git 忽略，已确认。
 - W4A8/W4A4 original 口径不与 NE009 fixed 混写。
 - FP32 fixed-grid eval 和完整论文图件复现的现有限制被清楚记录，不伪装成已完成全量复现。
@@ -328,6 +354,5 @@ paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/cand
 后续扩大执行范围前，需要确认：
 
 - 是否继续使用 `test` 环境和 CPU，或切换到指定 GPU。
-- 是否扩大 selected-patch 图件到 3 个样本和全部 figure set。
 - 是否继续运行其他图件脚本。
 - 是否为 FP32 fixed-grid eval 修改 `evaluate_scrn_multi.py`，补显式路径和小样本参数。

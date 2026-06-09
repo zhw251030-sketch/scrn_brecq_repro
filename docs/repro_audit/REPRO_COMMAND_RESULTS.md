@@ -4,7 +4,7 @@
 
 ## 阶段 11 脚本覆盖审计
 
-已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification、阶段 11G-L3 第一批小样本 fixed-grid eval、第二批结果资产对照、第三批 FP32 单样本测试复现和第四批 selected-patch 图件最小复现；未运行训练、量化或全量 fixed-grid eval。
+已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification、阶段 11G-L3 第一批小样本 fixed-grid eval、第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现和第五批 selected-patch 三样本图件复现；未运行训练、量化或全量 fixed-grid eval。
 
 ## L1 导入与帮助入口
 
@@ -275,4 +275,59 @@ PNG 文件和像素检查：
 
 - 每个 figure set 生成 combined PNG/PDF、single-row PNG/PDF、`manifest_v001.json` 和 `selection_summary_v001.md`。
 - `git status --ignored --short paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates` 显示新生成文件均为 `!!`。
+- 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
+## 阶段 11G 第五批 selected-patch 三样本图件复现
+
+本轮按 `experiment_info.json` 中记录的三个手选样本运行 `make_selected_patch_visual_recovery.py --figure-set all`，生成 W4A32、W4A8 original、W4A4 original 三组 `v002` 候选图。
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --figure-set all \
+  --patch-files test_000376.npy test_000388.npy test_000397.npy \
+  --condition-index 12 \
+  --snr-setting-db 1.0 \
+  --missing-rate 0.18 \
+  --device cpu
+```
+
+命令输出摘要：
+
+```text
+generated_sets=3 elapsed=32.96s
+figure_set=w4a32 version=v002 patches=test_000376.npy,test_000388.npy,test_000397.npy
+figure_set=w4a8 version=v002 patches=test_000376.npy,test_000388.npy,test_000397.npy
+figure_set=w4a4 version=v002 patches=test_000376.npy,test_000388.npy,test_000397.npy
+```
+
+manifest 指标抽查：
+
+| figure_set | patch | fp32_snr_db | pre_snr_db | final_snr_db | final_ssim |
+| --- | --- | --- | --- | --- | --- |
+| W4A32 | `test_000376.npy` | 12.241252 | 11.742296 | 12.219497 | 0.898370 |
+| W4A32 | `test_000388.npy` | 11.526221 | 11.233659 | 11.499802 | 0.910593 |
+| W4A32 | `test_000397.npy` | 14.106057 | 13.685415 | 14.064210 | 0.925092 |
+| W4A8 original | `test_000376.npy` | 12.241252 | 12.205172 | 12.193595 | 0.897408 |
+| W4A8 original | `test_000388.npy` | 11.526221 | 11.484790 | 11.467270 | 0.910114 |
+| W4A8 original | `test_000397.npy` | 14.106057 | 14.056289 | 14.038921 | 0.923360 |
+| W4A4 original | `test_000376.npy` | 12.241252 | 10.930588 | 11.524003 | 0.883540 |
+| W4A4 original | `test_000388.npy` | 11.526221 | 10.865309 | 11.061918 | 0.898124 |
+| W4A4 original | `test_000397.npy` | 14.106057 | 11.851012 | 13.133182 | 0.907444 |
+
+PNG 文件检查：
+
+| figure_set | combined PNG 尺寸 | pixel std |
+| --- | --- | --- |
+| W4A32 | `(2160, 4260, 4)` | 0.150813 |
+| W4A8 original | `(2040, 5040, 4)` | 0.149406 |
+| W4A4 original | `(2040, 5040, 4)` | 0.147829 |
+
+输出边界：
+
+- 每个 figure set 生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。
+- `git status --ignored --short paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates` 显示新生成 `v002` 文件均为 `!!`。
 - 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。

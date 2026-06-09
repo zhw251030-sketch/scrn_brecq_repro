@@ -2006,4 +2006,61 @@ SHA256：
 
 - 阶段 11G 第四批 selected-patch 图件最小复现已完成。
 - W4A32、W4A8 original、W4A4 original 三类论文相关图件链路均可使用完整包资产生成候选图。
-- 后续可扩大到三个 selected patch、其他图件脚本，或继续处理 FP32 fixed-grid eval。
+- 后续第五批已扩大到三个 selected patch；当前仍可继续处理其他图件脚本或 FP32 fixed-grid eval。
+
+## 2026-06-10 - 阶段 11G：第五批 selected-patch 三样本图件复现
+
+目标：
+
+- 在第四批单 patch 图件最小复现通过后，按 `experiment_info.json` 中记录的三个手选样本生成完整 selected-patch 候选图。
+- 继续验证图件脚本能否生成 combined 图、single-row 图和 manifest。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- 本地 ignored 软链接仍可解析完整包数据、checkpoint 和 full JSONL。
+- `paper_artifacts/experiments/**/candidates/**` 已由 `.gitignore` 保护。
+
+执行内容：
+
+- 运行 `make_selected_patch_visual_recovery.py --figure-set all`。
+- 输入 patch：
+  - `test_000376.npy`
+  - `test_000388.npy`
+  - `test_000397.npy`
+- 统一条件：`condition_index=12`、`snr_setting_db=1.0`、`missing_rate=0.18`。
+- 生成 W4A32 `v002` combined 图、3 张 single-row 图、manifest 和 selection summary。
+- 生成 W4A8 original `v002` combined 图、3 张 single-row 图、manifest 和 selection summary。
+- 生成 W4A4 original `v002` combined 图、3 张 single-row 图、manifest 和 selection summary。
+- 检查三个 manifest 的行数、patch 列表和 final SNR/SSIM。
+- 检查三张 combined PNG 的尺寸和像素方差，确认不是空白图。
+- 检查 `git status --ignored --short`，确认所有 `v002` 输出均为 `!!`。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或其他图件脚本。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 新生成 PNG/PDF/manifest/summary 只作为本地审计输出，不进入 GitHub，也未纳入完整包。
+
+结论：
+
+- 阶段 11G 第五批 selected-patch 三样本图件复现已完成。
+- 新仓库可用完整包资产生成三类 selected-patch 三样本候选图，且输出文件、manifest 与 PNG 非空白检查均通过。
+- 下一步应继续检查其他论文图件脚本，或处理 FP32 fixed-grid eval。
