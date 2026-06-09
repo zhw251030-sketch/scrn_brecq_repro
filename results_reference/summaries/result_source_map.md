@@ -10,15 +10,16 @@
 | --- | --- | --- | --- | --- |
 | `fp32` | `results_reference/metrics/main_metrics_summary.*` | `SCRN_BRECQ_app/scrn_repro/runs/test_multi/20260508_212429_fp32_nodecay_matching_normalized_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/fp32/` |
 | `w4a32` | `results_reference/metrics/main_metrics_summary.*` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/w4a32/` |
-| `w4a8-fixed` | `results_reference/metrics/main_metrics_summary.*`、`results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a8-fixed/` |
+| `w4a8-original` | `results_reference/metrics/main_metrics_summary.*` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/eval/20260509_221644_normalized_w4a8_tensor_a5000_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` |
 | `ne007a-fixed` | `results_reference/metrics/main_metrics_summary.*`、`results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/ne007a-fixed/` |
-| `w4a4-fixed` | `results_reference/metrics/main_metrics_summary.*`、`results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/ne009/w4a4-fixed/` |
+| `w4a4-original` | `results_reference/metrics/main_metrics_summary.*` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/eval/20260509_234948_normalized_w4a4_tensor_a5000_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` |
 
 ## Selector 补充结果
 
 | object_id | GitHub 摘要 | source metrics | 完整包 JSONL 策略 |
 | --- | --- | --- | --- |
 | `ne006r-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_ne006r_fixed_grid478_seed20260507/metrics.json` | 保留 |
+| `w4a4-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` | 保留，NE009 realization，不作为论文原始 W4A4 主表来源 |
 | `budget-500` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_budget_500_grid478_seed20260507/metrics.json` | 保留 |
 | `ne007b-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_ne007b_fixed_grid478_seed20260507/metrics.json` | 不默认保留，只保留负结果摘要 |
 | `budget-640` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_budget_640_grid478_seed20260507/metrics.json` | 待确认 |
@@ -26,6 +27,7 @@
 | `ne007g-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007g_fixed_grid478_seed20260507/metrics.json` | 待确认 |
 | `ne007i-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007i_fixed_grid478_seed20260507/metrics.json` | 待确认 |
 | `ne007c-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007c_fixed_grid478_seed20260507/metrics.json` | 待确认 |
+| `w4a8-fixed` | `results_reference/metrics/ne009_selector_summary.csv` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` | 保留，NE009 realization，不作为论文原始 W4A8 主表来源 |
 
 ## 资源与显存来源
 
@@ -41,4 +43,3 @@
 - `per_sample_metrics.jsonl` 不进入 GitHub，只进入完整包。
 - 名称包含 `smoke` 的 run 不进入 GitHub 或完整包。
 - 失败 run、重复 run、临时 probe run、单样本 `.npy`、缓存和整段 `runs/` 目录不迁移。
-

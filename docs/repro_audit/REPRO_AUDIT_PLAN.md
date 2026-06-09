@@ -39,6 +39,7 @@ docs/repro_audit/
 
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md`
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+- `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md`
 - `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md`
 - `docs/repro_audit/ENVIRONMENT_AUDIT.md`
@@ -73,7 +74,24 @@ git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
 
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
 
-## 阶段 11B：完整包审计
+## 阶段 11B：论文激活量化结果口径修正
+
+目标：确认论文 W4A8/W4A4 主表、图件来源、checkpoint 和完整 JSONL 对应 NE000 原始激活量化实验，而不是 NE009 `fixed` realization。
+
+检查内容：
+
+- 论文 W4A8 的 source metrics 是否对应 NE000 `NE000_0_normalized_w4a8_activation_reconstruction`。
+- 论文 W4A4 的 source metrics 是否对应 NE000 `NE000_2_normalized_w4a4_activation_reconstruction_probe`。
+- `w4a8-fixed` 与 `w4a4-fixed` 是否只作为 NE009 selector/search realization 参考对象保留。
+- README、复现报告、图件来源、结果来源和完整包清单是否统一使用 `w4a8-original` / `w4a4-original` 作为论文主实验对象。
+- 完整包是否保留原始 W4A8/W4A4 checkpoint、verification、metrics 和 per-sample JSONL。
+
+产物：
+
+- `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md`
+- `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md`
+
+## 阶段 11C：完整包审计
 
 目标：确认完整包资产与阶段 10 清单一致，并能离线校验。
 
@@ -82,10 +100,10 @@ git ls-files | rg "\.(npy|pth|pt|ckpt|segy|sgy|jsonl|png|pdf)$"
 - `SHA256SUMS.txt` 是否存在，是否能 `sha256sum -c` 通过。
 - 原始 SEG-Y/SGY 数量是否为 5。
 - train、calibration、test 三个最终数据集样本数是否分别为 10750、1024、478。
-- checkpoint `.pth` 数量是否为 13。
-- 完整 `per_sample_metrics.jsonl` 数量是否为 7。
-- 完整评测 `metrics.json` 数量是否为 7。
-- verification JSON 数量是否为 6。
+- checkpoint `.pth` 数量是否为 19。
+- 完整 `per_sample_metrics.jsonl` 数量是否为 9。
+- 完整评测 `metrics.json` 数量是否为 9。
+- verification JSON 数量是否为 10。
 - NE008 资源分析 JSON 数量是否为 3。
 - 最终实验图件数量是否为 4。
 
@@ -110,7 +128,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 - `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
 
-## 阶段 11C：文档一致性审计
+## 阶段 11D：文档一致性审计
 
 目标：确认 README、复现报告、manifest 和阶段计划之间没有互相矛盾。
 
@@ -134,12 +152,13 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 - README 命令是否和实际目录一致。
 - GitHub 边界和完整包边界是否一致。
 - 论文报告值和 source run measured 值是否区分清楚。
+- W4A8/W4A4 是否统一指向 `w4a8-original` 和 `w4a4-original`，而不是 NE009 `fixed`。
 
 产物：
 
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md`
 
-## 阶段 11D：环境与依赖复核
+## 阶段 11E：环境与依赖复核
 
 目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
 
@@ -169,9 +188,9 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 
 - `docs/repro_audit/ENVIRONMENT_AUDIT.md`
 
-## 阶段 11E：分层复现实跑
+## 阶段 11F：分层复现实跑
 
-阶段 11E 不应直接从全量训练开始，应按成本分层。
+阶段 11F 不应直接从全量训练开始，应按成本分层。
 
 ### 第 1 层：快速命令检查
 
@@ -227,7 +246,7 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 - `docs/repro_audit/REPRO_RUN_LOG.md`
 - `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
 
-## 阶段 11F：问题清单与改进
+## 阶段 11G：问题清单与改进
 
 目标：把审计和复现实跑发现的问题转化为可追踪修复项。
 
@@ -257,7 +276,7 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 
 - `docs/repro_audit/ISSUES_AND_FIXES.md`
 
-## 阶段 11G：发布前总审计
+## 阶段 11H：发布前总审计
 
 目标：阶段 11 完成后判断是否可以进入最终打包发布。
 
@@ -281,13 +300,14 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 
 1. 创建 `docs/repro_audit/` 并提交本计划。
 2. 执行阶段 11A 公开仓库边界审计。
-3. 执行阶段 11B 完整包审计。
-4. 执行阶段 11C 文档一致性审计。
-5. 执行阶段 11D 环境与依赖复核。
-6. 执行阶段 11E 第 1 层和第 2 层复现实跑。
-7. 根据用户确认决定是否执行第 3 层或第 4 层。
-8. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
-9. 执行阶段 11G 发布前总审计。
+3. 执行阶段 11B 论文激活量化结果口径修正。
+4. 执行阶段 11C 完整包审计。
+5. 执行阶段 11D 文档一致性审计。
+6. 执行阶段 11E 环境与依赖复核。
+7. 执行阶段 11F 第 1 层和第 2 层复现实跑。
+8. 根据用户确认决定是否执行第 3 层或第 4 层。
+9. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
+10. 执行阶段 11H 发布前总审计。
 
 ## 阶段 11 完成标准
 

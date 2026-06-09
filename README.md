@@ -31,7 +31,7 @@ GitHub 当前不包含：
 | --- | --- |
 | `scrn_repro/` | SCRN FP32 模型、数据退化、训练、评估和工具函数 |
 | `scrn_brecq/` | BRECQ 量化核心、CLI、数据生成、packed/export 和验证工具 |
-| `configs/` | W4A32 与 NE009 W4A8/W4A4/mixed precision 配置 |
+| `configs/` | W4A32、论文原始 W4A8/W4A4 与 NE009 mixed precision 配置 |
 | `data/` | 数据说明和完整包数据目标目录 |
 | `checkpoints/` | 完整包 checkpoint 目标目录 |
 | `results_reference/` | GitHub 轻量结果与完整包结果目标目录 |
@@ -185,7 +185,7 @@ W4A8 激活量化：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a8-fixed.json \
+  --config configs/activation_quantization/baseline/w4a8-original.json \
   --device cuda \
   --gpus 0
 ```
@@ -194,7 +194,7 @@ W4A4 激活量化：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a4-fixed.json \
+  --config configs/activation_quantization/baseline/w4a4-original.json \
   --device cuda \
   --gpus 0
 ```
@@ -218,11 +218,11 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 | --- | --- | ---: | ---: |
 | FP32 SCRN | 全精度基线 | 17.8346 | 0.96437 |
 | W4A32 | 权重量化基线 | 17.7370 | 0.96394 |
-| W4A8 fixed | 全激活 A8 参考 | 17.6009 | 0.96335 |
+| W4A8 original | 论文原始全激活 A8 主实验 | 17.4495 | 0.96287 |
 | W4A4 + 选择性 A8 | 论文 mixed precision 主方案 | 17.0693 | 0.96219 |
-| W4A4 fixed | 全激活 A4/g4 低显存基线 | 13.0789 | 0.94237 |
+| W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 |
 
-论文报告值和源 run measured 值存在口径差异的项目已在 CSV/JSON 中分列保留。
+论文 W4A8/W4A4 主表和图件使用 NE000 原始激活量化结果。`w4a8-fixed` 与 `w4a4-fixed` 属于后续 NE009 selector/search realization，不作为论文原始 W4A8/W4A4 主实验来源；其中 `w4a4-fixed` 是 W4A4 峰值显存约束下加入局部 A8 的 mixed-precision 结果。
 
 ## 论文图件
 

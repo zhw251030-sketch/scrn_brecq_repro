@@ -17,6 +17,8 @@
 - `verification/`：模型检查点验证输出。
 - 完整包还应在 `checkpoints/` 中保留必要 FP32 与量化 checkpoint。
 
+论文 W4A8/W4A4 主表和图件使用 `full_jsonl/activation_baseline/w4a8-original/` 与 `full_jsonl/activation_baseline/w4a4-original/`。NE009 `w4a8-fixed` 与 `w4a4-fixed` 只作为 selector/search realization 参考结果保留。
+
 ## 排除内容
 
 - 重复运行记录。

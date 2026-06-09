@@ -58,6 +58,17 @@
 
 已复制必选 FP32、W4A32 和 NE009 主线 checkpoint、完整 JSONL、verification 原始输出和 NE008 资源分析 JSON；可选 selector checkpoint 与结果未复制。阶段 10E 已生成 SHA256。
 
+阶段 11B 已追加论文原始 W4A8/W4A4 激活量化主实验资产到完整包目录：
+
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a8-original/`
+- `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a4-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline/w4a8-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline/w4a4-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/activation_baseline/w4a8-original/`
+- `bundles/scrn_brecq_repro_full/results_reference/verification/activation_baseline/w4a4-original/`
+
+阶段 11B 新增资产后已重新生成并验证 `SHA256SUMS.txt`。
+
 阶段 10D 已复制最终实验图件到完整包目录：
 
 - `bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/fp32_example.png`
@@ -71,7 +82,7 @@
 
 - `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`
 
-该文件包含 12305 个被校验文件条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
+该文件包含 12329 个被校验文件条目；`sha256sum -c SHA256SUMS.txt` 已全部通过。
 
 ### 数据
 
@@ -100,8 +111,10 @@
 - `checkpoints/quantized/w4a32/pre_recon.pth`：W4A32 pre-recon 对比。
 - `checkpoints/quantized/w4a32/weight_recon.pth`：W4A32 权重重建过程 checkpoint，可选，阶段 10C 未复制。
 - `checkpoints/quantized/w4a32/final.pth`：W4A32 final checkpoint。
-- `checkpoints/quantized/ne009/w4a4-fixed/`：W4A4 pre-act-recon 与 final checkpoint。
-- `checkpoints/quantized/ne009/w4a8-fixed/`：W4A8 pre-act-recon 与 final checkpoint。
+- `checkpoints/quantized/activation_baseline/w4a8-original/`：论文原始 W4A8 input、pre-act-recon 与 final checkpoint，阶段 11B 已复制。
+- `checkpoints/quantized/activation_baseline/w4a4-original/`：论文原始 W4A4 input、pre-act-recon 与 final checkpoint，阶段 11B 已复制。
+- `checkpoints/quantized/ne009/w4a4-fixed/`：NE009 selector realization pre-act-recon 与 final checkpoint。
+- `checkpoints/quantized/ne009/w4a8-fixed/`：NE009 selector realization pre-act-recon 与 final checkpoint。
 - `checkpoints/quantized/ne009/ne006r-fixed/`：低显存全 A4/g4 参考 checkpoint。
 - `checkpoints/quantized/ne009/budget-500/`：500 MiB 预算 mixed checkpoint。
 - `checkpoints/quantized/ne009/ne007a-fixed/`：论文选择性 A8 主方案 checkpoint。
@@ -115,8 +128,10 @@
 
 - `results_reference/full_jsonl/fp32/`：FP32 固定网格完整 JSONL，阶段 10C 已复制。
 - `results_reference/full_jsonl/w4a32/`：W4A32 固定网格完整 JSONL，阶段 10C 已复制。
+- `results_reference/full_jsonl/activation_baseline/w4a8-original/`：论文原始 W4A8 完整 JSONL，阶段 11B 已复制。
+- `results_reference/full_jsonl/activation_baseline/w4a4-original/`：论文原始 W4A4 完整 JSONL，阶段 11B 已复制。
 - `results_reference/full_jsonl/ne009/`：W4A4、W4A8、NE006R、budget-500、NE007A 的完整 JSONL，阶段 10C 已复制；补充候选未复制。
-- `results_reference/verification/`：W4A32 与 NE009 final checkpoint verification 原始输出，阶段 10C 已复制。
+- `results_reference/verification/`：W4A32、论文原始 W4A8/W4A4 与 NE009 final checkpoint verification 原始输出，阶段 10C/11B 已复制。
 - `results_reference/metrics/`：GitHub 轻量指标随完整包保留。
 - `results_reference/summaries/`：结果来源和 checkpoint 来源映射随完整包保留。
 - `results_reference/paper_tables/table_metric_mapping.csv`：论文表格到结果来源映射随完整包保留。

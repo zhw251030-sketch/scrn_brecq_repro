@@ -1,5 +1,5 @@
 object_id,display_name,role,theoretical_peak_mib,peak_source,pre_snr_db_mean,pre_ssim_mean,final_snr_db_mean,final_ssim_mean,sample_count,condition_count,github_policy,full_bundle_checkpoint_policy,notes
-w4a4-fixed,W4A4 fixed,最低 activation memory 基线,386.26806640625,NE008 ideal_packed,11.606094914303,0.942317410114,13.078931926512,0.942365199236,11950,25,主表摘要,保留,论文 W4A4 报告值与源 run measured 值不同
+w4a4-fixed,W4A4 fixed,NE009 W4A4 峰值约束 realization,386.26806640625,NE008 ideal_packed,11.606094914303,0.942317410114,13.078931926512,0.942365199236,11950,25,selector 摘要,保留,NE009 realization 参考；不是论文原始 W4A4 主实验
 ne006r-fixed,NE006R fixed,低显存全 A4/g4 参考,386.26806640625,NE008 ideal_packed,12.958548476554,0.937353390345,13.871817082054,0.946828220121,11950,25,selector 摘要,保留,低显存参考点
 budget-500,budget-500,500 MiB 预算 mixed 结果,498.27001953125,NE008 budget search,13.526874133967,0.944162592716,14.421915052491,0.950700450907,11950,25,selector 摘要,保留,预算搜索主结果
 ne007b-fixed,NE007B fixed,负收益 self-constrained 候选,498.27001953125,NE008 ideal_packed,12.077429561853,0.944249905623,13.490643129417,0.943589644534,11950,25,补充摘要,不默认保留,当前只保留负结果摘要
@@ -9,4 +9,4 @@ budget-680,budget-680,680 MiB 预算填充候选,677.47001953125,NE008 budget se
 ne007g-fixed,NE007G fixed,677 MiB 高质量折中,677.47001953125,NE008 ideal_packed,16.534531950852,0.962869022144,17.482279993590,0.962993528975,11950,25,补充摘要,待确认,与 NE007I realization 后等价
 ne007i-fixed,NE007I fixed,677 MiB 高质量折中,677.47001953125,NE008 ideal_packed,16.534531950852,0.962869022144,17.482279993590,0.962993528975,11950,25,补充摘要,待确认,与 NE007G realization 后等价
 ne007c-fixed,NE007C fixed,高质量 mixed anchor,715.87001953125,NE008 ideal_packed,16.653453416945,0.963058655519,17.600942467965,0.963345055792,11950,25,补充摘要,待确认,不是论文选择性 A8 主汇总对象
-w4a8-fixed,W4A8 fixed,激活 8 bit 上界/诊断参考,754.27001953125,NE008 ideal_packed,16.653453416945,0.963058655519,17.600942467965,0.963345055792,11950,25,主表摘要,保留,论文 W4A8 报告值与源 run measured 值不同
+w4a8-fixed,W4A8 fixed,NE009 W4A8 realization 参考,754.27001953125,NE008 ideal_packed,16.653453416945,0.963058655519,17.600942467965,0.963345055792,11950,25,selector 摘要,保留,NE009 realization 参考；不是论文原始 W4A8 主实验

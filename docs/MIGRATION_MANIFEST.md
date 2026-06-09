@@ -122,8 +122,8 @@
 | 新生成 | `scrn_brecq/data/__init__.py` | 生成 | 是 | 是 | 建立 BRECQ 数据辅助子包最小导出 | 只导出校准 loader，避免整目录迁移数据资产 |
 | `SCRN_BRECQ_app/scrn_brecq/data/calibration_loader.py` | `scrn_brecq/data/calibration_loader.py` | 复制并修改 | 是 | 是 | 迁移 BRECQ 校准数据加载辅助 | 默认校准数据目录改为 `data/full/...` 相对路径 |
 | `SCRN_BRECQ_app/scrn_brecq/configs/default_quant_config.json` | `configs/default_quant_config.json` | 复制并修改 | 是 | 是 | 迁移默认 BRECQ 权重量化配置 | 默认 checkpoint、校准数据和 run root 改为相对路径 |
-| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a4-fixed.json` | `configs/activation_quantization/ne009/w4a4-fixed.json` | 复制并修改 | 是 | 是 | 迁移论文 W4A4 fixed selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
-| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a8-fixed.json` | `configs/activation_quantization/ne009/w4a8-fixed.json` | 复制并修改 | 是 | 是 | 迁移论文 W4A8 fixed selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a4-fixed.json` | `configs/activation_quantization/ne009/w4a4-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE009 W4A4 fixed realization 配置 | checkpoint、校准数据和 run root 改为相对路径；阶段 11B 后不作为论文原始 W4A4 主实验配置 |
+| `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/w4a8-fixed.json` | `configs/activation_quantization/ne009/w4a8-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE009 W4A8 fixed realization 配置 | checkpoint、校准数据和 run root 改为相对路径；阶段 11B 后不作为论文原始 W4A8 主实验配置 |
 | `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne006r-fixed.json` | `configs/activation_quantization/ne009/ne006r-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE006R all-A4 g4 baseline 配置 | checkpoint、校准数据和 run root 改为相对路径 |
 | `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007a-fixed.json` | `configs/activation_quantization/ne009/ne007a-fixed.json` | 复制并修改 | 是 | 是 | 迁移 NE007A selector 配置 | checkpoint、校准数据和 run root 改为相对路径 |
 | `SCRN_BRECQ_app/scrn_brecq/configs/activation_quantization/ne009/ne007b-fixed.json` | `configs/activation_quantization/ne009/ne007b-fixed.json` | 复制并修改 | 是 | 是 | 补齐 selector manifest 引用的 NE007B 配置闭包 | checkpoint、校准数据和 run root 改为相对路径 |
@@ -359,3 +359,27 @@
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11A 状态 | 阶段 11 标记为已完成第一批 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11A 审计过程 | 记录扫描范围、验证结果、边界和结论 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11A 文档和清单更新 | 追加本轮审计文档和同步清单 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/checkpoints/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a8-original/` | 复制并重命名 | 否 | 是 | 完整包论文原始 W4A8 checkpoint | 复制 input、pre-act-recon、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/checkpoints/` | `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a4-original/` | 复制并重命名 | 否 | 是 | 完整包论文原始 W4A4 checkpoint | 复制 input、pre-act-recon、final checkpoint 与 quant config/metrics/summary；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/eval/20260509_221644_normalized_w4a8_tensor_a5000_grid478_seed20260507/` | `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline/w4a8-original/` | 复制 | 否 | 是 | 完整包论文原始 W4A8 完整结果 | 复制 metrics、per_sample_metrics、summary 和 eval config；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/eval/20260509_234948_normalized_w4a4_tensor_a5000_grid478_seed20260507/` | `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline/w4a4-original/` | 复制 | 否 | 是 | 完整包论文原始 W4A4 完整结果 | 复制 metrics、per_sample_metrics、summary 和 eval config；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/verification_*.json` | `bundles/scrn_brecq_repro_full/results_reference/verification/activation_baseline/w4a8-original/` | 复制 | 否 | 是 | 完整包论文原始 W4A8 checkpoint verification | 复制 pre-act-recon 与 final verification；Git 忽略 |
+| `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/verification_*.json` | `bundles/scrn_brecq_repro_full/results_reference/verification/activation_baseline/w4a4-original/` | 复制 | 否 | 是 | 完整包论文原始 W4A4 checkpoint verification | 复制 pre-act-recon 与 final verification；Git 忽略 |
+| 新生成 | `configs/activation_quantization/baseline/w4a8-original.json` | 生成 | 是 | 是 | 公开论文原始 W4A8 复现配置 | 使用相对路径，checkpoint 目标指向完整包 activation_baseline |
+| 新生成 | `configs/activation_quantization/baseline/w4a4-original.json` | 生成 | 是 | 是 | 公开论文原始 W4A4 复现配置 | 使用相对路径，checkpoint 目标指向完整包 activation_baseline |
+| 新生成 | `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` | 生成 | 是 | 是 | 记录阶段 11B 论文激活量化结果口径修正 | 明确 original 与 fixed 的区别、源结果和完整包目标 |
+| 新生成 | `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11B 验收结论 | 说明本阶段是口径和资产纠偏，不是完整复现实跑 |
+| 新生成 | `results_reference/metrics/main_metrics_summary.*` | 修改 | 是 | 是 | 将论文 W4A8/W4A4 主表切换到 original | W4A8/W4A4 fixed 保留为 NE009 selector 摘要 |
+| 新生成 | `results_reference/summaries/result_source_map.md` | 修改 | 是 | 是 | 更新结果来源映射 | 主表 W4A8/W4A4 指向 activation_baseline |
+| 新生成 | `results_reference/summaries/checkpoint_source_map.md` | 修改 | 是 | 是 | 更新 checkpoint 来源映射 | 增加 original checkpoint 源和完整包目标 |
+| 新生成 | `results_reference/paper_tables/table_metric_mapping.csv` | 修改 | 是 | 是 | 更新论文表格来源映射 | W4A8/W4A4 表格指向 original |
+| 新生成 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 更新图件来源映射 | W4A8/W4A4 图件指向 original checkpoint 与 JSONL |
+| 新生成 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 更新 W4A8 图件实验来源 | source artifacts 指向 activation_baseline/w4a8-original |
+| 新生成 | `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 更新 W4A4 图件实验来源 | source artifacts 指向 activation_baseline/w4a4-original |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步论文 W4A8/W4A4 主实验命令和指标 | baseline original config 替代 NE009 fixed config |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步 GitHub 精简复现实验报告 | 区分 original 主实验和 fixed realization |
+| 新生成 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 同步完整包复现实验报告 | 增加 activation_baseline checkpoint/result 资产 |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 同步完整包资产计划 | 增加 original checkpoint、JSONL 和 verification |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 插入阶段 11B 口径修正 | 完整包审计顺延为 11C |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11B 过程 | 记录源结果、复制目标、边界和结论 |
+| 新生成 | `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` | 重新生成 | 否 | 是 | 阶段 11B 新增完整包资产后的校验清单 | 12329 个条目，Git 忽略，`sha256sum -c` 全部通过 |

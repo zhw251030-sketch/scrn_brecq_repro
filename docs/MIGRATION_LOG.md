@@ -1254,4 +1254,52 @@ Git 记录：
 结论：
 
 - 阶段 11A 公开仓库边界审计通过，未发现 P0/P1 问题。
-- 下一步进入阶段 11B：完整包审计。
+- 下一步进入阶段 11B：论文激活量化结果口径修正。
+
+## 2026-06-09 - 阶段 11B：论文激活量化结果口径修正
+
+目标：
+
+- 将论文 W4A8/W4A4 主表、图件来源、checkpoint 和完整 JSONL 对齐到 NE000 原始激活量化结果。
+- 保留 NE009 `w4a8-fixed` 与 `w4a4-fixed` 作为 selector/search realization 参考对象，不再把它们作为论文原始 W4A8/W4A4 主实验来源。
+- 追加论文原始 W4A8/W4A4 必要资产到完整包，并同步公开轻量文档和结果映射。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+
+只读确认：
+
+- W4A8 原始结果来自 `NE000_0_normalized_w4a8_activation_reconstruction`，final 指标为 `17.449507 / 0.962868`。
+- W4A4 原始结果来自 `NE000_2_normalized_w4a4_activation_reconstruction_probe`，final 指标为 `12.914963 / 0.939563`。
+- 两者均为 478 个测试样本乘 25 个退化条件，总样本条件数 11950。
+
+完整包新增：
+
+- 复制 `w4a8-original` 与 `w4a4-original` 的 input、pre-act-recon、final checkpoint 到 `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/`。
+- 复制对应 `metrics.json`、`per_sample_metrics.jsonl`、`summary.md`、`eval_config.json` 到 `bundles/scrn_brecq_repro_full/results_reference/full_jsonl/activation_baseline/`。
+- 复制对应 `verification_pre_act_recon.json` 与 `verification_final.json` 到 `bundles/scrn_brecq_repro_full/results_reference/verification/activation_baseline/`。
+- 重新生成并验证完整包 `SHA256SUMS.txt`，当前条目数为 12329。
+- 数量复核结果：原始 SEG-Y/SGY 5 个，train/cali/test `.npy` 分别为 10750/1024/478，checkpoint `.pth` 为 19 个，完整 `per_sample_metrics.jsonl` 为 9 个，评测 `metrics.json` 为 9 个，verification JSON 为 10 个，NE008 资源 JSON 为 3 个，最终图件为 4 个。
+
+GitHub 轻量更新：
+
+- 新增 `configs/activation_quantization/baseline/w4a8-original.json` 与 `w4a4-original.json`。
+- 更新主表 metrics、结果来源映射、checkpoint 来源映射、论文表格映射和图件来源映射。
+- 更新 README、两份复现实验报告、论文复现映射、checkpoint/result 审计、完整包资产计划和 manifest。
+- 新增 `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` 和 `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md`。
+
+边界：
+
+- 本阶段不重跑 W4A8/W4A4 激活量化。
+- 本阶段不重跑全量 fixed-grid eval。
+- 本阶段不重新生成最终论文图件。
+- 本阶段不删除 NE009 `w4a8-fixed` 或 `w4a4-fixed` 资产。
+
+结论：
+
+- 论文 W4A8/W4A4 主实验口径已从 NE009 `fixed` realization 修正为 NE000 `original`。
+- 新增完整包资产仍被 `.gitignore` 保护，不进入 GitHub。
+- 完整包 SHA256 已重新生成并校验通过。
+- 下一步进入阶段 11C：完整包审计。

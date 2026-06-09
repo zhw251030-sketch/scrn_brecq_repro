@@ -37,6 +37,12 @@
 - FP32 reference in quant eval：`fp32_snr_db_mean`、`fp32_ssim_mean`。
 - NE008 peak memory：理论 `ideal_packed protocol-v1` 估计，不是真实 packed backend 实测显存。
 
+阶段 11B 口径修正：
+
+- 论文 W4A8/W4A4 主表和图件对应 NE000 原始激活量化实验。
+- NE009 `w4a8-fixed` 与 `w4a4-fixed` 是 selector/search realization 参考对象，不替代论文原始 W4A8/W4A4。
+- NE009 `w4a4-fixed` 是 W4A4 峰值显存约束下加入局部 A8 的 mixed-precision 结果，不能称为纯 W4A4。
+
 ## 主表结果候选
 
 以下结果是阶段 7B 生成公开主表摘要的候选。GitHub 应保留精简 CSV/JSON 和 source map；完整包可保留对应 `metrics.json`、`summary.md` 和必要 `per_sample_metrics.jsonl`。
@@ -45,8 +51,8 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | FP32 | 原始全精度基线 | 不适用 | 不适用 | 17.834604 | 0.964373 | 11950 | 是，主表摘要 | 是，metrics 与 JSONL |
 | W4A32 | 权重量化基线 | 16.614250 | 0.935462 | 17.737014 | 0.963943 | 11950 | 是，主表摘要 | 是，checkpoint、metrics 与 JSONL |
-| W4A8 fixed | 激活 8 bit 上界/诊断参考 | 16.653453 | 0.963059 | 17.600942 | 0.963345 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
-| W4A4 fixed | 最低 activation memory 基线 | 11.606095 | 0.942317 | 13.078932 | 0.942365 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
+| W4A8 original | 论文原始全激活 A8 主实验 | 17.372734 | 0.962674 | 17.449507 | 0.962868 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
+| W4A4 original | 论文原始全激活 A4 主实验 | 11.172733 | 0.941492 | 12.914963 | 0.939563 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
 | NE006R fixed | 低显存全 A4/g4 参考 | 12.958548 | 0.937353 | 13.871817 | 0.946828 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
 | budget-500 | 500 MiB 预算 mixed 结果 | 13.526874 | 0.944163 | 14.421915 | 0.950700 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
 | NE007A fixed | 论文选择性 A8 主方案 | 16.046810 | 0.962105 | 17.069269 | 0.962188 | 11950 | 是，主表摘要 | 是，checkpoint、verification、metrics 与 JSONL |
@@ -56,10 +62,10 @@
 | NE007I fixed | 与 NE007G realization 后等价 | 16.534532 | 0.962869 | 17.482280 | 0.962994 | 11950 | 是，补充摘要 | 待确认是否保留 checkpoint |
 | NE007C fixed | 高质量 mixed anchor | 16.653453 | 0.963059 | 17.600942 | 0.963345 | 11950 | 是，补充摘要 | 待确认是否保留 checkpoint |
 
-论文正文与部分源结果存在口径差异，阶段 7B 生成公开摘要时应保留 `paper_reported` 与 `source_run_measured` 两列，不能直接用最高结果覆盖论文表格：
+论文正文与部分源结果存在口径差异，阶段 7B/11B 生成公开摘要时应保留 `paper_reported` 与 `source_run_measured` 两列，不能直接用最高结果覆盖论文表格：
 
-- 论文 W4A8 重建后为 `17.45 / 0.9629`，源 run 的 `w4a8-fixed` 为 `17.600942 / 0.963345`。
-- 论文 W4A4 重建后为 `12.92 / 0.9396`，源 run 的 `w4a4-fixed` 为 `13.078932 / 0.942365`。
+- 论文 W4A8 重建后为 `17.45 / 0.9629`，对应 NE000 原始 W4A8 final `17.449507 / 0.962868`。
+- 论文 W4A4 重建后为 `12.92 / 0.9396`，对应 NE000 原始 W4A4 final `12.914963 / 0.939563`。
 - 论文 W4A4 + 选择性 A8 主汇总为 `17.07 / 0.9622`，对应 `ne007a-fixed`，不是最高的 `ne007c-fixed`。
 
 ## 结果来源候选
@@ -68,7 +74,8 @@
 | --- | --- | --- | --- |
 | FP32 | `SCRN_BRECQ_app/scrn_repro/runs/test_multi/20260508_212429_fp32_nodecay_matching_normalized_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/fp32_main.json`；完整包：`results_reference/full_jsonl/fp32/` |
 | W4A32 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/E009_normalized_w4a32_dist4_global128_probe/eval/20260509_202444_normalized_w4a32_dist4_bsz32_global128_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/w4a32_main.json`；完整包：`results_reference/full_jsonl/w4a32/` |
-| W4A4 fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/ne009/w4a4-fixed.json`；完整包：`results_reference/full_jsonl/ne009/w4a4-fixed/` |
+| W4A8 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/eval/20260509_221644_normalized_w4a8_tensor_a5000_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：主表摘要；完整包：`results_reference/full_jsonl/activation_baseline/w4a8-original/` |
+| W4A4 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/eval/20260509_234948_normalized_w4a4_tensor_a5000_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：主表摘要；完整包：`results_reference/full_jsonl/activation_baseline/w4a4-original/` |
 | NE006R fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_ne006r_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/ne009/ne006r-fixed.json`；完整包：`results_reference/full_jsonl/ne009/ne006r-fixed/` |
 | budget-500 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_budget_500_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/ne009/budget-500.json`；完整包：`results_reference/full_jsonl/ne009/budget-500/` |
 | NE007A fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/ne009/ne007a-fixed.json`；完整包：`results_reference/full_jsonl/ne009/ne007a-fixed/` |
@@ -77,7 +84,8 @@
 | NE007G fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007g_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：补充 metrics；完整包：待确认 |
 | NE007I fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007i_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：补充 metrics；完整包：待确认 |
 | NE007C fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007c_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：补充 metrics；完整包：待确认 |
-| W4A8 fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：`results_reference/metrics/ne009/w4a8-fixed.json`；完整包：`results_reference/full_jsonl/ne009/w4a8-fixed/` |
+| W4A4 fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：selector 摘要；完整包：`results_reference/full_jsonl/ne009/w4a4-fixed/` |
+| W4A8 fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/metrics.json` | 同目录 `per_sample_metrics.jsonl` | GitHub：selector 摘要；完整包：`results_reference/full_jsonl/ne009/w4a8-fixed/` |
 
 ## Checkpoint 候选
 
@@ -89,6 +97,8 @@
 | --- | --- |
 | FP32 | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3` |
 | W4A32 | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128` |
+| W4A8 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1` |
+| W4A4 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1` |
 | W4A4 fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali` |
 | NE006R fixed | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_ne006r_fixed_selector_realization_g4_a5000_1024cali` |
 | budget-500 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_budget_500_selector_realization_g4_a5000_1024cali` |
@@ -107,7 +117,9 @@
 | W4A32 pre | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq_pre_recon.pth` | 3.40 MiB | `checkpoints/quantized/w4a32/pre_recon.pth` | 保留，用于 pre/final 对比 |
 | W4A32 weight | 同 run 的 `quantized_scrn_brecq_weight_recon.pth` | 5.08 MiB | `checkpoints/quantized/w4a32/weight_recon.pth` | 可选，支撑权重重建过程说明 |
 | W4A32 final | 同 run 的 `quantized_scrn_brecq.pth` | 5.07 MiB | `checkpoints/quantized/w4a32/final.pth` | 保留，论文 W4A32 final |
-| W4A4 fixed | `.../20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.17 / 5.16 MiB | `checkpoints/quantized/ne009/w4a4-fixed/` | 保留，论文 W4A4 |
+| W4A8 original | `.../20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 待复核 | `checkpoints/quantized/activation_baseline/w4a8-original/` | 保留，论文 W4A8 主实验 |
+| W4A4 original | `.../20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 待复核 | `checkpoints/quantized/activation_baseline/w4a4-original/` | 保留，论文 W4A4 主实验 |
+| W4A4 fixed | `.../20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.17 / 5.16 MiB | `checkpoints/quantized/ne009/w4a4-fixed/` | 保留，NE009 selector realization 参考 |
 | NE006R fixed | `.../20260518_152044_ne009_ne006r_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.18 / 5.17 MiB | `checkpoints/quantized/ne009/ne006r-fixed/` | 保留，低显存参考 |
 | budget-500 | `.../20260518_152044_ne009_budget_500_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.20 / 5.19 MiB | `checkpoints/quantized/ne009/budget-500/` | 保留，预算搜索主结果 |
 | NE007A fixed | `.../20260518_161153_ne009_ne007a_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.20 / 5.19 MiB | `checkpoints/quantized/ne009/ne007a-fixed/` | 保留，论文选择性 A8 主方案 |
@@ -116,7 +128,7 @@
 | NE007G fixed | `.../20260518_165343_ne009_ne007g_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.20 / 5.19 MiB | `checkpoints/quantized/ne009/ne007g-fixed/` | 待确认，补充 mixed anchor |
 | NE007I fixed | `.../20260518_165343_ne009_ne007i_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.20 / 5.19 MiB | `checkpoints/quantized/ne009/ne007i-fixed/` | 待确认，与 NE007G 等价时可只保留一组 |
 | NE007C fixed | `.../20260518_165343_ne009_ne007c_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.20 / 5.19 MiB | `checkpoints/quantized/ne009/ne007c-fixed/` | 待确认，高质量 mixed anchor |
-| W4A8 fixed | `.../20260518_173854_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.19 / 5.19 MiB | `checkpoints/quantized/ne009/w4a8-fixed/` | 保留，W4A8 上界/论文对比 |
+| W4A8 fixed | `.../20260518_173854_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/checkpoints/quantized_scrn_brecq_pre_act_recon.pth` 与 `quantized_scrn_brecq.pth` | 5.19 / 5.19 MiB | `checkpoints/quantized/ne009/w4a8-fixed/` | 保留，NE009 selector realization 参考 |
 
 说明：源目录中存在名称含 `smoke` 的 NE009 半程/探针 checkpoint。本轮明确排除这些文件，不作为完整包候选。
 
@@ -141,6 +153,11 @@
 - `ne007c-fixed`
 
 `ne007b-fixed` 是负收益 self-constrained 搜索结果，当前建议只保留摘要，不默认保留 checkpoint。
+
+论文原始 W4A8/W4A4 还应在完整包保留 `verification_pre_act_recon.json` 和 `verification_final.json`：
+
+- `results_reference/verification/activation_baseline/w4a8-original/`
+- `results_reference/verification/activation_baseline/w4a4-original/`
 
 ## 资源与显存结果候选
 

@@ -87,7 +87,18 @@ checkpoints/quantized/w4a32/weight_recon.pth
 
 其中 `weight_recon.pth` 是权重重建过程 checkpoint，可按完整包体积策略选择保留。
 
-NE009 激活量化主线：
+论文原始激活量化主实验：
+
+```text
+checkpoints/quantized/activation_baseline/w4a8-original/input_weight_recon.pth
+checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth
+checkpoints/quantized/activation_baseline/w4a8-original/final.pth
+checkpoints/quantized/activation_baseline/w4a4-original/input_weight_recon.pth
+checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth
+checkpoints/quantized/activation_baseline/w4a4-original/final.pth
+```
+
+NE009 selector/search realization 主线：
 
 ```text
 checkpoints/quantized/ne009/w4a4-fixed/quantized_scrn_brecq_pre_act_recon.pth
@@ -122,6 +133,7 @@ results_reference/summaries/checkpoint_source_map.md
 ```text
 results_reference/full_jsonl/fp32/
 results_reference/full_jsonl/w4a32/
+results_reference/full_jsonl/activation_baseline/
 results_reference/full_jsonl/ne009/
 results_reference/verification/
 ```
@@ -134,11 +146,12 @@ results_reference/verification/
 | --- | ---: | ---: | --- | --- |
 | FP32 SCRN | 17.8346 | 0.96437 | 17.83 / 0.9643 | 全精度基线 |
 | W4A32 | 17.7370 | 0.96394 | 同源 run measured | 权重量化基线 |
-| W4A8 fixed | 17.6009 | 0.96335 | 17.45 / 0.9629 | 论文值与源 measured 分列 |
+| W4A8 original | 17.4495 | 0.96287 | 17.45 / 0.9629 | 论文原始全激活 A8 主实验 |
 | W4A4 + 选择性 A8 | 17.0693 | 0.96219 | 17.07 / 0.9622 | 论文 mixed precision 主方案 |
-| W4A4 fixed | 13.0789 | 0.94237 | 12.92 / 0.9396 | 论文值与源 measured 分列 |
+| W4A4 original | 12.9150 | 0.93956 | 12.92 / 0.9396 | 论文原始全激活 A4 主实验 |
 
 固定网格评估使用 478 个 test 样本和 25 个缺失率/噪声条件，总样本条件数为 11950。
+`w4a8-fixed` 与 `w4a4-fixed` 保留为 NE009 selector/search realization 参考对象，不替代论文原始 W4A8/W4A4 主实验；其中 `w4a4-fixed` 是 W4A4 峰值显存约束下加入局部 A8 的 mixed-precision 结果。
 
 ## 从完整包复现的建议顺序
 
@@ -147,7 +160,7 @@ results_reference/verification/
 3. 如只提供原始 SEG-Y，则运行数据生成命令。
 4. 使用 `checkpoints/fp32/paper5/best.pth` 复核 FP32 评估。
 5. 运行 W4A32 权重量化，或直接用完整包 W4A32 checkpoint 复核。
-6. 运行 W4A8、W4A4 和 `ne007a-fixed` 激活量化，或直接用完整包 checkpoint 复核。
+6. 运行原始 W4A8、原始 W4A4 和 `ne007a-fixed` 激活量化，或直接用完整包 checkpoint 复核。
 7. 运行固定网格评估并与 `results_reference/metrics/main_metrics_summary.csv` 对照。
 8. 运行图件脚本或使用完整包最终图件。
 9. 检查 `SHA256SUMS.txt`。
@@ -211,7 +224,7 @@ W4A8：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a8-fixed.json \
+  --config configs/activation_quantization/baseline/w4a8-original.json \
   --device cuda \
   --gpus 0
 ```
@@ -220,7 +233,7 @@ W4A4：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a4-fixed.json \
+  --config configs/activation_quantization/baseline/w4a4-original.json \
   --device cuda \
   --gpus 0
 ```
@@ -272,7 +285,7 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
 ## 阶段 10 状态与待完成事项
 
 - 已复制完整包数据、checkpoint、完整 JSONL、verification 输出和最终图件。
-- 已对完整包内 12305 个文件生成并验证 `SHA256SUMS.txt`。
+- 已对完整包内 12329 个文件生成并验证 `SHA256SUMS.txt`。
 - 按 `results_reference/summaries/checkpoint_source_map.md` 复核 checkpoint 目标路径。
 - 按 `results_reference/summaries/result_source_map.md` 复核 full JSONL 目标路径。
 - 做压缩包生成、发布前大文件、绝对路径、忽略规则和 Git 状态最终检查。

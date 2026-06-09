@@ -40,7 +40,7 @@ paper/
 | 第 4 章 数据集构建 | 10750 训练、1024 校准、478 测试、固定 25 条退化网格 | `scrn_repro/data/`、`scrn_repro/cli/prepare_patches.py` | 阶段 6 需要数据 manifest、原始 SEG-Y 到数据集流程、完整包数据清单 |
 | 第 4 章 FP32 训练 | 80 epoch、Adam、MSE、batch size 32、输入 128x128 | `scrn_repro/cli/train_scrn.py` | 阶段 6/7 补数据和 FP32 checkpoint；阶段 9 补 README 命令 |
 | 第 4 章 W4A32 | 4bit 权重量化、权重重建、存储统计 | BRECQ 核心源码已迁移 | 阶段 4 迁移 CLI/config；阶段 7 整理 W4A32 checkpoint、metrics、model-size summary |
-| 第 4 章 W4A8/W4A4 | 激活量化与激活重建 | 激活量化核心源码已迁移 | 阶段 4 迁移 activation CLI/config；阶段 7 核对 checkpoint 与结果口径 |
+| 第 4 章 W4A8/W4A4 | 原始激活量化与激活重建 | 激活量化核心源码已迁移 | 阶段 4 迁移 activation CLI/config；阶段 7/11B 核对 checkpoint 与结果口径 |
 | 第 4 章 W4A4 优化 | 敏感性、range、granularity、mixed precision、显存约束搜索 | `activation_*` 与 NE008/NE009 相关核心逻辑已迁移 | 阶段 4 迁移分析和 materialize CLI；阶段 7 整理 NE006/NE007/NE009 结果 |
 | 第 4 章 图件 | FP32、W4A32、W4A8、W4A4 visual results | 尚未迁移图件脚本 | 阶段 8 从 `paper_artifacts` 迁移脚本和最终图件清单 |
 
@@ -60,9 +60,9 @@ paper/
 | W4A32 整体结果 | `tab:w4a32_overall_results` | pre/final 与 FP32 对比 | 主表 metrics | W4A32 pre/final checkpoint 与 JSONL | 阶段 7 |
 | W4A32 存储统计 | `tab:w4a32_storage_stats` | 参数数量、压缩率 | model-size summary | packed/export 验证输出 | 阶段 7 |
 | W4A32 存储组成 | `tab:w4a32_storage_components` | 低比特权重和辅助参数 | model-size summary | packed/export 产物 | 阶段 7 |
-| W4A8 整体结果 | `tab:w4a8_overall_results` | W4A8 pre/final | 主表 metrics | W4A8 checkpoint 与 JSONL | 阶段 7 |
+| W4A8 整体结果 | `tab:w4a8_overall_results` | NE000 原始 W4A8 pre/final | 主表 metrics | `activation_baseline/w4a8-original` checkpoint 与 JSONL | 阶段 7/11B |
 | W4A8 资源开销 | `tab:w4a8_resource_results` | FP32/W4A32/W4A8 理论峰值显存和模型大小 | resource summary | 显存估计报告 | 阶段 7 |
-| W4A4 整体结果 | `tab:w4a4_overall_results` | W4A4 pre/final | 主表 metrics | W4A4 checkpoint 与 JSONL | 阶段 7 |
+| W4A4 整体结果 | `tab:w4a4_overall_results` | NE000 原始 W4A4 pre/final | 主表 metrics | `activation_baseline/w4a4-original` checkpoint 与 JSONL | 阶段 7/11B |
 | W4A4 资源开销 | `tab:w4a4_resource_results` | FP32/W4A32/W4A8/W4A4 理论峰值显存 | resource summary | 显存估计报告 | 阶段 7 |
 | W4A4/W4A8 有效整数级别 | `tab:w4a4_w4a8_effective_levels` | activation quantizer count 与 level | diagnostic summary | 诊断 JSON 或报告 | 阶段 7 |
 | W4A4 离群值位置 | `tab:w4a4_outlier_layers` | stage4/stage5 Conv2d outlier | diagnostic summary | 诊断报告 | 阶段 7 |
@@ -91,7 +91,7 @@ paper/
 | 优先级 | 来源 CLI | 对应论文内容 | 处理建议 |
 | --- | --- | --- | --- |
 | 高 | `quantize_scrn.py` | W4A32 权重量化与重建 | 必须迁移 |
-| 高 | `activation_only_quantize_scrn.py` | W4A8/W4A4 激活量化与 NE009 realization | 必须迁移 |
+| 高 | `activation_only_quantize_scrn.py` | NE000 原始 W4A8/W4A4 激活量化与 NE009 realization | 必须迁移 |
 | 高 | `evaluate_quantized_scrn_grid.py` | 固定退化网格评价 | 必须迁移 |
 | 高 | `verify_quantized_scrn.py` | checkpoint verification | 必须迁移 |
 | 高 | `materialize_ne008h_activation_selectors.py` | 显存约束 selector realization | 必须迁移 |
@@ -113,6 +113,8 @@ paper/
 优先候选：
 
 - `default_quant_config.json`
+- `activation_quantization/baseline/w4a8-original.json`
+- `activation_quantization/baseline/w4a4-original.json`
 - `activation_quantization/ne009/w4a4-fixed.json`
 - `activation_quantization/ne009/w4a8-fixed.json`
 - `activation_quantization/ne009/ne006r-fixed.json`
@@ -160,10 +162,11 @@ paper/
 
 论文正文提供的部分表格数值与原仓库 NE009 最终总结并非完全同一口径，阶段 7 必须逐项确认来源，不能直接把最高或最新日志结果替换进论文主表。
 
-重点待核对：
+阶段 11B 已完成口径修正：
 
-- 论文 `W4A8 重建后` 为 `17.45 / 0.9629`，而阶段 3A 总览中的 `w4a8-fixed` 为 `17.6009 / 0.9633`。
-- 论文 `W4A4 重建后` 为 `12.92 / 0.9396`，而阶段 3A 总览中的 `w4a4-fixed` 为 `13.0789 / 0.9424`。
+- 论文 `W4A8 重建后` 为 `17.45 / 0.9629`，对应 NE000 原始 W4A8 评估 `17.4495 / 0.96287`，不是 NE009 `w4a8-fixed` 的 `17.6009 / 0.9633`。
+- 论文 `W4A4 重建后` 为 `12.92 / 0.9396`，对应 NE000 原始 W4A4 评估 `12.9150 / 0.93956`，不是 NE009 `w4a4-fixed` 的 `13.0789 / 0.9424`。
+- NE009 `w4a4-fixed` 是 W4A4 峰值显存约束下加入局部 A8 的 mixed-precision realization，不能再称为纯 W4A4。
 - 论文 `W4A4 + 选择性A8` 主汇总为 `17.07 / 0.9622`，对应 `ne007a-fixed` 中显存约束搜索后结果，而不是所有 mixed precision 结果中最高的 `ne007c-fixed`。
 - 论文 `mixed_precision_results` 表中的前三组是人工结构选择结果，`memory_constrained_results` 表才是后续搜索结果，两者不能混为同一批。
 - 资源表中的峰值显存均为理论估计值，不是真实 packed backend 实测。

@@ -10,6 +10,8 @@
 bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/
 ```
 
+阶段 11B 已修正 W4A8/W4A4 图件的实验结果来源：`w4a8_visual_results.png` 与 `w4a4_visual_results.png` 应对应 NE000 原始激活量化结果，而不是 NE009 `w4a8-fixed` / `w4a4-fixed` realization。
+
 ## 完整包目标
 
 后续完整包应在用户确认最终图件后，放入以下目标：

@@ -13,6 +13,13 @@
 | `w4a32-weight` | 同 run 的 `checkpoints/quantized_scrn_brecq_weight_recon.pth` | `checkpoints/quantized/w4a32/weight_recon.pth` | 否 | 可选 |
 | `w4a32-final` | 同 run 的 `checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32/final.pth` | 否 | 保留 |
 
+## 原始激活量化 checkpoint
+
+| object_id | source run directory | checkpoint 文件 | 完整包目标 | 处理判断 |
+| --- | --- | --- | --- | --- |
+| `w4a8-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth`，另保留输入 `input_weight_recon.pth` | `checkpoints/quantized/activation_baseline/w4a8-original/` | 保留，论文 W4A8 主表和图件口径 |
+| `w4a4-original` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth`，另保留输入 `input_weight_recon.pth` | `checkpoints/quantized/activation_baseline/w4a4-original/` | 保留，论文 W4A4 主表和图件口径 |
+
 ## NE009 checkpoint
 
 | object_id | source run directory | checkpoint 文件 | 完整包目标 | 处理判断 |
@@ -35,4 +42,3 @@
 - 名称含 `smoke` 的 checkpoint 不进入完整包。
 - 不复制整个 `runs/` 目录。
 - checkpoint 实际复制和 SHA256 校验留到阶段 10。
-

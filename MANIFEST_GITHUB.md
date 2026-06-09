@@ -112,6 +112,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `scrn_brecq/data/__init__.py`
 - `scrn_brecq/data/calibration_loader.py`
 - `configs/default_quant_config.json`
+- `configs/activation_quantization/baseline/w4a4-original.json`
+- `configs/activation_quantization/baseline/w4a8-original.json`
 - `configs/activation_quantization/ne009/budget-500.json`
 - `configs/activation_quantization/ne009/budget-640.json`
 - `configs/activation_quantization/ne009/budget-680.json`
@@ -269,9 +271,11 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md`
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
+- `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md`
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md`
+- `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md`
 
-阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11A 已纳入公开仓库边界审计报告和验收记录；后续审计报告和修复记录将在执行后继续补充。
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11A 已纳入公开仓库边界审计报告和验收记录；阶段 11B 已将论文 W4A8/W4A4 主表、图件来源和复现命令对齐到 NE000 原始激活量化结果。NE009 `w4a8-fixed` 与 `w4a4-fixed` 保留为 selector/search realization 参考对象，不作为论文原始 W4A8/W4A4 主实验来源。
 
 ## 待分类内容
 

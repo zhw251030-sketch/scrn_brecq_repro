@@ -87,11 +87,11 @@ GitHub 保留 `results_reference/metrics/main_metrics_summary.csv` 和 `results_
 | --- | --- | ---: | ---: | --- |
 | FP32 SCRN | 全精度基线 | 17.8346 | 0.96437 | 17.83 / 0.9643 |
 | W4A32 | 权重量化基线 | 17.7370 | 0.96394 | 同源 run measured |
-| W4A8 fixed | 全激活 A8 参考 | 17.6009 | 0.96335 | 17.45 / 0.9629 |
+| W4A8 original | 论文原始全激活 A8 主实验 | 17.4495 | 0.96287 | 17.45 / 0.9629 |
 | W4A4 + 选择性 A8 | 论文 mixed precision 主方案 | 17.0693 | 0.96219 | 17.07 / 0.9622 |
-| W4A4 fixed | 全激活 A4/g4 低显存基线 | 13.0789 | 0.94237 | 12.92 / 0.9396 |
+| W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 | 12.92 / 0.9396 |
 
-W4A8 和 W4A4 的论文报告值与源 run measured 值存在口径差异，已在轻量 CSV/JSON 中分列保留。固定网格评估的测试样本数为 478，缺失率与噪声组合为 25 个条件，总样本条件数为 11950。
+W4A8 和 W4A4 的论文主表与图件使用 NE000 原始激活量化结果；`w4a8-fixed` 与 `w4a4-fixed` 属于后续 NE009 selector/search realization，不作为论文原始 W4A8/W4A4 主实验来源。固定网格评估的测试样本数为 478，缺失率与噪声组合为 25 个条件，总样本条件数为 11950。
 
 ## 主要复现命令
 
@@ -117,7 +117,7 @@ W4A8 激活量化：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a8-fixed.json \
+  --config configs/activation_quantization/baseline/w4a8-original.json \
   --device cuda \
   --gpus 0
 ```
@@ -126,7 +126,7 @@ W4A4 激活量化：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/w4a4-fixed.json \
+  --config configs/activation_quantization/baseline/w4a4-original.json \
   --device cuda \
   --gpus 0
 ```

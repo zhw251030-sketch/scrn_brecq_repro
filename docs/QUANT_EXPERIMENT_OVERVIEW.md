@@ -134,6 +134,8 @@ NE009 是最终量化结果的关键来源。它将 NE008H/NE007 候选 material
 - normalized full-grid eval。
 - `478 x 25 = 11950` 行 per-sample evaluation。
 
+阶段 11B 口径修正：下表是 NE009 selector/search realization 对象谱系，不等同于论文原始 W4A8/W4A4 主实验。论文 W4A8/W4A4 主表和图件应使用 NE000 `w4a8-original` 与 `w4a4-original`。
+
 最终优先报告对象如下：
 
 | 对象 | 角色 | 理论 peak MiB | 重建后 SNR | 重建后 SSIM | 处理建议 |
