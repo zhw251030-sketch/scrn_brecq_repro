@@ -47,6 +47,22 @@
 - PyTorch wheel 与 CUDA/驱动相关；若复现机器 CUDA 与当前验证环境不同，应先安装匹配 PyTorch，再安装其余依赖。
 - `segyio` 是从原始 SEG-Y 重新生成数据所需依赖；如果只使用完整包中已生成的 NumPy 数据集，也仍建议安装，因为 `scrn_repro.data` 的公开导入会触达 SEG-Y 读取模块。
 
+## 阶段 11F 后续验证
+
+阶段 11F 使用用户手动创建的 `test` 环境安装 `requirements.txt`，验证结果如下：
+
+- Python 3.10.20。
+- torch 2.10.0+cu128。
+- numpy 2.2.6。
+- matplotlib 3.10.8。
+- scikit-image 0.25.2。
+- segyio import 通过。
+- `import scrn_repro, scrn_brecq` 通过。
+- `python -m unittest discover -s tests -p "test_*.py"` 通过，96 个测试。
+- 16 个 SCRN/BRECQ CLI 和 6 个图件脚本 `--help` 均通过。
+
+因此当前精简依赖清单已通过独立 `test` 环境复核。`test` 是本轮验证环境名称，不要求发布环境文件改名。
+
 ## 审计命令
 
 阶段 9A 使用以下方式审计依赖：

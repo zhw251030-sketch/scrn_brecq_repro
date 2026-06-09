@@ -1,0 +1,143 @@
+# 阶段 11F 环境与依赖复核
+
+日期：2026-06-10
+
+## 目标
+
+本阶段检查精简复现环境是否足以支撑当前仓库的短时间验证和命令入口。检查对象是新仓库 `environment.yml`、`requirements.txt`、源码 import、单元测试、核心 CLI 和图件脚本帮助入口。
+
+本阶段不运行 SCRN 全量训练、BRECQ 长时间量化、fixed-grid eval 或图件生成。
+
+## 环境来源
+
+用户手动创建了独立测试环境：
+
+```bash
+conda create -n test python=3.10 pip -y
+conda activate test
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+该 `test` 环境只用于阶段 11F 审计，不代表公开仓库必须把环境名称改为 `test`。当前 `environment.yml` 仍保留阶段 9A 的精简复现环境定义。
+
+## 版本确认
+
+命令：
+
+```bash
+conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; print(sys.version.split()[0]); print(torch.__version__); print(numpy.__version__); print(matplotlib.__version__); print(skimage.__version__)"
+```
+
+结果：
+
+| 项目 | 版本 |
+| --- | --- |
+| Python | 3.10.20 |
+| torch | 2.10.0+cu128 |
+| numpy | 2.2.6 |
+| matplotlib | 3.10.8 |
+| scikit-image | 0.25.2 |
+| segyio | import 通过 |
+
+## 静态依赖扫描
+
+扫描范围：
+
+- `scrn_repro/`
+- `scrn_brecq/`
+- `tests/`
+- `paper_artifacts/experiments/`
+
+结果：
+
+```text
+matplotlib
+numpy
+segyio
+skimage
+torch
+```
+
+结论：当前源码、测试和图件脚本直接导入的外部依赖与 `requirements.txt` / `environment.yml` 一致。
+
+## 运行验证
+
+### 包导入
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"
+```
+
+结果：通过，输出 `repo import ok`。
+
+### 单元测试
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
+```
+
+结果：通过，`Ran 96 tests`，`OK`。
+
+### CLI 与图件脚本入口
+
+本轮检查 22 个 `--help` 入口，全部通过：
+
+| 类别 | 数量 | 结果 |
+| --- | --- | --- |
+| SCRN CLI | 4 | 通过 |
+| BRECQ CLI | 12 | 通过 |
+| 图件脚本 | 6 | 通过 |
+
+覆盖入口：
+
+- `scrn_repro.cli.prepare_patches`
+- `scrn_repro.cli.train_scrn`
+- `scrn_repro.cli.evaluate_scrn_multi`
+- `scrn_repro.cli.test_scrn`
+- `scrn_brecq.cli.prepare_scrn_paper_datasets`
+- `scrn_brecq.cli.prepare_per_patch_normalized_datasets`
+- `scrn_brecq.cli.quantize_scrn`
+- `scrn_brecq.cli.activation_only_quantize_scrn`
+- `scrn_brecq.cli.evaluate_quantized_scrn_grid`
+- `scrn_brecq.cli.verify_quantized_scrn`
+- `scrn_brecq.cli.evaluate_quantized_scrn`
+- `scrn_brecq.cli.evaluate_quantized_scrn_multi`
+- `scrn_brecq.cli.visualize_quantized_scrn_grid`
+- `scrn_brecq.cli.materialize_ne008h_activation_selectors`
+- `scrn_brecq.cli.estimate_deployment_memory`
+- `scrn_brecq.cli.profile_quantized_scrn_memory`
+- `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py`
+- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py`
+- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py`
+- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py`
+- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py`
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`
+
+## 运行注意事项
+
+在当前沙箱中，直接导入 Matplotlib 时出现过默认配置目录不可写提示。后续自动化验证建议显式设置：
+
+```bash
+export MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test
+```
+
+这不是项目依赖缺失问题，而是无写权限 home 配置目录下的运行环境问题。
+
+## 结论
+
+- `requirements.txt` 中的精简依赖可以支撑当前仓库导入、单元测试、核心 CLI 和图件脚本帮助入口。
+- `environment.yml` / `requirements.txt` 与源码静态导入集合一致。
+- 阶段 11F 未发现 P0/P1 环境问题。
+- 后续若新增脚本引入其它第三方包，应同步更新 `docs/DEPENDENCY_AUDIT.md`、`environment.yml` 和 `requirements.txt`。
+
+## 未执行内容
+
+- 未从 `environment.yml` 自动创建环境；本轮使用用户手动创建的 `test` 环境验证。
+- 未运行 GPU 训练或长时间量化。
+- 未运行 fixed-grid eval。
+- 未生成图件。

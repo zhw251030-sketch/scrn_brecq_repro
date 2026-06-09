@@ -490,3 +490,14 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入 L4 验收文档，说明输出 JSON 未纳入完整包 SHA256 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11 L4 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11 L4 文档和本地运行产物 | 区分 GitHub/完整包边界 |
+| 用户新建 `test` 环境并安装 `requirements.txt` | 未迁移 | 外部环境操作 | 否 | 否 | 阶段 11F 环境复核运行环境 | conda 环境目录和 pip 缓存不进入 GitHub 或完整包 |
+| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11F 环境与依赖复核 | 包含版本、静态依赖扫描、导入、测试和 CLI help 结果 |
+| 新生成 | `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11F 验收 | 说明验证范围、结论和未执行内容 |
+| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步阶段 11F 后续验证 | 记录独立 `test` 环境复核结果 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11F 状态 | 记录环境与依赖复核已完成 |
+| 新生成 | `docs/MIGRATION_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11 当前下一步 | L4 和 11F 完成后，下一步改为 11I 或 L3 小范围运行 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11F 状态 | 阶段 11 标记为已完成第九批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 11F 环境审计文档和验收记录 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入 11F 环境审计文档并说明环境缓存不入包 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11F 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11F 文档变更 | 本轮仅新增和修改轻量文档 |

@@ -80,3 +80,18 @@
 - 图件生成实跑。
 
 原因：这些属于 L3/L5 的额外实跑或更高成本完整复现，需要用户确认设备、预计耗时、输出目录和是否保留结果。
+
+## 阶段 11F 环境与依赖复核
+
+验证环境：用户手动创建的 `test` 环境。
+
+| 命令/检查 | 结果 |
+| --- | --- |
+| `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
+| 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 通过，96 个测试 |
+| 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
+| 6 个图件脚本 `--help` | 全部通过 |
+
+边界：本轮未运行训练、量化、fixed-grid eval 或图件生成；`test` conda 环境和 pip 缓存不进入 GitHub 或完整包。

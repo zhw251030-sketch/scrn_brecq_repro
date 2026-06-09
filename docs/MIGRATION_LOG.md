@@ -1662,3 +1662,53 @@ SHA256：
 - 三个论文主线量化 checkpoint 的最小 verification 均通过。
 - W4A8/W4A4 original 与 NE009 `fixed` realization 的口径继续分离。
 - 下一步可进入阶段 11F 环境与依赖复核，或由用户确认后继续 L3 小样本评估/图件小范围生成。
+
+## 2026-06-10 - 阶段 11F：环境与依赖复核
+
+目标：
+
+- 使用用户新建的 `test` 环境复核当前精简依赖是否足以支撑新仓库基础运行。
+- 检查源码直接导入的外部依赖是否与 `requirements.txt` / `environment.yml` 一致。
+- 运行包导入、单元测试、核心 CLI 和图件脚本帮助入口。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- 用户已手动创建 `test` 环境并安装 `requirements.txt`，基础依赖导入和仓库包导入通过。
+
+执行内容：
+
+- 记录 `test` 环境版本：Python 3.10.20、torch 2.10.0+cu128、numpy 2.2.6、matplotlib 3.10.8、scikit-image 0.25.2，segyio import 通过。
+- 静态扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/`，外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch`。
+- 使用 `test` 环境运行 `import scrn_repro, scrn_brecq`，通过。
+- 使用 `test` 环境运行 `python -m unittest discover -s tests -p "test_*.py"`，96 个测试通过。
+- 使用 `test` 环境批量运行 16 个 SCRN/BRECQ CLI 和 6 个图件脚本 `--help`，全部通过。
+- 在沙箱环境中发现 Matplotlib 默认配置目录不可写提示，后续自动化命令显式设置 `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test`。
+
+新增文档：
+
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`
+
+同步文档：
+
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 本轮未运行训练、量化、fixed-grid eval 或图件生成。
+- `test` conda 环境目录和 pip 缓存不进入 GitHub 或完整包。
+
+结论：
+
+- 精简依赖可以支撑当前仓库导入、测试、核心 CLI 和图件脚本入口。
+- 未发现 P0/P1 环境问题。
+- 下一步可进入阶段 11I 发布前总审计，或在用户确认后执行 L3 小样本评估/图件小范围生成。

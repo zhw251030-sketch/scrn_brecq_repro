@@ -221,6 +221,8 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
 
+执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
+
 检查内容：
 
 - `environment.yml` 与 `requirements.txt` 是否只包含当前仓库直接依赖。
@@ -365,8 +367,8 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 6. 执行阶段 11D 完整包审计。
 7. 完成脚本覆盖确认计划，并在后续正式审计中生成 `SCRIPT_COVERAGE_AUDIT.md`。
 8. 执行阶段 11E 文档一致性审计。
-9. 执行阶段 11F 环境与依赖复核。
-10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成。
+9. 执行阶段 11F 环境与依赖复核，已完成。
+10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成，环境与依赖复核已完成。
 11. 根据用户确认决定是否继续执行 L3 小样本评估、图件小范围生成或第 4 层完整复现。
 12. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
 13. 执行阶段 11I 发布前总审计。
