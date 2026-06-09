@@ -2267,3 +2267,47 @@ SHA256：
 - 阶段 11I 已完成 FP32 示例图件复现闭合。
 - 新仓库可用完整包资产将 `fp32_example.png` 复现到与最终论文 PNG 的 SHA256 一致。
 - 至此，四张最终实验图件均已可由当前新仓库和完整包资产复现到 SHA256 一致。
+
+## 2026-06-10 - 阶段 11J：论文图件测试样本复核
+
+目标：
+
+- 根据用户复核意见重新查询论文最终图件来源。
+- 确认单炮/full-shot recovery 是否进入最终论文图。
+- 确认 W4A32、W4A8 original、W4A4 original 三张量化视觉图是否共用完全相同的 selected patch 组。
+
+执行内容：
+
+- 只读检查 `paper/main.tex`、当前新仓库图件映射文档、原仓库最终候选 manifest 和最终候选 PNG。
+- 对 `paper/figures/w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png` 与原仓库 selected-patch 最终候选 PNG 做 SHA256 对照。
+- 确认：
+  - W4A32 最终图对应 `w4a32_selected_patches/manifest_v006.json`，patch 为 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
+  - W4A8 original 最终图对应 `w4a8_selected_patches/manifest_v006.json`，patch 为 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。
+  - W4A4 original 最终图对应 `w4a4_selected_patches/manifest_v005.json`，patch 为 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
+- 确认最终论文图没有采用单炮/full-shot recovery 图；common atlas、shot window atlas 和 full-shot recovery 只保留为辅助/诊断脚本。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11J_PAPER_FIGURE_TESTSET_RECHECK_REVIEW.md`
+
+同步文档：
+
+- `README.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_LOG.md`
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成命令。
+- 未新增候选 PNG/PDF/manifest，未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+结论：
+
+- 阶段 11J 已确认最终论文量化图应以 selected-patch `paper-final` 口径为准。
+- 单炮/full-shot recovery 不属于最终论文图件。
+- W4A8 selected patch 组不同于 W4A32/W4A4；表格仍以完整 478 x 25 固定退化协议为准。

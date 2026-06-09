@@ -224,6 +224,7 @@
 - `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md` 随完整包保留，作为阶段 11G 第六批 common atlas 与 full-shot 图件复现验收记录。
 - `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md` 随完整包保留，作为最终论文 selected-patch 量化图件复现验收记录。
 - `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md` 随完整包保留，作为最终论文 FP32 示例图件复现验收记录。
+- `docs/stage_reviews/STAGE_11J_PAPER_FIGURE_TESTSET_RECHECK_REVIEW.md` 随完整包保留，作为最终论文图件测试样本复核记录。
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` 随完整包保留，作为论文表格与图件复现目标矩阵。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。

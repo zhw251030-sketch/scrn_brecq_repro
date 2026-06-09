@@ -643,3 +643,14 @@
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11I 操作 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11I 逐项清单 | 当前条目记录本轮新增、修改和 ignored 输出边界 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第六批清单 | 区分 GitHub 文档/源码、ignored 软链接和 ignored 图件候选输出 |
+
+## 阶段 11J：论文图件测试样本复核
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 原仓库 selected-patch 最终候选 manifest 和 PNG | 无新输出 | 只读 SHA256 与 patch 组对照 | 否 | 否 | 复核最终论文图件来源 | W4A32 对应 `manifest_v006`，W4A8 对应 `manifest_v006`，W4A4 对应 `manifest_v005` |
+| 新生成 | `docs/stage_reviews/STAGE_11J_PAPER_FIGURE_TESTSET_RECHECK_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11J 验收 | 明确最终论文图不使用单炮/full-shot，W4A8 patch 组不同于 W4A32/W4A4 |
+| 修改 | `README.md` | 修改 | 是 | 是 | 同步最终论文图件脚本口径 | `make_selected_patch_visual_recovery.py --patch-preset paper-final` 是最终量化图闭合脚本，专用脚本为候选/历史链路 |
+| 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 修正图件到脚本和 manifest 的映射 | 写明原仓库最终候选 manifest、patch 组和 full-shot 辅助边界 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步用户可见仓库状态 | 阶段 11 标记为已完成第十九批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11J 操作 | 本轮未新增图件输出，未修改完整包大文件 |

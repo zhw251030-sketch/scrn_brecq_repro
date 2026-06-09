@@ -235,13 +235,13 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 
 GitHub 保留图件脚本和来源映射，不保留最终图件本体。
 
-主要图件脚本：
+最终论文量化图复现主脚本：
 
 ```bash
-conda run -n quant python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 ```
+
+W4A32/W4A8/W4A4 的专用图件脚本仍作为候选/历史链路保留；最终论文三张量化视觉图以 common selected-patch 脚本为闭合证据。最终论文没有采用单炮/full-shot recovery 图。
 
 最终论文量化图使用 selected-patch 口径，其中 W4A8 与 W4A32/W4A4 的测试 patch 不完全相同。`make_selected_patch_visual_recovery.py` 默认使用 `--patch-preset paper-final`：
 
