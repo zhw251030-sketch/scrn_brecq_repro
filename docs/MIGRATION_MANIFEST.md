@@ -449,3 +449,9 @@
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11D 资产和文档 | 本轮追加默认评估样本与轻量文档记录 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11D 审计文档 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入默认评估样本和 12394 条 SHA |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 生成 | 是 | 是 | 记录后续脚本覆盖确认计划 | 明确模型生成脚本、测试脚本、图件脚本、验证层级和执行边界 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步脚本覆盖确认计划 | 将脚本覆盖确认加入阶段 11 后续专项和建议执行顺序 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入脚本覆盖确认计划文档；不包含大文件 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留脚本覆盖确认计划，用于解释后续复现脚本审计边界 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录脚本覆盖确认计划更新 | 本轮未运行训练、量化、评估或图件生成 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮计划文档变更 | 本轮不修改完整包资产和 SHA256 |

@@ -199,6 +199,7 @@
 - `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` 随完整包保留，作为阶段 11B 论文激活量化结果口径修正记录。
 - `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` 随完整包保留，作为阶段 11C 论文模型资产补齐审计记录。
 - `docs/repro_audit/FULL_BUNDLE_AUDIT.md` 随完整包保留，作为阶段 11D 核心复现支撑与完整包审计记录。
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` 随完整包保留，作为后续模型生成脚本、测试脚本和图件脚本覆盖确认计划。
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
 - `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。

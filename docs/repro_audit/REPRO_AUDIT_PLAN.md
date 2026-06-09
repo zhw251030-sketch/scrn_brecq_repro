@@ -42,6 +42,7 @@ docs/repro_audit/
 - `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md`
 - `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md`
 - `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`
 - `docs/repro_audit/DOCUMENTATION_AUDIT.md`
 - `docs/repro_audit/ENVIRONMENT_AUDIT.md`
 - `docs/repro_audit/REPRO_RUN_LOG.md`
@@ -154,6 +155,33 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 产物：
 
 - `docs/repro_audit/FULL_BUNDLE_AUDIT.md`
+
+## 阶段 11D 后续专项：脚本覆盖确认计划
+
+目标：在真正进行分层复现实跑前，先确认论文需要的两条核心链路是否闭合：模型如何生成，以及模型如何测试。
+
+执行状态：已新增计划文档。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`。
+
+检查内容：
+
+- 论文每一类主实验模型是否都有生成脚本、配置、输入资产和输出位置。
+- 论文每一类主实验结果、表格和图件是否都有测试、评估或图件脚本。
+- README、复现报告和 `paper_artifacts/FIGURE_SOURCE_MAP.md` 中的命令是否都能对应到真实脚本。
+- `configs/activation_quantization/baseline/*.json` 与 `configs/activation_quantization/ne009/*.json` 是否能闭合到完整包资产。
+- W4A8/W4A4 original 与 NE009 `fixed` realization 的脚本和结果口径是否分离。
+- packed 部署格式是否有明确的导出/恢复模块说明，或明确只作为完整包已有资产提供。
+
+后续正式审计产物：
+
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+
+边界：
+
+- 本专项计划本身不运行长时间训练、量化或全量 fixed-grid eval。
+- 后续低成本试运行统一写入 `runs/repro_audit/script_coverage/`，不进入 GitHub。
+- 原仓库继续只读。
 
 ## 阶段 11E：文档一致性审计
 
@@ -331,12 +359,13 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 4. 执行阶段 11C 论文模型资产补齐审计。
 5. 根据 11C 结论确认是否补复制完整包大文件并重新生成 SHA256。
 6. 执行阶段 11D 完整包审计。
-7. 执行阶段 11E 文档一致性审计。
-8. 执行阶段 11F 环境与依赖复核。
-9. 执行阶段 11G 第 1 层和第 2 层复现实跑。
-10. 根据用户确认决定是否执行第 3 层或第 4 层。
-11. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
-12. 执行阶段 11I 发布前总审计。
+7. 完成脚本覆盖确认计划，并在后续正式审计中生成 `SCRIPT_COVERAGE_AUDIT.md`。
+8. 执行阶段 11E 文档一致性审计。
+9. 执行阶段 11F 环境与依赖复核。
+10. 执行阶段 11G 第 1 层和第 2 层复现实跑。
+11. 根据用户确认决定是否执行第 3 层或第 4 层。
+12. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
+13. 执行阶段 11I 发布前总审计。
 
 ## 阶段 11 完成标准
 
