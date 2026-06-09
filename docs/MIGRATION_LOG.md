@@ -1302,4 +1302,53 @@ GitHub 轻量更新：
 - 论文 W4A8/W4A4 主实验口径已从 NE009 `fixed` realization 修正为 NE000 `original`。
 - 新增完整包资产仍被 `.gitignore` 保护，不进入 GitHub。
 - 完整包 SHA256 已重新生成并校验通过。
-- 下一步进入阶段 11C：完整包审计。
+- 下一步进入阶段 11C：论文模型资产补齐审计。
+
+## 2026-06-09 - 阶段 11C：论文模型资产补齐审计
+
+目标：
+
+- 根据论文复现真实需要，重新检查完整包模型资产闭包。
+- 区分 W4A32 单卡/分布式 run、原始 W4A8/W4A4、原始 NE006r、原始 NE007a/b/c、NE009 fixed realization 和 packed 部署格式。
+- 只记录审计结论，不直接复制或删除大文件。
+
+开始状态：
+
+- 阶段开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `git status --short -- SCRN_BRECQ_app` 无输出。
+- 目标仓库上一提交为 `896f058 修正论文激活量化结果口径`。
+
+只读确认：
+
+- 用户列出的 FP32、W4A32、原始 W4A8、原始 W4A4、原始 NE006r、原始 NE007a/b/c、NE009 主线与可选对象 checkpoint 均已确认存在。
+- 原始 NE006r rerun2、原始 NE007a/b/c、NE009 主线与可选对象均有 verification 和 grid478 eval 旁证。
+- W4A32/W4A8/W4A4 packed 部署格式目录存在，且均包含 `weights.bin`、`aux_fp32.bin`、`manifest.json` 和 `summary.json`。
+
+发现：
+
+- 当前完整包 W4A32 使用分布式 run `20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128`，而论文图件和源日志反复引用单卡 run `20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1`。
+- 当前完整包 W4A32 未包含 `quantized_scrn_brecq_weight_recon.pth`。
+- 当前完整包未独立保留原始 NE006r rerun2。
+- 当前完整包未独立保留原始 NE007a、NE007b、NE007c。
+- 当前完整包未复制 W4A32/W4A8/W4A4 packed 部署格式文件。
+- NE009 `w4a4-fixed` 与 `w4a8-fixed` 应作为 selector/search realization 参考或诊断 anchor，不应作为原始 W4A4/W4A8 主实验来源。
+- corrected `w4a8-fixed` 应使用 `20260518_173854`，第一次 `20260518_171000` run 不应进入最终资产。
+
+新增内容：
+
+- 新增 `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md`。
+- 新增 `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md`。
+- 更新 `docs/repro_audit/REPRO_AUDIT_PLAN.md`，将原完整包审计顺延为阶段 11D。
+- 更新 `docs/STAGE_REVIEW_INDEX.md`。
+
+边界：
+
+- 本阶段不复制 checkpoint、JSONL、packed `.bin` 或图件。
+- 本阶段不删除当前完整包中的 NE009 `w4a4-fixed` 或 `w4a8-fixed`。
+- 本阶段不重新生成 `SHA256SUMS.txt`。
+- 本阶段不运行训练、量化、fixed-grid eval 或 checkpoint verification。
+
+结论：
+
+- 当前完整包不能直接视为最终论文模型资产闭包。
+- 下一轮应先由用户确认 W4A32 来源、原始 NE006r、原始 NE007a/b/c、packed 三类目录和 NE009 可选对象的保留级别，然后再补复制大文件并重新生成 SHA256。

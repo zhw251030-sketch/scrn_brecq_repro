@@ -272,10 +272,12 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md`
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md`
 - `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md`
+- `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md`
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md`
 - `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md`
+- `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md`
 
-阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11A 已纳入公开仓库边界审计报告和验收记录；阶段 11B 已将论文 W4A8/W4A4 主表、图件来源和复现命令对齐到 NE000 原始激活量化结果。NE009 `w4a8-fixed` 与 `w4a4-fixed` 保留为 selector/search realization 参考对象，不作为论文原始 W4A8/W4A4 主实验来源。
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、文档一致性审计、环境复核、分层复现实跑和问题修复。阶段 11A 已纳入公开仓库边界审计报告和验收记录；阶段 11B 已将论文 W4A8/W4A4 主表、图件来源和复现命令对齐到 NE000 原始激活量化结果。阶段 11C 已记录论文模型资产闭包缺口，确认 W4A32 单卡来源、原始 NE006r、原始 NE007a/b/c 和 packed 资产仍需后续决定是否补入完整包。NE009 `w4a8-fixed` 与 `w4a4-fixed` 保留为 selector/search realization 参考对象，不作为论文原始 W4A8/W4A4 主实验来源。阶段 11C 文档仅为轻量审计记录，不包含 checkpoint、完整 JSONL 或 packed `.bin` 文件。
 
 ## 待分类内容
 

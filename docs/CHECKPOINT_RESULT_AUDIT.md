@@ -4,6 +4,13 @@
 
 本文档是阶段 7A 的只读审计结果，用于回答“论文复现到底需要哪些 checkpoint 和结果文件”。本阶段只审计和记录候选，不复制 `.pth`、`.jsonl`、`.npy`、完整 run 目录或图件。
 
+阶段 11C 后续修订提示：
+
+- 本文件保留阶段 7A/11B 的候选判断和结果口径，用于追踪历史。
+- 阶段 11C 已根据论文模型路径重新核对资产闭包，确认 W4A32 单卡 run、原始 NE006r rerun2、原始 NE007a/b/c 和 packed 部署格式仍需后续决定是否补入完整包。
+- 在用户确认阶段 11C 的取舍前，本文件中阶段 7A 的“完整包”建议不应被视为最终大文件复制清单。
+- 新的缺口审计以 `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` 为准。
+
 阶段 7 后续拆分为：
 
 - 阶段 7A：只读审计 checkpoint、metrics、summary、verification 和 JSONL 候选。

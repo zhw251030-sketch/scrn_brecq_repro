@@ -1,0 +1,109 @@
+# 论文模型资产补齐审计
+
+日期：2026-06-09
+
+## 本轮目标
+
+本轮目标是根据论文正文、图件来源和用户确认的最终模型路径，重新检查完整包是否保留了论文复现真正需要的模型、结果和 packed 部署资产。
+
+本轮只做只读核对和文档记录，不复制、不删除、不移动大文件。原仓库仍保持只读；新仓库只修改文档、日志和清单。
+
+## 审计结论
+
+当前完整包还不能视为最终论文模型资产闭包。阶段 11B 已修正 W4A8/W4A4 主实验来源，但根据用户提供的最终模型路径，还需要在后续补齐或调整以下内容：
+
+1. W4A32 应优先切换为论文图件和源日志反复引用的单卡 run `20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1`。
+2. W4A32 完整包当前只保留 `pre_recon.pth` 和 `final.pth`，缺少 `quantized_scrn_brecq_weight_recon.pth`。
+3. 原始 NE006r rerun2 是 A4-G4 低显存参考模型，不等同于 NE009 `ne006r-fixed`，当前完整包未独立保留。
+4. 原始 NE007a、NE007b、NE007c 是人工 mixed precision 结构组合实验，当前完整包未独立保留。
+5. NE009 主线对象应为 `ne006r-fixed`、`budget-500`、`ne007a-fixed`；`w4a4-fixed`、`w4a8-fixed`、`ne007c-fixed` 应降级为可选或诊断 anchor。
+6. corrected `w4a8-fixed` 必须使用 `20260518_173854` run；第一次 `20260518_171000` run 只应作为无效 run 记录，不应进入最终完整包。
+7. W4A32/W4A8/W4A4 packed 部署格式目录在源仓库存在，但当前完整包未复制。若论文保留模型大小、packed 导出或恢复一致性表，应补入完整包。
+8. 诊断表和附加图件除 checkpoint 外，还依赖 diagnostics/eval JSON、summary 和开发日志，需要在后续文档一致性审计中继续核对。
+
+## 源仓库只读核对结果
+
+以下路径均以原仓库 `SCRN_BRECQ_app/` 为根记录。
+
+| 对象 | 源路径 | 关键文件核对 | 结论 |
+| --- | --- | --- | --- |
+| FP32 基准 | `scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/checkpoints/best.pth` | `best.pth` 存在 | 已可作为 FP32 基准来源 |
+| W4A32 单卡主 run | `scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/` | `quantized_scrn_brecq_pre_recon.pth`、`quantized_scrn_brecq_weight_recon.pth`、`quantized_scrn_brecq.pth`、`verification.json` 存在 | 建议作为论文 W4A32 主来源 |
+| W4A32 当前完整包来源 | `scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/` | 三个 checkpoint 与 `verification.json` 存在 | 可保留为分布式重跑旁证，但不应替代论文图件主来源 |
+| 原始 W4A8 | `scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/` | `pre_act_recon`、`final`、`verification_pre_act_recon.json`、`verification_final.json` 存在 | 已是论文 W4A8 主实验来源 |
+| 原始 W4A4 | `scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/` | `pre_act_recon`、`final`、`verification_pre_act_recon.json`、`verification_final.json` 存在 | 已是论文 W4A4 主实验来源 |
+| 原始 NE006r rerun2 | `scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/quant/20260512_194621_ne006r_w4a4_g4_stage145_conv2d_a5000_1024cali_gpu1_rerun2/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 应补充为 A4-G4 低显存参考 |
+| 原始 NE007a | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_161909_ne007a_w4a4_stage145_conv2d_a8_group4_a5000_1024cali_gpu1/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 应补充为人工 mixed precision 方案 |
+| 原始 NE007b | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194239_ne007b_w4a4_stage145_g4_stage23_a8_group4_a5000_1024cali_gpu2/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 应补充为人工 mixed precision 方案 |
+| 原始 NE007c | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/quant/20260514_194135_ne007c_w4a4_all_conv2d_except_head_a8_group4_a5000_1024cali_gpu3/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 应补充为人工 mixed precision 方案 |
+| NE009 `ne006r-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_ne006r_fixed_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 已属于 NE009 主线对象 |
+| NE009 `budget-500` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_budget_500_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 已属于 NE009 主线对象 |
+| NE009 `ne007a-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_ne007a_fixed_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 已属于 NE009 主线对象 |
+| NE009 `ne007c-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_165343_ne009_ne007c_fixed_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 可选高质量 anchor |
+| NE009 `w4a4-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_w4a4_fixed_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 可选或诊断对象，不是原始 W4A4 |
+| NE009 corrected `w4a8-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_173854_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/` | `pre_act_recon`、`final`、`verification_final.json` 存在 | 可选或诊断对象，不是原始 W4A8 |
+| NE009 invalid `w4a8-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_171000_ne009_w4a8_fixed_selector_realization_g4_a5000_1024cali/` | 文件存在 | 不应迁移为最终资产 |
+
+## Eval 与结果旁证
+
+只读扫描确认以下对象均有对应 grid478 eval 旁证，通常包括 `metrics.json`、`per_sample_metrics.jsonl` 和 `summary.md`：
+
+| 对象 | eval 旁证 |
+| --- | --- |
+| 原始 NE006r rerun2 | `scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/eval/20260512_202217_ne006r_w4a4_g4_stage145_conv2d_grid478_seed20260507/` |
+| 原始 NE007a | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_165845_ne007a_w4a4_stage145_conv2d_a8_grid478_seed20260507/` |
+| 原始 NE007b | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_204456_ne007b_w4a4_stage145_g4_stage23_a8_grid478_seed20260507/` |
+| 原始 NE007c | `scrn_brecq/runs/activation_quantization/NE007_w4a4_mixed_precision/eval/20260514_204456_ne007c_w4a4_all_conv2d_except_head_a8_grid478_seed20260507/` |
+| NE009 `ne006r-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_ne006r_fixed_grid478_seed20260507/` |
+| NE009 `budget-500` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_budget_500_grid478_seed20260507/` |
+| NE009 `ne007a-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_163711_ne009_ne007a_fixed_grid478_seed20260507/` |
+| NE009 `ne007c-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_173503_ne009_ne007c_fixed_grid478_seed20260507/` |
+| NE009 `w4a4-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_155150_ne009_w4a4_fixed_grid478_seed20260507/` |
+| NE009 corrected `w4a8-fixed` | `scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/eval/20260518_180215_ne009_w4a8_fixed_grid478_seed20260507/` |
+
+## Packed 部署格式核对
+
+源仓库存在三个 packed 部署格式目录，均包含 `weights.bin`、`aux_fp32.bin`、`manifest.json` 和 `summary.json`：
+
+| 对象 | 源路径 | 当前完整包状态 | 建议 |
+| --- | --- | --- | --- |
+| W4A32 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a32_packed/e007_normalized_w4a32_single_gpu1_final/` | 未复制 | 若论文保留 W4A32 存储组成或 packed 恢复一致性，补入完整包 |
+| W4A8 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a8_packed/ne000_normalized_w4a8_tensor_a5000_final/` | 未复制 | 若论文保留 packed 对比，补入完整包 |
+| W4A4 packed | `scrn_brecq/runs/activation_quantization/NE000_1_packed_deployment_equivalence/w4a4_packed/ne000_2_normalized_w4a4_tensor_a5000_final/` | 未复制 | 若论文保留 packed 对比，补入完整包 |
+
+## 当前完整包缺口
+
+当前完整包已包含：
+
+- FP32 `checkpoints/fp32/paper5/best.pth`
+- W4A32 `checkpoints/quantized/w4a32/pre_recon.pth` 与 `final.pth`
+- 原始 W4A8/W4A4 `checkpoints/quantized/activation_baseline/{w4a8-original,w4a4-original}/`
+- NE009 `budget-500`、`ne006r-fixed`、`ne007a-fixed`、`w4a4-fixed`、`w4a8-fixed`
+- 对应部分 full JSONL 与 verification
+
+当前完整包未包含：
+
+- W4A32 单卡 run 的 `quantized_scrn_brecq_weight_recon.pth`。
+- 原始 NE006r rerun2 checkpoint、verification 和 full JSONL。
+- 原始 NE007a/NE007b/NE007c checkpoint、verification 和 full JSONL。
+- NE009 `ne007c-fixed` checkpoint 和 full JSONL。
+- W4A32/W4A8/W4A4 packed 部署格式文件。
+
+当前完整包需要重新确认：
+
+- 是否用 W4A32 单卡 run 替换当前分布式 W4A32 run，或同时保留单卡主来源与分布式重跑旁证。
+- 是否继续保留 NE009 `w4a4-fixed` 与 `w4a8-fixed` 的完整大文件，还是降级为轻量摘要和可选完整包资产。
+- SHA256 需要在任何大文件补复制、替换或删除之后重新生成。
+
+## 后续建议
+
+下一轮不应直接进入完整包数量审计，而应先执行一次“完整包论文模型资产补齐”：
+
+1. 用户确认是否以 W4A32 单卡 run 为主来源。
+2. 用户确认原始 NE006r、NE007a、NE007b、NE007c 是否全部进入完整包。
+3. 用户确认 packed 三类目录是否进入完整包。
+4. 按确认清单复制大文件，只写入 `bundles/scrn_brecq_repro_full/`。
+5. 更新 `MANIFEST_FULL_BUNDLE.md`、`docs/FULL_BUNDLE_ASSET_PLAN.md`、`docs/MIGRATION_MANIFEST.md` 和复现报告。
+6. 重新生成并校验 `SHA256SUMS.txt`。
+
+本轮没有执行上述复制动作，因此当前完整包 SHA256 仍对应阶段 11B 之后的状态。

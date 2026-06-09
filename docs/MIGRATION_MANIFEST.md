@@ -353,7 +353,7 @@
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11 计划生成过程 | 说明新增计划、边界和下一步 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11 计划文档 | 追加本轮计划文档和日志记录 |
 | 新生成 | `docs/repro_audit/REPO_BOUNDARY_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11A 公开仓库边界审计 | 未发现 P0/P1 边界问题，记录 ignored 缓存和 smoke 字样待确认项 |
-| 新生成 | `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11A 验收结论 | 说明公开仓库边界审计通过，下一步进入完整包审计 |
+| 新生成 | `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11A 验收结论 | 说明公开仓库边界审计通过，后续进入论文结果口径和模型资产审计 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11A 审计报告和验收记录 |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 11A 审计报告随完整包保留 |
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11A 状态 | 阶段 11 标记为已完成第一批 |
@@ -383,3 +383,14 @@
 | 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 插入阶段 11B 口径修正 | 完整包审计顺延为 11C |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11B 过程 | 记录源结果、复制目标、边界和结论 |
 | 新生成 | `bundles/scrn_brecq_repro_full/SHA256SUMS.txt` | 重新生成 | 否 | 是 | 阶段 11B 新增完整包资产后的校验清单 | 12329 个条目，Git 忽略，`sha256sum -c` 全部通过 |
+| 用户确认的论文模型路径总结 | `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11C 论文模型资产补齐审计 | 只读核对源 checkpoint、eval、verification 和 packed 目录，不复制大文件 |
+| 新生成 | `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11C 验收结论 | 说明当前完整包仍需确认 W4A32 单卡来源、原始 NE006r、原始 NE007a/b/c 和 packed 资产 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 插入阶段 11C 模型资产补齐审计 | 原完整包审计顺延为阶段 11D，后续编号同步顺延 |
+| 新生成 | `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` | 修改 | 是 | 是 | 修正阶段 11B 后续说明 | 说明 11C 先做论文模型资产补齐审计，完整包审计顺延到 11D |
+| 新生成 | `docs/FULL_BUNDLE_ASSET_PLAN.md` | 修改 | 是 | 是 | 增加阶段 11C 后续修订提示 | 保留阶段 10C 历史决策，同时说明最终模型资产清单需等 11C 取舍确认 |
+| 新生成 | `docs/CHECKPOINT_RESULT_AUDIT.md` | 修改 | 是 | 是 | 增加阶段 11C 后续修订提示 | 说明新的模型资产缺口审计以 `PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` 为准 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11C 状态 | 阶段 11 标记为已完成第三批 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11C 过程 | 记录只读核对、发现缺口、边界和下一步 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11C 文档和清单更新 | 本阶段不记录任何新增大文件复制 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入阶段 11C 审计文档和验收记录 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 说明阶段 11C 为轻量审计，未改变完整包大文件和 SHA256 |

@@ -162,7 +162,12 @@
 - `docs/stage_reviews/STAGE_09C_REPRODUCTION_REPORTS_REVIEW.md` 随完整包保留。
 - `docs/repro_audit/REPRO_AUDIT_PLAN.md` 随完整包保留，作为后续复现审计、试运行与仓库改进计划。
 - `docs/repro_audit/REPO_BOUNDARY_AUDIT.md` 随完整包保留，作为阶段 11A 公开仓库边界审计报告。
+- `docs/repro_audit/PAPER_ACTIVATION_RESULT_ALIGNMENT.md` 随完整包保留，作为阶段 11B 论文激活量化结果口径修正记录。
+- `docs/repro_audit/PAPER_MODEL_ASSET_ALIGNMENT_AUDIT.md` 随完整包保留，作为阶段 11C 论文模型资产补齐审计记录。
 - `docs/stage_reviews/STAGE_11A_REPO_BOUNDARY_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11A 验收记录。
+- `docs/stage_reviews/STAGE_11B_PAPER_ACTIVATION_RESULT_ALIGNMENT_REVIEW.md` 随完整包保留，作为阶段 11B 验收记录。
+- `docs/stage_reviews/STAGE_11C_PAPER_MODEL_ASSET_ALIGNMENT_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11C 验收记录。
+- 阶段 11C 只新增轻量审计文档，未改变完整包大文件；当前 `SHA256SUMS.txt` 仍对应阶段 11B 后的大文件状态，后续补复制或删除大文件后必须重新生成。
 
 ### 测试
 
