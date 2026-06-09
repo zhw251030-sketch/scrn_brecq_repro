@@ -74,7 +74,7 @@ PyTorch wheel 与本机 CUDA/驱动相关。当前验证环境为 `torch 2.10.0+
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后，当前完整测试集合为 102 个测试通过。
+阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后，当前完整测试集合为 104 个测试通过。
 
 ## 数据准备
 
@@ -230,6 +230,14 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 | W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 |
 
 论文 W4A8/W4A4 主表和图件使用 NE000 原始激活量化结果。`w4a8-fixed` 与 `w4a4-fixed` 属于后续 NE009 selector/search realization，不作为论文原始 W4A8/W4A4 主实验来源；其中 `w4a4-fixed` 是 W4A4 峰值显存约束下加入局部 A8 的 mixed-precision 结果。
+
+论文质量指标表格可用完整包结果执行程序化验证：
+
+```bash
+conda run -n quant python scripts/verify_paper_tables.py --repo-root .
+```
+
+该脚本读取 GitHub 轻量摘要、完整包 `metrics.json` 和 `per_sample_metrics.jsonl` 行数，验证论文固定退化质量表和主汇总表中的 SNR/SSIM 口径。阶段 11K 验证结果为 21 行表格指标通过；其中少数行使用论文 `paper_reported` 或显示值差分口径，脚本会显式标注。
 
 ## 论文图件
 

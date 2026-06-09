@@ -10,6 +10,7 @@
 - `summaries/result_source_map.md`：结果 metrics、JSONL 和完整包目标路径映射。
 - `summaries/checkpoint_source_map.md`：checkpoint 源路径与完整包目标路径映射。
 - `paper_tables/table_metric_mapping.csv`：论文表格到结果来源的映射。
+- `../scripts/verify_paper_tables.py`：读取轻量摘要和完整包 full JSONL metrics，程序化验证论文固定退化质量表和主汇总表的 SNR/SSIM 结果。
 
 ## 完整包专属区域
 
@@ -18,6 +19,8 @@
 - 完整包还应在 `checkpoints/` 中保留必要 FP32 与量化 checkpoint。
 
 论文 W4A8/W4A4 主表和图件使用 `full_jsonl/activation_baseline/w4a8-original/` 与 `full_jsonl/activation_baseline/w4a4-original/`。NE009 `w4a8-fixed` 与 `w4a4-fixed` 只作为 selector/search realization 参考结果保留。
+
+阶段 11K 已使用 `scripts/verify_paper_tables.py` 验证 5 个主对象的 `metrics.json` 与 `per_sample_metrics.jsonl` 行数，确认每个对象均为 11950 条固定退化结果，并与论文质量指标表格对齐。
 
 ## 排除内容
 

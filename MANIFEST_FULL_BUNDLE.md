@@ -225,10 +225,11 @@
 - `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md` 随完整包保留，作为最终论文 selected-patch 量化图件复现验收记录。
 - `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md` 随完整包保留，作为最终论文 FP32 示例图件复现验收记录。
 - `docs/stage_reviews/STAGE_11J_PAPER_FIGURE_TESTSET_RECHECK_REVIEW.md` 随完整包保留，作为最终论文图件测试样本复核记录。
+- `docs/stage_reviews/STAGE_11K_PAPER_TABLE_METRICS_REPRO_REVIEW.md` 随完整包保留，作为论文表格质量指标验证记录。
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` 随完整包保留，作为论文表格与图件复现目标矩阵。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
-- 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后，当前完整测试集合为 102 个测试通过；conda 环境目录和 pip 缓存不属于完整包资产。
+- 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后，当前完整测试集合为 104 个测试通过；conda 环境目录和 pip 缓存不属于完整包资产。
 - 阶段 11G-L3 已生成测试复现命令计划，并完成 W4A32 single、W4A8 original、W4A4 original 三个量化对象的小样本 fixed-grid eval；输出位于本地 `runs/repro_audit/test_repro/grid_eval/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11G 第二批结果资产对照已确认 5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合；本轮不新增完整包大文件，也未重新生成 SHA256。
 - 阶段 11G 第三批已完成 FP32 单样本测试复现；输出位于本地 `runs/repro_audit/test_repro/fp32_single/`，不属于已纳入完整包并重新生成 SHA256 的资产。
@@ -237,6 +238,7 @@
 - 阶段 11G 第六批已完成 clean patch atlas、shot window atlas 和 W4A32 full-shot 图件复现；候选 PNG/PDF/manifest/metrics/CSV/summary 输出位于本地 `paper_artifacts/experiments/*/candidates/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11H 已按 `paper-final` patch preset 复现 W4A32、W4A8 original、W4A4 original 三张 selected-patch 量化图，生成 PNG 与最终论文 PNG 的 SHA256 一致；`v003` 候选 PNG/PDF/manifest/summary 输出位于本地 ignored candidates 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11I 已使用 `scrn_repro.cli.test_scrn --save-figure` 复现 `fp32_example.png`，生成 PNG 与最终论文 PNG 的 SHA256 一致；`comparison.png`、`prediction.npy`、metrics 和 summary 输出位于本地 ignored `runs/` 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 11K 已使用 `scripts/verify_paper_tables.py` 验证论文固定退化质量表和主汇总表；输出 JSON 位于本地 ignored `runs/repro_audit/test_repro/table_metrics/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试

@@ -222,7 +222,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
 
-执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后，当前完整测试集合为 102 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
+执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后，当前完整测试集合为 104 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
 
 检查内容：
 
@@ -389,7 +389,7 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成，环境与依赖复核已完成。
 11. 根据 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`，已完成第一批 L3 测试复现小样本评估。
 12. 第二批结果资产对照已完成。
-13. FP32 单样本测试复现和 selected-patch 三样本图件复现已完成；后续可继续处理 FP32 fixed-grid eval，或扩大到其他图件脚本复现。
+13. FP32 单样本测试复现和 selected-patch 三样本图件复现已完成；阶段 11K 已将论文主质量表和主汇总表的 21 行 SNR/SSIM 指标固化为程序化验证脚本。
 14. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
 15. 执行阶段 11I 发布前总审计。
 

@@ -374,7 +374,10 @@ conda run -n test python -B \
 5. 第四批 selected-patch 单 patch 最小图件复现已完成，W4A32、W4A8 original、W4A4 original 均可生成候选 PNG/PDF 和 manifest。
 6. 第五批 selected-patch 三样本图件复现已完成，三个 figure set 均生成 `v002` combined 图、single-row 图和 manifest。
 7. 第六批 common atlas 与 W4A32 full-shot 图件复现已完成，clean patch atlas、shot window atlas 和 full-shot recovery 均生成 `v001` 候选输出。
-8. 后续可选择运行 W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本，或处理 FP32 fixed-grid eval。
+8. 阶段 11H 已使用 `paper-final` patch preset 复跑最终论文三张量化图，且 PNG 与最终论文图 SHA256 一致。
+9. 阶段 11I 已用 `scrn_repro.cli.test_scrn --save-figure` 复跑 FP32 示例图，且 PNG 与最终论文图 SHA256 一致。
+10. 阶段 11K 已用 `scripts/verify_paper_tables.py` 验证论文固定退化质量表和主汇总表的 21 行 SNR/SSIM 指标。
+11. 后续可进入目录瘦身审计、发布前总审计，或单独处理 FP32 fixed-grid eval 与专用候选视觉脚本。
 
 ## 成功标准
 
@@ -387,7 +390,9 @@ conda run -n test python -B \
 - 第六批 common atlas 和 full-shot 图件命令退出码为 0，已完成。
 - 图件候选输出均被 Git 忽略，已确认。
 - W4A8/W4A4 original 口径不与 NE009 fixed 混写。
-- FP32 fixed-grid eval、W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本和完整论文图件复现的现有限制被清楚记录，不伪装成已完成全量复现。
+- FP32 fixed-grid eval、W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本和 L5 从头完整复现的现有限制被清楚记录，不伪装成已完成全量复现。
+- 最终论文图件复现已按论文真实对象闭合：单炮/full-shot 不作为最终论文图，W4A8 使用不同于 W4A32/W4A4 的 selected patch 组。
+- 论文主质量表复现已按完整 test set 固定退化协议闭合：5 个主对象均为 11950 条结果，21 行表格指标通过程序化验证。
 
 ## 需用户确认的执行点
 

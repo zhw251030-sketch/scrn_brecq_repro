@@ -95,7 +95,7 @@
 | `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
 | 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
-| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
 | 6 个图件脚本 `--help` | 全部通过 |
 
@@ -120,7 +120,7 @@
 收尾验证：
 
 - `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_brecq_evaluate_quantized_scrn_grid`：通过，7 个测试。
-- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：通过，102 个测试。
+- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：阶段 11H 通过，102 个测试；阶段 11K 新增论文表格验证测试后通过，104 个测试。
 
 | 命令 | 结果 |
 | --- | --- |
@@ -183,6 +183,57 @@ CSV_JSON_SUMMARY_ALIGNMENT_PASS
 - 本轮未生成新的运行输出。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
 - 本轮只证明现有轻量摘要、完整包 `metrics.json` 和完整包 `per_sample_metrics.jsonl` 行数闭合，不替代后续 FP32 fixed-grid eval 或图件生成。
+
+## 阶段 11K 论文表格质量指标验证
+
+本轮新增并运行 `scripts/verify_paper_tables.py`，将阶段 11G 第二批人工/一次性结果资产对照固化为可重复执行的仓库脚本。
+
+命令：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B \
+  scripts/verify_paper_tables.py \
+  --repo-root . \
+  --output-json runs/repro_audit/test_repro/table_metrics/paper_table_metrics_report.json
+```
+
+输出摘要：
+
+```text
+status pass
+dataset paper5_energy_filtered_perpatch_absmax_478
+sample_count 11950
+condition_count 25
+metric_objects fp32,w4a32,w4a8-original,w4a4-original,ne007a-fixed
+rows 21
+statuses {'pass_paper_reported_note': 7, 'pass': 13, 'pass_rounded_note': 1}
+```
+
+带说明通过的行：
+
+| 行 | 状态 | 原因 |
+| --- | --- | --- |
+| FP32 相关行 | `pass_paper_reported_note` | 论文使用 `paper_reported=0.9643`；raw fixed-grid SSIM 普通四舍五入为 `0.9644` |
+| W4A4 重建后 | `pass_paper_reported_note` | 论文使用 `paper_reported=12.92`；raw SNR 普通四舍五入为 `12.91` |
+| W4A4 重建变化 | `pass_rounded_note` | 论文变化量等于论文显示的重建前/后数值差分 |
+
+测试：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_verify_paper_tables -v
+```
+
+结果：
+
+```text
+Ran 2 tests in 0.072s
+OK
+```
+
+边界：
+
+- 输出 JSON 位于 `runs/repro_audit/test_repro/table_metrics/`，受 `.gitignore` 的 `runs/` 规则保护。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
 
 ## 阶段 11G 第三批 FP32 单样本测试复现
 

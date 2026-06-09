@@ -654,3 +654,19 @@
 | 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 修正图件到脚本和 manifest 的映射 | 写明原仓库最终候选 manifest、patch 组和 full-shot 辅助边界 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步用户可见仓库状态 | 阶段 11 标记为已完成第十九批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11J 操作 | 本轮未新增图件输出，未修改完整包大文件 |
+
+## 阶段 11K：论文表格质量指标验证
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `scripts/verify_paper_tables.py` | 生成 | 是 | 是 | 固化论文表格质量指标验证入口 | 读取 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数，不重新运行 fixed-grid eval |
+| 新生成 | `scripts/README.md` | 生成 | 是 | 是 | 说明仓库级辅助脚本用途 | 当前记录 `verify_paper_tables.py` |
+| 新生成 | `tests/test_verify_paper_tables.py` | 生成 | 是 | 是 | 增加论文表格验证脚本回归测试 | 覆盖报告生成、说明通过状态和 CLI 输出 JSON |
+| 完整包 `results_reference/full_jsonl/*/{metrics.json,per_sample_metrics.jsonl}` + `results_reference/metrics/main_metrics_summary.csv` | `runs/repro_audit/test_repro/table_metrics/paper_table_metrics_report.json` | 运行生成验证报告 | 否 | 否 | 验证 5 个主对象、21 行论文指标和 11950 行 JSONL 口径 | ignored `runs/` 输出，不进入 GitHub 或完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11K_PAPER_TABLE_METRICS_REPRO_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11K 验收 | 写明命令、结果、说明通过行和边界 |
+| 修改 | `README.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步用户可见仓库状态 | 当前完整测试集合为 104 个；表格指标已程序化验证 |
+| 修改 | `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`、`docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`、`docs/repro_audit/REPRO_COMMAND_RESULTS.md`、`docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`、`docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步测试复现口径和阶段 11K 状态 | 明确表格为完整 478x25 协议，图件为最终 selected-patch 口径 |
+| 修改 | `docs/REPRODUCTION_REPORT.md`、`docs/DEPENDENCY_AUDIT.md`、`docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步测试数量 | 阶段 11K 后当前完整测试集合为 104 个 |
+| 修改 | `results_reference/README.md`、`paper_artifacts/scripts/README.md` | 修改 | 是 | 是 | 同步结果和图件脚本说明 | 表格验证脚本与最终图件脚本边界保持一致 |
+| 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11K 状态 | 阶段 11 标记为已完成第二十批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11K 操作 | 本轮未运行训练、量化、重建或全量 fixed-grid eval |

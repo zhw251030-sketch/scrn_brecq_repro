@@ -23,16 +23,17 @@
 
 | 对象 | 论文角色 | GitHub 轻量摘要 | 完整包结果来源 | 当前状态 |
 | --- | --- | --- | --- | --- |
-| FP32 SCRN | 全精度基线 | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/fp32/` | full JSONL/metrics 对照已通过 |
-| W4A32 | 权重量化基线 | 同上 | `results_reference/full_jsonl/w4a32-single/` | full JSONL/metrics 对照已通过 |
-| W4A8 original | 原始全激活 A8 主实验 | 同上 | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | full JSONL/metrics 对照已通过 |
-| W4A4 + 选择性 A8 | mixed precision 主方案 | 同上 | `results_reference/full_jsonl/ne009/ne007a-fixed/` | full JSONL/metrics 对照已通过 |
-| W4A4 original | 原始全激活 A4 主实验 | 同上 | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | full JSONL/metrics 对照已通过 |
+| FP32 SCRN | 全精度基线 | `results_reference/metrics/main_metrics_summary.*` | `results_reference/full_jsonl/fp32/` | 阶段 11K 程序化表格验证通过 |
+| W4A32 | 权重量化基线 | 同上 | `results_reference/full_jsonl/w4a32-single/` | 阶段 11K 程序化表格验证通过 |
+| W4A8 original | 原始全激活 A8 主实验 | 同上 | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | 阶段 11K 程序化表格验证通过 |
+| W4A4 + 选择性 A8 | mixed precision 主方案 | 同上 | `results_reference/full_jsonl/ne009/ne007a-fixed/` | 阶段 11K 程序化表格验证通过 |
+| W4A4 original | 原始全激活 A4 主实验 | 同上 | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | 阶段 11K 程序化表格验证通过 |
 
 说明：
 
 - `w4a8-fixed` 和 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验。
 - 小样本 fixed-grid eval 只验证脚本链路，不能替代论文主表结果。
+- `scripts/verify_paper_tables.py` 已验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 `per_sample_metrics.jsonl` 行数。少数论文表格行使用 `paper_reported` 或显示值差分口径，脚本会标记为带说明通过。
 
 ## 图件目标
 

@@ -2311,3 +2311,66 @@ SHA256：
 - 阶段 11J 已确认最终论文量化图应以 selected-patch `paper-final` 口径为准。
 - 单炮/full-shot recovery 不属于最终论文图件。
 - W4A8 selected patch 组不同于 W4A32/W4A4；表格仍以完整 478 x 25 固定退化协议为准。
+
+## 2026-06-10 - 阶段 11K：论文表格质量指标验证
+
+目标：
+
+- 将论文固定退化质量表和主汇总表的指标核查固化为可重复执行脚本。
+- 验证 GitHub 轻量摘要、完整包 `metrics.json` 和完整包 `per_sample_metrics.jsonl` 行数是否足以支撑论文表格复现。
+- 明确表格口径为完整 `paper5_energy_filtered_perpatch_absmax_478` 测试集和 25 条固定退化条件，即 11950 条样本条件组合。
+
+执行内容：
+
+- 新增 `scripts/verify_paper_tables.py`，读取 `results_reference/metrics/main_metrics_summary.csv`、完整包 full metrics 和完整 JSONL。
+- 新增 `tests/test_verify_paper_tables.py`，覆盖验证报告生成和 CLI 输出 JSON。
+- 运行：
+  `scripts/verify_paper_tables.py --repo-root . --output-json runs/repro_audit/test_repro/table_metrics/paper_table_metrics_report.json`
+- 验证对象：
+  - FP32
+  - W4A32
+  - W4A8 original
+  - W4A4 original
+  - NE009 `ne007a-fixed`
+- 验证结果：
+  - 5 个对象的 `sample_count=11950`。
+  - 5 个对象的 `condition_count=25`。
+  - 5 个 `per_sample_metrics.jsonl` 行数均为 11950。
+  - 21 行论文 SNR/SSIM 表格指标通过。
+  - 少数论文显示口径行以 `paper_reported` 或显示值差分说明通过。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11K_PAPER_TABLE_METRICS_REPRO_REVIEW.md`
+- `scripts/README.md`
+
+同步文档：
+
+- `README.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `results_reference/README.md`
+- `paper_artifacts/scripts/README.md`
+- `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_LOG.md`
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未运行训练、量化、重建或全量 fixed-grid eval。
+- 输出 JSON 位于 ignored `runs/repro_audit/test_repro/table_metrics/`，不进入 GitHub，也未纳入完整包 SHA256。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+结论：
+
+- 阶段 11K 已将论文表格复现从人工结果对照提升为仓库级可执行验证脚本。
+- 当前仓库加完整包资产能够证明论文主质量表和主汇总表来自完整 478 x 25 固定退化协议。

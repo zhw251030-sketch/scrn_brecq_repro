@@ -4,7 +4,7 @@
 
 ## 结论
 
-阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现、第五批 selected-patch 三样本图件复现和第六批 common atlas/full-shot 图件复现：
+阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification、L3 第一批小样本 fixed-grid eval、阶段 11G 第二批结果资产对照、第三批 FP32 单样本测试复现、第四批 selected-patch 图件最小复现、第五批 selected-patch 三样本图件复现、第六批 common atlas/full-shot 图件复现和阶段 11K 论文表格质量指标验证：
 
 - L0：脚本、配置、README/报告命令清单已核对。
 - L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
@@ -12,6 +12,7 @@
 - L4：W4A32 single final、W4A8 original final、W4A4 original final 三个论文主线 checkpoint 的 CPU 最小 verification 已通过。
 - L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
 - 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
+- 论文表格验证：`scripts/verify_paper_tables.py` 已验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 JSONL 行数。
 - FP32 单样本测试：`scrn_repro.cli.test_scrn --save-figure` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑，生成 `comparison.png` 与最终论文 `fp32_example.png` 的 SHA256 一致。
 - selected-patch 图件：`make_selected_patch_visual_recovery.py` 已补充 `paper-final` patch preset，并已使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三张最终论文量化图；新生成 PNG 与 `paper/figures/` 最终 PNG 的 SHA256 一致。
 - common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图；这些结果只作为样本选择或诊断辅助，不作为最终论文图复现完成证据。
@@ -48,6 +49,7 @@
 | L4 最小 checkpoint verification | 3 个 checkpoint，全部通过 |
 | L3 第一批小样本 fixed-grid eval | 3 个量化对象，全部通过 |
 | 结果资产对照 | 5 个主表对象，全部通过 |
+| 论文表格质量指标验证 | 21 行表格指标通过；5 个完整包 metrics/JSONL 行数通过 |
 | FP32 单样本测试复现 | 1 个 FP32 checkpoint，默认样本通过 |
 | selected-patch 图件复现 | 3 个 figure set 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
 | common atlas/full-shot 图件复现 | 3 个辅助脚本通过；不作为最终论文图完成证据 |
@@ -97,6 +99,12 @@
 | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过；阶段 11G 第六批已完成 Shots0001 五炮、175 个窗口、8 页图册 CPU 实跑 |
 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过；阶段 11G 第六批已完成 W4A32 full-shot CPU 实跑 |
 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过；阶段 11G 第四批已完成 W4A32/W4A8/W4A4 单 patch CPU 实跑，第五批已完成三样本 CPU 实跑 |
+
+### 仓库级辅助脚本
+
+| 脚本 | 任务 | 状态 |
+| --- | --- | --- |
+| `scripts/verify_paper_tables.py` | 论文固定退化质量表验证 | 阶段 11K 已完成 CLI 实跑和 2 个单元测试 |
 
 ## 配置覆盖
 
@@ -283,6 +291,36 @@
 - full-shot `v001` 本轮只覆盖 W4A32 full-shot 候选/诊断图，不代表最终论文图复现完成，也不代表 W4A8/W4A4 专用视觉脚本已完成。
 - 本轮生成的 PNG/PDF/manifest/metrics/CSV/summary 都是 ignored 本地审计产物。
 
+## 论文表格质量指标验证
+
+阶段 11K 新增 `scripts/verify_paper_tables.py`，用于验证论文固定退化质量指标表和主汇总表。该脚本读取 GitHub 轻量摘要和完整包 full JSONL metrics，不重新运行全量 fixed-grid eval。
+
+命令：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B \
+  scripts/verify_paper_tables.py \
+  --repo-root . \
+  --output-json runs/repro_audit/test_repro/table_metrics/paper_table_metrics_report.json
+```
+
+结果：
+
+| 检查项 | 结果 |
+| --- | --- |
+| report status | `pass` |
+| dataset | `paper5_energy_filtered_perpatch_absmax_478` |
+| sample_count | 11950 |
+| condition_count | 25 |
+| metric objects | `fp32`、`w4a32`、`w4a8-original`、`w4a4-original`、`ne007a-fixed` |
+| paper table rows | 21 |
+| row status summary | `pass`: 13；`pass_paper_reported_note`: 7；`pass_rounded_note`: 1 |
+
+边界：
+
+- `pass_paper_reported_note` 和 `pass_rounded_note` 是明确记录的论文显示/报告值口径，不作为失败处理。
+- 输出 JSON 位于 ignored `runs/`，不进入 GitHub，也未纳入完整包 SHA256。
+
 ## 问题与后续处理
 
 本轮未保留未修复的 P0/P1 问题。阶段 11G-L3 第一批小样本 fixed-grid eval 发现一个 P1 级 CPU 参数问题，已修复并补充测试；阶段 11G 第六批 full-shot 图件复现又发现一个同类 P1 级 CPU 参数问题，也已修复并补充测试。
@@ -301,6 +339,6 @@
 1. 决定 FP32 测试复现采用补 CLI 参数还是仅做结果资产对照。
 2. 如果要进一步确认 FP32 fixed-grid eval，先为 `evaluate_scrn_multi.py` 补显式路径/样本参数，或在正式完整包根目录模式下补齐 preset 路径。
 3. 如果要进一步确认图件链路，可继续运行 W4A32 专用视觉脚本和 W4A8/W4A4 activation 专用视觉脚本。
-4. 完成全部测试和图件链路后，再进入阶段 11I 发布前总审计。
+4. 表格和最终图件复现证据已闭合后，可以进入仓库瘦身整理审计。
 
 FP32 fixed-grid eval、完整图件复现和 L5 完整复现执行前，仍需确认设备、预计耗时、输出目录和是否保留结果。
