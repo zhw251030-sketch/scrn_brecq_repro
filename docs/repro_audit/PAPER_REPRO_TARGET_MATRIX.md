@@ -40,7 +40,7 @@
 
 | 论文图件 | 最终图文件 | 复现对象 | 样本/输入 | 当前状态 |
 | --- | --- | --- | --- | --- |
-| `fig:fp32_example` | `fp32_example.png` | FP32 单样本恢复示例 | `data/intermediate/scrn_main_test/clear.npy` 与 `noise_and_miss.npy` | FP32 单样本测试链路已通过；最终图候选来源仍需单独闭合 |
+| `fig:fp32_example` | `fp32_example.png` | FP32 单样本恢复示例 | `data/intermediate/scrn_main_test/clear.npy` 与 `noise_and_miss.npy` | 已用 `scrn_repro.cli.test_scrn --save-figure` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
 | `fig:w4a32_visual_results` | `w4a32_visual_results.png` | W4A32 selected-patch 视觉恢复 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
 | `fig:w4a8_visual_results` | `w4a8_visual_results.png` | W4A8 original selected-patch 视觉恢复 | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` | 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
 | `fig:w4a4_visual_results` | `w4a4_visual_results.png` | W4A4 original selected-patch 视觉恢复 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |

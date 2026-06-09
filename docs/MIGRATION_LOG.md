@@ -2204,3 +2204,66 @@ SHA256：
 - 阶段 11H 已完成论文最终 selected-patch 量化图件复现修正。
 - 新仓库可用完整包资产将 W4A32、W4A8 original、W4A4 original 三张量化图复现到与最终论文 PNG 的 SHA256 一致。
 - 当前完整测试集合为 102 个测试通过。
+
+## 2026-06-10 - 阶段 11I：FP32 示例图件复现闭合
+
+目标：
+
+- 定位最终论文 `fp32_example.png` 的来源。
+- 使用新仓库和完整包资产复现该图。
+- 验证新生成图件与最终论文 PNG 是否 SHA256 一致。
+
+开始状态：
+
+- 目标仓库处于阶段 11H 提交后的干净状态。
+- 原仓库只读，仅用于 SHA256 搜索和读取来源 run 的 config/metrics/summary。
+- 完整包已有 FP32 checkpoint 和默认 clean/degraded 输入。
+
+执行内容：
+
+- 对 `paper/figures/fp32_example.png` 计算 SHA256，并在原仓库所有 PNG 中搜索匹配项。
+- 确认来源为：
+  `SCRN_BRECQ_app/scrn_repro/runs/test/20260525_151109_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3_best_eval_symmetric_axes_v4/comparison.png`
+- 读取来源 run 的 `config.json`、`metrics.json` 和 `summary.md`，确认：
+  - checkpoint 为 paper5 FP32 `best.pth`
+  - clean/input 为 `SCRN-main/test_data/clear.npy` 和 `noise_and_miss.npy`
+  - device 为 CPU
+  - `save_figure=true`
+- 使用新仓库命令运行：
+  `scrn_repro.cli.test_scrn --save-figure`
+- 输出目录：
+  `runs/repro_audit/test_repro/fp32_single_figure/20260610_041339_fp32_paper5_default_sample_figure_cpu/`
+- 检查输出文件：`comparison.png`、`metrics.json`、`prediction.npy`、`summary.md`。
+- 对比新生成 `comparison.png` 与 `paper/figures/fp32_example.png`，SHA256 一致。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md`
+
+同步文档：
+
+- `README.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+- `docs/PAPER_REPRO_MAPPING.md`
+- `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_LOG.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建或全量 fixed-grid eval。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 新生成 `comparison.png`、`prediction.npy`、`metrics.json` 和 `summary.md` 只作为本地审计输出，不进入 GitHub，也未纳入完整包。
+
+结论：
+
+- 阶段 11I 已完成 FP32 示例图件复现闭合。
+- 新仓库可用完整包资产将 `fp32_example.png` 复现到与最终论文 PNG 的 SHA256 一致。
+- 至此，四张最终实验图件均已可由当前新仓库和完整包资产复现到 SHA256 一致。

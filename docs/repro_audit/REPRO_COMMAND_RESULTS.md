@@ -379,6 +379,40 @@ PNG 与最终论文图件 SHA256 对照：
 - 当前仓库可使用完整包资产复现三张量化 selected-patch 论文图到字节一致。
 - 新生成 `v003` PNG/PDF/manifest/summary 均为 ignored 本地审计产物，不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 
+## 阶段 11I FP32 示例图件复现
+
+本轮定位并复现最终论文 `fp32_example.png`。该图与原仓库 `scrn_repro/runs/test/20260525_151109_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3_best_eval_symmetric_axes_v4/comparison.png` 的 SHA256 一致。
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B -m scrn_repro.cli.test_scrn \
+  --checkpoint bundles/scrn_brecq_repro_full/checkpoints/fp32/paper5/best.pth \
+  --clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy \
+  --input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy \
+  --run-root runs/repro_audit/test_repro/fp32_single_figure \
+  --run-name fp32_paper5_default_sample_figure_cpu \
+  --device cpu \
+  --save-figure
+```
+
+命令输出摘要：
+
+```text
+before_snr=3.9693 after_snr=13.8807 before_ssim=0.6053 after_ssim=0.9324 seconds=0.1387
+```
+
+结果：
+
+| 输出 | 结果 |
+| --- | --- |
+| `comparison.png` 大小 | 276613 |
+| `comparison.png` vs `paper/figures/fp32_example.png` | SHA256 一致 |
+| metrics | before SNR 3.969324，after SNR 13.880677，before SSIM 0.605276，after SSIM 0.932394 |
+
+新生成 `comparison.png`、`prediction.npy`、metrics 和 summary 均在 ignored `runs/` 下，不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
 ## 阶段 11G 第六批 common atlas 与 full-shot 图件复现
 
 本轮继续运行三个 common 图件脚本：clean patch atlas、shot window atlas、W4A32 full-shot recovery。输出均位于 `paper_artifacts/experiments/*/candidates/`，受 `.gitignore` 保护。

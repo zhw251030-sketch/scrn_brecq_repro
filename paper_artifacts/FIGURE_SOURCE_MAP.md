@@ -15,7 +15,7 @@
 
 | 论文图件 | 目标用途 | GitHub 脚本或元信息 | 需要的完整包资产 | 当前边界 |
 | --- | --- | --- | --- | --- |
-| `fig:fp32_example` | FP32 典型恢复示例 | 目前没有单独 FP32 图件脚本；可由固定网格可视化或后续轻量示例补齐 | FP32 checkpoint、测试集、选定样本图件 | 阶段 8 不生成新图，阶段 9/10 再决定是否需要单独补脚本 |
+| `fig:fp32_example` | FP32 典型恢复示例 | `scrn_repro.cli.test_scrn --save-figure` | `checkpoints/fp32/paper5/best.pth`、`data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | 阶段 11I 已复现到与最终论文 PNG 的 SHA256 一致 |
 | `fig:w4a32_visual_results` | W4A32 权重量化视觉恢复 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py`；`experiment_info.json` | `checkpoints/fp32/paper5/best.pth`、`checkpoints/quantized/w4a32-single/*`、`data/full/...test_478/`、`results_reference/full_jsonl/w4a32-single/per_sample_metrics.jsonl` | 脚本和元信息进入 GitHub；候选图和最终图只进完整包 |
 | `fig:w4a8_visual_results` | W4A8 激活量化视觉恢复 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py`；`experiment_info.json` | `checkpoints/quantized/activation_baseline/w4a8-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl` | 阶段 11B 已改为论文原始 W4A8 主实验口径 |
 | `fig:w4a4_visual_results` | W4A4 激活量化视觉恢复 | 复用 `ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --activation-experiment w4a4`；`ch4_3_exp02_w4a4_visual_recovery/experiment_info.json` | `checkpoints/quantized/activation_baseline/w4a4-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl` | 阶段 11B 已改为论文原始 W4A4 主实验口径 |

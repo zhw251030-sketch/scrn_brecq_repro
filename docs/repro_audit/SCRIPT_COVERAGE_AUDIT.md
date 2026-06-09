@@ -12,7 +12,7 @@
 - L4：W4A32 single final、W4A8 original final、W4A4 original final 三个论文主线 checkpoint 的 CPU 最小 verification 已通过。
 - L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
 - 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
-- FP32 单样本测试：`scrn_repro.cli.test_scrn` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑。
+- FP32 单样本测试：`scrn_repro.cli.test_scrn --save-figure` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑，生成 `comparison.png` 与最终论文 `fp32_example.png` 的 SHA256 一致。
 - selected-patch 图件：`make_selected_patch_visual_recovery.py` 已补充 `paper-final` patch preset，并已使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三张最终论文量化图；新生成 PNG 与 `paper/figures/` 最终 PNG 的 SHA256 一致。
 - common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图；这些结果只作为样本选择或诊断辅助，不作为最终论文图复现完成证据。
 
@@ -114,7 +114,7 @@
 | 原始 SEG-Y 到论文数据集 | `scrn_brecq/cli/prepare_scrn_paper_datasets.py` | 命令参数 | 完整包 `data/raw_segy/` | train/cali/test clean patch 数据 | L2 | 通过 | 已有完整包数据；未重新生成 |
 | per-patch absmax 数据集 | `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 命令参数 | paper5 数据集 | per-patch normalized train/cali/test 数据 | L2 | 通过 | 完整包已有 10750/1024/478 |
 | FP32 SCRN 训练 | `scrn_repro/cli/train_scrn.py` | 命令参数 | train 数据集 | `checkpoints/fp32/paper5/best.pth` | L2 | 通过 | 全量训练未运行 |
-| FP32 SCRN 测试 | `scrn_repro/cli/test_scrn.py`、`scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L3 单样本 | 部分通过 | `test_scrn` 已完成默认样本实跑；`evaluate_scrn_multi.py` fixed-grid eval 仍未运行 |
+| FP32 SCRN 测试 | `scrn_repro/cli/test_scrn.py`、`scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L3 单样本图件 | 部分通过 | `test_scrn --save-figure` 已复现最终 `fp32_example.png` 到 SHA256 一致；`evaluate_scrn_multi.py` fixed-grid eval 仍未运行 |
 | W4A32 权重量化 | `scrn_brecq/cli/quantize_scrn.py` | `configs/default_quant_config.json` | FP32 checkpoint、cali 数据、默认评估样本 | W4A32 pre/weight/final checkpoint | L2 | 通过 | 长时间量化未运行；完整包已有单卡主 run |
 | W4A32 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | W4A32 checkpoint、test 数据 | metrics、per-sample JSONL | L3 | 通过 | 完整包已有 full JSONL；本轮完成 2 样本、1 条件小样本实跑 |
 | W4A8 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a8-original.json` | W4A32 input checkpoint、cali 数据 | W4A8 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a8-fixed` 作为论文主实验 |
@@ -237,7 +237,7 @@
 
 | checkpoint | clean/degraded 输入 | run_dir | before_snr_db | after_snr_db | before_ssim | after_ssim | 结论 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `checkpoints/fp32/paper5/best.pth` | `data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | `20260610_024936_fp32_paper5_default_sample_cpu` | 3.969324 | 13.880677 | 0.605276 | 0.932394 | FP32 单模型测试链路通过 |
+| `checkpoints/fp32/paper5/best.pth` | `data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | `20260610_041339_fp32_paper5_default_sample_figure_cpu` | 3.969324 | 13.880677 | 0.605276 | 0.932394 | FP32 示例图 `comparison.png` 与最终论文 `fp32_example.png` SHA256 一致 |
 
 边界：
 

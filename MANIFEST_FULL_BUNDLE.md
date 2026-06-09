@@ -223,6 +223,7 @@
 - `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md` 随完整包保留，作为阶段 11G 第五批 selected-patch 三样本图件复现验收记录。
 - `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md` 随完整包保留，作为阶段 11G 第六批 common atlas 与 full-shot 图件复现验收记录。
 - `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md` 随完整包保留，作为最终论文 selected-patch 量化图件复现验收记录。
+- `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md` 随完整包保留，作为最终论文 FP32 示例图件复现验收记录。
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` 随完整包保留，作为论文表格与图件复现目标矩阵。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
@@ -234,6 +235,7 @@
 - 阶段 11G 第五批已完成 selected-patch 三样本图件复现；三类 `v002` 候选图输出位于本地 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11G 第六批已完成 clean patch atlas、shot window atlas 和 W4A32 full-shot 图件复现；候选 PNG/PDF/manifest/metrics/CSV/summary 输出位于本地 `paper_artifacts/experiments/*/candidates/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11H 已按 `paper-final` patch preset 复现 W4A32、W4A8 original、W4A4 original 三张 selected-patch 量化图，生成 PNG 与最终论文 PNG 的 SHA256 一致；`v003` 候选 PNG/PDF/manifest/summary 输出位于本地 ignored candidates 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 11I 已使用 `scrn_repro.cli.test_scrn --save-figure` 复现 `fp32_example.png`，生成 PNG 与最终论文 PNG 的 SHA256 一致；`comparison.png`、`prediction.npy`、metrics 和 summary 输出位于本地 ignored `runs/` 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试

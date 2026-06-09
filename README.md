@@ -251,6 +251,8 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
 | W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
 | W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
 
+阶段 11H/11I 已确认四张最终实验图均可由完整包资产复现到 SHA256 一致：`fp32_example.png` 使用 `scrn_repro.cli.test_scrn --save-figure`，三张量化图使用 `make_selected_patch_visual_recovery.py --patch-preset paper-final`。
+
 图件映射和完整包目标见：
 
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`

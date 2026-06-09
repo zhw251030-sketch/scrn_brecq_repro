@@ -628,4 +628,18 @@
 | 修改 | `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md`、`docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md`、`docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md` | 修改 | 是 | 是 | 给历史阶段记录加后续更正 | 明确 shared W4A8 与 full-shot 不是最终论文图完成证据 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11H 操作 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11H 逐项清单 | 当前条目记录本轮新增、修改和 ignored 输出边界 |
+
+## 阶段 11I：FP32 示例图件复现闭合
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 原仓库 `scrn_repro/runs/test/.../comparison.png` | `paper/figures/fp32_example.png` | 只读 SHA256 对照 | 否 | 否 | 定位最终 FP32 图件来源 | 原仓库只读，不复制新文件 |
+| 完整包 FP32 checkpoint 和默认样本 | `runs/repro_audit/test_repro/fp32_single_figure/.../comparison.png` | 运行生成图件 | 否 | 否 | 复现最终论文 FP32 示例图 | ignored 输出，生成 PNG 与最终论文 PNG 的 SHA256 一致，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11I 验收 | 写明来源、命令、指标、SHA256 对照和边界 |
+| 修改 | `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` | 修改 | 是 | 是 | 同步 FP32 图件完成状态 | `fp32_example.png` 已由 `test_scrn --save-figure` 复现到 SHA256 一致 |
+| 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md`、`paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 修改 | 是 | 是 | 同步最终图件来源和完整包状态 | 四张最终实验图件均已 SHA256 一致 |
+| 修改 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md`、`docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 记录 FP32 图件命令和脚本覆盖 | `test_scrn --save-figure` 从单样本测试链路提升为最终图件复现证据 |
+| 修改 | `README.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md`、`docs/PAPER_REPRO_MAPPING.md` | 修改 | 是 | 是 | 同步用户可见仓库状态 | 四张最终实验图件均可由完整包资产复现到 SHA256 一致 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11I 操作 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11I 逐项清单 | 当前条目记录本轮新增、修改和 ignored 输出边界 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第六批清单 | 区分 GitHub 文档/源码、ignored 软链接和 ignored 图件候选输出 |

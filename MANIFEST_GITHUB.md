@@ -298,9 +298,10 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md`
 - `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md`
 - `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md`
+- `docs/stage_reviews/STAGE_11I_FP32_EXAMPLE_FIGURE_REPRO_REVIEW.md`
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
 
-阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、脚本覆盖确认、文档一致性审计、环境复核、分层复现实跑和问题修复。当前已完成公开仓库边界、模型资产、完整包、文档一致性、环境和脚本覆盖审计；主表 5 个对象的轻量摘要、完整包 metrics 和完整 JSONL 行数已闭合；W4A32、W4A8 original、W4A4 original 三张 selected-patch 量化图已可由完整包资产复现到与最终论文 PNG 的 SHA256 一致。当前完整测试集合为 102 个测试通过。clean atlas、shot window atlas 和 full-shot recovery 只作为样本选择或诊断辅助，不作为最终论文图完成证据。阶段 11 进入 GitHub 的只有源码、测试和轻量文档，不包含 checkpoint、完整 JSONL、`.npy`、L4/L3 输出 JSON/JSONL、FP32 单样本 `prediction.npy`、图件候选 PNG/PDF/manifest/metrics/CSV/summary、conda 环境目录、pip 缓存或 packed `.bin` 文件；`.gitignore` 已补充保护图件脚本候选输出 `paper_artifacts/experiments/**/candidates/**` 和 `final/**`，仅保留 README 锚点可跟踪。
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、脚本覆盖确认、文档一致性审计、环境复核、分层复现实跑和问题修复。当前已完成公开仓库边界、模型资产、完整包、文档一致性、环境和脚本覆盖审计；主表 5 个对象的轻量摘要、完整包 metrics 和完整 JSONL 行数已闭合；`fp32_example.png`、W4A32、W4A8 original、W4A4 original 四张最终实验图已可由完整包资产复现到与最终论文 PNG 的 SHA256 一致。当前完整测试集合为 102 个测试通过。clean atlas、shot window atlas 和 full-shot recovery 只作为样本选择或诊断辅助，不作为最终论文图完成证据。阶段 11 进入 GitHub 的只有源码、测试和轻量文档，不包含 checkpoint、完整 JSONL、`.npy`、L4/L3 输出 JSON/JSONL、FP32 单样本 `prediction.npy`、图件候选 PNG/PDF/manifest/metrics/CSV/summary、conda 环境目录、pip 缓存或 packed `.bin` 文件；`.gitignore` 已补充保护图件脚本候选输出 `paper_artifacts/experiments/**/candidates/**`、`final/**` 和 `runs/**`，仅保留 README 锚点可跟踪。
 
 ## 待分类内容
 
