@@ -100,7 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--run-root", default=DEFAULT_RUN_ROOT)
     parser.add_argument("--run-name", default=DEFAULT_RUN_NAME)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="cuda")
-    parser.add_argument("--cuda-device-index", type=int, default=1)
+    parser.add_argument("--cuda-device-index", type=int, default=None)
     parser.add_argument("--save-figures", action=argparse.BooleanOptionalAction, default=False)
     parser.add_argument("--max-figures", type=int, default=8)
     return parser

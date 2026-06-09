@@ -54,6 +54,10 @@ runs/repro_audit/test_repro/
 
 第一批优先验证量化测试链路，因为 `evaluate_quantized_scrn_grid.py` 支持显式传入 checkpoint、pre checkpoint、test 数据和小样本参数。
 
+执行状态：已完成。三条命令均使用 `test` 环境和 CPU 运行，输出写入 `runs/repro_audit/test_repro/grid_eval/` 并被 `.gitignore` 的 `runs/` 规则忽略。
+
+执行中发现一个 CLI 参数问题：`evaluate_quantized_scrn_grid.py` 原先默认 `--cuda-device-index=1`，导致 `--device cpu` 运行仍向设备选择逻辑传入 CUDA index 并失败。已将默认值改为 `None`，并增加单元测试覆盖 CPU 参数解析。
+
 统一设置：
 
 - 环境：`test`
@@ -136,6 +140,27 @@ conda run -n test python -B -m scrn_brecq.cli.evaluate_quantized_scrn_grid \
 
 验收点同 W4A32。注意本命令验证的是 NE000 原始 W4A4 主实验，不是 NE009 `w4a4-fixed`。
 
+### 第一批执行结果
+
+| 对象 | 输出目录 | sample_count | patch_count | condition_count | fp32_snr_mean | quant_post_snr_mean | quant_post_ssim_mean | post-fp32 SNR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W4A32 single | `runs/repro_audit/test_repro/grid_eval/20260610_022619_w4a32_single_n2_snr1_missing018/` | 2 | 2 | 1 | 19.0125 | 18.9283 | 0.977021 | -0.0842 |
+| W4A8 original | `runs/repro_audit/test_repro/grid_eval/20260610_022652_w4a8_original_n2_snr1_missing018/` | 2 | 2 | 1 | 19.0125 | 18.8498 | 0.975999 | -0.1627 |
+| W4A4 original | `runs/repro_audit/test_repro/grid_eval/20260610_022713_w4a4_original_n2_snr1_missing018/` | 2 | 2 | 1 | 19.0125 | 14.6666 | 0.951451 | -4.3459 |
+
+每个输出目录均包含：
+
+- `config.json`
+- `metrics.json`
+- `per_sample_metrics.jsonl`
+- `summary.md`
+
+边界：
+
+- 本轮是小样本测试复现，不是论文主表全量 fixed-grid eval。
+- 新生成的 `per_sample_metrics.jsonl` 与 `metrics.json` 只作为本地审计输出，不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+- W4A8/W4A4 继续保持 original 主实验口径，不与 NE009 `fixed` realization 混写。
+
 ## 第二批：结果资产对照
 
 第二批不重新推理，只读取 GitHub 轻量摘要和完整包 full JSONL/metrics，确认论文主表对象的结果来源闭合。
@@ -216,18 +241,18 @@ paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/cand
 
 ## 建议执行顺序
 
-1. 执行第一批三个量化模型小样本 fixed-grid eval。
-2. 解析三个 `metrics.json`，记录 `sample_count`、`patch_count`、`condition_count`、`quant_post_recon_snr_db_mean`、`quant_post_recon_ssim_mean`。
-3. 更新 `docs/repro_audit/REPRO_COMMAND_RESULTS.md` 和新增阶段验收文档。
-4. 执行第二批结果资产对照，确认轻量摘要与完整包 metrics 来源一致。
+1. 第一批三个量化模型小样本 fixed-grid eval 已完成。
+2. 三个 `metrics.json` 已解析，并记录 `sample_count`、`patch_count`、`condition_count`、`quant_post_recon_snr_db_mean`、`quant_post_recon_ssim_mean`。
+3. `docs/repro_audit/REPRO_COMMAND_RESULTS.md` 和阶段验收文档已更新。
+4. 下一步可执行第二批结果资产对照，确认轻量摘要与完整包 metrics 来源一致。
 5. 决定 FP32 测试复现采用“补 CLI 参数”还是“只做结果资产对照”。
 6. 决定图件脚本执行模式，再运行一个最小图件脚本。
 
 ## 成功标准
 
-- 三个量化小样本 fixed-grid eval 命令退出码为 0。
-- 三个输出目录均在 `runs/repro_audit/test_repro/` 下，并被 Git 忽略。
-- 输出 `metrics.json` 结构完整，且 sample/patch/condition 数量符合计划。
+- 第一批三个量化小样本 fixed-grid eval 命令退出码为 0，已完成。
+- 第一批三个输出目录均在 `runs/repro_audit/test_repro/` 下，并被 Git 忽略，已确认。
+- 第一批输出 `metrics.json` 结构完整，且 sample/patch/condition 数量符合计划，已确认。
 - W4A8/W4A4 original 口径不与 NE009 fixed 混写。
 - FP32 和图件脚本的现有限制被清楚记录，不伪装成已完成测试复现。
 

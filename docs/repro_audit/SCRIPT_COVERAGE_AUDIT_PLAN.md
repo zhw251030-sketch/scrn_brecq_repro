@@ -32,7 +32,7 @@ docs/repro_audit/ISSUES_AND_FIXES.md
 docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md
 ```
 
-该计划优先复核使用完整包已有 checkpoint 和 test 数据进行测试/评估的链路；第一批建议执行 W4A32 single、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval。FP32 测试和图件脚本因路径/参数前置条件单独记录，不直接并入第一批实跑。
+该计划优先复核使用完整包已有 checkpoint 和 test 数据进行测试/评估的链路；第一批 W4A32 single、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval 已完成。执行中发现并修复 `evaluate_quantized_scrn_grid.py` 的 CPU 参数默认值问题。FP32 测试和图件脚本因路径/参数前置条件单独记录，不直接并入第一批实跑。
 
 ## 审计边界
 
@@ -63,7 +63,7 @@ docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md
 | L0 | 文件存在性 | 脚本、配置、README 命令和完整包资产是否存在 | 是 |
 | L1 | 导入与帮助入口 | `python -m ... --help` 或脚本 `--help` 是否通过 | 是 |
 | L2 | 路径闭合 | 配置和默认参数中的输入路径是否能在 GitHub 仓库或完整包中找到 | 是 |
-| L3 | 低成本试运行 | 小样本、短路径、只写审计输出目录 | 用户确认后执行 |
+| L3 | 低成本试运行 | 小样本、短路径、只写审计输出目录 | 第一批量化小样本 fixed-grid eval 已执行；后续 FP32/图件仍需确认 |
 | L4 | 关键 checkpoint 复核 | 用已有 checkpoint 做 verification 或少量 eval | 用户确认后执行 |
 | L5 | 完整复现 | 全量训练、全量量化、全量 fixed-grid eval | 默认不执行，需单独确认 |
 
@@ -255,6 +255,14 @@ runs/repro_audit/script_coverage/
 ```
 
 该目录应受 `.gitignore` 保护，不进入 GitHub。若产生需要保留的日志，则只将轻量日志摘要写入 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`。
+
+阶段 11G-L3 第一批量化小样本 fixed-grid eval 的输出位置为：
+
+```text
+runs/repro_audit/test_repro/grid_eval/
+```
+
+该目录同样受 `.gitignore` 的 `runs/` 规则保护，不进入 GitHub 或完整包。
 
 ### 步骤 6：形成问题清单和修复计划
 

@@ -6,6 +6,7 @@ from scrn_brecq.cli.evaluate_quantized_scrn_grid import (
     PER_SAMPLE_FIELDS,
     aggregate_rows,
     build_degradation_conditions,
+    build_parser,
     build_metric_row,
     parse_float_sequence,
     stable_degradation_seed,
@@ -13,6 +14,19 @@ from scrn_brecq.cli.evaluate_quantized_scrn_grid import (
 
 
 class EvaluateQuantizedScrnGridTest(unittest.TestCase):
+    def test_parser_allows_cpu_without_cuda_device_index(self) -> None:
+        args = build_parser().parse_args(
+            [
+                "--checkpoint",
+                "quantized.pth",
+                "--device",
+                "cpu",
+            ]
+        )
+
+        self.assertEqual(args.device, "cpu")
+        self.assertIsNone(args.cuda_device_index)
+
     def test_default_degradation_grid_matches_fp32_baseline(self) -> None:
         conditions = build_degradation_conditions(DEFAULT_SNR_SETTINGS, DEFAULT_MISSING_RATES)
 

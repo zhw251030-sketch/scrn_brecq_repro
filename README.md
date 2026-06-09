@@ -74,7 +74,7 @@ PyTorch wheel 与本机 CUDA/驱动相关。当前验证环境为 `torch 2.10.0+
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-阶段 9A 验证结果为 96 个测试通过。
+阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 1 个回归测试后，当前完整测试集合为 97 个测试通过。
 
 ## 数据准备
 

@@ -1760,3 +1760,61 @@ SHA256：
 - 测试复现建议优先从三个量化模型小样本 fixed-grid eval 开始。
 - FP32 测试和图件脚本需要后续单独处理路径/参数前置条件。
 - 下一步可由用户确认后执行第一批三个量化模型测试复现命令。
+
+## 2026-06-10 - 阶段 11G-L3：第一批测试复现小样本 fixed-grid eval
+
+目标：
+
+- 使用完整包已有 W4A32 single、W4A8 original、W4A4 original checkpoint 和 test 数据，执行第一批小样本 fixed-grid eval。
+- 验证“已有模型用于测试复现”的关键链路，而不训练、不量化、不重建。
+- 将输出限制在 Git 忽略的 `runs/repro_audit/test_repro/grid_eval/` 目录。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 仅有本轮代码修复文件待提交。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- `runs/repro_audit/test_repro/grid_eval/` 被 `.gitignore` 的 `runs/` 规则忽略。
+
+执行内容：
+
+- 运行 W4A32 single CPU 小样本 fixed-grid eval，输出 `20260610_022619_w4a32_single_n2_snr1_missing018`，结果通过。
+- 运行 W4A8 original CPU 小样本 fixed-grid eval，输出 `20260610_022652_w4a8_original_n2_snr1_missing018`，结果通过。
+- 运行 W4A4 original CPU 小样本 fixed-grid eval，输出 `20260610_022713_w4a4_original_n2_snr1_missing018`，结果通过。
+- 汇总三个 `metrics.json` 的 sample/patch/condition 数量、SNR 和 SSIM。
+- 修复 `evaluate_quantized_scrn_grid.py` 的 CPU 参数默认值问题：`--cuda-device-index` 默认值由 `1` 改为 `None`。
+- 新增单元测试 `test_parser_allows_cpu_without_cuda_device_index`。
+- 重新运行完整单元测试，当前测试集合为 97 个测试通过，并同步当前-facing 文档中的测试数量口径。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md`
+
+同步文档：
+
+- `README.md`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`
+- `docs/repro_audit/ISSUES_AND_FIXES.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 三组 `runs/` 输出只作为本地审计记录，不进入 GitHub，也未纳入完整包。
+
+结论：
+
+- 阶段 11G-L3 第一批测试复现已完成。
+- 三个论文主线量化对象均可使用完整包 checkpoint 和 test 数据完成小样本 fixed-grid eval。
+- 当前仍未完成 FP32 小样本 eval、图件脚本小范围生成和 L5 完整复现。

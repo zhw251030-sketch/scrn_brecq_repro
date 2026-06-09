@@ -58,7 +58,7 @@
 - scikit-image 0.25.2。
 - segyio import 通过。
 - `import scrn_repro, scrn_brecq` 通过。
-- `python -m unittest discover -s tests -p "test_*.py"` 通过，96 个测试。
+- `python -m unittest discover -s tests -p "test_*.py"` 阶段 11F 通过 96 个测试；阶段 11G 新增 1 个回归测试后，当前通过 97 个测试。
 - 16 个 SCRN/BRECQ CLI 和 6 个图件脚本 `--help` 均通过。
 
 因此当前精简依赖清单已通过独立 `test` 环境复核。`test` 是本轮验证环境名称，不要求发布环境文件改名。

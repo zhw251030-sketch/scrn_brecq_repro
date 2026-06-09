@@ -4,19 +4,21 @@
 
 ## 结论
 
-阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification：
+阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification 和 L3 第一批小样本 fixed-grid eval：
 
 - L0：脚本、配置、README/报告命令清单已核对。
 - L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
 - L2：配置和图件元信息的关键输入路径已闭合到 GitHub 仓库或完整包。
 - L4：W4A32 single final、W4A8 original final、W4A4 original final 三个论文主线 checkpoint 的 CPU 最小 verification 已通过。
+- L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
 
-本轮未执行 L3 和 L5：
+本轮未执行 L5，也未执行 FP32 小样本 eval 或图件生成：
 
-- 未做小样本评估。
-- 未做完整训练、量化或 fixed-grid eval。
+- 未做完整训练、量化或全量 fixed-grid eval。
+- 未运行 FP32 小样本 eval。
+- 未运行图件脚本生成候选图。
 
-原因：L3/L5 涉及额外评估运行、GPU/CPU 耗时和输出目录，需用户进一步确认后执行。
+原因：L5 属于高成本完整复现；FP32 eval 和图件脚本仍存在路径/参数或输出目录前置条件，需后续单独处理。
 
 ## 执行摘要
 
@@ -35,6 +37,7 @@
 | 完整包 `metrics.json` + `per_sample_metrics.jsonl` | 28 个 |
 | 完整包 verification JSON | 15 个 |
 | L4 最小 checkpoint verification | 3 个 checkpoint，全部通过 |
+| L3 第一批小样本 fixed-grid eval | 3 个量化对象，全部通过 |
 
 ## L0 脚本和配置清单
 
@@ -55,7 +58,7 @@
 | `scrn_brecq/cli/prepare_per_patch_normalized_datasets.py` | 数据准备 | 生成 per-patch absmax 数据集 | L1 通过 |
 | `scrn_brecq/cli/quantize_scrn.py` | 权重量化 | 生成 W4A32 pre/weight/final checkpoint | L1 通过，长时间量化未运行 |
 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 激活量化 | 生成 W4A8/W4A4/NE006/NE007/NE009 激活量化 checkpoint | L1 通过，长时间量化未运行 |
-| `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 主评估 | 生成固定网格主表 metrics 和完整 JSONL | L1 通过，实跑未运行 |
+| `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 主评估 | 生成固定网格主表 metrics 和完整 JSONL | L1 通过；L3 已对 3 个主线量化对象做 2 样本、1 条件小样本实跑 |
 | `scrn_brecq/cli/verify_quantized_scrn.py` | checkpoint 验证 | 检查量化 checkpoint 可加载和前向一致性 | L1 通过；L4 已对 3 个主线 checkpoint 实跑通过 |
 | `scrn_brecq/cli/evaluate_quantized_scrn.py` | 辅助评估 | 单 checkpoint 默认样本评估 | L1 通过，辅助入口 |
 | `scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | 辅助评估 | 多样本量化评估 | L1 通过，辅助入口 |
@@ -100,10 +103,10 @@
 | FP32 SCRN 训练 | `scrn_repro/cli/train_scrn.py` | 命令参数 | train 数据集 | `checkpoints/fp32/paper5/best.pth` | L2 | 通过 | 全量训练未运行 |
 | FP32 SCRN 测试 | `scrn_repro/cli/evaluate_scrn_multi.py` | 命令参数 | FP32 checkpoint、test 数据 | FP32 metrics/figures | L2 | 通过 | 实跑未运行 |
 | W4A32 权重量化 | `scrn_brecq/cli/quantize_scrn.py` | `configs/default_quant_config.json` | FP32 checkpoint、cali 数据、默认评估样本 | W4A32 pre/weight/final checkpoint | L2 | 通过 | 长时间量化未运行；完整包已有单卡主 run |
-| W4A32 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | W4A32 checkpoint、test 数据 | metrics、per-sample JSONL | L2 | 通过 | 完整包已有 full JSONL |
+| W4A32 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | W4A32 checkpoint、test 数据 | metrics、per-sample JSONL | L3 | 通过 | 完整包已有 full JSONL；本轮完成 2 样本、1 条件小样本实跑 |
 | W4A8 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a8-original.json` | W4A32 input checkpoint、cali 数据 | W4A8 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a8-fixed` 作为论文主实验 |
 | W4A4 original 激活量化 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/baseline/w4a4-original.json` | W4A32 input checkpoint、cali 数据 | W4A4 original pre/final checkpoint | L2 | 通过 | 明确不使用 `w4a4-fixed` 作为论文主实验 |
-| W4A8/W4A4 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | original checkpoint、test 数据 | metrics、per-sample JSONL | L2 | 通过 | 完整包已有 full JSONL |
+| W4A8/W4A4 固定网格评估 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 命令参数 | original checkpoint、test 数据 | metrics、per-sample JSONL | L3 | 通过 | 完整包已有 full JSONL；本轮完成 W4A8 original 与 W4A4 original 2 样本、1 条件小样本实跑 |
 | NE006r A4-G4 低显存参考 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE006r pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE006r original 配置；完整包已保留 `quant_config.json` |
 | NE007a/b/c 人工 mixed precision | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE007a/b/c pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE007 original 配置；完整包已保留 `quant_config.json` |
 | NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
@@ -166,9 +169,40 @@
 - W4A8/W4A4 original 与 NE009 `fixed` realization 的口径继续保持分离；本轮验证的是论文主实验 original checkpoint。
 - L4 输出 JSON 只作为本地运行记录，不进入 GitHub；如后续需要进入完整包，应先确认是否重新生成完整包 SHA256。
 
+## L3 第一批小样本 fixed-grid eval
+
+本轮使用完整包已有 checkpoint 和 test 数据做小样本测试复现，不运行训练、量化、重建或全量 fixed-grid eval。运行输出写入 `runs/repro_audit/test_repro/grid_eval/`，该目录由 `.gitignore` 的 `runs/` 规则忽略，不进入 GitHub。
+
+统一设置：
+
+- 环境：`test`
+- 设备：CPU
+- test 数据：`bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478`
+- 样本数：2
+- 退化条件：`snr=1.0`、`missing_rate=0.18`
+- batch size：2
+- seed：20260507
+
+| 对象 | checkpoint | pre checkpoint | run_dir | sample_count | condition_count | quant_post_recon_snr_db_mean | quant_post_recon_ssim_mean | 结论 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| W4A32 single | `checkpoints/quantized/w4a32-single/final.pth` | `checkpoints/quantized/w4a32-single/pre_recon.pth` | `20260610_022619_w4a32_single_n2_snr1_missing018` | 2 | 1 | 18.928293 | 0.977021 | 测试链路通过 |
+| W4A8 original | `checkpoints/quantized/activation_baseline/w4a8-original/final.pth` | `checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth` | `20260610_022652_w4a8_original_n2_snr1_missing018` | 2 | 1 | 18.849778 | 0.975999 | 测试链路通过 |
+| W4A4 original | `checkpoints/quantized/activation_baseline/w4a4-original/final.pth` | `checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth` | `20260610_022713_w4a4_original_n2_snr1_missing018` | 2 | 1 | 14.666599 | 0.951451 | 测试链路通过 |
+
+执行中修复的问题：
+
+- `evaluate_quantized_scrn_grid.py` 原先默认 `--cuda-device-index=1`，导致 `--device cpu` 运行仍传入 CUDA index 并失败。
+- 修复为默认 `None`，并新增 `test_parser_allows_cpu_without_cuda_device_index` 覆盖该参数解析。
+
+边界：
+
+- 本轮输出只是审计试运行结果，不替代论文主表的完整 478 样本 fixed-grid eval。
+- 三个输出目录均包含 `config.json`、`metrics.json`、`per_sample_metrics.jsonl` 和 `summary.md`，但不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+- 运行时 PyTorch 输出 `Can't initialize NVML` 警告；命令退出码均为 0，CPU 测试复现结论不受影响。
+
 ## 问题与后续处理
 
-本轮未发现 P0/P1 问题。
+本轮未保留未修复的 P0/P1 问题。阶段 11G-L3 第一批小样本 fixed-grid eval 发现一个 P1 级 CPU 参数问题，已修复并补充测试。
 
 已记录两个非阻塞问题：
 
@@ -181,8 +215,8 @@
 
 建议下一步按成本选择：
 
-1. 执行阶段 11F 环境与依赖复核。
-2. 如需继续提高脚本实跑覆盖，可执行 L3 小样本固定网格评估。
+1. 执行第二批结果资产对照，检查 GitHub 轻量摘要与完整包 full JSONL/metrics 是否一致。
+2. 决定 FP32 测试复现采用补 CLI 参数还是仅做结果资产对照。
 3. 如果要进一步确认图件链路，再选择一个 selected-patch 图件脚本做小范围生成。
 
-L3/L5 执行前需确认设备、预计耗时、输出目录和是否保留结果。
+FP32 eval、图件脚本和 L5 完整复现执行前，仍需确认设备、预计耗时、输出目录和是否保留结果。

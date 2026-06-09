@@ -81,7 +81,7 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-结果：通过，`Ran 96 tests`，`OK`。
+结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 1 个回归测试后，当前完整测试集合通过，`Ran 97 tests`，`OK`。
 
 ### CLI 与图件脚本入口
 

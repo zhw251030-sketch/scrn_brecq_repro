@@ -510,3 +510,24 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留测试复现命令计划，但本轮不新增大文件 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 计划生成 | 本轮未运行测试复现命令，未生成 runs 输出 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 文档变更 | 本轮仅新增和修改轻量文档 |
+| 新生成 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 修改 | 是 | 是 | 修复阶段 11G-L3 CPU 测试复现参数问题 | `--cuda-device-index` 默认值由 `1` 改为 `None`，避免 `--device cpu` 被错误阻塞 |
+| 新生成 | `tests/test_brecq_evaluate_quantized_scrn_grid.py` | 修改 | 是 | 是 | 增加 CPU 参数解析回归测试 | 新增 `test_parser_allows_cpu_without_cuda_device_index` |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single/` + `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `runs/repro_audit/test_repro/grid_eval/20260610_022619_w4a32_single_n2_snr1_missing018/` | 运行生成评估输出 | 否 | 否 | 阶段 11G-L3 W4A32 single 小样本 fixed-grid eval | 本地 ignored 输出，包含 config/metrics/JSONL/summary，未纳入完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a8-original/` + `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `runs/repro_audit/test_repro/grid_eval/20260610_022652_w4a8_original_n2_snr1_missing018/` | 运行生成评估输出 | 否 | 否 | 阶段 11G-L3 W4A8 original 小样本 fixed-grid eval | 本地 ignored 输出，包含 config/metrics/JSONL/summary，未纳入完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a4-original/` + `bundles/scrn_brecq_repro_full/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | `runs/repro_audit/test_repro/grid_eval/20260610_022713_w4a4_original_n2_snr1_missing018/` | 运行生成评估输出 | 否 | 否 | 阶段 11G-L3 W4A4 original 小样本 fixed-grid eval | 本地 ignored 输出，包含 config/metrics/JSONL/summary，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11G_TEST_REPRO_SMALL_GRID_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11G-L3 第一批测试复现验收 | 写明三组小样本指标、代码修复和未完成边界 |
+| 新生成 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步第一批执行状态 | 增加三组 run_dir、指标和 CPU 参数问题说明 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 实际命令和指标 | 写入三条 fixed-grid eval 命令、结果和 ignored 输出边界 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 L3 第一批已通过 | 将 `evaluate_quantized_scrn_grid.py` 覆盖级别更新为 L3 第一批通过 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步 L3 执行状态 | 说明第一批量化小样本 fixed-grid eval 已完成 |
+| 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 修改 | 是 | 是 | 记录 `TR-P1-001` | CPU 模式 fixed-grid eval 参数问题已修复 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当前测试数量 | 阶段 11G 新增回归测试后当前完整测试集合为 97 个 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当前测试数量 | 保留阶段 9A/9B 历史 96 个测试，同时说明当前为 97 个 |
+| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步环境复核测试数量 | 保留阶段 11F 96 个测试，同时说明当前为 97 个 |
+| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步环境审计测试数量 | 写入阶段 11G 复跑完整测试 97 个通过 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G-L3 实跑状态 | 记录第一批量化小样本 eval 已完成，FP32/图件/L5 仍待确认 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G-L3 第一批实跑状态 | 阶段 11 标记为已完成第十一批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 增加阶段 11G-L3 小样本验收文档和代码修复边界 |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不纳入本地 `runs/` 输出 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 第一批实跑 | 记录三组命令、修复、边界和结论 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G-L3 第一批实跑清单 | 区分 GitHub 文档/源码和本地 ignored 输出 |
