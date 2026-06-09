@@ -11,8 +11,11 @@
 本阶段所有测试复现都以论文目标为准，不能用泛化的“能跑通”替代论文结果：
 
 - 表格复现：目标是论文主表指标，必须对应完整 test set 和固定退化协议。当前主表协议为 478 个 test patch 乘以 25 个退化条件，即 11950 条样本条件组合。阶段 11G 的 2 样本、1 条件 fixed-grid eval 只用于验证测试脚本链路，不替代论文表格复现结果；论文表格当前由完整包 full JSONL/metrics 与 GitHub 轻量摘要对照闭合。
-- 图件复现：目标是论文中指定的 test patch、shot/window 或 full-shot 图件，而不是任意抽样图。selected-patch 图件应使用 `experiment_info.json` 中记录的 `test_000376.npy`、`test_000388.npy`、`test_000397.npy` 等手选样本；common atlas/full-shot 图件应使用对应脚本和元信息指定的 test set、Shots0001、shot index、window 或 condition 设置。
+- 图件复现：目标是最终论文中实际采用的图件，而不是任意抽样图或中间候选图。最终量化图使用 selected-patch 口径，但 W4A8 与 W4A32/W4A4 的 patch 组不同：W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`；W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。
+- common atlas、shot/window atlas 和 full-shot recovery 可作为样本选择或诊断辅助；当前最终论文图清单没有采用单炮/全炮候选图，不能把这些脚本跑通当作最终论文图复现完成。
 - 后续扩大复现时，若目标是“表”，优先补全量 fixed-grid eval 或核对 full JSONL；若目标是“图”，优先运行论文图件脚本中指定的图件对象。
+
+阶段 11G 后续更正：此前第五批 selected-patch 三样本复现把 W4A8 也跑成了 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。该输出只能说明脚本链路可用，不等同于最终论文 W4A8 图。阶段 11H 已使用 `make_selected_patch_visual_recovery.py --patch-preset paper-final` 复跑，并确认三张量化图生成 PNG 与最终论文 PNG 的 SHA256 一致。
 
 本阶段不做：
 
@@ -330,10 +333,10 @@ conda run -n test python -B \
 | figure_set | elapsed | version | patches | 结论 |
 | --- | --- | --- | --- | --- |
 | W4A32 | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
-| W4A8 original | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
+| W4A8 original | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 链路通过，但不是最终论文 W4A8 patch 组 |
 | W4A4 original | 32.96s 内整体完成 | `v002` | `test_000376.npy,test_000388.npy,test_000397.npy` | 通过 |
 
-每个 figure set 均生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。输出均被 `.gitignore` 忽略，不进入 GitHub。
+每个 figure set 均生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。输出均被 `.gitignore` 忽略，不进入 GitHub。阶段 11H 已使用 `paper-final` patch preset 复跑最终论文 patch 组，并确认三张量化图生成 PNG 与最终论文 PNG 的 SHA256 一致。
 
 第六批已继续运行 common atlas 与 full-shot 图件脚本：
 

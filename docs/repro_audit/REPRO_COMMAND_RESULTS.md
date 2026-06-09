@@ -9,7 +9,7 @@
 口径说明：
 
 - 表格复现以论文固定退化协议的完整 test set 为准，当前完整结果由 `results_reference/full_jsonl/*/metrics.json` 和 `per_sample_metrics.jsonl` 支撑，行数应为 478 x 25 = 11950。小样本 fixed-grid eval 只是链路验证。
-- 图件复现以论文指定的样本、shot/window 和 full-shot 对象为准；本记录中的 selected-patch、clean atlas、shot window atlas 和 full-shot 输出均按对应脚本/元信息指定目标生成。
+- 图件复现以最终论文实际采用的图件对象为准。最终量化图采用 selected-patch `paper-final` preset；clean atlas、shot window atlas 和 full-shot 输出只作为样本选择或诊断辅助脚本验证。
 
 ## L1 导入与帮助入口
 
@@ -95,7 +95,7 @@
 | `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
 | 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
-| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
 | 6 个图件脚本 `--help` | 全部通过 |
 
@@ -120,7 +120,7 @@
 收尾验证：
 
 - `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_brecq_evaluate_quantized_scrn_grid`：通过，7 个测试。
-- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：通过，99 个测试。
+- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：通过，102 个测试。
 
 | 命令 | 结果 |
 | --- | --- |
@@ -286,6 +286,8 @@ PNG 文件和像素检查：
 
 本轮按 `experiment_info.json` 中记录的三个手选样本运行 `make_selected_patch_visual_recovery.py --figure-set all`，生成 W4A32、W4A8 original、W4A4 original 三组 `v002` 候选图。
 
+后续更正：本轮 W4A8 original 使用的是 shared patch 组 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`，只证明脚本链路可运行，不是最终论文 W4A8 图。最终论文 W4A8 图应使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`；后续应使用 `make_selected_patch_visual_recovery.py` 默认 `--patch-preset paper-final` 复跑。
+
 命令：
 
 ```bash
@@ -336,6 +338,46 @@ PNG 文件检查：
 - 每个 figure set 生成 combined PNG/PDF、3 张 single-row PNG/PDF、`manifest_v002.json` 和 `selection_summary_v002.md`。
 - `git status --ignored --short paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates` 显示新生成 `v002` 文件均为 `!!`。
 - 本轮图件候选输出不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
+
+## 阶段 11H 论文最终 selected-patch 图件复现
+
+本轮使用修正后的 `paper-final` patch preset 复跑 selected-patch 图件脚本。W4A8 original 使用最终论文对应的 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。
+
+命令：
+
+```bash
+MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 \
+conda run -n test python -B \
+  paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --figure-set all \
+  --patch-preset paper-final \
+  --condition-index 12 \
+  --snr-setting-db 1.0 \
+  --missing-rate 0.18 \
+  --device cpu
+```
+
+命令输出摘要：
+
+```text
+generated_sets=3 elapsed=32.52s
+figure_set=w4a32 version=v003 patches=test_000376.npy,test_000388.npy,test_000397.npy
+figure_set=w4a8 version=v003 patches=test_000320.npy,test_000344.npy,test_000359.npy
+figure_set=w4a4 version=v003 patches=test_000376.npy,test_000388.npy,test_000397.npy
+```
+
+PNG 与最终论文图件 SHA256 对照：
+
+| figure_set | 生成版本 | 与 `paper/figures/` 最终 PNG 是否一致 |
+| --- | --- | --- |
+| W4A32 | `v003` | 是 |
+| W4A8 original | `v003` | 是 |
+| W4A4 original | `v003` | 是 |
+
+结论：
+
+- 当前仓库可使用完整包资产复现三张量化 selected-patch 论文图到字节一致。
+- 新生成 `v003` PNG/PDF/manifest/summary 均为 ignored 本地审计产物，不进入 GitHub，也未纳入完整包 `SHA256SUMS.txt`。
 
 ## 阶段 11G 第六批 common atlas 与 full-shot 图件复现
 

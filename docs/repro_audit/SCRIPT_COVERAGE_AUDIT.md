@@ -13,13 +13,13 @@
 - L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
 - 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
 - FP32 单样本测试：`scrn_repro.cli.test_scrn` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑。
-- selected-patch 图件：`make_selected_patch_visual_recovery.py` 使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三样本候选图。
-- common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图。
+- selected-patch 图件：`make_selected_patch_visual_recovery.py` 已补充 `paper-final` patch preset，并已使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三张最终论文量化图；新生成 PNG 与 `paper/figures/` 最终 PNG 的 SHA256 一致。
+- common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图；这些结果只作为样本选择或诊断辅助，不作为最终论文图复现完成证据。
 
 复现口径：
 
 - 表格结果以完整 test set 固定退化协议为准，即 478 个 test patch 乘以 25 个退化条件，共 11950 条样本条件组合。阶段 11G 的 2 样本、1 条件 fixed-grid eval 只证明脚本链路可用，不替代论文表格结果。
-- 图件结果以论文指定对象为准，即指定 test patch、shot/window 和 full-shot 设置。阶段 11G 已生成的 selected-patch、clean atlas、shot window atlas 和 W4A32 full-shot 候选图属于论文图件目标的测试复现；仍未执行的专用视觉脚本需继续按其 `experiment_info.json` 指定对象运行。
+- 图件结果以最终论文指定对象为准。最终量化图采用 selected-patch 口径：W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`；W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。clean atlas、shot window atlas 和 W4A32 full-shot 候选图已证明辅助脚本可运行，但不属于最终论文图清单。
 
 本轮未执行 L5，也未执行 FP32 fixed-grid eval 或完整图件复现：
 
@@ -49,8 +49,8 @@
 | L3 第一批小样本 fixed-grid eval | 3 个量化对象，全部通过 |
 | 结果资产对照 | 5 个主表对象，全部通过 |
 | FP32 单样本测试复现 | 1 个 FP32 checkpoint，默认样本通过 |
-| selected-patch 图件复现 | 3 个 figure set，三样本全部通过 |
-| common atlas/full-shot 图件复现 | 3 个脚本，全部通过 |
+| selected-patch 图件复现 | 3 个 figure set 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
+| common atlas/full-shot 图件复现 | 3 个辅助脚本通过；不作为最终论文图完成证据 |
 
 ## L0 脚本和配置清单
 
@@ -125,9 +125,9 @@
 | NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
 | checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L4 | 通过 | W4A32 single final、W4A8 original final、W4A4 original final 已做 CPU 最小 verification |
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
-| W4A32 图件 | `make_selected_patch_visual_recovery.py`、`make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 selected-patch 三样本 | 部分通过 | selected-patch W4A32 三样本已生成候选图；专用 W4A32 脚本仍只做 `--help` |
-| W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py`、`make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 selected-patch 三样本 | 部分通过 | selected-patch W4A8/W4A4 original 三样本已生成候选图；original/fixed 口径保持分离 |
-| 测试样本和 shot 图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选图/最终图 | L3 common + selected-patch | 通过 | selected-patch 三样本、clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；专用视觉脚本仍待继续 |
+| W4A32 图件 | `make_selected_patch_visual_recovery.py`、`make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | `paper-final` 复跑 PNG 与最终论文 PNG 的 SHA256 一致；专用 W4A32 脚本仍只做 `--help` |
+| W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py`、`make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | W4A8 使用最终论文 patch 组 `test_000320/344/359`；三张量化图已 SHA256 一致，original/fixed 口径保持分离 |
+| 测试样本和 shot 辅助图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选/诊断图 | L3 common 辅助 | 通过 | clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；不作为最终论文图完成证据 |
 
 ## L2 路径闭合结果
 
@@ -249,15 +249,17 @@
 
 本轮在 Git 忽略范围内建立本地软链接，将当前嵌套完整包资产挂载到图件脚本期望的根目录相对路径。第四批先运行 `make_selected_patch_visual_recovery.py` 单 patch 最小复现，第五批继续按 `experiment_info.json` 记录的三个手选样本生成 W4A32、W4A8 original、W4A4 original 三组 `v002` 候选图。
 
+阶段 11H 已按最终论文 patch 口径复跑 `--patch-preset paper-final`，生成 `v003` 候选图，并确认三张 combined PNG 与 `paper/figures/` 中最终论文 PNG 的 SHA256 一致。
+
 | figure_set | version | rows | selected patches | PNG 尺寸 | pixel std | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
-| W4A32 | `v002` | 3 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | `(2160, 4260, 4)` | 0.150813 | 通过 |
-| W4A8 original | `v002` | 3 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | `(2040, 5040, 4)` | 0.149406 | 通过 |
-| W4A4 original | `v002` | 3 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | `(2040, 5040, 4)` | 0.147829 | 通过 |
+| W4A32 | `v003` | 3 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | `(2160, 4260, 4)` | 38.457256 | 与最终论文 PNG 的 SHA256 一致 |
+| W4A8 original | `v003` | 3 | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` | `(2040, 5040, 4)` | 45.804683 | 与最终论文 PNG 的 SHA256 一致 |
+| W4A4 original | `v003` | 3 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` | `(2040, 5040, 4)` | 37.696407 | 与最终论文 PNG 的 SHA256 一致 |
 
 边界：
 
-- 本轮只验证 selected-patch 三样本、一个退化条件的图件链路，不替代全部论文图件复现。
+- 本轮已验证 selected-patch `paper-final` 三样本、一个退化条件的图件链路，可复现三张最终论文量化图。
 - 新生成 PNG/PDF/manifest/summary 位于 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/`，均被 `.gitignore` 忽略。
 - 本轮图件候选输出未纳入完整包 `SHA256SUMS.txt`。
 
@@ -278,7 +280,7 @@
 
 边界：
 
-- full-shot `v001` 本轮只覆盖 W4A32 full-shot 图件，不代表 W4A8/W4A4 专用视觉脚本已完成。
+- full-shot `v001` 本轮只覆盖 W4A32 full-shot 候选/诊断图，不代表最终论文图复现完成，也不代表 W4A8/W4A4 专用视觉脚本已完成。
 - 本轮生成的 PNG/PDF/manifest/metrics/CSV/summary 都是 ignored 本地审计产物。
 
 ## 问题与后续处理

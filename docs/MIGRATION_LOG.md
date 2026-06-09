@@ -2069,9 +2069,9 @@ SHA256：
 
 目标：
 
-- 按论文图件目标继续验证 common 图件脚本，而不是任意抽样可视化。
+- 验证 common 图件脚本，而不是任意抽样可视化；阶段 11H 后续确认这些 common 图件不属于最终论文图清单。
 - 运行 clean patch atlas、shot window atlas 和 W4A32 full-shot recovery。
-- 继续保持表格/图件口径分离：表格复现以 478 个 test patch 乘以 25 个退化条件的完整固定协议为准；图件复现以论文指定 test patch、shot/window、full-shot 对象为准。
+- 继续保持表格/图件口径分离：表格复现以 478 个 test patch 乘以 25 个退化条件的完整固定协议为准；阶段 11H 后续确认最终论文量化图以 selected-patch `paper-final` preset 为准，full-shot 仅为辅助/诊断。
 
 开始状态：
 
@@ -2123,6 +2123,84 @@ SHA256：
 结论：
 
 - 阶段 11G 第六批 common atlas 与 full-shot 图件复现已完成。
-- clean patch atlas、shot window atlas 和 W4A32 full-shot recovery 均可用完整包资产生成论文目标候选图件。
-- 当前完整测试集合为 99 个测试通过。
+- clean patch atlas、shot window atlas 和 W4A32 full-shot recovery 均可用完整包资产生成辅助/诊断候选图件。
+- 当前完整测试集合在阶段 11G 时为 99 个测试通过；阶段 11H 后续已更新为 102 个测试通过。
 - 下一步应继续检查 W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本，或处理 FP32 fixed-grid eval。
+
+## 2026-06-10 - 阶段 11H：论文最终 selected-patch 图件复现修正
+
+目标：
+
+- 修正阶段 11G 中 selected-patch 图件的 patch 口径。
+- 明确表格复现与图件复现的目标矩阵。
+- 按最终论文图件实际采用的 patch 组复跑 W4A32、W4A8 original、W4A4 original 三张量化图，并验证是否与最终论文 PNG 一致。
+
+开始状态：
+
+- 本轮开始前目标仓库已有待修改文件，均来自当前复现审计工作，不涉及原仓库修改。
+- 原仓库只读，仅用于前序 SHA256/manifest 来源确认；本轮未修改原仓库。
+- 完整包资产通过 ignored 软链接挂载到 `data/full/`、`checkpoints/` 和 `results_reference/full_jsonl/`。
+
+执行内容：
+
+- 新增 `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`，固定论文表格与图件复现目标。
+- 修改 `make_selected_patch_visual_recovery.py`：
+  - 新增默认 `--patch-preset paper-final`。
+  - 保留 `--patch-preset shared` 兼容旧 shared 三样本候选链路。
+  - 保留 `--patch-files` 手工覆盖能力。
+- 新增 `tests/test_paper_artifact_selected_patch_visual_recovery.py`，覆盖：
+  - 默认 `paper-final` preset 中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。
+  - `shared` preset 保留旧三样本。
+  - 显式 `--patch-files` 覆盖 preset。
+- 更新 selected-patch `experiment_info.json`，记录每个 figure set 的最终论文 patch 组。
+- 更新 README、图件来源映射、脚本覆盖审计、测试复现命令计划、命令结果和阶段验收文档，明确：
+  - common atlas、shot window atlas 和 full-shot recovery 是辅助/诊断，不是最终论文图完成证据。
+  - W4A8 final paper 图不使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
+- 运行 `make_selected_patch_visual_recovery.py --figure-set all --patch-preset paper-final --device cpu`。
+- 生成 `v003` 候选图：
+  - W4A32：`test_000376.npy`、`test_000388.npy`、`test_000397.npy`
+  - W4A8 original：`test_000320.npy`、`test_000344.npy`、`test_000359.npy`
+  - W4A4 original：`test_000376.npy`、`test_000388.npy`、`test_000397.npy`
+- 比较 `v003` combined PNG 与 `paper/figures/` 中最终论文 PNG 的 SHA256，三张均一致。
+- 运行完整测试集合：`conda run -n test python -B -m unittest discover -s tests -v`，102 个测试通过。
+
+新增文档：
+
+- `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
+- `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md`
+- `tests/test_paper_artifact_selected_patch_visual_recovery.py`
+
+同步文档：
+
+- `README.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json`
+- `docs/REPRODUCTION_REPORT.md`
+- `docs/DEPENDENCY_AUDIT.md`
+- `docs/repro_audit/ENVIRONMENT_AUDIT.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
+- `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md`
+- `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md`
+- `docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `docs/MIGRATION_MANIFEST.md`
+- `docs/MIGRATION_LOG.md`
+
+边界：
+
+- 本轮未运行训练、量化、重建或全量 fixed-grid eval。
+- 未修改原仓库。
+- 未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+- 新生成 `v003` PNG/PDF/manifest/summary 只作为本地审计输出，不进入 GitHub，也未纳入完整包。
+- `fp32_example.png` 的最终图件来源仍需后续单独闭合。
+
+结论：
+
+- 阶段 11H 已完成论文最终 selected-patch 量化图件复现修正。
+- 新仓库可用完整包资产将 W4A32、W4A8 original、W4A4 original 三张量化图复现到与最终论文 PNG 的 SHA256 一致。
+- 当前完整测试集合为 102 个测试通过。

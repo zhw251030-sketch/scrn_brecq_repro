@@ -4,7 +4,7 @@
 
 ## 阶段定位
 
-本阶段继续推进论文相关图件复现，覆盖三个 common 图件脚本：
+本阶段继续推进论文相关辅助图件脚本验证，覆盖三个 common 图件脚本：
 
 - `make_testset_clean_atlas.py`
 - `make_shot_window_atlas.py`
@@ -12,9 +12,11 @@
 
 本阶段不训练、不量化、不重建，不把新生成 PNG/PDF/manifest/metrics 纳入 GitHub 或完整包。
 
-## 论文复现口径
+## 后续更正后的复现口径
 
-本阶段图件复现不是任意抽样可视化，而是复现论文图件所需的指定对象：
+2026-06-10 复核最终论文图件后确认：最终论文图清单没有采用本阶段生成的单炮/全炮 full-shot recovery 图。本阶段输出只证明 common atlas 与 full-shot 候选/诊断脚本可运行，可用于样本选择、窗口定位或辅助检查，不能作为最终论文图复现完成证据。
+
+本阶段覆盖的对象为：
 
 - clean patch atlas 使用完整 test set 的 478 个 clean patch。
 - shot window atlas 使用脚本和元信息指定的 Shots0001、shot 3-7 与窗口协议。
@@ -210,6 +212,6 @@ PNG 检查：
 
 ## 结论
 
-阶段 11G 第六批 common atlas 与 full-shot 图件复现已完成。新仓库可使用完整包资产生成 clean patch atlas、shot window atlas 和 W4A32 full-shot recovery 图件。
+阶段 11G 第六批 common atlas 与 full-shot 辅助图件脚本验证已完成。新仓库可使用完整包资产生成 clean patch atlas、shot window atlas 和 W4A32 full-shot recovery 候选/诊断图，但这些输出不属于最终论文图清单。
 
 下一步应继续检查 W4A32 专用视觉脚本和 W4A8/W4A4 activation 专用视觉脚本，或处理 FP32 fixed-grid eval。

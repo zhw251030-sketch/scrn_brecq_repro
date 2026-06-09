@@ -222,7 +222,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
 
-执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后，当前完整测试集合为 99 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
+执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后，当前完整测试集合为 102 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
 
 检查内容：
 
@@ -257,9 +257,9 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 论文复现口径必须保持清楚：
 
 - 表格复现面向论文主表，应使用完整 test set 固定退化协议，即 478 个 test patch 乘以 25 个退化条件。小样本 fixed-grid eval 只作为测试脚本链路验证，不替代表格结果。
-- 图件复现面向论文指定图件对象，应使用图件脚本和 `experiment_info.json` 指定的 test patch、shot/window、full-shot、condition 等设置，不用任意样本替代。
+- 图件复现面向最终论文实际采用的图件对象。最终量化图使用 selected-patch `paper-final` preset；clean atlas、shot window atlas 和 full-shot recovery 仅作为样本选择或诊断辅助，不作为最终论文图完成证据。
 
-阶段 11G-L3 测试复现命令计划已生成，详见 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`。该计划明确当前只优先复核“给定完整包模型和数据后的测试链路”，不训练、不量化、不重建；第一批 W4A32、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval 已执行通过，第二批结果资产对照也已通过，第三到第六批已完成 FP32 单样本测试、selected-patch 图件、clean patch atlas、shot window atlas 和 W4A32 full-shot 图件复现。
+阶段 11G-L3 测试复现命令计划已生成，详见 `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`。该计划明确当前只优先复核“给定完整包模型和数据后的测试链路”，不训练、不量化、不重建；第一批 W4A32、W4A8 original、W4A4 original 三个量化模型的小样本 fixed-grid eval 已执行通过，第二批结果资产对照也已通过，第三到第六批已完成 FP32 单样本测试、shared selected-patch 图件链路、clean patch atlas、shot window atlas 和 W4A32 full-shot 辅助脚本验证；阶段 11H 已按最终论文 `paper-final` patch preset 复跑三张量化图并确认 SHA256 一致。
 
 ### 第 1 层：快速命令检查
 

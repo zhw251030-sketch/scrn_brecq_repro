@@ -600,12 +600,32 @@
 | 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 common atlas/full-shot 覆盖状态 | 三个 common 图件脚本从 L1 help 提升为 L3 图件实跑通过 |
 | 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11G 第六批状态 | 记录第六批已完成和表格/图件复现口径 |
 | 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 修改 | 是 | 是 | 记录 `TR-P1-002` | full-shot CPU 模式图件复现参数问题已修复 |
-| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当前测试数量 | 阶段 11G 新增 3 个回归测试后当前完整测试集合为 99 个 |
-| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当前测试数量 | 保留阶段 9A/9B 历史 96 个测试，同时说明当前为 99 个 |
-| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境复核测试数量 | 保留阶段 11F 96 个测试，同时说明当前为 99 个 |
-| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境审计测试数量 | 写入阶段 11G 当前完整测试集合 99 个通过 |
+| 新生成 | `README.md` | 修改 | 是 | 是 | 同步当前测试数量 | 阶段 11G 时为 99 个；阶段 11H 后续已更新为 102 个 |
+| 新生成 | `docs/REPRODUCTION_REPORT.md` | 修改 | 是 | 是 | 同步当前测试数量 | 保留阶段 9A/9B 历史 96 个测试；阶段 11H 后续已更新为 102 个 |
+| 新生成 | `docs/DEPENDENCY_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境复核测试数量 | 保留阶段 11F 96 个测试；阶段 11H 后续已更新为 102 个 |
+| 新生成 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前环境审计测试数量 | 阶段 11G 时为 99 个；阶段 11H 后续已更新为 102 个 |
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11G 第六批状态 | 阶段 11 标记为已完成第十六批 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入第六批验收文档，明确候选图件和完整输出不进 GitHub |
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留验收文档，但不新增图件候选或 SHA256 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录 common atlas 与 full-shot 图件复现 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
+
+## 阶段 11H：论文最终 selected-patch 图件复现修正
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` | 生成 | 是 | 是 | 固定论文表格和图件复现目标 | 区分表格全量 478x25 协议、最终论文 selected-patch 图和辅助/诊断图 |
+| 修改 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 修改 | 是 | 是 | 支持最终论文 patch preset | 新增默认 `paper-final`、保留 `shared` 和显式 `--patch-files` |
+| 新生成 | `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 生成 | 是 | 是 | 增加 patch preset 回归测试 | 覆盖 W4A8 final paper patch、shared preset 和显式 patch override |
+| 修改 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json` | 修改 | 是 | 是 | 记录最终论文各 figure set 的 patch 组 | W4A8 为 `test_000320/344/359`，W4A32/W4A4 为 `test_000376/388/397` |
+| 完整包 ignored 资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/*_selected_patches/` | 运行生成图件候选 | 否 | 否 | 复现最终论文 selected-patch 量化图 | ignored `v003` 输出，三张 combined PNG 与最终论文 PNG 的 SHA256 一致，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11H_PAPER_FINAL_SELECTED_PATCH_REPRO_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11H 验收 | 写明命令、patch、manifest 指标、PNG 检查、SHA256 对照和边界 |
+| 修改 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录 `paper-final` 实跑结果 | 写入命令输出和三张图 SHA256 一致结论 |
+| 修改 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 selected-patch 最终论文图覆盖状态 | 三张量化图已从 shared 候选链路提升为 `paper-final` SHA256 一致 |
+| 修改 | `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md` | 修改 | 是 | 是 | 同步 11G 更正和 11H 完成状态 | 不再把旧 shared W4A8 候选当作最终论文图 |
+| 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 修正图件来源口径 | full-shot 降级为辅助/诊断，selected-patch 使用 `paper-final` |
+| 修改 | `README.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步用户可见仓库状态 | 当前完整测试集合为 102 个，三张量化图已 SHA256 一致 |
+| 修改 | `docs/REPRODUCTION_REPORT.md`、`docs/DEPENDENCY_AUDIT.md`、`docs/repro_audit/ENVIRONMENT_AUDIT.md`、`docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步测试数量和阶段状态 | 保留历史 96/99 测试记录，追加当前 102 测试通过 |
+| 修改 | `docs/stage_reviews/STAGE_11G_SELECTED_PATCH_FIGURE_REVIEW.md`、`docs/stage_reviews/STAGE_11G_SELECTED_PATCH_THREE_SAMPLE_REVIEW.md`、`docs/stage_reviews/STAGE_11G_COMMON_ATLAS_FULL_SHOT_REVIEW.md` | 修改 | 是 | 是 | 给历史阶段记录加后续更正 | 明确 shared W4A8 与 full-shot 不是最终论文图完成证据 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11H 操作 | 本轮未运行训练、量化、重建、全量 fixed-grid eval 或新增完整包大文件 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11H 逐项清单 | 当前条目记录本轮新增、修改和 ignored 输出边界 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11G 第六批清单 | 区分 GitHub 文档/源码、ignored 软链接和 ignored 图件候选输出 |

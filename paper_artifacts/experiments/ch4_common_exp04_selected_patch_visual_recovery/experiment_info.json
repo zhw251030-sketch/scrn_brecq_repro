@@ -2,22 +2,62 @@
   "experiment_id": "ch4_common_exp04_selected_patch_visual_recovery",
   "paper_usage": {
     "chapter": "chapter_4",
-    "purpose": "manual_selected_patch_visual_recovery_candidates",
-    "is_final_thesis_figure": false
+    "purpose": "final_paper_selected_patch_visual_recovery",
+    "is_final_thesis_figure_source": true,
+    "note": "最终论文量化图来自 selected-patch 候选图，但 W4A8 与 W4A32/W4A4 使用的 patch 组不同。"
   },
   "selected_samples": {
     "selection_source": "user_manual_selection_from_clean_patch_atlas",
-    "patch_files": [
+    "default_patch_preset": "paper-final",
+    "per_figure_set": {
+      "w4a32": {
+        "patch_files": [
+          "test_000376.npy",
+          "test_000388.npy",
+          "test_000397.npy"
+        ],
+        "patch_indices_zero_based": [
+          375,
+          387,
+          396
+        ],
+        "source": "Shots0001",
+        "final_candidate_manifest": "SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a32_selected_patches/manifest_v006.json"
+      },
+      "w4a8": {
+        "patch_files": [
+          "test_000320.npy",
+          "test_000344.npy",
+          "test_000359.npy"
+        ],
+        "patch_indices_zero_based": [
+          319,
+          343,
+          358
+        ],
+        "source": "Shots0001",
+        "final_candidate_manifest": "SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a8_selected_patches/manifest_v006.json"
+      },
+      "w4a4": {
+        "patch_files": [
+          "test_000376.npy",
+          "test_000388.npy",
+          "test_000397.npy"
+        ],
+        "patch_indices_zero_based": [
+          375,
+          387,
+          396
+        ],
+        "source": "Shots0001",
+        "final_candidate_manifest": "SCRN_BRECQ_app/scrn_brecq/paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/w4a4_selected_patches/manifest_v005.json"
+      }
+    },
+    "legacy_shared_patch_files": [
       "test_000376.npy",
       "test_000388.npy",
       "test_000397.npy"
-    ],
-    "patch_indices_zero_based": [
-      375,
-      387,
-      396
-    ],
-    "source": "Shots0001"
+    ]
   },
   "condition": {
     "condition_index": 12,

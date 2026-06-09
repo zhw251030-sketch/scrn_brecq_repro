@@ -40,8 +40,14 @@ ACTIVATION_SCRIPT_PATH = (
 DEFAULT_W4A32_INFO = EXPERIMENTS_DIR / "ch4_2_exp01_w4a32_visual_recovery" / "experiment_info.json"
 DEFAULT_W4A8_INFO = EXPERIMENTS_DIR / "ch4_3_exp01_w4a8_visual_recovery" / "experiment_info.json"
 DEFAULT_W4A4_INFO = EXPERIMENTS_DIR / "ch4_3_exp02_w4a4_visual_recovery" / "experiment_info.json"
-DEFAULT_PATCH_FILES = ("test_000376.npy", "test_000388.npy", "test_000397.npy")
 FIGURE_SETS = ("w4a32", "w4a8", "w4a4")
+SHARED_PATCH_FILES = ("test_000376.npy", "test_000388.npy", "test_000397.npy")
+PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET = {
+    "w4a32": SHARED_PATCH_FILES,
+    "w4a8": ("test_000320.npy", "test_000344.npy", "test_000359.npy"),
+    "w4a4": SHARED_PATCH_FILES,
+}
+DEFAULT_PATCH_FILES = SHARED_PATCH_FILES
 DEFAULT_TESTSET_ID = "paper5_energy_filtered_perpatch_absmax_478"
 DEFAULT_SEED = 20260507
 DEFAULT_CONDITION_INDEX = 12
@@ -78,7 +84,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--w4a32-experiment-info", default=str(DEFAULT_W4A32_INFO))
     parser.add_argument("--w4a8-experiment-info", default=str(DEFAULT_W4A8_INFO))
     parser.add_argument("--w4a4-experiment-info", default=str(DEFAULT_W4A4_INFO))
-    parser.add_argument("--patch-files", nargs="+", default=list(DEFAULT_PATCH_FILES))
+    parser.add_argument(
+        "--patch-preset",
+        choices=["paper-final", "shared"],
+        default="paper-final",
+        help="paper-final follows the final paper figure manifests; shared keeps the legacy common three-patch set.",
+    )
+    parser.add_argument("--patch-files", nargs="+", default=None)
     parser.add_argument("--condition-index", type=int, default=DEFAULT_CONDITION_INDEX)
     parser.add_argument("--snr-setting-db", type=float, default=DEFAULT_SNR_SETTING_DB)
     parser.add_argument("--missing-rate", type=float, default=DEFAULT_MISSING_RATE)
@@ -128,6 +140,16 @@ def requested_figure_sets(figure_set: str) -> list[str]:
     return [figure_set]
 
 
+def patch_files_for_figure_set(args: argparse.Namespace, figure_set: str) -> tuple[str, ...]:
+    if args.patch_files is not None:
+        return tuple(str(item) for item in args.patch_files)
+    if str(args.patch_preset) == "paper-final":
+        return PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET[figure_set]
+    if str(args.patch_preset) == "shared":
+        return SHARED_PATCH_FILES
+    raise ValueError(f"Unsupported patch_preset: {args.patch_preset}")
+
+
 def cuda_device_index_for_eval(device_arg: str, cuda_device_index: int) -> int | None:
     if device_arg != "cuda":
         return None
@@ -140,15 +162,16 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
     metrics_path = repo_path(source_artifacts["per_sample_metrics"])
     eval_dataset_dir = repo_path(source_artifacts["test_dataset"])
     rows = BASE.read_jsonl_rows(metrics_path)
+    patch_files = patch_files_for_figure_set(args, figure_set)
     selected_rows = select_patch_rows(
         rows,
-        patch_files=tuple(str(item) for item in args.patch_files),
+        patch_files=patch_files,
         snr_setting_db=float(args.snr_setting_db),
         missing_rate=float(args.missing_rate),
         condition_index=int(args.condition_index),
     )
     version = BASE.next_version(candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version="v001")["candidate_dir"])
-    paths = candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version=version, patch_files=tuple(str(item) for item in args.patch_files))
+    paths = candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version=version, patch_files=patch_files)
     source_map, source_warnings = BASE.load_manifest_source_map(eval_dataset_dir)
     scale_map, scale_warnings = BASE.load_manifest_scale_map(eval_dataset_dir)
     metadata_map = load_patch_metadata_map(eval_dataset_dir)
@@ -234,7 +257,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         figure_set=figure_set,
         figure_files=figure_files,
         source_artifacts=source_artifacts,
-        selected_patch_files=tuple(str(item) for item in args.patch_files),
+        selected_patch_files=patch_files,
         condition={
             "condition_index": int(args.condition_index),
             "snr_setting_db": float(args.snr_setting_db),
@@ -257,7 +280,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
     return {
         "figure_set": figure_set,
         "version": version,
-        "patches": ",".join(str(item) for item in args.patch_files),
+        "patches": ",".join(str(item) for item in patch_files),
         "combined_png": paths["combined_png"],
         "manifest": paths["manifest"],
     }

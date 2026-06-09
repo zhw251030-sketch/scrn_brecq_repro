@@ -8,6 +8,20 @@
 
 本阶段不训练、不量化、不重建，不运行其他图件脚本，不把新生成 PNG/PDF/manifest 纳入 GitHub 或完整包。
 
+## 后续更正
+
+2026-06-10 复核最终论文图件后确认：本阶段 W4A8 original 使用的 `test_000376.npy`、`test_000388.npy`、`test_000397.npy` 只证明 shared patch 图件链路可运行，不是最终论文 W4A8 图所采用的 patch 组。
+
+最终论文 selected-patch 图件应使用：
+
+| figure_set | 最终论文 patch |
+| --- | --- |
+| W4A32 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+| W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
+| W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+
+`make_selected_patch_visual_recovery.py` 已补充默认 `--patch-preset paper-final`，后续应按该 preset 复跑，才能作为最终论文量化图复现证据。
+
 ## 输入范围
 
 本轮使用 `ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json` 中记录的三个手选样本：

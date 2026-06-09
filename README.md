@@ -74,7 +74,7 @@ PyTorch wheel 与本机 CUDA/驱动相关。当前验证环境为 `torch 2.10.0+
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后，当前完整测试集合为 99 个测试通过。
+阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后，当前完整测试集合为 102 个测试通过。
 
 ## 数据准备
 
@@ -243,9 +243,18 @@ conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_re
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 ```
 
+最终论文量化图使用 selected-patch 口径，其中 W4A8 与 W4A32/W4A4 的测试 patch 不完全相同。`make_selected_patch_visual_recovery.py` 默认使用 `--patch-preset paper-final`：
+
+| 图件 | patch |
+| --- | --- |
+| W4A32 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+| W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
+| W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+
 图件映射和完整包目标见：
 
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
+- `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
 - `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
 - `paper_artifacts/scripts/README.md`
 

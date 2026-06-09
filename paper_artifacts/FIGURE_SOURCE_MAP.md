@@ -31,6 +31,8 @@
 | `ch4_common_exp03_shots0001_full_shot_recovery` | `scripts/make_full_shot_recovery.py` | 用 patch 滑窗方式生成整 shot 恢复图 | 脚本和轻量说明 | 原始 SEG-Y、W4A32 checkpoint、候选图和候选 manifest |
 | `ch4_common_exp04_selected_patch_visual_recovery` | `scripts/make_selected_patch_visual_recovery.py` | 对指定测试 patch 生成 W4A32/W4A8/W4A4 对比图 | 脚本和轻量说明 | 三类量化 checkpoint、测试集、完整 JSONL、候选图 |
 
+阶段 11G 后续更正：最终论文图清单没有采用 `ch4_common_exp03_shots0001_full_shot_recovery` 的单炮/全炮候选图。`ch4_common_exp01`、`ch4_common_exp02` 和 `ch4_common_exp03` 可作为样本选择、窗口定位或诊断辅助，不作为最终论文图件复现完成证据。最终论文量化图应以 `ch4_common_exp04_selected_patch_visual_recovery` 的 `paper-final` patch preset 为准，其中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`，W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
+
 ## 路径适配
 
 阶段 8 已将可运行脚本中的旧路径适配为新仓库相对路径：
