@@ -10,6 +10,8 @@
 - L1：包导入和 `--help`。
 - L2：配置与图件元信息路径闭合。
 
+后续阶段 11 L4 已完成最小 checkpoint verification，详见 `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md`。
+
 ## 结论
 
 - L0 通过：主线 SCRN、BRECQ、图件和 packed 模块均已定位。
@@ -22,11 +24,11 @@
 
 - 未运行全量训练。
 - 未运行长时间量化。
-- 未运行 checkpoint verification 实跑。
+- 本次 L0-L2 验收时未运行 checkpoint verification；后续 L4 已补充完成 W4A32/W4A8 original/W4A4 original 三个 checkpoint 的最小 verification。
 - 未运行 fixed-grid eval。
 - 未运行图件生成。
 
-原因：上述内容属于 L3 到 L5，需要用户确认设备、预计耗时、输出目录和是否保留结果。
+原因：除已补充完成的 L4 外，其余 L3/L5 内容仍需要用户确认设备、预计耗时、输出目录和是否保留结果。
 
 ## 相关文档
 

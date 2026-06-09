@@ -160,7 +160,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：在真正进行分层复现实跑前，先确认论文需要的两条核心链路是否闭合：模型如何生成，以及模型如何测试。
 
-执行状态：已完成 L0 到 L2。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` 和 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`。L3 到 L5 尚未执行，需用户确认设备、预计耗时、输出目录和是否保留结果。
+执行状态：已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification。详见 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`、`docs/repro_audit/REPRO_COMMAND_RESULTS.md` 和 `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md`。L3 和 L5 尚未执行，需用户确认设备、预计耗时、输出目录和是否保留结果。
 
 检查内容：
 
@@ -181,7 +181,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 边界：
 
 - 本专项计划本身不运行长时间训练、量化或全量 fixed-grid eval。
-- 后续低成本试运行统一写入 `runs/repro_audit/script_coverage/`，不进入 GitHub。
+- 后续低成本试运行统一写入 `runs/repro_audit/script_coverage/`，不进入 GitHub。阶段 11 L4 已将三个最小 checkpoint verification 输出写入该目录，并确认被 `.gitignore` 忽略。
 - 原仓库继续只读。
 
 ## 阶段 11E：文档一致性审计
@@ -366,8 +366,8 @@ conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 7. 完成脚本覆盖确认计划，并在后续正式审计中生成 `SCRIPT_COVERAGE_AUDIT.md`。
 8. 执行阶段 11E 文档一致性审计。
 9. 执行阶段 11F 环境与依赖复核。
-10. 执行阶段 11G 第 1 层和第 2 层复现实跑。
-11. 根据用户确认决定是否执行第 3 层或第 4 层。
+10. 执行阶段 11G 第 1 层和第 2 层复现实跑；其中 L4 最小 checkpoint verification 已完成。
+11. 根据用户确认决定是否继续执行 L3 小样本评估、图件小范围生成或第 4 层完整复现。
 12. 维护 `ISSUES_AND_FIXES.md`，逐项修复和提交。
 13. 执行阶段 11I 发布前总审计。
 

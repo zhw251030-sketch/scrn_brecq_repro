@@ -4,19 +4,19 @@
 
 ## 结论
 
-阶段 11 脚本覆盖审计已完成 L0 到 L2：
+阶段 11 脚本覆盖审计已完成 L0 到 L2，并补充完成 L4 最小 checkpoint verification：
 
 - L0：脚本、配置、README/报告命令清单已核对。
 - L1：包导入、核心 CLI、辅助 CLI 和图件脚本 `--help` 已通过。
 - L2：配置和图件元信息的关键输入路径已闭合到 GitHub 仓库或完整包。
+- L4：W4A32 single final、W4A8 original final、W4A4 original final 三个论文主线 checkpoint 的 CPU 最小 verification 已通过。
 
-本轮未执行 L3 到 L5：
+本轮未执行 L3 和 L5：
 
 - 未做小样本评估。
-- 未做 checkpoint verification 实跑。
 - 未做完整训练、量化或 fixed-grid eval。
 
-原因：L3/L4/L5 涉及实际运行、GPU/CPU 耗时和输出目录，需用户进一步确认后执行。
+原因：L3/L5 涉及额外评估运行、GPU/CPU 耗时和输出目录，需用户进一步确认后执行。
 
 ## 执行摘要
 
@@ -34,6 +34,7 @@
 | 完整包 packed `.bin` | 6 个 |
 | 完整包 `metrics.json` + `per_sample_metrics.jsonl` | 28 个 |
 | 完整包 verification JSON | 15 个 |
+| L4 最小 checkpoint verification | 3 个 checkpoint，全部通过 |
 
 ## L0 脚本和配置清单
 
@@ -55,7 +56,7 @@
 | `scrn_brecq/cli/quantize_scrn.py` | 权重量化 | 生成 W4A32 pre/weight/final checkpoint | L1 通过，长时间量化未运行 |
 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 激活量化 | 生成 W4A8/W4A4/NE006/NE007/NE009 激活量化 checkpoint | L1 通过，长时间量化未运行 |
 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 主评估 | 生成固定网格主表 metrics 和完整 JSONL | L1 通过，实跑未运行 |
-| `scrn_brecq/cli/verify_quantized_scrn.py` | checkpoint 验证 | 检查量化 checkpoint 可加载和前向一致性 | L1 通过，实跑未运行 |
+| `scrn_brecq/cli/verify_quantized_scrn.py` | checkpoint 验证 | 检查量化 checkpoint 可加载和前向一致性 | L1 通过；L4 已对 3 个主线 checkpoint 实跑通过 |
 | `scrn_brecq/cli/evaluate_quantized_scrn.py` | 辅助评估 | 单 checkpoint 默认样本评估 | L1 通过，辅助入口 |
 | `scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | 辅助评估 | 多样本量化评估 | L1 通过，辅助入口 |
 | `scrn_brecq/cli/visualize_quantized_scrn_grid.py` | 可视化辅助 | 量化模型固定网格可视化 | L1 通过 |
@@ -106,7 +107,7 @@
 | NE006r A4-G4 低显存参考 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE006r pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE006r original 配置；完整包已保留 `quant_config.json` |
 | NE007a/b/c 人工 mixed precision | `scrn_brecq/cli/activation_only_quantize_scrn.py` | 完整包 `quant_config.json` | W4A32 input checkpoint、cali 数据 | NE007a/b/c pre/final checkpoint | L2 | 可复现链路闭合，但需确认 | GitHub `configs/` 下无单独 NE007 original 配置；完整包已保留 `quant_config.json` |
 | NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
-| checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L1 | 待 L4 | `--help` 通过；本轮未运行 verification |
+| checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L4 | 通过 | W4A32 single final、W4A8 original final、W4A4 original final 已做 CPU 最小 verification |
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
 | W4A32 图件 | `make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | `--help` 通过；未生成图 |
 | W4A8/W4A4 图件 | `make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L2 | 通过 | original/fixed 口径已分离 |
@@ -144,6 +145,27 @@
 - 公开 README、报告、配置和源码中没有旧包名依赖。
 - W4A8/W4A4 original 与 NE009 `fixed` realization 在 README、报告和图件元信息中保持分离。
 
+## L4 最小 checkpoint verification
+
+本轮只做最小 verification，不运行训练、量化、全量 fixed-grid eval 或图件生成。运行输出写入 `runs/repro_audit/script_coverage/l4_verification/`，该目录由 `.gitignore` 的 `runs/` 规则忽略，不进入 GitHub。
+
+统一评估输入：
+
+- clean：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy`
+- degraded：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy`
+
+| checkpoint | device | passed | final_quant_state | weight_bit_counts | activation_bit_counts | level_offender_count | missing_activation_state_count | quant_snr_db | quant_ssim | fp32_quant_max_abs_diff |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `checkpoints/quantized/w4a32-single/final.pth` | CPU | 是 | W4A32：`weight_quant=true`，`act_quant=false` | 4bit: 50；8bit: 2 | 8bit: 52 | 0 | 0 | 13.891336 | 0.928876 | 0.011586 |
+| `checkpoints/quantized/activation_baseline/w4a8-original/final.pth` | CPU | 是 | W4A8 original：`weight_quant=true`，`act_quant=true` | 4bit: 50；8bit: 2 | 8bit: 52 | 0 | 0 | 13.868962 | 0.928425 | 0.014515 |
+| `checkpoints/quantized/activation_baseline/w4a4-original/final.pth` | CPU | 是 | W4A4 original：`weight_quant=true`，`act_quant=true` | 4bit: 50；8bit: 2 | 4bit: 50；8bit: 2 | 0 | 0 | 13.269950 | 0.903083 | 0.123434 |
+
+结论：
+
+- 三个 checkpoint 均可由新仓库 `scrn_brecq.cli.verify_quantized_scrn` 直接加载并完成前向验证。
+- W4A8/W4A4 original 与 NE009 `fixed` realization 的口径继续保持分离；本轮验证的是论文主实验 original checkpoint。
+- L4 输出 JSON 只作为本地运行记录，不进入 GitHub；如后续需要进入完整包，应先确认是否重新生成完整包 SHA256。
+
 ## 问题与后续处理
 
 本轮未发现 P0/P1 问题。
@@ -159,8 +181,8 @@
 
 建议下一步按成本选择：
 
-1. 先执行阶段 11E 文档一致性审计。
-2. 或者执行 L4 最小 verification：选 W4A32、W4A8 original、W4A4 original 各一个 checkpoint，输出到 `runs/repro_audit/script_coverage/`。
+1. 执行阶段 11F 环境与依赖复核。
+2. 如需继续提高脚本实跑覆盖，可执行 L3 小样本固定网格评估。
 3. 如果要进一步确认图件链路，再选择一个 selected-patch 图件脚本做小范围生成。
 
-L4/L5 执行前需确认设备、预计耗时、输出目录和是否保留结果。
+L3/L5 执行前需确认设备、预计耗时、输出目录和是否保留结果。

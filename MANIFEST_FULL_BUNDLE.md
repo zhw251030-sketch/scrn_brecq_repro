@@ -211,7 +211,9 @@
 - `docs/stage_reviews/STAGE_11D_FULL_BUNDLE_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11D 验收记录。
 - `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11 脚本覆盖审计验收记录。
 - `docs/stage_reviews/STAGE_11E_DOCUMENTATION_AUDIT_REVIEW.md` 随完整包保留，作为阶段 11E 文档一致性审计验收记录。
+- `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md` 随完整包保留，作为阶段 11 L4 最小 checkpoint verification 验收记录。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
+- 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 
 ### 测试
 

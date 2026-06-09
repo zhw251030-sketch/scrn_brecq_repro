@@ -1613,3 +1613,52 @@ SHA256：
 - 未发现 P0/P1 文档问题。
 - 4 处 P2 级当前-facing 文档过时表述已修正。
 - 下一步可由用户确认后执行 L4 最小 checkpoint verification，或先进入阶段 11F 环境与依赖复核。
+
+## 2026-06-10 - 阶段 11 L4：最小 checkpoint verification
+
+目标：
+
+- 使用新仓库 `scrn_brecq.cli.verify_quantized_scrn` 对完整包内三个论文主线量化 checkpoint 做最小验证。
+- 确认 W4A32 single final、W4A8 original final、W4A4 original final 可加载、量化状态可恢复、前向输出检查通过。
+- 运行结果只写入被 Git 忽略的本地 `runs/` 目录，公开仓库只记录命令和结论。
+
+开始状态：
+
+- 本轮开始前目标仓库 `git status --short` 无输出。
+- 源仓库 `SCRN_BRECQ_app SCRN-main` 状态无输出。
+- 已确认 `runs/repro_audit/script_coverage/l4_verification/` 被 `.gitignore` 的 `runs/` 规则忽略。
+
+执行内容：
+
+- 运行 W4A32 single final CPU verification，输出 `runs/repro_audit/script_coverage/l4_verification/w4a32_single_final.json`，结果通过。
+- 运行 W4A8 original final CPU verification，输出 `runs/repro_audit/script_coverage/l4_verification/w4a8_original_final.json`，结果通过。
+- 运行 W4A4 original final CPU verification，输出 `runs/repro_audit/script_coverage/l4_verification/w4a4_original_final.json`，结果通过。
+- 汇总三个 verification JSON 的关键字段：`passed`、`final_quant_state`、bit count、`level_offender_count`、`missing_activation_state_count`、`quant_snr_db`、`quant_ssim`。
+
+新增文档：
+
+- `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md`
+
+同步文档：
+
+- `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
+- `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
+- `docs/repro_audit/REPRO_AUDIT_PLAN.md`
+- `docs/STAGE_REVIEW_INDEX.md`
+- `MANIFEST_GITHUB.md`
+- `MANIFEST_FULL_BUNDLE.md`
+- `docs/MIGRATION_MANIFEST.md`
+
+边界：
+
+- 本轮未运行训练、量化、fixed-grid eval 或图件生成。
+- 未修改原仓库。
+- 未修改完整包大文件。
+- 未重新生成完整包 `SHA256SUMS.txt`。
+- L4 输出 JSON 保留在本地 ignored `runs/` 目录，不进入 GitHub；也未纳入完整包资产。
+
+结论：
+
+- 三个论文主线量化 checkpoint 的最小 verification 均通过。
+- W4A8/W4A4 original 与 NE009 `fixed` realization 的口径继续分离。
+- 下一步可进入阶段 11F 环境与依赖复核，或由用户确认后继续 L3 小样本评估/图件小范围生成。

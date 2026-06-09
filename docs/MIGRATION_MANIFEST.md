@@ -455,10 +455,10 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留脚本覆盖确认计划，用于解释后续复现脚本审计边界 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录脚本覆盖确认计划更新 | 本轮未运行训练、量化、评估或图件生成 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录本轮计划文档变更 | 本轮不修改完整包资产和 SHA256 |
-| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11 脚本覆盖审计结论 | L0-L2 已完成，L3-L5 待用户确认 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 生成 | 是 | 是 | 记录阶段 11 脚本覆盖审计结论 | 初版 L0-L2 已完成；后续 L4 已补充完成 |
 | 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 生成 | 是 | 是 | 记录低成本命令检查结果 | 包导入、CLI `--help`、图件脚本 `--help` 和路径闭合检查 |
 | 新生成 | `docs/repro_audit/ISSUES_AND_FIXES.md` | 生成 | 是 | 是 | 记录脚本覆盖审计发现的问题 | 未发现 P0/P1，记录 P2/P3 非阻塞问题 |
-| 新生成 | `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录脚本覆盖审计验收 | L0-L2 通过，L3-L5 未执行 |
+| 新生成 | `docs/stage_reviews/STAGE_11_SCRIPT_COVERAGE_AUDIT_REVIEW.md` | 生成 | 是 | 是 | 记录脚本覆盖审计验收 | 初版 L0-L2 通过；后续 L4 已补充完成 |
 | 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步脚本覆盖审计执行状态 | 记录 L0-L2 已完成 |
 | 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记脚本覆盖审计状态 | 阶段 11 标记为已完成第六批 |
 | 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入脚本覆盖审计报告、命令结果和问题清单 |
@@ -478,3 +478,15 @@
 | 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 完整包保留 11E 文档一致性审计轻量文档 |
 | 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11E 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
 | 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11E 文档变更 | 本轮仅修改轻量文档 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single/final.pth` | `runs/repro_audit/script_coverage/l4_verification/w4a32_single_final.json` | 运行生成 verification 输出 | 否 | 否 | 阶段 11 L4 W4A32 single final 最小验证 | 本地运行产物，位于 Git 忽略的 `runs/`，未纳入完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a8-original/final.pth` | `runs/repro_audit/script_coverage/l4_verification/w4a8_original_final.json` | 运行生成 verification 输出 | 否 | 否 | 阶段 11 L4 W4A8 original final 最小验证 | 本地运行产物，位于 Git 忽略的 `runs/`，未纳入完整包 SHA256 |
+| `bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a4-original/final.pth` | `runs/repro_audit/script_coverage/l4_verification/w4a4_original_final.json` | 运行生成 verification 输出 | 否 | 否 | 阶段 11 L4 W4A4 original final 最小验证 | 本地运行产物，位于 Git 忽略的 `runs/`，未纳入完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_11_L4_CHECKPOINT_VERIFICATION_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 11 L4 最小 checkpoint verification 验收 | 说明三个 checkpoint 的验证范围、结果和边界 |
+| 新生成 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 同步 L4 验证结果 | 从 L0-L2 更新为 L0-L2 加 L4，写入三 checkpoint 摘要表 |
+| 新生成 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 记录 L4 实际命令和结果 | 写入三条 verification 命令和指标摘要 |
+| 新生成 | `docs/repro_audit/REPRO_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步阶段 11 L4 状态 | 记录 L4 已完成，L3/L5 待用户确认 |
+| 新生成 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 登记阶段 11 L4 状态 | 阶段 11 标记为已完成第八批 |
+| 新生成 | `MANIFEST_GITHUB.md` | 修改 | 是 | 是 | 同步公开仓库清单 | 加入 L4 验收文档，说明输出 JSON 不进 GitHub |
+| 新生成 | `MANIFEST_FULL_BUNDLE.md` | 修改 | 是 | 是 | 同步完整包清单 | 加入 L4 验收文档，说明输出 JSON 未纳入完整包 SHA256 |
+| 新生成 | `docs/MIGRATION_LOG.md` | 修改 | 是 | 是 | 记录阶段 11 L4 执行 | 本轮未修改完整包大文件，未重新生成 SHA256 |
+| 新生成 | `docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 11 L4 文档和本地运行产物 | 区分 GitHub/完整包边界 |

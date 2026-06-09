@@ -4,7 +4,7 @@
 
 ## 阶段 11 脚本覆盖审计
 
-本轮只运行导入、`--help`、路径闭合和边界检查命令；未运行训练、量化、checkpoint verification、fixed-grid eval 或图件生成。
+已运行导入、`--help`、路径闭合、边界检查命令，并补充完成 L4 最小 checkpoint verification；未运行训练、量化、fixed-grid eval 或图件生成。
 
 ## L1 导入与帮助入口
 
@@ -48,6 +48,27 @@
 | 完整包 packed `.bin` 数量 | 6 |
 | 完整包 verification JSON 数量 | 15 |
 
+## L4 最小 checkpoint verification
+
+统一输入：
+
+- clean：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy`
+- degraded：`bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy`
+- 输出目录：`runs/repro_audit/script_coverage/l4_verification/`
+- 输出边界：输出 JSON 被 `.gitignore` 的 `runs/` 规则忽略，不进入 GitHub。
+
+| 命令 | 结果 |
+| --- | --- |
+| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.verify_quantized_scrn --checkpoint bundles/scrn_brecq_repro_full/checkpoints/quantized/w4a32-single/final.pth --eval-clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy --eval-input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy --output-json runs/repro_audit/script_coverage/l4_verification/w4a32_single_final.json --device cpu` | 通过 |
+| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.verify_quantized_scrn --checkpoint bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a8-original/final.pth --eval-clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy --eval-input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy --output-json runs/repro_audit/script_coverage/l4_verification/w4a8_original_final.json --device cpu` | 通过 |
+| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.verify_quantized_scrn --checkpoint bundles/scrn_brecq_repro_full/checkpoints/quantized/activation_baseline/w4a4-original/final.pth --eval-clean-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/clear.npy --eval-input-path bundles/scrn_brecq_repro_full/data/intermediate/scrn_main_test/noise_and_miss.npy --output-json runs/repro_audit/script_coverage/l4_verification/w4a4_original_final.json --device cpu` | 通过 |
+
+| checkpoint | final_quant_state | activation_bit_counts | quant_snr_db | quant_ssim | 结论 |
+| --- | --- | --- | --- | --- | --- |
+| W4A32 single final | `weight_quant=true`，`act_quant=false` | 8bit: 52 | 13.891336 | 0.928876 | 权重量化 final 可恢复并完成前向验证 |
+| W4A8 original final | `weight_quant=true`，`act_quant=true` | 8bit: 52 | 13.868962 | 0.928425 | 原始 W4A8 主实验 checkpoint 可恢复并完成前向验证 |
+| W4A4 original final | `weight_quant=true`，`act_quant=true` | 4bit: 50；8bit: 2 | 13.269950 | 0.903083 | 原始 W4A4 主实验 checkpoint 可恢复并完成前向验证 |
+
 ## 未运行命令
 
 以下命令类别本轮未运行：
@@ -55,8 +76,7 @@
 - SCRN FP32 全量训练。
 - BRECQ W4A32 权重量化。
 - W4A8/W4A4/NE006/NE007/NE009 激活量化。
-- checkpoint verification 实跑。
 - fixed-grid eval 实跑。
 - 图件生成实跑。
 
-原因：这些属于 L3 到 L5，需要用户确认设备、预计耗时、输出目录和是否保留结果。
+原因：这些属于 L3/L5 的额外实跑或更高成本完整复现，需要用户确认设备、预计耗时、输出目录和是否保留结果。
