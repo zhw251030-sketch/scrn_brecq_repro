@@ -23,10 +23,10 @@ from scrn_brecq.cli.evaluate_quantized_scrn import (
     resolve_eval_paths,
     restore_quantizer_state_shapes,
 )
-from scrn_brecq.cli.evaluate_quantized_scrn_multi import select_eval_device
 from scrn_brecq.quant import AdaRoundQuantizer, QuantModule
 from scrn_brecq.quant.activation_precision import apply_activation_bitwidth_overrides, summarize_activation_bitwidths
 from scrn_brecq.utils import build_model_size_report
+from scrn_brecq.utils.eval_helpers import select_eval_device
 from scrn_repro.training import write_json
 from scrn_repro.utils import snr_db, ssim_score
 

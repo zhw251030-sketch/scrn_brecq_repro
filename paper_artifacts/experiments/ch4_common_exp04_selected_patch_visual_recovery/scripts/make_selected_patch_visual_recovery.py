@@ -31,7 +31,7 @@ from scrn_brecq.cli.evaluate_quantized_scrn_grid import (  # noqa: E402
     load_degraded_batch,
     load_manifest_source_map,
 )
-from scrn_brecq.cli.evaluate_quantized_scrn_multi import (  # noqa: E402
+from scrn_brecq.utils.eval_helpers import (  # noqa: E402
     load_eval_model,
     select_eval_device,
 )

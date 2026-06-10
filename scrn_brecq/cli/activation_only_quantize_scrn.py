@@ -20,7 +20,6 @@ from scrn_brecq.cli.evaluate_quantized_scrn import (
     restore_quantizer_state_shapes,
     scrn_config_from_mapping,
 )
-from scrn_brecq.cli.evaluate_quantized_scrn_multi import select_eval_device
 from scrn_brecq.cli.quantize_scrn import (
     initialize_activation_quantization,
     load_eval_arrays,
@@ -43,6 +42,7 @@ from scrn_brecq.quant.activation_precision import (
 from scrn_brecq.quant.activation_diagnostics import summarize_activation_quantizers
 from scrn_brecq.quant.activation_diagnostics import collect_quantizer_rows
 from scrn_brecq.utils import build_model_size_report, load_json, require_file
+from scrn_brecq.utils.eval_helpers import select_eval_device
 from scrn_repro.training import collect_environment, create_run_dir, write_json, write_summary
 from scrn_repro.utils import set_random_seed, snr_db, ssim_score
 

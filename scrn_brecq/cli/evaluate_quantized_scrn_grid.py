@@ -15,8 +15,8 @@ import numpy as np
 import torch
 
 from scrn_brecq.cli.evaluate_quantized_scrn import require_file
-from scrn_brecq.cli.evaluate_quantized_scrn_multi import load_eval_model, select_eval_device
 from scrn_brecq.utils import build_model_size_report
+from scrn_brecq.utils.eval_helpers import load_eval_model, select_eval_device
 from scrn_repro.data import degrade_patch, discover_patch_files
 from scrn_repro.training import collect_environment, create_run_dir, write_json
 from scrn_repro.utils import snr_db, ssim_score

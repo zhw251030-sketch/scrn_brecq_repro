@@ -28,7 +28,7 @@
 | `scrn_brecq/model/` | SCRN checkpoint 加载适配 | BRECQ 量化入口 |
 | `scrn_brecq/data/` | 校准数据、论文数据集生成、per-patch 归一化 | 数据集复现、校准集加载 |
 | `scrn_brecq/quant/` | 权重量化、激活量化、重建、诊断、mixed precision 核心逻辑 | W4A32、W4A8 original、W4A4 original、NE009 方案 |
-| `scrn_brecq/utils/` | JSON/IO、模型大小、packed 导出与恢复 | 结果写入、模型大小统计、packed 资产验证 |
+| `scrn_brecq/utils/` | JSON/IO、模型大小、量化评估共享工具、packed 导出与恢复 | 结果写入、模型加载、设备选择、模型大小统计、packed 资产验证 |
 | `scrn_brecq/cli/` | BRECQ 数据准备、量化、评估、验证、显存估计入口 | checkpoint 生成、固定网格评估、checkpoint verification、显存表 |
 
 ## 配置与轻量结果
@@ -133,4 +133,4 @@
 | `scrn_brecq/data/` | 校准集、论文数据集、per-patch 归一化 |
 | `scrn_brecq/model/scrn_loader.py` | SCRN checkpoint 加载适配 |
 | `scrn_brecq/quant/` | BRECQ、激活量化、mixed precision、诊断和重建核心 |
-| `scrn_brecq/utils/` | JSON/IO、模型大小、packed 导出和恢复 |
+| `scrn_brecq/utils/` | JSON/IO、模型大小、量化评估共享工具、packed 导出和恢复 |

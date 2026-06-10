@@ -139,6 +139,7 @@
 | `scrn_brecq/utils/model_size.py` | 模型参数和存储大小统计。 |
 | `scrn_brecq/utils/packed_export.py` | packed 权重导出。 |
 | `scrn_brecq/utils/packed_deployment.py` | packed 权重恢复和部署等价性工具。 |
+| `scrn_brecq/utils/eval_helpers.py` | 量化评估流程复用的模型加载和设备选择工具。 |
 
 ## BRECQ CLI
 
@@ -151,7 +152,6 @@
 | `scrn_brecq/cli/activation_only_quantize_scrn.py` | W4A8/W4A4/NE009 激活量化和激活重建入口。 |
 | `scrn_brecq/cli/evaluate_quantized_scrn.py` | 单配置量化模型评估入口。 |
 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 固定退化网格量化评估入口。 |
-| `scrn_brecq/cli/evaluate_quantized_scrn_multi.py` | 多 checkpoint 量化评估入口。 |
 | `scrn_brecq/cli/verify_quantized_scrn.py` | 量化 checkpoint 结构和可加载性验证。 |
 | `scrn_brecq/cli/estimate_deployment_memory.py` | 理论部署峰值显存估计。 |
 | `scrn_brecq/cli/profile_quantized_scrn_memory.py` | 量化模型显存 profiling 辅助入口。 |
@@ -175,8 +175,8 @@
 | `tests/test_brecq_activation_precision.py` | 测试 mixed precision 激活选择逻辑。 |
 | `tests/test_brecq_activation_range.py` | 测试激活范围初始化、截断和搜索。 |
 | `tests/test_brecq_activation_scale_constraints.py` | 测试激活量化尺度约束。 |
+| `tests/test_brecq_eval_helpers.py` | 测试量化评估共享工具。 |
 | `tests/test_brecq_evaluate_quantized_scrn_grid.py` | 测试固定退化网格量化评估入口。 |
-| `tests/test_brecq_evaluate_quantized_scrn_multi.py` | 测试多 checkpoint 量化评估入口。 |
 | `tests/test_brecq_verify_quantized_scrn.py` | 测试量化 checkpoint verification 逻辑。 |
 | `tests/test_brecq_estimate_deployment_memory.py` | 测试理论峰值显存估计。 |
 | `tests/test_brecq_profile_quantized_scrn_memory.py` | 测试显存 profiling 辅助逻辑。 |
