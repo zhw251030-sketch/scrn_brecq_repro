@@ -106,11 +106,10 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 ```bash
 conda run -n quant python scripts/export_paper_table_comparison.py \
   --input-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json \
-  --output-md runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md \
-  --output-csv runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.csv
+  --output-md runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md
 ```
 
-仓库中已保留一份轻量公开对照：`results_reference/paper_tables/paper_table_reproduction_comparison.md` 和 `results_reference/paper_tables/paper_table_reproduction_comparison.csv`。
+仓库中已保留一份轻量公开对照：`results_reference/paper_tables/paper_table_reproduction_comparison.md`。该文件同时记录生成证据，包括输入复现报告、验证脚本、表格映射、轻量摘要和完整包 JSONL。
 
 论文所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`。其中配置表和数据表由源码、配置与 manifest 覆盖；实验质量表由 `scripts/verify_paper_tables.py` 验证。
 

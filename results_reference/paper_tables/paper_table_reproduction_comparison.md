@@ -11,6 +11,17 @@
 - 验证行数：`39`
 - 失败行数：`0`
 
+## 生成证据
+
+- 输入复现报告：`runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json`
+- 复现报告生成入口：`scripts/verify_paper_reproduction.py`
+- 表格验证入口：`scripts/verify_paper_tables.py`
+- 论文表格来源映射：`results_reference/paper_tables/table_metric_mapping.csv`
+- 论文表格覆盖清单：`results_reference/paper_tables/paper_table_coverage.csv`
+- GitHub 轻量指标摘要：`results_reference/metrics/main_metrics_summary.csv` 和 `results_reference/metrics/main_metrics_summary.json`
+- 完整包指标证据：`results_reference/full_jsonl/*/metrics.json`
+- 完整包逐样本证据：`results_reference/full_jsonl/*/per_sample_metrics.jsonl`
+
 ## 数值对照
 
 

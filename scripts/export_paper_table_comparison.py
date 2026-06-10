@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -12,22 +11,6 @@ from typing import Any, Iterable
 
 DEFAULT_REPORT_PATH = Path("runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json")
 DEFAULT_OUTPUT_MD = Path("runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md")
-DEFAULT_OUTPUT_CSV = Path("runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.csv")
-
-FIELDNAMES = [
-    "table_id",
-    "label",
-    "object_id",
-    "metric_kind",
-    "paper_snr_db",
-    "reproduced_snr_db",
-    "snr_diff",
-    "paper_ssim",
-    "reproduced_ssim",
-    "ssim_diff",
-    "status",
-    "note",
-]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -35,7 +18,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--input-json", type=Path, default=DEFAULT_REPORT_PATH)
     parser.add_argument("--output-md", type=Path, default=DEFAULT_OUTPUT_MD)
-    parser.add_argument("--output-csv", type=Path, default=DEFAULT_OUTPUT_CSV)
     return parser
 
 
@@ -80,17 +62,12 @@ def diff_text(reproduced: str, paper: str, *, precision: int) -> str:
     return f"{delta:+.{precision}f}"
 
 
-def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDNAMES, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def write_markdown(path: Path, *, tables: dict[str, Any], rows: list[dict[str, str]]) -> None:
+def write_markdown(
+    path: Path, *, tables: dict[str, Any], rows: list[dict[str, str]], source_report: Path, repo_root: Path
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     failed = [row for row in rows if row["status"] == "fail"]
+    source_report_text = display_path(repo_root, source_report)
     lines = [
         "# 论文表格复现对照",
         "",
@@ -104,6 +81,17 @@ def write_markdown(path: Path, *, tables: dict[str, Any], rows: list[dict[str, s
         f"- 固定退化条件数：`{tables.get('condition_count')}`",
         f"- 验证行数：`{len(rows)}`",
         f"- 失败行数：`{len(failed)}`",
+        "",
+        "## 生成证据",
+        "",
+        f"- 输入复现报告：`{source_report_text}`",
+        "- 复现报告生成入口：`scripts/verify_paper_reproduction.py`",
+        "- 表格验证入口：`scripts/verify_paper_tables.py`",
+        "- 论文表格来源映射：`results_reference/paper_tables/table_metric_mapping.csv`",
+        "- 论文表格覆盖清单：`results_reference/paper_tables/paper_table_coverage.csv`",
+        "- GitHub 轻量指标摘要：`results_reference/metrics/main_metrics_summary.csv` 和 `results_reference/metrics/main_metrics_summary.json`",
+        "- 完整包指标证据：`results_reference/full_jsonl/*/metrics.json`",
+        "- 完整包逐样本证据：`results_reference/full_jsonl/*/per_sample_metrics.jsonl`",
         "",
         "## 数值对照",
         "",
@@ -147,20 +135,24 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = args.repo_root.resolve()
     input_json = resolve_path(repo_root, args.input_json)
     output_md = resolve_path(repo_root, args.output_md)
-    output_csv = resolve_path(repo_root, args.output_csv)
 
     tables, raw_rows = load_table_rows(input_json)
     rows = normalized_rows(raw_rows)
-    write_markdown(output_md, tables=tables, rows=rows)
-    write_csv(output_csv, rows)
+    write_markdown(output_md, tables=tables, rows=rows, source_report=input_json, repo_root=repo_root)
     print(f"markdown={output_md}")
-    print(f"csv={output_csv}")
     print(f"rows={len(rows)} status={tables.get('status')}")
     return 0 if tables.get("status") == "pass" else 1
 
 
 def resolve_path(repo_root: Path, path: Path) -> Path:
     return path if path.is_absolute() else repo_root / path
+
+
+def display_path(repo_root: Path, path: Path) -> str:
+    try:
+        return path.resolve().relative_to(repo_root).as_posix()
+    except ValueError:
+        return path.as_posix()
 
 
 if __name__ == "__main__":

@@ -69,7 +69,6 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results_reference/paper_tables/table_metric_mapping.csv`
 - `results_reference/paper_tables/paper_table_coverage.csv`
 - `results_reference/paper_tables/paper_table_reproduction_comparison.md`
-- `results_reference/paper_tables/paper_table_reproduction_comparison.csv`
 - `results_reference/summaries/result_source_map.md`
 - `results_reference/summaries/checkpoint_source_map.md`
 - `results_reference/full_jsonl/.gitkeep`
@@ -95,7 +94,7 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 
 这些脚本是当前论文结果闭合和人工审查的主要入口：
 
-- `export_paper_table_comparison.py` 从验证 JSON 导出论文值/复现值 Markdown/CSV 对照表。
+- `export_paper_table_comparison.py` 从验证 JSON 导出论文值/复现值 Markdown 对照表。
 - `verify_paper_tables.py` 验证固定退化协议下的论文表格指标。
 - `verify_paper_reproduction.py` 同时验证表格指标、完整包最终图件 SHA256、论文参考图和本地已生成图件。
 

@@ -97,7 +97,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/export_paper_table_comparison.py` | 从验证 JSON 导出论文值/复现值 Markdown/CSV 对照表 |
+| `scripts/export_paper_table_comparison.py` | 从验证 JSON 导出论文值/复现值 Markdown 对照表 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM 和 full JSONL 行数 |
 | `scripts/verify_paper_reproduction.py` | 验证论文表格和四张最终图件 SHA256 |
 | `scripts/README.md` | 复现验证和表格对照导出脚本的命令说明 |
@@ -120,7 +120,6 @@
 | `results_reference/paper_tables/table_metric_mapping.csv` | 论文表格到结果来源映射 |
 | `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
 | `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
-| `results_reference/paper_tables/paper_table_reproduction_comparison.csv` | 同一逐行对照的 CSV 版本 |
 | `results_reference/summaries/result_source_map.md` | metrics/JSONL 来源映射 |
 | `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源映射 |
 

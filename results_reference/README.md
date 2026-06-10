@@ -12,7 +12,6 @@
 - `paper_tables/table_metric_mapping.csv`：论文表格到结果来源的映射。
 - `paper_tables/paper_table_coverage.csv`：论文所有表格的覆盖类型、证据和验证策略。
 - `paper_tables/paper_table_reproduction_comparison.md`：论文表格值与当前复现值的逐行 Markdown 对照。
-- `paper_tables/paper_table_reproduction_comparison.csv`：同一对照的 CSV 版本，便于筛选和二次检查。
 
 ## 完整包内容
 

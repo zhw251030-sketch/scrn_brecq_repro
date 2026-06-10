@@ -39,7 +39,6 @@
 | `results_reference/paper_tables/table_metric_mapping.csv` | 需要数值验证的论文结果表到来源文件的映射。 |
 | `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略。 |
 | `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
-| `results_reference/paper_tables/paper_table_reproduction_comparison.csv` | 同一逐行对照的 CSV 版本。 |
 | `results_reference/summaries/result_source_map.md` | metrics、JSONL、资源分析结果来源和完整包目标路径。 |
 | `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源路径和完整包目标路径。 |
 
@@ -87,7 +86,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | `scripts/README.md` | 论文结果验证脚本说明。 |
-| `scripts/export_paper_table_comparison.py` | 从论文复现 JSON 导出可读 Markdown/CSV 表格对照。 |
+| `scripts/export_paper_table_comparison.py` | 从论文复现 JSON 导出可读 Markdown 表格对照。 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM、完整 JSONL 行数和 full bundle metrics。 |
 | `scripts/verify_paper_reproduction.py` | 汇总验证表格指标、完整包最终图、论文参考图和本地已生成图。 |
 
