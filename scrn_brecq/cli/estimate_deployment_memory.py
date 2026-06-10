@@ -67,43 +67,43 @@ class ModelProfileSpec:
 def default_model_inventory() -> dict[str, ModelProfileSpec]:
     """Return the fixed paper resource-estimate model inventory."""
     w4a32 = (
-        "checkpoints/quantized/w4a32-single/"
-        "quantized_scrn_brecq.pth"
+        "checkpoints/quantized/w4a32/"
+        "final.pth"
     )
     return {
         "fp32": ModelProfileSpec("fp32", w4a32, False, False, "FP32 path from the W4A32 QuantModel with quantization disabled."),
         "w4a32": ModelProfileSpec("w4a32", w4a32, True, False, "W4 weights with activation quantization disabled."),
         "w4a8": ModelProfileSpec(
             "w4a8",
-            "checkpoints/quantized/activation_baseline/w4a8-original/quantized_scrn_brecq.pth",
+            "checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
             True,
             True,
             "W4 weights with original A8 activation quantization.",
         ),
         "w4a4": ModelProfileSpec(
             "w4a4",
-            "checkpoints/quantized/activation_baseline/w4a4-original/quantized_scrn_brecq.pth",
+            "checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
             True,
             True,
             "W4 weights with original A4 activation quantization.",
         ),
         "ne007a": ModelProfileSpec(
             "ne007a",
-            "checkpoints/quantized/mixed_precision/ne007a-original/quantized_scrn_brecq.pth",
+            "checkpoints/quantized/mixed_precision/ne007a-original/final.pth",
             True,
             True,
             "NE007a W4A4 mixed precision stage1/4/5 Conv2d A8 anchor.",
         ),
         "ne007b": ModelProfileSpec(
             "ne007b",
-            "checkpoints/quantized/mixed_precision/ne007b-original/quantized_scrn_brecq.pth",
+            "checkpoints/quantized/mixed_precision/ne007b-original/final.pth",
             True,
             True,
             "NE007b W4A4 mixed precision stage2/3 Conv2d A8 diagnostic.",
         ),
         "ne007c": ModelProfileSpec(
             "ne007c",
-            "checkpoints/quantized/mixed_precision/ne007c-original/quantized_scrn_brecq.pth",
+            "checkpoints/quantized/mixed_precision/ne007c-original/final.pth",
             True,
             True,
             "NE007c W4A4 mixed precision quality anchor.",

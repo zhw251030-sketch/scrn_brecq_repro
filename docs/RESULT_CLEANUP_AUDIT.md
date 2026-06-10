@@ -10,10 +10,10 @@
 
 完整包保留四张论文最终图件；GitHub 只跟踪图件清单和生成脚本：
 
-- `paper_artifacts/final_figures/fp32_example.png`
-- `paper_artifacts/final_figures/w4a32_visual_results.png`
-- `paper_artifacts/final_figures/w4a8_visual_results.png`
-- `paper_artifacts/final_figures/w4a4_visual_results.png`
+- `bundles/figures/fp32_example.png`
+- `bundles/figures/w4a32_visual_results.png`
+- `bundles/figures/w4a8_visual_results.png`
+- `bundles/figures/w4a4_visual_results.png`
 
 ### 表格复现结果
 
@@ -57,12 +57,15 @@ GitHub 保留：
 
 ## 完整包结构调整
 
-后续完整包审查中进一步收缩 `bundles/scrn_brecq_repro_full/`：
+后续完整包审查中进一步收缩 `bundles/`：
 
 - 删除 `SHA256SUMS.txt`；当前完整性由表格验证、图件验证和 checkpoint verification 结果支撑。
 - 删除 `data/raw_segy/`；原始 SEG-Y/SGY 体积过大，当前仓库和完整包只保留来源清单。
 - 将 `checkpoints/fp32/paper5/best.pth` 调整为 `checkpoints/fp32/best.pth`。
 - 将 `data/intermediate/scrn_main_test/clear.npy` 和 `noise_and_miss.npy` 调整为 `data/intermediate/clear.npy` 和 `data/intermediate/noise_and_miss.npy`。
+- 删除 `scrn_brecq_repro_full/` 额外层级，完整包直接以 `bundles/` 为根目录。
+- 将完整包最终图从 `paper_artifacts/final_figures/` 调整为 `figures/`。
+- 将 W4A32 相关目录从 `w4a32-single/` 统一调整为 `w4a32/`。
 
 ## 当前结果边界
 

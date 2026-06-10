@@ -7,7 +7,7 @@
 | 对象 | checkpoint 目标 | 结果目标 | 说明 |
 | --- | --- | --- | --- |
 | FP32 | `checkpoints/fp32/best.pth` | `results_reference/full_jsonl/fp32/` | 全精度基准 |
-| W4A32 | `checkpoints/quantized/w4a32-single/` | `results_reference/full_jsonl/w4a32-single/` | 论文 W4A32 主来源 |
+| W4A32 | `checkpoints/quantized/w4a32/` | `results_reference/full_jsonl/w4a32/` | 论文 W4A32 主来源 |
 | W4A8 original | `checkpoints/quantized/activation_baseline/w4a8-original/` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | 原始 W4A8 主实验 |
 | W4A4 original | `checkpoints/quantized/activation_baseline/w4a4-original/` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | 原始 W4A4 主实验 |
 | NE006r rerun2 | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` | A4-G4 低显存参考 |
@@ -25,7 +25,7 @@
 | 对象 | 原仓库 source run |
 | --- | --- |
 | FP32 | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/` |
-| W4A32 single | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/` |
+| W4A32 | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/` |
 | W4A8 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_0_normalized_w4a8_activation_reconstruction/quant/20260509_213701_normalized_w4a8_tensor_a5000_1024cali_single_gpu1/` |
 | W4A4 original | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE000_2_normalized_w4a4_activation_reconstruction_probe/quant/20260509_232313_normalized_w4a4_tensor_a5000_1024cali_single_gpu1/` |
 | NE006r rerun2 | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE006_w4a4_activation_granularity/quant/20260512_194621_ne006r_w4a4_g4_stage145_conv2d_a5000_1024cali_gpu1_rerun2/` |

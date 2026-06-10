@@ -1,6 +1,6 @@
 # 最终图件清单
 
-GitHub 只保留本清单，不保留最终 PNG 本体。完整包应在 `paper_artifacts/final_figures/` 下提供四张最终实验图。
+GitHub 只保留本清单，不保留最终 PNG 本体。完整包应在 `bundles/figures/` 下提供四张最终实验图。
 
 | 文件 | 对应论文图件 | SHA256 |
 | --- | --- | --- |

@@ -32,5 +32,5 @@
   "scale_method": "mse",
   "seed": 1005,
   "skip_act_recon": false,
-  "weight_recon_checkpoint": "checkpoints/quantized/w4a32-single/weight_recon.pth"
+  "weight_recon_checkpoint": "checkpoints/quantized/w4a32/weight_recon.pth"
 }

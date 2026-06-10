@@ -16,7 +16,7 @@ CONDITION_COUNT = 25
 
 FULL_BUNDLE_METRICS = {
     "fp32": "fp32",
-    "w4a32": "w4a32-single",
+    "w4a32": "w4a32",
     "w4a8-original": "activation_baseline/w4a8-original",
     "w4a4-original": "activation_baseline/w4a4-original",
     "ne006r-rerun2": "activation_granularity/ne006r-rerun2",
@@ -82,7 +82,6 @@ def load_full_bundle_overall(repo_root: Path, object_id: str) -> dict[str, Any]:
     metrics_path = (
         repo_root
         / "bundles"
-        / "scrn_brecq_repro_full"
         / "results_reference"
         / "full_jsonl"
         / relative

@@ -48,7 +48,7 @@ from scrn_repro.utils import set_random_seed, snr_db, ssim_score
 
 
 DEFAULT_WEIGHT_RECON_CHECKPOINT = Path(
-    "checkpoints/quantized/w4a32-single/weight_recon.pth"
+    "checkpoints/quantized/w4a32/weight_recon.pth"
 )
 DEFAULT_RUN_ROOT = Path("runs/scrn_brecq/activation_quantization/NE009_selector_realization_quality_eval/quant")
 DEFAULT_CALIBRATION_DATASET_DIR = Path("data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified")

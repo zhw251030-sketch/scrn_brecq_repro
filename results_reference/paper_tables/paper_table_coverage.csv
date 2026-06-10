@@ -10,7 +10,7 @@ tab:quant_model_config,本文主要量化配置,配置表,configs/default_quant_
 tab:weight_recon_config,权重量化重建参数设置,配置表,configs/default_quant_config.json,由 W4A32 配置和量化 CLI 测试覆盖
 tab:act_recon_config,激活量化重建参数设置,配置表,configs/activation_quantization/baseline/ 与 configs/activation_quantization/ne009/,由激活量化配置测试覆盖
 tab:fp32_baseline_results,FP32 SCRN 在固定退化评价网格上的恢复结果,实验结果表,results_reference/metrics/main_metrics_summary.csv 与 results_reference/full_jsonl/fp32/,scripts/verify_paper_tables.py 验证
-tab:w4a32_overall_results,W4A32 权重量化在固定退化评价网格上的整体结果,实验结果表,results_reference/metrics/main_metrics_summary.csv 与 results_reference/full_jsonl/w4a32-single/,scripts/verify_paper_tables.py 验证
+tab:w4a32_overall_results,W4A32 权重量化在固定退化评价网格上的整体结果,实验结果表,results_reference/metrics/main_metrics_summary.csv 与 results_reference/full_jsonl/w4a32/,scripts/verify_paper_tables.py 验证
 tab:w4a32_storage_stats,W4A32 权重量化存储统计,资源结果表,results_reference/summaries/result_source_map.md 与 checkpoints/packed/w4a32/,source map 追踪 packed/summary 来源
 tab:w4a32_storage_components,W4A32 量化模型存储组成估计,资源结果表,results_reference/summaries/result_source_map.md 与 checkpoints/packed/w4a32/,source map 追踪 packed/summary 来源
 tab:w4a8_overall_results,W4A8 激活量化在固定退化评价网格上的整体结果,实验结果表,results_reference/metrics/main_metrics_summary.csv 与 results_reference/full_jsonl/activation_baseline/w4a8-original/,scripts/verify_paper_tables.py 验证

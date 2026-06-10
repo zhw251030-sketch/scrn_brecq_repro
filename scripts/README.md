@@ -53,7 +53,7 @@ python scripts/export_paper_table_comparison.py \
 用途：
 
 - 调用 `verify_paper_tables.py` 验证论文表格指标。
-- 检查完整包 `paper_artifacts/final_figures/` 中四张最终实验图件的 SHA256。
+- 检查完整包 `bundles/figures/` 中四张最终实验图件的 SHA256。
 - 可选检查本地 `paper/figures/` 论文参考图和已生成图件输出。
 - 用于确认当前仓库与完整包是否能复现论文图表结果。
 

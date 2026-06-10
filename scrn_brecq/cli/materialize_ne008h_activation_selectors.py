@@ -41,7 +41,7 @@ NE009_RUN_ROOT = (
     "NE009_selector_realization_quality_eval/quant"
 )
 NE009_WEIGHT_RECON_CHECKPOINT = (
-    "checkpoints/quantized/w4a32-single/weight_recon.pth"
+    "checkpoints/quantized/w4a32/weight_recon.pth"
 )
 NE009_CALIBRATION_DATASET_DIR = (
     "data/full/"

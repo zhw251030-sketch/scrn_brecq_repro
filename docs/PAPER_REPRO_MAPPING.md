@@ -17,7 +17,7 @@
 | 论文对象 | 仓库对象 | 指标来源 |
 | --- | --- | --- |
 | FP32 基准 | `fp32` | `results_reference/full_jsonl/fp32/` |
-| W4A32 权重量化 | `w4a32-single` | `results_reference/full_jsonl/w4a32-single/` |
+| W4A32 权重量化 | `w4a32` | `results_reference/full_jsonl/w4a32/` |
 | W4A8 原始激活量化 | `activation_baseline/w4a8-original` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` |
 | W4A4 原始激活量化 | `activation_baseline/w4a4-original` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` |
 | A4-G4 低显存参考 | `activation_granularity/ne006r-rerun2`、`ne009/ne006r-fixed` | 完整包 JSONL 与 `ne009_selector_summary.csv` |
@@ -37,10 +37,10 @@
 
 | 论文图件 | 复现入口 | 完整包最终图 |
 | --- | --- | --- |
-| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` | `paper_artifacts/final_figures/fp32_example.png` |
-| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32` | `paper_artifacts/final_figures/w4a32_visual_results.png` |
-| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8` | `paper_artifacts/final_figures/w4a8_visual_results.png` |
-| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4` | `paper_artifacts/final_figures/w4a4_visual_results.png` |
+| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` | `figures/fp32_example.png` |
+| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32` | `figures/w4a32_visual_results.png` |
+| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8` | `figures/w4a8_visual_results.png` |
+| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4` | `figures/w4a4_visual_results.png` |
 
 量化图件使用 selected-patch 测试集样本：
 

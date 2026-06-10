@@ -89,7 +89,7 @@ def verify_figures(
         expected_sha256 = item["expected_sha256"]
         checks = {
             "full_bundle_final": file_check(
-                repo_root / "bundles" / "scrn_brecq_repro_full" / "paper_artifacts" / "final_figures" / filename,
+                repo_root / "bundles" / "figures" / filename,
                 expected_sha256,
                 required=True,
             ),

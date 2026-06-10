@@ -50,10 +50,10 @@ data/full/
 checkpoints/
 results_reference/full_jsonl/
 results_reference/verification/
-paper_artifacts/final_figures/
+figures/
 ```
 
-如果完整包解压在 `bundles/scrn_brecq_repro_full/`，运行生成图件或重新评估前，需要将其中的 `data/`、`checkpoints/`、`results_reference/full_jsonl/` 等大文件目录复制或符号链接到仓库根目录同名位置。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/scrn_brecq_repro_full/` 中的完整包最终图。
+当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/` 和 `figures/` 直接位于该目录下。运行生成图件或重新评估前，需要将完整包中的 `data/`、`checkpoints/`、`results_reference/full_jsonl/` 等大文件目录复制或符号链接到仓库根目录同名位置。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/figures/` 中的完整包最终图。
 
 主线数据集：
 

@@ -56,7 +56,7 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
                 }
             ]
             paths = [
-                repo_root / "bundles" / "scrn_brecq_repro_full" / "paper_artifacts" / "final_figures" / "test.png",
+                repo_root / "bundles" / "figures" / "test.png",
                 repo_root / "paper" / "figures" / "test.png",
                 repo_root / "generated" / "test.png",
             ]
@@ -91,7 +91,7 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
                     "generated_path": "generated/test.png",
                 }
             ]
-            path = repo_root / "bundles" / "scrn_brecq_repro_full" / "paper_artifacts" / "final_figures" / "test.png"
+            path = repo_root / "bundles" / "figures" / "test.png"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"different")
 

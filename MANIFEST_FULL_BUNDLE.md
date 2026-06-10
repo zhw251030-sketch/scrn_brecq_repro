@@ -15,7 +15,7 @@
 默认完整包根目录为：
 
 ```text
-bundles/scrn_brecq_repro_full/
+bundles/
 ```
 
 该目录受 `.gitignore` 保护，不进入 GitHub。
@@ -45,7 +45,7 @@ bundles/scrn_brecq_repro_full/
 | 目标目录 | 内容 |
 | --- | --- |
 | `checkpoints/fp32/best.pth` | FP32 `best.pth` |
-| `checkpoints/quantized/w4a32-single/` | W4A32 单卡 pre-recon、weight-recon、final |
+| `checkpoints/quantized/w4a32/` | W4A32 pre-recon、weight-recon、final |
 | `checkpoints/quantized/activation_baseline/w4a8-original/` | 论文原始 W4A8 pre-act-recon 和 final |
 | `checkpoints/quantized/activation_baseline/w4a4-original/` | 论文原始 W4A4 pre-act-recon 和 final |
 | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | 原始 A4-G4 低显存参考 |
@@ -70,7 +70,7 @@ bundles/scrn_brecq_repro_full/
 完整包应包含：
 
 - `results_reference/full_jsonl/fp32/`
-- `results_reference/full_jsonl/w4a32-single/`
+- `results_reference/full_jsonl/w4a32/`
 - `results_reference/full_jsonl/activation_baseline/w4a8-original/`
 - `results_reference/full_jsonl/activation_baseline/w4a4-original/`
 - `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`
@@ -87,10 +87,10 @@ bundles/scrn_brecq_repro_full/
 
 完整包应包含四张最终实验图：
 
-- `paper_artifacts/final_figures/fp32_example.png`
-- `paper_artifacts/final_figures/w4a32_visual_results.png`
-- `paper_artifacts/final_figures/w4a8_visual_results.png`
-- `paper_artifacts/final_figures/w4a4_visual_results.png`
+- `figures/fp32_example.png`
+- `figures/w4a32_visual_results.png`
+- `figures/w4a8_visual_results.png`
+- `figures/w4a4_visual_results.png`
 
 当前最终图件 SHA256：
 

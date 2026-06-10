@@ -22,7 +22,7 @@ class EstimateDeploymentMemoryTest(unittest.TestCase):
         self.assertEqual(inventory["fp32"].checkpoint_path, inventory["w4a32"].checkpoint_path)
         self.assertEqual(inventory["fp32"].weight_quant, False)
         self.assertEqual(inventory["fp32"].act_quant, False)
-        self.assertIn("checkpoints/quantized/w4a32-single", inventory["w4a32"].checkpoint_path)
+        self.assertIn("checkpoints/quantized/w4a32", inventory["w4a32"].checkpoint_path)
         self.assertIn("activation_baseline/w4a8-original", inventory["w4a8"].checkpoint_path)
         self.assertIn("activation_baseline/w4a4-original", inventory["w4a4"].checkpoint_path)
         self.assertIn("mixed_precision/ne007a-original", inventory["ne007a"].checkpoint_path)

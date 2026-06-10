@@ -7,7 +7,7 @@
 完整包根目录推荐为：
 
 ```text
-bundles/scrn_brecq_repro_full/
+bundles/
 ```
 
 完整包应包含：
@@ -21,10 +21,10 @@ checkpoints/packed/
 results_reference/full_jsonl/
 results_reference/verification/
 results_reference/resource_analysis/
-paper_artifacts/final_figures/
+figures/
 ```
 
-若完整包保留在 `bundles/scrn_brecq_repro_full/`，可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/scrn_brecq_repro_full/` 中的完整包最终图。
+当前本地完整包直接以 `bundles/` 作为根目录。可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/figures/` 中的完整包最终图。
 
 ## 数据资产
 
@@ -48,7 +48,7 @@ paper_artifacts/final_figures/
 必选 checkpoint：
 
 - `checkpoints/fp32/best.pth`
-- `checkpoints/quantized/w4a32-single/`
+- `checkpoints/quantized/w4a32/`
 - `checkpoints/quantized/activation_baseline/w4a8-original/`
 - `checkpoints/quantized/activation_baseline/w4a4-original/`
 - `checkpoints/quantized/activation_granularity/ne006r-rerun2/`
@@ -64,7 +64,7 @@ paper_artifacts/final_figures/
 - `checkpoints/packed/w4a8/`
 - `checkpoints/packed/w4a4/`
 
-W4A32 论文主来源为 `checkpoints/quantized/w4a32-single/`，不再保留分布式重跑旁证。
+W4A32 论文主来源为 `checkpoints/quantized/w4a32/`，不再保留分布式重跑旁证。
 
 ## 结果资产
 
@@ -81,10 +81,10 @@ W4A32 论文主来源为 `checkpoints/quantized/w4a32-single/`，不再保留分
 
 完整包应保留四张最终实验图：
 
-- `paper_artifacts/final_figures/fp32_example.png`
-- `paper_artifacts/final_figures/w4a32_visual_results.png`
-- `paper_artifacts/final_figures/w4a8_visual_results.png`
-- `paper_artifacts/final_figures/w4a4_visual_results.png`
+- `figures/fp32_example.png`
+- `figures/w4a32_visual_results.png`
+- `figures/w4a8_visual_results.png`
+- `figures/w4a4_visual_results.png`
 
 这些图件已可由仓库脚本复现并与论文参考图 SHA256 一致。
 
