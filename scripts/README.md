@@ -6,8 +6,8 @@
 
 用途：
 
-- 读取 `results_reference/metrics/main_metrics_summary.csv`。
-- 读取完整包中的 `results_reference/full_jsonl/*/metrics.json`。
+- 读取 `results/already/evidence/main_metrics_summary.csv`。
+- 读取完整包中的 `bundles/results_reference/full_jsonl/*/metrics.json`。
 - 检查对应 `per_sample_metrics.jsonl` 行数是否为 `11950`。
 - 验证论文固定退化质量指标表、人工 mixed precision 表、显存约束搜索表和主汇总表中的 SNR/SSIM 是否与当前复现结果一致。
 
@@ -22,10 +22,10 @@ python scripts/verify_paper_tables.py --repo-root .
 ```bash
 python scripts/verify_paper_tables.py \
   --repo-root . \
-  --output-json runs/repro_audit/test_repro/table_metrics/paper_table_metrics_report.json
+  --output-json results/new/evidence/paper_table_metrics_report.json
 ```
 
-输出到 `runs/` 的报告属于本地验证产物，不进入 GitHub。
+输出到 `results/new/evidence/` 的报告属于读者本次复现证据。
 
 ## `export_paper_table_comparison.py`
 
@@ -40,13 +40,13 @@ python scripts/verify_paper_tables.py \
 
 ```bash
 python scripts/export_paper_table_comparison.py \
-  --input-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json \
-  --output-md runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md
+  --input-json results/new/evidence/paper_reproduction_report.json \
+  --output-md results/new/tables/paper_table_reproduction_comparison.md
 ```
 
-输出到 `runs/` 的对照表属于本地验证产物；仓库同时保留一份轻量公开参考：
+输出到 `results/new/tables/` 的对照表属于读者本次复现结果；仓库同时保留一份轻量公开参考：
 
-- `results_reference/paper_tables/paper_table_reproduction_comparison.md`
+- `results/already/tables/paper_table_reproduction_comparison.md`
 
 ## `verify_paper_reproduction.py`
 
@@ -64,7 +64,7 @@ python scripts/verify_paper_reproduction.py \
   --repo-root . \
   --require-paper-reference \
   --require-generated-figures \
-  --output-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json
+  --output-json results/new/evidence/paper_reproduction_report.json
 ```
 
-输出到 `runs/` 的报告属于本地验证产物，不进入 GitHub。
+输出到 `results/new/evidence/` 的报告属于读者本次复现证据。

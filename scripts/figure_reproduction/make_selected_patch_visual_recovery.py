@@ -11,11 +11,11 @@ import sys
 import time
 from typing import Any, Mapping, Sequence
 
-os.environ.setdefault("MPLCONFIGDIR", "runs/paper_artifacts/matplotlib_cache")
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/scrn_brecq_repro_mplconfig")
 
 SCRIPT_PATH = Path(__file__).resolve()
-EXPERIMENT_DIR = SCRIPT_PATH.parents[1]
-REPO_ROOT = SCRIPT_PATH.parents[4]
+EXPERIMENT_DIR = SCRIPT_PATH.parent
+REPO_ROOT = SCRIPT_PATH.parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -39,7 +39,7 @@ from scrn_repro.utils import snr_db, ssim_score  # noqa: E402
 
 
 EXPERIMENT_INFO_PATH = EXPERIMENT_DIR / "experiment_info.json"
-FINAL_FIGURE_DIR = REPO_ROOT / "paper_artifacts" / "final_figures"
+FINAL_FIGURE_DIR = REPO_ROOT / "results" / "new" / "figures"
 FIGURE_SETS = ("w4a32", "w4a8", "w4a4")
 FINAL_FIGURE_FILENAMES = {
     "w4a32": "w4a32_visual_results.png",

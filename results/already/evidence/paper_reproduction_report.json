@@ -1,0 +1,730 @@
+{
+  "status": "pass",
+  "tables": {
+    "status": "pass",
+    "dataset": "paper5_energy_filtered_perpatch_absmax_478",
+    "sample_count": 11950,
+    "condition_count": 25,
+    "full_bundle_metrics": {
+      "fp32": {
+        "metrics_path": "bundles/results_reference/full_jsonl/fp32/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/fp32/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "w4a32": {
+        "metrics_path": "bundles/results_reference/full_jsonl/w4a32/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/w4a32/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "w4a8-original": {
+        "metrics_path": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "w4a4-original": {
+        "metrics_path": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne006r-rerun2": {
+        "metrics_path": "bundles/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne007a-original": {
+        "metrics_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007a-original/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007a-original/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne007b-original": {
+        "metrics_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007b-original/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007b-original/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne007c-original": {
+        "metrics_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007c-original/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/mixed_precision/ne007c-original/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne006r-fixed": {
+        "metrics_path": "bundles/results_reference/full_jsonl/ne009/ne006r-fixed/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/ne009/ne006r-fixed/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "budget-500": {
+        "metrics_path": "bundles/results_reference/full_jsonl/ne009/budget-500/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/ne009/budget-500/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      },
+      "ne007a-fixed": {
+        "metrics_path": "bundles/results_reference/full_jsonl/ne009/ne007a-fixed/metrics.json",
+        "jsonl_path": "bundles/results_reference/full_jsonl/ne009/ne007a-fixed/per_sample_metrics.jsonl",
+        "sample_count": 11950,
+        "condition_count": 25,
+        "jsonl_line_count": 11950
+      }
+    },
+    "rows": [
+      {
+        "key": "tab:fp32_baseline_results:FP32",
+        "table_id": "tab:fp32_baseline_results",
+        "label": "FP32",
+        "object_id": "fp32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.83",
+        "paper_ssim": "0.9643",
+        "computed_snr_db": "17.83",
+        "computed_ssim": "0.9644",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:w4a32_overall_results:FP32",
+        "table_id": "tab:w4a32_overall_results",
+        "label": "FP32",
+        "object_id": "fp32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.83",
+        "paper_ssim": "0.9643",
+        "computed_snr_db": "17.83",
+        "computed_ssim": "0.9644",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:w4a32_overall_results:W4A32 重建前",
+        "table_id": "tab:w4a32_overall_results",
+        "label": "W4A32 重建前",
+        "object_id": "w4a32",
+        "metric_kind": "pre",
+        "paper_snr_db": "16.61",
+        "paper_ssim": "0.9355",
+        "computed_snr_db": "16.61",
+        "computed_ssim": "0.9355",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a32_overall_results:W4A32 重建后",
+        "table_id": "tab:w4a32_overall_results",
+        "label": "W4A32 重建后",
+        "object_id": "w4a32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.79",
+        "paper_ssim": "0.9641",
+        "computed_snr_db": "17.79",
+        "computed_ssim": "0.9641",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a32_overall_results:重建提升",
+        "table_id": "tab:w4a32_overall_results",
+        "label": "重建提升",
+        "object_id": "w4a32",
+        "metric_kind": "delta",
+        "paper_snr_db": "+1.17",
+        "paper_ssim": "+0.0287",
+        "computed_snr_db": "+1.17",
+        "computed_ssim": "+0.0287",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a8_overall_results:FP32",
+        "table_id": "tab:w4a8_overall_results",
+        "label": "FP32",
+        "object_id": "fp32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.83",
+        "paper_ssim": "0.9643",
+        "computed_snr_db": "17.83",
+        "computed_ssim": "0.9644",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:w4a8_overall_results:W4A32 重建后",
+        "table_id": "tab:w4a8_overall_results",
+        "label": "W4A32 重建后",
+        "object_id": "w4a32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.79",
+        "paper_ssim": "0.9641",
+        "computed_snr_db": "17.79",
+        "computed_ssim": "0.9641",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a8_overall_results:W4A8 重建前",
+        "table_id": "tab:w4a8_overall_results",
+        "label": "W4A8 重建前",
+        "object_id": "w4a8-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "17.37",
+        "paper_ssim": "0.9627",
+        "computed_snr_db": "17.37",
+        "computed_ssim": "0.9627",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a8_overall_results:W4A8 重建后",
+        "table_id": "tab:w4a8_overall_results",
+        "label": "W4A8 重建后",
+        "object_id": "w4a8-original",
+        "metric_kind": "final",
+        "paper_snr_db": "17.45",
+        "paper_ssim": "0.9629",
+        "computed_snr_db": "17.45",
+        "computed_ssim": "0.9629",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a8_overall_results:W4A8 重建提升",
+        "table_id": "tab:w4a8_overall_results",
+        "label": "W4A8 重建提升",
+        "object_id": "w4a8-original",
+        "metric_kind": "delta",
+        "paper_snr_db": "+0.08",
+        "paper_ssim": "+0.0002",
+        "computed_snr_db": "+0.08",
+        "computed_ssim": "+0.0002",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a4_overall_results:FP32",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "FP32",
+        "object_id": "fp32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.83",
+        "paper_ssim": "0.9643",
+        "computed_snr_db": "17.83",
+        "computed_ssim": "0.9644",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:w4a4_overall_results:W4A32 重建后",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "W4A32 重建后",
+        "object_id": "w4a32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.79",
+        "paper_ssim": "0.9641",
+        "computed_snr_db": "17.79",
+        "computed_ssim": "0.9641",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a4_overall_results:W4A8 重建后",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "W4A8 重建后",
+        "object_id": "w4a8-original",
+        "metric_kind": "final",
+        "paper_snr_db": "17.45",
+        "paper_ssim": "0.9629",
+        "computed_snr_db": "17.45",
+        "computed_ssim": "0.9629",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a4_overall_results:W4A4 重建前",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "W4A4 重建前",
+        "object_id": "w4a4-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "11.17",
+        "paper_ssim": "0.9415",
+        "computed_snr_db": "11.17",
+        "computed_ssim": "0.9415",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:w4a4_overall_results:W4A4 重建后",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "W4A4 重建后",
+        "object_id": "w4a4-original",
+        "metric_kind": "final",
+        "paper_snr_db": "12.92",
+        "paper_ssim": "0.9396",
+        "computed_snr_db": "12.91",
+        "computed_ssim": "0.9396",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:w4a4_overall_results:W4A4 重建变化",
+        "table_id": "tab:w4a4_overall_results",
+        "label": "W4A4 重建变化",
+        "object_id": "w4a4-original",
+        "metric_kind": "delta",
+        "paper_snr_db": "+1.75",
+        "paper_ssim": "-0.0019",
+        "computed_snr_db": "+1.74",
+        "computed_ssim": "-0.0019",
+        "status": "pass_rounded_note",
+        "note": "论文变化量等于论文表格显示的重建前/后差值"
+      },
+      {
+        "key": "tab:quant_main_summary:FP32",
+        "table_id": "tab:quant_main_summary",
+        "label": "FP32",
+        "object_id": "fp32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.83",
+        "paper_ssim": "0.9643",
+        "computed_snr_db": "17.83",
+        "computed_ssim": "0.9644",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:quant_main_summary:W4A32",
+        "table_id": "tab:quant_main_summary",
+        "label": "W4A32",
+        "object_id": "w4a32",
+        "metric_kind": "final",
+        "paper_snr_db": "17.79",
+        "paper_ssim": "0.9641",
+        "computed_snr_db": "17.79",
+        "computed_ssim": "0.9641",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:quant_main_summary:W4A8",
+        "table_id": "tab:quant_main_summary",
+        "label": "W4A8",
+        "object_id": "w4a8-original",
+        "metric_kind": "final",
+        "paper_snr_db": "17.45",
+        "paper_ssim": "0.9629",
+        "computed_snr_db": "17.45",
+        "computed_ssim": "0.9629",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:quant_main_summary:W4A4 + 选择性A8",
+        "table_id": "tab:quant_main_summary",
+        "label": "W4A4 + 选择性A8",
+        "object_id": "ne007a-fixed",
+        "metric_kind": "final",
+        "paper_snr_db": "17.07",
+        "paper_ssim": "0.9622",
+        "computed_snr_db": "17.07",
+        "computed_ssim": "0.9622",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:quant_main_summary:W4A4",
+        "table_id": "tab:quant_main_summary",
+        "label": "W4A4",
+        "object_id": "w4a4-original",
+        "metric_kind": "final",
+        "paper_snr_db": "12.92",
+        "paper_ssim": "0.9396",
+        "computed_snr_db": "12.91",
+        "computed_ssim": "0.9396",
+        "status": "pass_paper_reported_note",
+        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+      },
+      {
+        "key": "tab:mixed_precision_results:第1、4、5阶段卷积层（g4） 重建前",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第1、4、5阶段卷积层（g4） 重建前",
+        "object_id": "ne006r-rerun2",
+        "metric_kind": "pre",
+        "paper_snr_db": "12.64",
+        "paper_ssim": "0.9331",
+        "computed_snr_db": "12.64",
+        "computed_ssim": "0.9331",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:第1、4、5阶段卷积层（g4） 重建后",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第1、4、5阶段卷积层（g4） 重建后",
+        "object_id": "ne006r-rerun2",
+        "metric_kind": "final",
+        "paper_snr_db": "13.81",
+        "paper_ssim": "0.9451",
+        "computed_snr_db": "13.81",
+        "computed_ssim": "0.9451",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:第1、4、5阶段卷积层 重建前",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第1、4、5阶段卷积层 重建前",
+        "object_id": "ne007a-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "15.21",
+        "paper_ssim": "0.9560",
+        "computed_snr_db": "15.21",
+        "computed_ssim": "0.9560",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:第1、4、5阶段卷积层 重建后",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第1、4、5阶段卷积层 重建后",
+        "object_id": "ne007a-original",
+        "metric_kind": "final",
+        "paper_snr_db": "16.13",
+        "paper_ssim": "0.9578",
+        "computed_snr_db": "16.13",
+        "computed_ssim": "0.9578",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:第2、3阶段卷积层 重建前",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第2、3阶段卷积层 重建前",
+        "object_id": "ne007b-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "13.00",
+        "paper_ssim": "0.9348",
+        "computed_snr_db": "13.00",
+        "computed_ssim": "0.9348",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:第2、3阶段卷积层 重建后",
+        "table_id": "tab:mixed_precision_results",
+        "label": "第2、3阶段卷积层 重建后",
+        "object_id": "ne007b-original",
+        "metric_kind": "final",
+        "paper_snr_db": "13.98",
+        "paper_ssim": "0.9457",
+        "computed_snr_db": "13.98",
+        "computed_ssim": "0.9457",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:除首层外全部卷积层 重建前",
+        "table_id": "tab:mixed_precision_results",
+        "label": "除首层外全部卷积层 重建前",
+        "object_id": "ne007c-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "15.98",
+        "paper_ssim": "0.9564",
+        "computed_snr_db": "15.98",
+        "computed_ssim": "0.9564",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:mixed_precision_results:除首层外全部卷积层 重建后",
+        "table_id": "tab:mixed_precision_results",
+        "label": "除首层外全部卷积层 重建后",
+        "object_id": "ne007c-original",
+        "metric_kind": "final",
+        "paper_snr_db": "17.02",
+        "paper_ssim": "0.9589",
+        "computed_snr_db": "17.02",
+        "computed_ssim": "0.9589",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:低显存基线 重建前",
+        "table_id": "tab:memory_constrained_results",
+        "label": "低显存基线 重建前",
+        "object_id": "ne006r-rerun2",
+        "metric_kind": "pre",
+        "paper_snr_db": "12.64",
+        "paper_ssim": "0.9331",
+        "computed_snr_db": "12.64",
+        "computed_ssim": "0.9331",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:低显存基线 重建后",
+        "table_id": "tab:memory_constrained_results",
+        "label": "低显存基线 重建后",
+        "object_id": "ne006r-rerun2",
+        "metric_kind": "final",
+        "paper_snr_db": "13.81",
+        "paper_ssim": "0.9451",
+        "computed_snr_db": "13.81",
+        "computed_ssim": "0.9451",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:低显存约束选择性A8 重建前",
+        "table_id": "tab:memory_constrained_results",
+        "label": "低显存约束选择性A8 重建前",
+        "object_id": "ne006r-fixed",
+        "metric_kind": "pre",
+        "paper_snr_db": "12.96",
+        "paper_ssim": "0.9374",
+        "computed_snr_db": "12.96",
+        "computed_ssim": "0.9374",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:低显存约束选择性A8 重建后",
+        "table_id": "tab:memory_constrained_results",
+        "label": "低显存约束选择性A8 重建后",
+        "object_id": "ne006r-fixed",
+        "metric_kind": "final",
+        "paper_snr_db": "13.87",
+        "paper_ssim": "0.9468",
+        "computed_snr_db": "13.87",
+        "computed_ssim": "0.9468",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:500 MiB显存选择性A8 重建前",
+        "table_id": "tab:memory_constrained_results",
+        "label": "500 MiB显存选择性A8 重建前",
+        "object_id": "budget-500",
+        "metric_kind": "pre",
+        "paper_snr_db": "13.53",
+        "paper_ssim": "0.9442",
+        "computed_snr_db": "13.53",
+        "computed_ssim": "0.9442",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:500 MiB显存选择性A8 重建后",
+        "table_id": "tab:memory_constrained_results",
+        "label": "500 MiB显存选择性A8 重建后",
+        "object_id": "budget-500",
+        "metric_kind": "final",
+        "paper_snr_db": "14.42",
+        "paper_ssim": "0.9507",
+        "computed_snr_db": "14.42",
+        "computed_ssim": "0.9507",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:中显存选择性A8基线 重建前",
+        "table_id": "tab:memory_constrained_results",
+        "label": "中显存选择性A8基线 重建前",
+        "object_id": "ne007a-original",
+        "metric_kind": "pre",
+        "paper_snr_db": "15.21",
+        "paper_ssim": "0.9560",
+        "computed_snr_db": "15.21",
+        "computed_ssim": "0.9560",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:中显存选择性A8基线 重建后",
+        "table_id": "tab:memory_constrained_results",
+        "label": "中显存选择性A8基线 重建后",
+        "object_id": "ne007a-original",
+        "metric_kind": "final",
+        "paper_snr_db": "16.13",
+        "paper_ssim": "0.9578",
+        "computed_snr_db": "16.13",
+        "computed_ssim": "0.9578",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:中显存约束选择性A8 重建前",
+        "table_id": "tab:memory_constrained_results",
+        "label": "中显存约束选择性A8 重建前",
+        "object_id": "ne007a-fixed",
+        "metric_kind": "pre",
+        "paper_snr_db": "16.05",
+        "paper_ssim": "0.9621",
+        "computed_snr_db": "16.05",
+        "computed_ssim": "0.9621",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "tab:memory_constrained_results:中显存约束选择性A8 重建后",
+        "table_id": "tab:memory_constrained_results",
+        "label": "中显存约束选择性A8 重建后",
+        "object_id": "ne007a-fixed",
+        "metric_kind": "final",
+        "paper_snr_db": "17.07",
+        "paper_ssim": "0.9622",
+        "computed_snr_db": "17.07",
+        "computed_ssim": "0.9622",
+        "status": "pass",
+        "note": ""
+      }
+    ]
+  },
+  "figures": {
+    "status": "pass",
+    "rows": [
+      {
+        "figure_id": "fig:fp32_example",
+        "filename": "fp32_example.png",
+        "expected_sha256": "7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9",
+        "status": "pass",
+        "checks": {
+          "full_bundle_final": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/bundles/figures/fp32_example.png",
+            "exists": true,
+            "required": true,
+            "sha256": "7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "paper_reference": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/paper/figures/fp32_example.png",
+            "exists": true,
+            "required": false,
+            "sha256": "7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "generated_output": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/results/new/figures/fp32_example.png",
+            "exists": false,
+            "required": false,
+            "sha256": null,
+            "matches_expected": false,
+            "status": "skipped_missing"
+          }
+        }
+      },
+      {
+        "figure_id": "fig:w4a32_visual_results",
+        "filename": "w4a32_visual_results.png",
+        "expected_sha256": "4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5",
+        "status": "pass",
+        "checks": {
+          "full_bundle_final": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/bundles/figures/w4a32_visual_results.png",
+            "exists": true,
+            "required": true,
+            "sha256": "4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "paper_reference": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/paper/figures/w4a32_visual_results.png",
+            "exists": true,
+            "required": false,
+            "sha256": "4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "generated_output": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/results/new/figures/w4a32_visual_results.png",
+            "exists": false,
+            "required": false,
+            "sha256": null,
+            "matches_expected": false,
+            "status": "skipped_missing"
+          }
+        }
+      },
+      {
+        "figure_id": "fig:w4a8_visual_results",
+        "filename": "w4a8_visual_results.png",
+        "expected_sha256": "8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e",
+        "status": "pass",
+        "checks": {
+          "full_bundle_final": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/bundles/figures/w4a8_visual_results.png",
+            "exists": true,
+            "required": true,
+            "sha256": "8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "paper_reference": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/paper/figures/w4a8_visual_results.png",
+            "exists": true,
+            "required": false,
+            "sha256": "8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "generated_output": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/results/new/figures/w4a8_visual_results.png",
+            "exists": false,
+            "required": false,
+            "sha256": null,
+            "matches_expected": false,
+            "status": "skipped_missing"
+          }
+        }
+      },
+      {
+        "figure_id": "fig:w4a4_visual_results",
+        "filename": "w4a4_visual_results.png",
+        "expected_sha256": "87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7",
+        "status": "pass",
+        "checks": {
+          "full_bundle_final": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/bundles/figures/w4a4_visual_results.png",
+            "exists": true,
+            "required": true,
+            "sha256": "87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "paper_reference": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/paper/figures/w4a4_visual_results.png",
+            "exists": true,
+            "required": false,
+            "sha256": "87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7",
+            "matches_expected": true,
+            "status": "pass"
+          },
+          "generated_output": {
+            "path": "/home/data1/hanwen/project/Project/scrn_brecq_repro/results/new/figures/w4a4_visual_results.png",
+            "exists": false,
+            "required": false,
+            "sha256": null,
+            "matches_expected": false,
+            "status": "skipped_missing"
+          }
+        }
+      }
+    ]
+  }
+}

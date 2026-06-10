@@ -4,8 +4,8 @@ import unittest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-COVERAGE_PATH = REPO_ROOT / "results_reference" / "paper_tables" / "paper_table_coverage.csv"
-METRIC_MAPPING_PATH = REPO_ROOT / "results_reference" / "paper_tables" / "table_metric_mapping.csv"
+COVERAGE_PATH = REPO_ROOT / "results" / "already" / "evidence" / "paper_table_coverage.csv"
+METRIC_MAPPING_PATH = REPO_ROOT / "results" / "already" / "evidence" / "table_metric_mapping.csv"
 
 
 EXPECTED_PAPER_TABLE_LABELS = {

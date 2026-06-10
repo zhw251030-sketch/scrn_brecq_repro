@@ -30,17 +30,32 @@
 | `checkpoints/fp32/.gitkeep` | 保留 FP32 checkpoint 挂载目录。 |
 | `checkpoints/quantized/.gitkeep` | 保留量化 checkpoint 挂载目录。 |
 | `checkpoints/packed/.gitkeep` | 保留 packed 部署资产挂载目录。 |
-| `results_reference/README.md` | GitHub 轻量结果与完整包结果资产说明。 |
-| `results_reference/full_jsonl/.gitkeep` | 保留完整 JSONL 挂载目录。 |
-| `results_reference/verification/.gitkeep` | 保留 checkpoint verification 挂载目录。 |
-| `results_reference/metrics/main_metrics_summary.csv` | 论文主汇总质量指标轻量 CSV。 |
-| `results_reference/metrics/main_metrics_summary.json` | 论文主汇总质量指标结构化 JSON。 |
-| `results_reference/metrics/ne009_selector_summary.csv` | NE009 selector realization、A8 数量和理论 peak memory 摘要。 |
-| `results_reference/paper_tables/table_metric_mapping.csv` | 需要数值验证的论文结果表到来源文件的映射。 |
-| `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略。 |
-| `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
-| `results_reference/summaries/result_source_map.md` | metrics、JSONL、资源分析结果来源和完整包目标路径。 |
-| `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源路径和完整包目标路径。 |
+| `results/README.md` | 统一说明复现结果目录和 `already`、`old`、`new` 三类输出边界。 |
+| `results/already/README.md` | 说明当前已得到复现结果的内容和用途。 |
+| `results/already/figures/fp32_example.png` | 整理阶段已生成的 FP32 示例复现图。 |
+| `results/already/figures/w4a32_visual_results.png` | 整理阶段已生成的 W4A32 selected-patch 复现图。 |
+| `results/already/figures/w4a8_visual_results.png` | 整理阶段已生成的 W4A8 selected-patch 复现图。 |
+| `results/already/figures/w4a4_visual_results.png` | 整理阶段已生成的 W4A4 selected-patch 复现图。 |
+| `results/already/evidence/main_metrics_summary.csv` | 论文主汇总质量指标轻量 CSV。 |
+| `results/already/evidence/main_metrics_summary.json` | 论文主汇总质量指标结构化 JSON。 |
+| `results/already/evidence/ne009_selector_summary.csv` | NE009 selector realization、A8 数量和理论 peak memory 摘要。 |
+| `results/already/evidence/table_metric_mapping.csv` | 需要数值验证的论文结果表到来源文件的映射。 |
+| `results/already/evidence/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略。 |
+| `results/already/evidence/paper_reproduction_report.json` | 当前已通过的论文表格与完整包图件验证 JSON，是表格对照 Markdown 的直接输入。 |
+| `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
+| `results/already/evidence/result_source_map.md` | metrics、JSONL、资源分析结果来源和完整包目标路径。 |
+| `results/already/evidence/checkpoint_source_map.md` | checkpoint 来源路径和完整包目标路径。 |
+| `results/already/evidence/figure_source_map.md` | 四张最终实验图到脚本、数据和 checkpoint 的映射。 |
+| `results/already/evidence/figure_manifest.md` | 完整包四张最终 PNG 的 SHA256 清单。 |
+| `results/already/evidence/figure_sha256.txt` | 当前 `results/already/figures/` 四张 PNG 的 SHA256。 |
+| `results/old/README.md` | 说明整理完成后内部复跑结果的预留位置。 |
+| `results/old/figures/.gitkeep` | 保留内部复跑图件目录。 |
+| `results/old/tables/.gitkeep` | 保留内部复跑表格目录。 |
+| `results/old/evidence/.gitkeep` | 保留内部复跑证据目录。 |
+| `results/new/README.md` | 说明读者复现命令的默认输出位置。 |
+| `results/new/figures/.gitkeep` | 保留读者复现图件输出目录。 |
+| `results/new/tables/.gitkeep` | 保留读者复现表格输出目录。 |
+| `results/new/evidence/.gitkeep` | 保留读者复现证据输出目录。 |
 
 ## 文档
 
@@ -75,13 +90,9 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `paper_artifacts/README.md` | 论文最终图件目录说明。 |
-| `paper_artifacts/FIGURE_SOURCE_MAP.md` | 四张最终实验图到脚本、数据和 checkpoint 的映射。 |
-| `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 完整包四张最终 PNG 的 SHA256 清单。 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/README.md` | selected-patch 量化图实验说明。 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json` | 三张量化图的 patch、退化条件、列定义和输出策略。 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/README.md` | selected-patch 图生成脚本说明。 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 生成 W4A32、W4A8、W4A4 三张最终 selected-patch PNG。 |
+| `scripts/figure_reproduction/README.md` | selected-patch 图生成脚本说明。 |
+| `scripts/figure_reproduction/experiment_info.json` | 三张量化图的 patch、退化条件、列定义和输出策略。 |
+| `scripts/figure_reproduction/make_selected_patch_visual_recovery.py` | 生成 W4A32、W4A8、W4A4 三张最终 selected-patch PNG。 |
 
 ## 复现脚本
 

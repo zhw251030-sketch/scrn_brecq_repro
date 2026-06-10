@@ -4,9 +4,9 @@
 
 ## 发布原则
 
-- GitHub 保留源码、配置、轻量结果摘要、论文图表验证脚本、短时间测试和复现说明。
-- GitHub 不保留原始 SEG-Y、NumPy 数据集、checkpoint、完整 JSONL、最终 PNG 图件、本地 `runs/` 输出或完整离线包。
-- 论文最终图件只保留生成脚本、来源映射和 SHA256 清单；图件本体由完整包提供。
+- GitHub 保留源码、配置、轻量结果摘要、必要 PNG、论文图表验证脚本、短时间测试和复现说明。
+- GitHub 不保留原始 SEG-Y、NumPy 数据集、checkpoint、完整 JSONL、本地 `runs/` 输出或完整离线包。
+- 论文最终图件保留生成脚本、来源映射、SHA256 清单和 `results/already/figures/` 中的已复现 PNG；完整包仍保留原论文目标图。
 - “不进入 GitHub”不等于不整理。完整包中的数据、checkpoint、JSONL 和最终图件同样按论文表格与图件需要筛选，不保留完整历史 run。
 - 所有公开命令使用相对路径。
 
@@ -63,26 +63,37 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 
 ## 轻量结果
 
-- `results_reference/README.md`
-- `results_reference/metrics/main_metrics_summary.csv`
-- `results_reference/metrics/main_metrics_summary.json`
-- `results_reference/metrics/ne009_selector_summary.csv`
-- `results_reference/paper_tables/table_metric_mapping.csv`
-- `results_reference/paper_tables/paper_table_coverage.csv`
-- `results_reference/paper_tables/paper_table_reproduction_comparison.md`
-- `results_reference/summaries/result_source_map.md`
-- `results_reference/summaries/checkpoint_source_map.md`
-- `results_reference/full_jsonl/.gitkeep`
-- `results_reference/verification/.gitkeep`
+- `results/README.md`
+- `results/already/README.md`
+- `results/already/figures/*.png`
+- `results/already/evidence/main_metrics_summary.csv`
+- `results/already/evidence/main_metrics_summary.json`
+- `results/already/evidence/ne009_selector_summary.csv`
+- `results/already/evidence/table_metric_mapping.csv`
+- `results/already/evidence/paper_table_coverage.csv`
+- `results/already/evidence/paper_reproduction_report.json`
+- `results/already/tables/paper_table_reproduction_comparison.md`
+- `results/already/evidence/result_source_map.md`
+- `results/already/evidence/checkpoint_source_map.md`
+- `results/already/evidence/figure_source_map.md`
+- `results/already/evidence/figure_manifest.md`
+- `results/already/evidence/figure_sha256.txt`
+- `results/old/README.md`
+- `results/old/figures/.gitkeep`
+- `results/old/tables/.gitkeep`
+- `results/old/evidence/.gitkeep`
+- `results/new/README.md`
+- `results/new/figures/.gitkeep`
+- `results/new/tables/.gitkeep`
+- `results/new/evidence/.gitkeep`
 
 GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载位置。完整 `per_sample_metrics.jsonl` 不进入 GitHub。
 
 ## 论文图件脚本
 
-- `paper_artifacts/README.md`
-- `paper_artifacts/FIGURE_SOURCE_MAP.md`
-- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
-- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/`
+- `scripts/figure_reproduction/README.md`
+- `scripts/figure_reproduction/experiment_info.json`
+- `scripts/figure_reproduction/make_selected_patch_visual_recovery.py`
 
 当前只保留最终 selected-patch 图件链路。非最终 single-shot、full-shot、clean atlas、shot window atlas 和历史专用候选图目录已从公开仓库删除。
 
@@ -132,9 +143,13 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 - `checkpoints/**/*.ckpt`
 - `checkpoints/**/weights.bin`
 - `checkpoints/**/aux_fp32.bin`
-- `results_reference/full_jsonl/**/*`
-- `results_reference/verification/**/*`
-- `paper_artifacts/final_figures/*.png`
-- `paper_artifacts/**/final/*.png`
+- `bundles/results_reference/full_jsonl/**/*`
+- `bundles/results_reference/verification/**/*`
+- `results/old/figures/*`
+- `results/old/tables/*`
+- `results/old/evidence/*`
+- `results/new/figures/*`
+- `results/new/tables/*`
+- `results/new/evidence/*`
 - `__pycache__/`
 - `.pytest_cache/`

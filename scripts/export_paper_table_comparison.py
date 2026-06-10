@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-DEFAULT_REPORT_PATH = Path("runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json")
-DEFAULT_OUTPUT_MD = Path("runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md")
+DEFAULT_REPORT_PATH = Path("results/new/evidence/paper_reproduction_report.json")
+DEFAULT_OUTPUT_MD = Path("results/new/tables/paper_table_reproduction_comparison.md")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -87,11 +87,11 @@ def write_markdown(
         f"- 输入复现报告：`{source_report_text}`",
         "- 复现报告生成入口：`scripts/verify_paper_reproduction.py`",
         "- 表格验证入口：`scripts/verify_paper_tables.py`",
-        "- 论文表格来源映射：`results_reference/paper_tables/table_metric_mapping.csv`",
-        "- 论文表格覆盖清单：`results_reference/paper_tables/paper_table_coverage.csv`",
-        "- GitHub 轻量指标摘要：`results_reference/metrics/main_metrics_summary.csv` 和 `results_reference/metrics/main_metrics_summary.json`",
-        "- 完整包指标证据：`results_reference/full_jsonl/*/metrics.json`",
-        "- 完整包逐样本证据：`results_reference/full_jsonl/*/per_sample_metrics.jsonl`",
+        "- 论文表格来源映射：`results/already/evidence/table_metric_mapping.csv`",
+        "- 论文表格覆盖清单：`results/already/evidence/paper_table_coverage.csv`",
+        "- GitHub 轻量指标摘要：`results/already/evidence/main_metrics_summary.csv` 和 `results/already/evidence/main_metrics_summary.json`",
+        "- 完整包指标证据：`bundles/results_reference/full_jsonl/*/metrics.json`",
+        "- 完整包逐样本证据：`bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`",
         "",
         "## 数值对照",
         "",

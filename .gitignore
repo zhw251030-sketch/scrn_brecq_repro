@@ -35,10 +35,13 @@ data/raw_segy/*
 data/full/*
 data/intermediate/*
 checkpoints/**
-results_reference/full_jsonl/**
-results_reference/verification/**
-paper_artifacts/final_figures/**
 bundles/**
+results/old/figures/*
+results/old/tables/*
+results/old/evidence/*
+results/new/figures/*
+results/new/tables/*
+results/new/evidence/*
 
 # 默认不进入 GitHub 跟踪的大型文件类型
 *.npy
@@ -68,18 +71,9 @@ bundles/**
 !checkpoints/quantized/.gitkeep
 !checkpoints/packed/
 !checkpoints/packed/.gitkeep
-!results_reference/README.md
-!results_reference/metrics/
-!results_reference/metrics/**
-!results_reference/summaries/
-!results_reference/summaries/**
-!results_reference/paper_tables/
-!results_reference/paper_tables/**
-!results_reference/full_jsonl/
-!results_reference/full_jsonl/.gitkeep
-!results_reference/verification/
-!results_reference/verification/.gitkeep
-!paper_artifacts/README.md
-!paper_artifacts/final_figures/
-!paper_artifacts/final_figures/.gitkeep
-!paper_artifacts/final_figures/FIGURE_MANIFEST.md
+!results/old/figures/.gitkeep
+!results/old/tables/.gitkeep
+!results/old/evidence/.gitkeep
+!results/new/figures/.gitkeep
+!results/new/tables/.gitkeep
+!results/new/evidence/.gitkeep

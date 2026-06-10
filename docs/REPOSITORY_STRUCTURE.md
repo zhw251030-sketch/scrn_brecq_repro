@@ -38,11 +38,11 @@
 | `configs/default_quant_config.json` | W4A32 权重量化主配置 |
 | `configs/activation_quantization/baseline/` | 论文原始 W4A8/W4A4 激活量化配置 |
 | `configs/activation_quantization/ne009/` | 保留的 NE009 selector/search realization 和 mixed precision 配置 |
-| `results_reference/metrics/` | GitHub 轻量指标摘要 |
-| `results_reference/paper_tables/` | 论文所有表格覆盖清单、结果表来源映射和逐行复现对照 |
-| `results_reference/summaries/` | checkpoint 与结果来源说明 |
-| `results_reference/full_jsonl/` | 完整包 full JSONL 挂载目录，GitHub 只保留目录锚点 |
-| `results_reference/verification/` | 完整包 verification 挂载目录，GitHub 只保留目录锚点 |
+| `results/already/` | 整理阶段已得到的复现图、表格对照和证据 |
+| `results/old/` | 整理完成后内部复跑结果的预留目录 |
+| `results/new/` | 读者执行复现命令时的默认输出目录 |
+| `bundles/results_reference/full_jsonl/` | 完整包 full JSONL 证据目录，GitHub 不跟踪 |
+| `bundles/results_reference/verification/` | 完整包 checkpoint verification 证据目录，GitHub 不跟踪 |
 
 ## 数据、模型和图件资产边界
 
@@ -50,7 +50,8 @@
 | --- | --- | --- |
 | `data/` | 数据说明、小型 CSV、目录锚点 | 最终 train/cali/test 数据集和 FP32 示例输入；原始 SEG-Y 只保留来源清单 |
 | `checkpoints/` | checkpoint 说明和目录锚点 | FP32、W4A32、W4A8 original、W4A4 original、mixed precision、packed 资产 |
-| `paper_artifacts/` | 最终 selected-patch 图件脚本、图件来源映射、最终图件 manifest | 图件生成逻辑；最终 PNG 在完整包 `figures/` 中提供 |
+| `scripts/figure_reproduction/` | 最终 selected-patch 图件脚本和元数据 | 生成三张量化视觉复现图 |
+| `results/` | 复现输出和小型证据 | 已有复现结果、内部复跑结果和读者新输出 |
 | `bundles/` | 不进入 Git | 本地完整离线包根目录，包含大文件资产、最终图和原论文表格目标值 |
 | `runs/` | 不进入 Git | 本地复现和验证输出 |
 | `paper/` | 不进入 Git | 本地论文正文和参考图 |
@@ -62,8 +63,8 @@
 | 论文表格验证 | `scripts/verify_paper_tables.py` |
 | 论文表格可读对照导出 | `scripts/export_paper_table_comparison.py` |
 | 论文图表总验证 | `scripts/verify_paper_reproduction.py` |
-| FP32 单样本图 | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` |
-| 三张量化视觉图 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` |
+| FP32 单样本图 | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output results/new/figures/fp32_example.png` |
+| 三张量化视觉图 | `scripts/figure_reproduction/make_selected_patch_visual_recovery.py` |
 | W4A32 checkpoint 生成 | `python -m scrn_brecq.cli.quantize_scrn --config configs/default_quant_config.json` |
 | W4A8/W4A4/NE009 checkpoint 生成 | `python -m scrn_brecq.cli.activation_only_quantize_scrn --config ...` |
 | 固定退化网格评估 | `python -m scrn_brecq.cli.evaluate_quantized_scrn_grid` |
@@ -107,22 +108,23 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `paper_artifacts/FIGURE_SOURCE_MAP.md` | 图件到脚本、数据、checkpoint 的映射 |
-| `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 完整包最终图件清单和 SHA256 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json` | 最终 selected-patch 图件的样本、条件和 source artifacts |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 生成 W4A32/W4A8/W4A4 三张最终 selected-patch 图 |
+| `results/already/evidence/figure_source_map.md` | 图件到脚本、数据、checkpoint 的映射 |
+| `results/already/evidence/figure_manifest.md` | 完整包最终图件清单和 SHA256 |
+| `results/already/evidence/figure_sha256.txt` | 当前已生成复现图的 SHA256 |
+| `scripts/figure_reproduction/experiment_info.json` | 最终 selected-patch 图件的样本、条件和 source artifacts |
+| `scripts/figure_reproduction/make_selected_patch_visual_recovery.py` | 生成 W4A32/W4A8/W4A4 三张最终 selected-patch 图 |
 
 ### 结果索引
 
 | 文件 | 职责 |
 | --- | --- |
-| `results_reference/metrics/main_metrics_summary.csv` / `.json` | 论文主汇总轻量指标 |
-| `results_reference/metrics/ne009_selector_summary.csv` | NE009 selector realization 摘要 |
-| `results_reference/paper_tables/table_metric_mapping.csv` | 论文表格到结果来源映射 |
-| `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
-| `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
-| `results_reference/summaries/result_source_map.md` | metrics/JSONL 来源映射 |
-| `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源映射 |
+| `results/already/evidence/main_metrics_summary.csv` / `.json` | 论文主汇总轻量指标 |
+| `results/already/evidence/ne009_selector_summary.csv` | NE009 selector realization 摘要 |
+| `results/already/evidence/table_metric_mapping.csv` | 论文表格到结果来源映射 |
+| `results/already/evidence/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
+| `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
+| `results/already/evidence/result_source_map.md` | metrics/JSONL 来源映射 |
+| `results/already/evidence/checkpoint_source_map.md` | checkpoint 来源映射 |
 
 ### 核心包
 

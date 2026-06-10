@@ -18,9 +18,9 @@ data/full/
 checkpoints/fp32/
 checkpoints/quantized/
 checkpoints/packed/
-results_reference/full_jsonl/
-results_reference/verification/
-results_reference/resource_analysis/
+bundles/results_reference/full_jsonl/
+bundles/results_reference/verification/
+bundles/results_reference/resource_analysis/
 figures/
 tables/
 ```
@@ -84,7 +84,7 @@ W4A32 论文主来源为 `checkpoints/quantized/w4a32/`，不再保留分布式�
 
 - `tables/paper_table_values.md`
 
-该文件只列原论文中需要复现的表格目标值，方便读者直接查看论文目标结果。复现值、差值和状态仍由 `results_reference/paper_tables/paper_table_reproduction_comparison.md` 表示。
+该文件只列原论文中需要复现的表格目标值，方便读者直接查看论文目标结果。复现值、差值和状态仍由 `results/already/tables/paper_table_reproduction_comparison.md` 表示。
 
 ## 最终图件
 
@@ -140,7 +140,7 @@ python -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
 从 checkpoint 复现最终量化图：
 
 ```bash
-python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+python scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
   --device cpu
 ```
 

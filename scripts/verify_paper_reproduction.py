@@ -22,25 +22,25 @@ FIGURE_ITEMS = [
         "figure_id": "fig:fp32_example",
         "filename": "fp32_example.png",
         "expected_sha256": "7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9",
-        "generated_path": "paper_artifacts/final_figures/fp32_example.png",
+        "generated_path": "results/new/figures/fp32_example.png",
     },
     {
         "figure_id": "fig:w4a32_visual_results",
         "filename": "w4a32_visual_results.png",
         "expected_sha256": "4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5",
-        "generated_path": "paper_artifacts/final_figures/w4a32_visual_results.png",
+        "generated_path": "results/new/figures/w4a32_visual_results.png",
     },
     {
         "figure_id": "fig:w4a8_visual_results",
         "filename": "w4a8_visual_results.png",
         "expected_sha256": "8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e",
-        "generated_path": "paper_artifacts/final_figures/w4a8_visual_results.png",
+        "generated_path": "results/new/figures/w4a8_visual_results.png",
     },
     {
         "figure_id": "fig:w4a4_visual_results",
         "filename": "w4a4_visual_results.png",
         "expected_sha256": "87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7",
-        "generated_path": "paper_artifacts/final_figures/w4a4_visual_results.png",
+        "generated_path": "results/new/figures/w4a4_visual_results.png",
     },
 ]
 

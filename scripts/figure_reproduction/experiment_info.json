@@ -21,7 +21,7 @@
           396
         ],
         "source": "Shots0001",
-        "final_output": "paper_artifacts/final_figures/w4a32_visual_results.png"
+        "final_output": "results/new/figures/w4a32_visual_results.png"
       },
       "w4a8": {
         "patch_files": [
@@ -35,7 +35,7 @@
           358
         ],
         "source": "Shots0001",
-        "final_output": "paper_artifacts/final_figures/w4a8_visual_results.png"
+        "final_output": "results/new/figures/w4a8_visual_results.png"
       },
       "w4a4": {
         "patch_files": [
@@ -49,7 +49,7 @@
           396
         ],
         "source": "Shots0001",
-        "final_output": "paper_artifacts/final_figures/w4a4_visual_results.png"
+        "final_output": "results/new/figures/w4a4_visual_results.png"
       }
     }
   },
@@ -69,8 +69,8 @@
       ],
       "source_artifacts": {
         "fp32_checkpoint": "checkpoints/fp32/best.pth",
-        "grid_metrics": "results_reference/full_jsonl/w4a32/metrics.json",
-        "per_sample_metrics": "results_reference/full_jsonl/w4a32/per_sample_metrics.jsonl",
+        "grid_metrics": "bundles/results_reference/full_jsonl/w4a32/metrics.json",
+        "per_sample_metrics": "bundles/results_reference/full_jsonl/w4a32/per_sample_metrics.jsonl",
         "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
         "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
         "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth",
@@ -89,11 +89,11 @@
         "W4A8 final"
       ],
       "source_artifacts": {
-        "activation_eval_run": "results_reference/full_jsonl/activation_baseline/w4a8-original",
+        "activation_eval_run": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original",
         "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
         "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth",
-        "grid_metrics": "results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json",
-        "per_sample_metrics": "results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
+        "grid_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json",
+        "per_sample_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
         "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
         "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
         "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth"
@@ -110,11 +110,11 @@
         "W4A4 final"
       ],
       "source_artifacts": {
-        "activation_eval_run": "results_reference/full_jsonl/activation_baseline/w4a4-original",
+        "activation_eval_run": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original",
         "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
         "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth",
-        "grid_metrics": "results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json",
-        "per_sample_metrics": "results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
+        "grid_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json",
+        "per_sample_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
         "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
         "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
         "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth"
@@ -128,7 +128,7 @@
     "colorbar_style": "per_row"
   },
   "generated_result_policy": {
-    "output_dir": "paper_artifacts/final_figures",
+    "output_dir": "results/new/figures",
     "output_format": "png",
     "generate_pdf": false,
     "generate_manifest": false,

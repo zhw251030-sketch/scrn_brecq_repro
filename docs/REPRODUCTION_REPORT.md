@@ -2,7 +2,7 @@
 
 本文档面向公开 GitHub 仓库，说明在完整包资产就位后如何复现论文主表和最终实验图件。
 
-论文所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`；当前脚本直接验证其中的实验质量 SNR/SSIM 表格。
+论文所有表格的覆盖类型、证据来源和验证策略见 `results/already/evidence/paper_table_coverage.csv`；当前脚本直接验证其中的实验质量 SNR/SSIM 表格。
 
 ## 复现范围
 
@@ -87,7 +87,7 @@ python scripts/verify_paper_tables.py --repo-root .
 生成三张量化图：
 
 ```bash
-python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+python scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
   --device cpu
 ```
 
@@ -104,10 +104,10 @@ python scripts/verify_paper_reproduction.py \
 
 ## 来源文件
 
-- `results_reference/metrics/main_metrics_summary.csv`
-- `results_reference/paper_tables/table_metric_mapping.csv`
-- `results_reference/summaries/result_source_map.md`
-- `results_reference/summaries/checkpoint_source_map.md`
-- `paper_artifacts/FIGURE_SOURCE_MAP.md`
-- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+- `results/already/evidence/main_metrics_summary.csv`
+- `results/already/evidence/table_metric_mapping.csv`
+- `results/already/evidence/result_source_map.md`
+- `results/already/evidence/checkpoint_source_map.md`
+- `results/already/evidence/figure_source_map.md`
+- `results/already/evidence/figure_manifest.md`
 - `docs/CHECKPOINT_RESULT_AUDIT.md`

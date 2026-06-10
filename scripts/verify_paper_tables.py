@@ -72,7 +72,7 @@ EXPECTED_TABLE_ROWS = [
 
 
 def load_summary_rows(repo_root: Path) -> dict[str, dict[str, str]]:
-    path = repo_root / "results_reference" / "metrics" / "main_metrics_summary.csv"
+    path = repo_root / "results" / "already" / "evidence" / "main_metrics_summary.csv"
     with path.open(newline="", encoding="utf-8") as handle:
         return {row["object_id"]: row for row in csv.DictReader(handle)}
 

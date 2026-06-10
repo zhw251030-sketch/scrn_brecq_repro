@@ -70,17 +70,17 @@ bundles/
 
 完整包应包含：
 
-- `results_reference/full_jsonl/fp32/`
-- `results_reference/full_jsonl/w4a32/`
-- `results_reference/full_jsonl/activation_baseline/w4a8-original/`
-- `results_reference/full_jsonl/activation_baseline/w4a4-original/`
-- `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`
-- `results_reference/full_jsonl/mixed_precision/ne007a-original/`
-- `results_reference/full_jsonl/mixed_precision/ne007b-original/`
-- `results_reference/full_jsonl/mixed_precision/ne007c-original/`
-- `results_reference/full_jsonl/ne009/`
-- `results_reference/verification/`
-- `results_reference/resource_analysis/ne008/`
+- `bundles/results_reference/full_jsonl/fp32/`
+- `bundles/results_reference/full_jsonl/w4a32/`
+- `bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/`
+- `bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/`
+- `bundles/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`
+- `bundles/results_reference/full_jsonl/mixed_precision/ne007a-original/`
+- `bundles/results_reference/full_jsonl/mixed_precision/ne007b-original/`
+- `bundles/results_reference/full_jsonl/mixed_precision/ne007c-original/`
+- `bundles/results_reference/full_jsonl/ne009/`
+- `bundles/results_reference/verification/`
+- `bundles/results_reference/resource_analysis/ne008/`
 
 表格验证要求主表对象的 `per_sample_metrics.jsonl` 行数为 `478 x 25 = 11950`。GitHub 只保留轻量 CSV/JSON 摘要和 source map。
 
@@ -90,7 +90,7 @@ bundles/
 
 - `tables/paper_table_values.md`
 
-该文件只记录原论文中需要复现的表格目标值，包括表格 ID、论文行、对象、类型、论文 SNR 和论文 SSIM；不记录本次复现值、差值或验证状态。复现对照由 GitHub 中的 `results_reference/paper_tables/paper_table_reproduction_comparison.md` 提供。
+该文件只记录原论文中需要复现的表格目标值，包括表格 ID、论文行、对象、类型、论文 SNR 和论文 SSIM；不记录本次复现值、差值或验证状态。复现对照由 GitHub 中的 `results/already/tables/paper_table_reproduction_comparison.md` 提供。
 
 ## 最终图件
 

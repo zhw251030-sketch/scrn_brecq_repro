@@ -1,6 +1,6 @@
 # 依赖说明
 
-本文档记录当前复现仓库的最小运行依赖。依赖来源只针对 `scrn_repro/`、`scrn_brecq/`、`scripts/`、`tests/` 和 `paper_artifacts/`，不继承原开发环境中的无关包。
+本文档记录当前复现仓库的最小运行依赖。依赖来源只针对 `scrn_repro/`、`scrn_brecq/`、`scripts/`、`tests/` 和 `results/`，不继承原开发环境中的无关包。
 
 ## 环境文件
 

@@ -6,17 +6,17 @@
 
 | 对象 | checkpoint 目标 | 结果目标 | 说明 |
 | --- | --- | --- | --- |
-| FP32 | `checkpoints/fp32/best.pth` | `results_reference/full_jsonl/fp32/` | 全精度基准 |
-| W4A32 | `checkpoints/quantized/w4a32/` | `results_reference/full_jsonl/w4a32/` | 论文 W4A32 主来源 |
-| W4A8 original | `checkpoints/quantized/activation_baseline/w4a8-original/` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | 原始 W4A8 主实验 |
-| W4A4 original | `checkpoints/quantized/activation_baseline/w4a4-original/` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | 原始 W4A4 主实验 |
-| NE006r rerun2 | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` | A4-G4 低显存参考 |
-| NE007a/b/c original | `checkpoints/quantized/mixed_precision/` | `results_reference/full_jsonl/mixed_precision/` | 人工 mixed precision 组合 |
-| NE009 ne006r-fixed | `checkpoints/quantized/ne009/ne006r-fixed/` | `results_reference/full_jsonl/ne009/ne006r-fixed/` | 低显存 fixed 参考 |
-| NE009 budget-500 | `checkpoints/quantized/ne009/budget-500/` | `results_reference/full_jsonl/ne009/budget-500/` | 500 MiB 预算方案 |
-| NE009 ne007a-fixed | `checkpoints/quantized/ne009/ne007a-fixed/` | `results_reference/full_jsonl/ne009/ne007a-fixed/` | 论文 W4A4 + 选择性 A8 主方案 |
-| NE009 w4a4-fixed | `checkpoints/quantized/ne009/w4a4-fixed/` | `results_reference/full_jsonl/ne009/w4a4-fixed/` | NE009 fixed 参考 |
-| NE009 w4a8-fixed | `checkpoints/quantized/ne009/w4a8-fixed/` | `results_reference/full_jsonl/ne009/w4a8-fixed/` | NE009 fixed 参考 |
+| FP32 | `checkpoints/fp32/best.pth` | `bundles/results_reference/full_jsonl/fp32/` | 全精度基准 |
+| W4A32 | `checkpoints/quantized/w4a32/` | `bundles/results_reference/full_jsonl/w4a32/` | 论文 W4A32 主来源 |
+| W4A8 original | `checkpoints/quantized/activation_baseline/w4a8-original/` | `bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/` | 原始 W4A8 主实验 |
+| W4A4 original | `checkpoints/quantized/activation_baseline/w4a4-original/` | `bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/` | 原始 W4A4 主实验 |
+| NE006r rerun2 | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | `bundles/results_reference/full_jsonl/activation_granularity/ne006r-rerun2/` | A4-G4 低显存参考 |
+| NE007a/b/c original | `checkpoints/quantized/mixed_precision/` | `bundles/results_reference/full_jsonl/mixed_precision/` | 人工 mixed precision 组合 |
+| NE009 ne006r-fixed | `checkpoints/quantized/ne009/ne006r-fixed/` | `bundles/results_reference/full_jsonl/ne009/ne006r-fixed/` | 低显存 fixed 参考 |
+| NE009 budget-500 | `checkpoints/quantized/ne009/budget-500/` | `bundles/results_reference/full_jsonl/ne009/budget-500/` | 500 MiB 预算方案 |
+| NE009 ne007a-fixed | `checkpoints/quantized/ne009/ne007a-fixed/` | `bundles/results_reference/full_jsonl/ne009/ne007a-fixed/` | 论文 W4A4 + 选择性 A8 主方案 |
+| NE009 w4a4-fixed | `checkpoints/quantized/ne009/w4a4-fixed/` | `bundles/results_reference/full_jsonl/ne009/w4a4-fixed/` | NE009 fixed 参考 |
+| NE009 w4a8-fixed | `checkpoints/quantized/ne009/w4a8-fixed/` | `bundles/results_reference/full_jsonl/ne009/w4a8-fixed/` | NE009 fixed 参考 |
 
 每个主表 full JSONL 应包含 `11950` 行，来自 `478` 个测试 patch 和 `25` 个固定退化条件。
 
@@ -42,12 +42,12 @@
 
 GitHub 只保留：
 
-- `results_reference/metrics/main_metrics_summary.csv`
-- `results_reference/metrics/main_metrics_summary.json`
-- `results_reference/metrics/ne009_selector_summary.csv`
-- `results_reference/paper_tables/table_metric_mapping.csv`
-- `results_reference/summaries/result_source_map.md`
-- `results_reference/summaries/checkpoint_source_map.md`
+- `results/already/evidence/main_metrics_summary.csv`
+- `results/already/evidence/main_metrics_summary.json`
+- `results/already/evidence/ne009_selector_summary.csv`
+- `results/already/evidence/table_metric_mapping.csv`
+- `results/already/evidence/result_source_map.md`
+- `results/already/evidence/checkpoint_source_map.md`
 
 这些文件用于说明论文数值和大文件来源，不替代完整包中的 JSONL 和 checkpoint。
 

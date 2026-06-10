@@ -6,10 +6,8 @@ import unittest
 
 SCRIPT_PATH = (
     Path(__file__).resolve().parents[1]
-    / "paper_artifacts"
-    / "experiments"
-    / "ch4_common_exp04_selected_patch_visual_recovery"
     / "scripts"
+    / "figure_reproduction"
     / "make_selected_patch_visual_recovery.py"
 )
 
@@ -61,7 +59,7 @@ class SelectedPatchVisualRecoveryScriptTest(unittest.TestCase):
 
     def test_final_figure_paths_use_paper_filenames(self) -> None:
         module = load_script_module()
-        output_dir = Path("paper_artifacts/final_figures")
+        output_dir = Path("results/new/figures")
 
         self.assertEqual(module.final_figure_path(output_dir, figure_set="w4a32"), output_dir / "w4a32_visual_results.png")
         self.assertEqual(module.final_figure_path(output_dir, figure_set="w4a8"), output_dir / "w4a8_visual_results.png")
@@ -73,7 +71,7 @@ class SelectedPatchVisualRecoveryScriptTest(unittest.TestCase):
         policy = info["generated_result_policy"]
         output_policy = info["output_policy"]
 
-        self.assertEqual(policy["output_dir"], "paper_artifacts/final_figures")
+        self.assertEqual(policy["output_dir"], "results/new/figures")
         self.assertEqual(policy["output_format"], "png")
         self.assertFalse(policy["generate_pdf"])
         self.assertFalse(policy["generate_manifest"])
