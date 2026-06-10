@@ -6,18 +6,18 @@
 
 阶段 13A 已经把论文主表和四张最终实验图合并为一个可执行验证入口。本文档从这个事实出发，重新定义后续整理工作的基线：任何瘦身、删除、归档、论文源码格式化操作，都不能破坏已经闭合的论文图表复现能力。
 
-本文档不是删除确认单。实际删除或移动文件前，仍需用户确认具体批次。
+本轮已执行首个图件瘦身批次：删除 6 个非最终图件辅助目录和 `tests/test_paper_artifact_full_shot_recovery.py`。后续整理继续以本文档记录的复现门槛为准。
 
 ## 当前状态证据
 
 | 项目 | 当前结果 | 命令或来源 |
 | --- | ---: | --- |
-| Git 工作区 | 干净 | `git status --short` |
-| Git 跟踪文件总数 | 259 | `git ls-files \| wc -l` |
-| `docs/` 跟踪文件数 | 81 | `git ls-files docs \| wc -l` |
-| `paper_artifacts/experiments/` 跟踪文件数 | 53 | `git ls-files paper_artifacts/experiments \| wc -l` |
-| `tests/` 跟踪文件数 | 20 | `git ls-files tests \| wc -l` |
-| 当前完整测试集合 | 108 个测试通过 | 阶段 13A |
+| Git 工作区 | 有本轮瘦身改动，待验证和提交 | `git status --short` |
+| Git 跟踪文件总数 | 217 | `git ls-files \| wc -l` |
+| `docs/` 跟踪文件数 | 84 | `git ls-files docs \| wc -l` |
+| `paper_artifacts/experiments/` 跟踪文件数 | 9 | `git ls-files paper_artifacts/experiments \| wc -l` |
+| `tests/` 跟踪文件数 | 19 | `git ls-files tests \| wc -l` |
+| 当前完整测试集合 | 106 个测试通过 | 删除 full-shot 辅助测试后复跑 |
 | 论文图表总验证 | `pass` | `scripts/verify_paper_reproduction.py` |
 | `paper/` | 本地 ignored | `.gitignore:31` |
 | `bundles/` | 本地 ignored | `.gitignore:41` |
@@ -36,9 +36,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
   --require-generated-figures
 ```
 
-阶段 14B 预检发现：`ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` 和该目录的 `experiment_info.json` 仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。因此不能把“删除历史专用量化候选图目录”作为完全独立的低风险批次执行；否则会留下 full-shot 辅助脚本的断引用。
-
-如果删除 `tests/test_paper_artifact_full_shot_recovery.py`，完整测试数会从 108 降为 106；这不代表复现能力下降，因为 full-shot 不是最终论文图目标。该批次必须同时更新文档中的测试数量和 full-shot 历史说明。
+阶段 14B 预检发现 full-shot 辅助脚本仍引用 W4A32 历史目录，因此本轮采用合并删除策略，一次性删除全部 6 个非最终图件目录和 full-shot 辅助测试。该删除不代表复现能力下降，因为 full-shot、clean atlas、shot/window atlas 和历史专用候选图都不是最终论文图目标。
 
 ## 必须保留的论文复现主链路
 

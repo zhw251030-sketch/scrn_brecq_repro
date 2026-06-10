@@ -55,8 +55,7 @@
 - `results_reference/summaries/checkpoint_source_map.md`
 - `results_reference/paper_tables/table_metric_mapping.csv`
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
-- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/experiment_info.json`
-- `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/experiment_info.json`
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json`
 - `README.md`
 - `docs/REPRODUCTION_REPORT.md`
 - `docs/REPRODUCTION_FULL_REPORT.md`

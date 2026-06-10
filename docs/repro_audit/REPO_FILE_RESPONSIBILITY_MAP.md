@@ -148,14 +148,8 @@
 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 完整包最终图件清单 | 保留 |
 | `paper_artifacts/scripts/README.md` | 图件脚本总说明 | 保留 |
 | `experiments/ch4_common_exp04_selected_patch_visual_recovery/` | 最终 W4A32/W4A8/W4A4 图件生成脚本和元信息 | 保留 |
-| `experiments/ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本；阶段 12B-2A 后不再被最终 selected-patch 脚本依赖 | 删除或归档候选，需先列清单确认 |
-| `experiments/ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本；阶段 12B-2A 后不再被最终 selected-patch 脚本依赖 | 删除或归档候选，需先列清单确认 |
-| `experiments/ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录；阶段 12B-2A 后不再提供最终脚本默认元信息 | 删除或归档候选，需先列清单确认 |
-| `experiments/ch4_common_exp01_testset_clean_patch_atlas/` | clean patch atlas 辅助脚本 | 删除或归档候选 |
-| `experiments/ch4_common_exp02_shot_window_visualization/` | shot/window atlas 辅助脚本 | 删除或归档候选 |
-| `experiments/ch4_common_exp03_shots0001_full_shot_recovery/` | full-shot 候选脚本 | 删除或完整包附录候选 |
 
-阶段 12B-2B 已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`，上述 6 个非最终图件目录的后续删除/归档应以该清单为准，并在用户确认后分批执行。
+非最终图件目录 `ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/`、`ch4_3_exp02_w4a4_visual_recovery/`、`ch4_common_exp01_testset_clean_patch_atlas/`、`ch4_common_exp02_shot_window_visualization/` 和 `ch4_common_exp03_shots0001_full_shot_recovery/` 已从 GitHub 发布版删除。删除原因：这些目录只服务历史候选图、样本选择或 full-shot 诊断，不是论文最终图表复现入口。
 
 ## `scripts/` 和 `tests/` 职责
 
@@ -167,7 +161,6 @@
 | `tests/test_verify_paper_reproduction.py` | 论文图表闭合验证脚本回归测试 | 保留 |
 | `tests/test_verify_paper_tables.py` | 表格验证脚本回归测试 | 保留 |
 | `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 最终 selected-patch 图件脚本回归测试 | 保留 |
-| `tests/test_paper_artifact_full_shot_recovery.py` | full-shot 辅助脚本回归测试 | 若删除 full-shot 脚本，同步删除 |
 | 其它 `tests/test_*.py` | 数据、SCRN、BRECQ、配置、packed、memory、评估入口回归测试 | 保留 |
 | `tests/README.md` | 测试目录说明 | 保留 |
 

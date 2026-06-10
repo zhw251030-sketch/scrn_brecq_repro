@@ -245,4 +245,4 @@ git commit -m "删除辅助图件目录"
 
 ## 当前阶段结论
 
-阶段 14B 预检后，推荐下一步执行合并图件瘦身批次：删除 6 个非最终图件目录和 `tests/test_paper_artifact_full_shot_recovery.py`，并同步 README、figure map、脚本覆盖、职责文档和测试数量。执行前仍需要用户确认。
+阶段 14B 预检后，已执行合并图件瘦身批次：删除 6 个非最终图件目录和 `tests/test_paper_artifact_full_shot_recovery.py`，并同步 README、figure map、脚本覆盖、职责文档和测试数量。执行后公开图件入口只保留最终 selected-patch 脚本；完整测试数从 108 降为 106，已复跑通过。

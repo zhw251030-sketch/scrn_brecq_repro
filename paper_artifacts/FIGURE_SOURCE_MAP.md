@@ -27,11 +27,8 @@
 | 实验目录 | 脚本 | 作用 | GitHub 发布版状态 | 完整包 |
 | --- | --- | --- | --- | --- |
 | `ch4_common_exp04_selected_patch_visual_recovery` | `scripts/make_selected_patch_visual_recovery.py` | 对指定测试 patch 生成 W4A32/W4A8/W4A4 对比图 | 当前唯一量化图复现入口，必须保留 | 三类量化 checkpoint、测试集、完整 JSONL、候选图 |
-| `ch4_common_exp01_testset_clean_patch_atlas` | `scripts/make_testset_clean_atlas.py` | 生成测试集 clean patch atlas，用于挑选展示样本 | 非最终辅助目录，删除候选，不作为当前入口 | 历史候选图和候选 manifest 可作为诊断痕迹 |
-| `ch4_common_exp02_shot_window_visualization` | `scripts/make_shot_window_atlas.py` | 从 `shots0001_0200.segy` 生成 shot/window 可视化 | 非最终辅助目录，删除候选，不作为当前入口 | 原始 SEG-Y、历史候选图和候选 manifest 可作为诊断痕迹 |
-| `ch4_common_exp03_shots0001_full_shot_recovery` | `scripts/make_full_shot_recovery.py` | 用 patch 滑窗方式生成整 shot 恢复图 | 非最终 full-shot 诊断目录，删除候选，不作为当前入口 | 原始 SEG-Y、W4A32 checkpoint、历史候选图和候选 manifest 可作为诊断痕迹 |
 
-阶段 11G 后续更正：最终论文图清单没有采用 `ch4_common_exp03_shots0001_full_shot_recovery` 的单炮/全炮候选图。`ch4_common_exp01`、`ch4_common_exp02` 和 `ch4_common_exp03` 可作为样本选择、窗口定位或诊断辅助，不作为最终论文图件复现完成证据。最终论文量化图应以 `ch4_common_exp04_selected_patch_visual_recovery` 的 `paper-final` patch preset 为准，其中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`，W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
+最终论文图清单没有采用单炮/全炮候选图。`ch4_common_exp01`、`ch4_common_exp02`、`ch4_common_exp03` 以及 W4A32/W4A8/W4A4 历史专用候选图目录已从 GitHub 发布版删除。最终论文量化图以 `ch4_common_exp04_selected_patch_visual_recovery` 的 `paper-final` patch preset 为准，其中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`，W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
 
 阶段 11J 进一步复核：三张最终量化视觉图均不是单炮/full-shot 图。它们来自同一个基础测试集 `paper5_energy_filtered_perpatch_absmax_478` 的 selected patch 子集，但三个 figure set 的 selected patch 组不完全相同；表格结果仍使用完整 478 个 test patch 乘以 25 个固定退化条件的 11950 条评估结果。
 

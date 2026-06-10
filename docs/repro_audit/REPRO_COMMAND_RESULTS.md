@@ -13,7 +13,7 @@
 
 ## L1 导入与帮助入口
 
-下表保留阶段 11 实际运行过的历史命令结果。阶段 12B-2D 后，当前公开图件命令入口只展示最终 selected-patch 图脚本；历史专用图件脚本和 common 辅助图件脚本不再作为当前公开入口。
+下表保留仍属于当前公开复现入口的命令结果。历史专用图件脚本和 common 辅助图件脚本曾通过检查，但已随非最终图件辅助目录删除，不再作为当前命令入口。
 
 | 命令 | 结果 |
 | --- | --- |
@@ -34,18 +34,13 @@
 | `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.evaluate_quantized_scrn --help` | 通过 |
 | `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.evaluate_quantized_scrn_multi --help` | 通过 |
 | `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m scrn_brecq.cli.profile_quantized_scrn_memory --help` | 通过 |
-| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help` | 通过 |
-| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help` | 通过 |
-| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py --help` | 通过 |
-| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py --help` | 通过 |
-| `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py --help` | 通过 |
 | `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help` | 通过 |
 
 ## L2 路径与边界检查
 
 | 检查 | 结果 |
 | --- | --- |
-| 结构化 JSON 路径检查 | 22 个 JSON 文件、56 个关键输入路径，缺失 0 个 |
+| 结构化 JSON 路径检查 | 当前 Git 跟踪配置/元信息 15 个 JSON 文件，关键输入路径缺失 0 个 |
 | 结构化 JSON 本机绝对路径检查 | `/home/data1` 和 `/home/hanwen` 命中 0 个 |
 | 结构化 JSON 旧包名检查 | `SCRN_BRECQ_app` 命中 0 个 |
 | README/报告/配置/源码本机路径扫描 | 无命中 |
@@ -97,9 +92,9 @@
 | `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
 | 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
-| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后复跑通过，105 个测试；阶段 13A 新增 3 个论文图表闭合验证测试后复跑通过，108 个测试 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后复跑通过，105 个测试；阶段 13A 新增 3 个论文图表闭合验证测试后复跑通过，108 个测试；删除 full-shot 辅助测试后复跑通过，106 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
-| 6 个图件脚本 `--help` | 历史全部通过；阶段 12B-2D 后当前公开图件主入口为 1 个 selected-patch 脚本 |
+| 图件脚本 `--help` | 当前公开图件主入口为 1 个 selected-patch 脚本；历史辅助脚本已删除 |
 
 边界：本轮未运行训练、量化、fixed-grid eval 或图件生成；`test` conda 环境和 pip 缓存不进入 GitHub 或完整包。
 

@@ -120,11 +120,8 @@ docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md
 | 论文图件或图件准备 | 脚本 | 主要作用 | 需要确认 |
 | --- | --- | --- | --- |
 | 最终 W4A32/W4A8/W4A4 视觉恢复 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 生成最终论文三张量化视觉图 | 当前公开图件主入口；需要三类 checkpoint、测试数据和完整 JSONL；默认 `--patch-preset paper-final` 中 W4A8 使用 `test_000320/344/359`，W4A32/W4A4 使用 `test_000376/388/397` |
-| W4A32 历史候选视觉恢复 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | 生成 W4A32 pre/weight/final 候选图 | 历史已验证，阶段 12B-2D 后不作为当前公开入口 |
-| W4A8/W4A4 历史候选视觉恢复 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | 生成 W4A8 或 W4A4 激活量化候选图 | 历史已验证，阶段 12B-2D 后不作为当前公开入口 |
-| 测试集 clean patch atlas | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 生成测试样本浏览图册 | 历史辅助脚本，后续删除候选 |
-| shot/window 可视化 | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | 基于原始 SEG-Y 生成 shot/window 浏览图 | 历史辅助脚本，后续删除候选 |
-| 整炮恢复图 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 用滑窗推理生成整炮恢复图 | 历史辅助脚本，后续删除候选；最终论文图清单未使用单炮/full-shot |
+
+历史 W4A32/W4A8/W4A4 专用候选图脚本、clean atlas、shot/window atlas 和 full-shot 辅助脚本已从 GitHub 发布版删除。后续脚本覆盖审计不再把这些历史入口列为当前复现目标。
 
 ## 覆盖矩阵字段
 

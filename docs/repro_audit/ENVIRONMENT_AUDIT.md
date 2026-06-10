@@ -81,7 +81,7 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后通过，`Ran 104 tests`，`OK`。阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后通过，`Ran 105 tests`，`OK`。阶段 13A 新增 3 个论文图表闭合验证脚本测试后，当前完整测试集合通过，`Ran 108 tests`，`OK`。
+结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后通过，`Ran 104 tests`，`OK`。阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后通过，`Ran 105 tests`，`OK`。阶段 13A 新增 3 个论文图表闭合验证脚本测试后通过，`Ran 108 tests`，`OK`。删除非最终图件辅助目录和 full-shot 辅助测试后，当前复跑通过，`Ran 106 tests`，`OK`。
 
 ### CLI 与图件脚本入口
 
@@ -97,7 +97,7 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 | --- | --- | --- |
 | SCRN CLI | 4 | 通过 |
 | BRECQ CLI | 12 | 通过 |
-| 图件脚本 | 历史 6 个，当前公开 1 个 | 历史通过，当前入口已降级 |
+| 图件脚本 | 当前公开 1 个 | 历史辅助入口已删除，当前入口待最新复核 |
 
 覆盖入口：
 
@@ -119,13 +119,7 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 - `scrn_brecq.cli.profile_quantized_scrn_memory`
 - `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`
 
-历史已验证但不再作为当前公开入口的图件脚本：
-
-- `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py`
-- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py`
-- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py`
-- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py`
-- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py`
+历史已验证但不再作为当前公开入口的图件脚本已随非最终图件辅助目录删除。
 
 ## 运行注意事项
 

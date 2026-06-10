@@ -19,7 +19,7 @@ conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_
   --device cpu
 ```
 
-阶段 12B-2A 后，最终 selected-patch 图脚本已不再依赖历史 W4A32/W4A8/W4A4 专用图件目录。`ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/`、`ch4_3_exp02_w4a4_visual_recovery/`、`ch4_common_exp01_testset_clean_patch_atlas/`、`ch4_common_exp02_shot_window_visualization/` 和 `ch4_common_exp03_shots0001_full_shot_recovery/` 已列入删除候选，不再作为当前公开图件命令入口。
+最终 selected-patch 图脚本已不再依赖历史 W4A32/W4A8/W4A4 专用图件目录。`ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/`、`ch4_3_exp02_w4a4_visual_recovery/`、`ch4_common_exp01_testset_clean_patch_atlas/`、`ch4_common_exp02_shot_window_visualization/` 和 `ch4_common_exp03_shots0001_full_shot_recovery/` 已从 GitHub 发布版删除，不再作为当前公开图件命令入口。
 
 ## 输出边界
 

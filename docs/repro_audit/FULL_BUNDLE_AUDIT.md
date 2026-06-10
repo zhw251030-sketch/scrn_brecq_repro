@@ -117,10 +117,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s t
 | W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
 | W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
 
-历史已验证但已降级的图件入口：
-
-- `python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help`
-- `python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help`
+历史专用候选图入口已随非最终图件辅助目录删除，不再作为完整包当前复现入口。
 
 本阶段只检查入口解析，不启动长时间训练、量化、fixed-grid eval 或图件生成。
 

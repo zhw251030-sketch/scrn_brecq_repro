@@ -6,6 +6,8 @@
 
 本文档是阶段 12B-2B 的执行前清单。它只列出 `paper_artifacts/experiments/` 中非最终论文图件目录的处置建议，不删除、不移动、不重命名任何文件。
 
+后续状态：本清单中的 6 个非最终图件目录已在图件瘦身批次中删除；本文档保留为删除依据记录。
+
 判断标准：
 
 - 最终论文图件只保留能复现 `fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png` 的主链路。

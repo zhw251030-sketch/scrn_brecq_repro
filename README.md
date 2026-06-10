@@ -71,7 +71,7 @@ paper_artifacts/final_figures/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-当前完整测试集合为 108 个测试通过。后续删除非最终 full-shot 辅助脚本后，测试数会相应下降，但论文图表验证仍应通过。
+删除非最终图件辅助目录和 full-shot 辅助测试后，当前完整测试集合为 106 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 

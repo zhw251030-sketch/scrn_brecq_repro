@@ -6,6 +6,8 @@
 
 把当前复现仓库从“迁移整理过程仓库”整理成“论文复现源码仓库”。执行顺序必须保护已经闭合的论文图表复现能力：
 
+当前状态：图件瘦身批次已执行，6 个非最终图件辅助目录和 `tests/test_paper_artifact_full_shot_recovery.py` 已删除；公开图件入口收敛到最终 selected-patch 脚本。
+
 - 不破坏四张最终图件复现。
 - 不破坏论文质量主表和主汇总表验证。
 - 不混淆 W4A8/W4A4 original 与 NE009 fixed realization。
