@@ -16,11 +16,11 @@
 | --- | --- |
 | `figures/` | 四张论文目标复现图。 |
 | `tables/` | 论文表格值与复现值的 Markdown 对照。 |
-| `evidence/` | 生成表格对照和确认图件来源所需的小型证据文件。大型 JSONL 不进入 GitHub，保留在完整包 `bundles/results_reference/full_jsonl/` 中。 |
+| `evidence/` | 表格验证报告、评估 manifest 和可选的完整 `full_jsonl/` 重评估结果。大型 JSONL 不进入 GitHub，但本地完整结果可保留在该目录下。 |
 
 ## 边界
 
-- GitHub 保留小型 Markdown、CSV、JSON 和必要 PNG。
-- `.npy`、`.pth`、`.jsonl` 等大型数据、模型和逐样本结果仍由完整包提供。
+- GitHub 保留小型 Markdown、JSON 和必要 PNG。
+- `.npy`、`.pth`、`.jsonl` 等大型数据、模型和逐样本结果不进入 GitHub；本地完整包和本地复现实验目录可保留这些内容。
 - `already/` 是当前已有复现结果，不等同于读者新运行输出。
 - `new/` 是读者执行复现命令后的默认输出目录。

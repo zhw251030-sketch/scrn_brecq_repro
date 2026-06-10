@@ -13,11 +13,11 @@
 
 ## 生成证据
 
-- 输入复现报告：`results/already/evidence/paper_reproduction_report.json`
-- 复现报告生成入口：`scripts/verify_paper_reproduction.py`
+- 输入复现报告：`results/already/evidence/paper_table_reproduction_report.json`
+- 表格评估生成入口：`scripts/reproduce_paper_table_metrics.py`
 - 表格验证入口：`scripts/verify_paper_tables.py`
-- 完整包指标证据：`bundles/results_reference/full_jsonl/*/metrics.json`
-- 完整包逐样本证据：`bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`
+- 指标证据目录：`results/already/evidence/full_jsonl/*/metrics.json`
+- 逐样本证据目录：`results/already/evidence/full_jsonl/*/per_sample_metrics.jsonl`
 
 ## 数值对照
 

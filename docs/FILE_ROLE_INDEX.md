@@ -36,7 +36,9 @@
 | `results/already/figures/w4a32_visual_results.png` | 整理阶段已生成的 W4A32 selected-patch 复现图。 |
 | `results/already/figures/w4a8_visual_results.png` | 整理阶段已生成的 W4A8 selected-patch 复现图。 |
 | `results/already/figures/w4a4_visual_results.png` | 整理阶段已生成的 W4A4 selected-patch 复现图。 |
-| `results/already/evidence/paper_reproduction_report.json` | 当前已通过的论文表格与完整包图件验证 JSON，是表格对照 Markdown 的直接输入。 |
+| `results/already/evidence/full_jsonl/` | 当前已重新评估生成的论文表格完整 metrics/JSONL 证据目录。 |
+| `results/already/evidence/paper_table_reproduction_report.json` | 当前已通过的论文表格验证 JSON，是表格对照 Markdown 的直接输入。 |
+| `results/already/evidence/table_reproduction_manifest.json` | 本次表格重评估的对象、路径、环境和耗时记录。 |
 | `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
 | `results/old/README.md` | 说明整理完成后内部复跑结果的预留位置。 |
 | `results/old/figures/.gitkeep` | 保留内部复跑图件目录。 |
@@ -89,6 +91,7 @@
 | --- | --- |
 | `scripts/README.md` | 论文表格验证、图件生成和总验证脚本说明。 |
 | `scripts/export_paper_table_comparison.py` | 从论文复现 JSON 导出可读 Markdown 表格对照。 |
+| `scripts/reproduce_paper_table_metrics.py` | 从模型和测试集重新生成论文表格固定退化评估 metrics/JSONL。 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM、完整 JSONL 行数和 full bundle metrics。 |
 | `scripts/verify_paper_reproduction.py` | 汇总验证表格指标、完整包最终图、论文参考图和本地已生成图。 |
 

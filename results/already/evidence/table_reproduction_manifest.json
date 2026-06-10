@@ -1,0 +1,170 @@
+{
+  "batch_size": 64,
+  "created_at": "2026-06-10T19:56:03",
+  "dataset": "paper5_energy_filtered_perpatch_absmax_478",
+  "elapsed_seconds": 2342.279685974121,
+  "environment": {
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_devices": [
+      "NVIDIA GeForce RTX 5080"
+    ],
+    "git_branch": "main",
+    "git_commit": "e188f02c4a50821e28e2c5d01efd18a96d233bd9",
+    "platform": "Linux-6.8.0-111-generic-x86_64-with-glibc2.35",
+    "python": "/home/hanwen/anaconda3/envs/test/bin/python",
+    "python_version": "3.10.20",
+    "torch_version": "2.10.0+cu128"
+  },
+  "missing_rates": [
+    0.02,
+    0.08,
+    0.18,
+    0.28,
+    0.38
+  ],
+  "objects": [
+    {
+      "checkpoint": "bundles/checkpoints/fp32/best.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 57.39516472816467,
+      "kind": "fp32",
+      "metrics": "results/already/evidence/full_jsonl/fp32/metrics.json",
+      "object_id": "fp32",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/fp32/per_sample_metrics.jsonl",
+      "pre_checkpoint": null,
+      "relative_dir": "fp32",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/w4a32/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 172.4424216747284,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/w4a32/metrics.json",
+      "object_id": "w4a32",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/w4a32/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/w4a32/pre_recon.pth",
+      "relative_dir": "w4a32",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 235.22557473182678,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/activation_baseline/w4a8-original/metrics.json",
+      "object_id": "w4a8-original",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth",
+      "relative_dir": "activation_baseline/w4a8-original",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.986332654953,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/activation_baseline/w4a4-original/metrics.json",
+      "object_id": "w4a4-original",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth",
+      "relative_dir": "activation_baseline/w4a4-original",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/activation_granularity/ne006r-rerun2/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.56071734428406,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/activation_granularity/ne006r-rerun2/metrics.json",
+      "object_id": "ne006r-rerun2",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/activation_granularity/ne006r-rerun2/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/activation_granularity/ne006r-rerun2/pre_act_recon.pth",
+      "relative_dir": "activation_granularity/ne006r-rerun2",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007a-original/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.66467118263245,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007a-original/metrics.json",
+      "object_id": "ne007a-original",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007a-original/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007a-original/pre_act_recon.pth",
+      "relative_dir": "mixed_precision/ne007a-original",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007b-original/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.44088411331177,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007b-original/metrics.json",
+      "object_id": "ne007b-original",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007b-original/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007b-original/pre_act_recon.pth",
+      "relative_dir": "mixed_precision/ne007b-original",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007c-original/final.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.46387100219727,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007c-original/metrics.json",
+      "object_id": "ne007c-original",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/mixed_precision/ne007c-original/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/mixed_precision/ne007c-original/pre_act_recon.pth",
+      "relative_dir": "mixed_precision/ne007c-original",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/ne009/ne006r-fixed/quantized_scrn_brecq.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.59837007522583,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/ne009/ne006r-fixed/metrics.json",
+      "object_id": "ne006r-fixed",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/ne009/ne006r-fixed/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/ne009/ne006r-fixed/quantized_scrn_brecq_pre_act_recon.pth",
+      "relative_dir": "ne009/ne006r-fixed",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/ne009/budget-500/quantized_scrn_brecq.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.5328073501587,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/ne009/budget-500/metrics.json",
+      "object_id": "budget-500",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/ne009/budget-500/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/ne009/budget-500/quantized_scrn_brecq_pre_act_recon.pth",
+      "relative_dir": "ne009/budget-500",
+      "sample_count": 11950
+    },
+    {
+      "checkpoint": "bundles/checkpoints/quantized/ne009/ne007a-fixed/quantized_scrn_brecq.pth",
+      "condition_count": 25,
+      "elapsed_seconds": 234.795179605484,
+      "kind": "quant",
+      "metrics": "results/already/evidence/full_jsonl/ne009/ne007a-fixed/metrics.json",
+      "object_id": "ne007a-fixed",
+      "per_sample_metrics": "results/already/evidence/full_jsonl/ne009/ne007a-fixed/per_sample_metrics.jsonl",
+      "pre_checkpoint": "bundles/checkpoints/quantized/ne009/ne007a-fixed/quantized_scrn_brecq_pre_act_recon.pth",
+      "relative_dir": "ne009/ne007a-fixed",
+      "sample_count": 11950
+    }
+  ],
+  "output_root": "results/already/evidence/full_jsonl",
+  "seed": 20260507,
+  "snr_settings": [
+    -2.0,
+    -1.0,
+    1.0,
+    5.0,
+    10.0
+  ],
+  "testset_dir": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478"
+}

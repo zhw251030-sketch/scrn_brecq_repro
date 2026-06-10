@@ -6,4 +6,6 @@
 | --- | --- |
 | `figures/` | 已生成的四张论文复现图。 |
 | `tables/` | 已导出的论文表格复现 Markdown 对照。 |
-| `evidence/` | 已通过的论文表格与完整包图件验证 JSON。 |
+| `evidence/` | 本次重新生成的完整表格评估 JSONL、表格验证报告和评估 manifest。 |
+
+当前表格数据不是从原始完整包直接复制，而是由 `scripts/reproduce_paper_table_metrics.py` 使用 `bundles/checkpoints/` 和 `bundles/data/full/...test_478/` 重新评估生成。

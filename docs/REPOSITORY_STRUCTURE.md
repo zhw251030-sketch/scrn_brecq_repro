@@ -100,6 +100,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | `scripts/export_paper_table_comparison.py` | 从验证 JSON 导出论文值/复现值 Markdown 对照表 |
+| `scripts/reproduce_paper_table_metrics.py` | 从模型和测试集重新生成论文表格固定退化评估 metrics/JSONL |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM 和 full JSONL 行数 |
 | `scripts/verify_paper_reproduction.py` | 验证论文表格和四张最终图件 SHA256 |
 | `scripts/README.md` | 复现验证、表格对照导出和图件生成脚本的命令说明 |
@@ -115,7 +116,9 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `results/already/evidence/paper_reproduction_report.json` | 当前已通过的论文表格与完整包图件验证 JSON |
+| `results/already/evidence/full_jsonl/` | 当前已重新评估生成的论文表格完整 metrics/JSONL 证据目录 |
+| `results/already/evidence/paper_table_reproduction_report.json` | 当前已通过的论文表格验证 JSON |
+| `results/already/evidence/table_reproduction_manifest.json` | 本次表格重评估的对象、路径、环境和耗时记录 |
 | `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
 
 ### 核心包

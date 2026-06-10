@@ -52,7 +52,7 @@ figures/
 tables/
 ```
 
-当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。运行生成图件或重新评估前，需要将完整包中的 `data/` 和 `checkpoints/` 复制或符号链接到仓库根目录同名位置；完整 JSONL 仍从 `bundles/results_reference/full_jsonl/` 读取。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/figures/` 中的完整包最终图。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
+当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。`bundles/results_reference/full_jsonl/` 是原始仓库整理出的论文表格参考结果；真正重新评估生成的新表格数据应输出到 `results/new/evidence/full_jsonl/` 或当前审查用的 `results/already/evidence/full_jsonl/`。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
 
 主线数据集：
 
@@ -85,28 +85,41 @@ test patch 数: 478
 seed: 20260507
 ```
 
+重新生成表格评估数据：
+
+```bash
+conda run -n quant python scripts/reproduce_paper_table_metrics.py \
+  --output-root results/new/evidence/full_jsonl \
+  --manifest-json results/new/evidence/table_reproduction_manifest.json \
+  --device cuda \
+  --cuda-device-index 0
+```
+
 验证命令：
 
 ```bash
-conda run -n quant python scripts/verify_paper_tables.py --repo-root .
+conda run -n quant python scripts/verify_paper_tables.py \
+  --repo-root . \
+  --metrics-root results/new/evidence/full_jsonl \
+  --output-json results/new/evidence/paper_table_reproduction_report.json
 ```
 
-该脚本读取：
+该脚本读取本次重新生成的：
 
-- 完整包中的 `bundles/results_reference/full_jsonl/*/metrics.json`
-- 完整包中的 `bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`
+- `results/new/evidence/full_jsonl/*/metrics.json`
+- `results/new/evidence/full_jsonl/*/per_sample_metrics.jsonl`
 
 该脚本当前验证 39 行固定退化 SNR/SSIM，覆盖 FP32、W4A32、W4A8 original、W4A4 original、人工 mixed precision、显存约束搜索和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
 
-如需查看人可读的论文值/复现值逐行对照表，先生成 `paper_reproduction_report.json`，再运行：
+如需查看人可读的论文值/复现值逐行对照表，先生成 `paper_table_reproduction_report.json`，再运行：
 
 ```bash
 conda run -n quant python scripts/export_paper_table_comparison.py \
-  --input-json results/new/evidence/paper_reproduction_report.json \
+  --input-json results/new/evidence/paper_table_reproduction_report.json \
   --output-md results/new/tables/paper_table_reproduction_comparison.md
 ```
 
-仓库中已保留一份轻量公开对照：`results/already/tables/paper_table_reproduction_comparison.md`。该文件由 `results/already/evidence/paper_reproduction_report.json` 导出；底层指标证据来自完整包 JSONL。
+仓库中已保留一份当前已生成对照：`results/already/tables/paper_table_reproduction_comparison.md`。该文件由 `results/already/evidence/paper_table_reproduction_report.json` 导出；底层指标证据来自 `results/already/evidence/full_jsonl/`。
 
 如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
 
@@ -166,6 +179,8 @@ conda run -n quant python scripts/figure_reproduction/make_selected_patch_visual
 ```bash
 conda run -n quant python scripts/verify_paper_reproduction.py \
   --repo-root . \
+  --metrics-root results/new/evidence/full_jsonl \
+  --generated-figures-dir results/new/figures \
   --require-paper-reference \
   --require-generated-figures \
   --output-json results/new/evidence/paper_reproduction_report.json

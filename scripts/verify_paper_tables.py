@@ -12,6 +12,7 @@ from typing import Any
 DATASET = "paper5_energy_filtered_perpatch_absmax_478"
 SAMPLE_COUNT = 11950
 CONDITION_COUNT = 25
+DEFAULT_METRICS_ROOT = Path("bundles/results_reference/full_jsonl")
 
 FULL_BUNDLE_METRICS = {
     "fp32": "fp32",
@@ -70,16 +71,9 @@ EXPECTED_TABLE_ROWS = [
 ]
 
 
-def load_full_bundle_overall(repo_root: Path, object_id: str) -> dict[str, Any]:
+def load_full_bundle_overall(repo_root: Path, object_id: str, metrics_root: Path) -> dict[str, Any]:
     relative = FULL_BUNDLE_METRICS[object_id]
-    metrics_path = (
-        repo_root
-        / "bundles"
-        / "results_reference"
-        / "full_jsonl"
-        / relative
-        / "metrics.json"
-    )
+    metrics_path = repo_root / metrics_root / relative / "metrics.json"
     with metrics_path.open(encoding="utf-8") as handle:
         metrics = json.load(handle)
     overall = metrics["groups"]["overall"][0]
@@ -194,9 +188,11 @@ def matches_display_tolerance(
     )
 
 
-def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
+def verify_paper_tables(repo_root: Path, metrics_root: Path | None = None) -> dict[str, Any]:
+    metrics_root = metrics_root or DEFAULT_METRICS_ROOT
     full_bundle_by_object = {
-        object_id: load_full_bundle_overall(repo_root, object_id) for object_id in FULL_BUNDLE_METRICS
+        object_id: load_full_bundle_overall(repo_root, object_id, metrics_root)
+        for object_id in FULL_BUNDLE_METRICS
     }
     for object_id, full_bundle in full_bundle_by_object.items():
         assert_full_bundle_shape(object_id, full_bundle)
@@ -257,6 +253,7 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
         "dataset": DATASET,
         "sample_count": SAMPLE_COUNT,
         "condition_count": CONDITION_COUNT,
+        "metrics_root": str(metrics_root),
         "full_bundle_metrics": {
             object_id: {
                 "metrics_path": info["metrics_path"],
@@ -274,13 +271,19 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument(
+        "--metrics-root",
+        type=Path,
+        default=DEFAULT_METRICS_ROOT,
+        help="相对仓库根目录的 metrics/per_sample_metrics.jsonl 根目录。",
+    )
     parser.add_argument("--output-json", type=Path)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    report = verify_paper_tables(args.repo_root.resolve())
+    report = verify_paper_tables(args.repo_root.resolve(), metrics_root=args.metrics_root)
     payload = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output_json:
         args.output_json.parent.mkdir(parents=True, exist_ok=True)

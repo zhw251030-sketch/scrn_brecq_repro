@@ -6,7 +6,8 @@
 
 | 文件 | 作用 | 是否必需 |
 | --- | --- | --- |
-| `verify_paper_tables.py` | 表格复现核心脚本。读取 `bundles/results_reference/full_jsonl/` 中的 `metrics.json` 和 `per_sample_metrics.jsonl`，验证论文表格中的 SNR/SSIM、完整 JSONL 行数和主表覆盖情况。 | 是 |
+| `reproduce_paper_table_metrics.py` | 从 `bundles/checkpoints/` 和 `bundles/data/full/...test_478/` 重新跑论文表格固定退化测试，生成新的 `metrics.json` 和 `per_sample_metrics.jsonl`。 | 是 |
+| `verify_paper_tables.py` | 表格复现验证脚本。读取指定 `full_jsonl/` 目录中的 `metrics.json` 和 `per_sample_metrics.jsonl`，验证论文表格中的 SNR/SSIM、完整 JSONL 行数和主表覆盖情况。 | 是 |
 | `export_paper_table_comparison.py` | 将验证 JSON 导出为可读 Markdown 对照表，逐行列出论文值、复现值、差值和状态。 | 是 |
 | `verify_paper_reproduction.py` | 总验证入口。调用表格验证脚本，并检查四张最终论文图件是否存在和匹配。 | 是 |
 | `figure_reproduction/experiment_info.json` | 图件复现元数据，记录固定 patch 组、退化条件、模型路径、输入数据和输出策略。 | 是 |
@@ -14,10 +15,22 @@
 
 ## 表格复现
 
-先验证论文表格指标：
+先重新生成表格评估数据：
 
 ```bash
-python scripts/verify_paper_tables.py --repo-root .
+python scripts/reproduce_paper_table_metrics.py \
+  --output-root results/new/evidence/full_jsonl \
+  --manifest-json results/new/evidence/table_reproduction_manifest.json \
+  --device cuda \
+  --cuda-device-index 0
+```
+
+再验证论文表格指标：
+
+```bash
+python scripts/verify_paper_tables.py \
+  --repo-root . \
+  --metrics-root results/new/evidence/full_jsonl
 ```
 
 如需保存验证证据：
@@ -25,14 +38,15 @@ python scripts/verify_paper_tables.py --repo-root .
 ```bash
 python scripts/verify_paper_tables.py \
   --repo-root . \
-  --output-json results/new/evidence/paper_table_metrics_report.json
+  --metrics-root results/new/evidence/full_jsonl \
+  --output-json results/new/evidence/paper_table_reproduction_report.json
 ```
 
 再导出人可读的表格对照：
 
 ```bash
 python scripts/export_paper_table_comparison.py \
-  --input-json results/new/evidence/paper_reproduction_report.json \
+  --input-json results/new/evidence/paper_table_reproduction_report.json \
   --output-md results/new/tables/paper_table_reproduction_comparison.md
 ```
 
@@ -62,6 +76,8 @@ python scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
 ```bash
 python scripts/verify_paper_reproduction.py \
   --repo-root . \
+  --metrics-root results/new/evidence/full_jsonl \
+  --generated-figures-dir results/new/figures \
   --require-paper-reference \
   --require-generated-figures \
   --output-json results/new/evidence/paper_reproduction_report.json

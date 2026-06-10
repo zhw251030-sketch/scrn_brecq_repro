@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 
-DEFAULT_REPORT_PATH = Path("results/new/evidence/paper_reproduction_report.json")
+DEFAULT_REPORT_PATH = Path("results/new/evidence/paper_table_reproduction_report.json")
 DEFAULT_OUTPUT_MD = Path("results/new/tables/paper_table_reproduction_comparison.md")
 
 
@@ -68,6 +68,7 @@ def write_markdown(
     path.parent.mkdir(parents=True, exist_ok=True)
     failed = [row for row in rows if row["status"] == "fail"]
     source_report_text = display_path(repo_root, source_report)
+    metrics_root = tables.get("metrics_root", "bundles/results_reference/full_jsonl")
     lines = [
         "# 论文表格复现对照",
         "",
@@ -85,10 +86,10 @@ def write_markdown(
         "## 生成证据",
         "",
         f"- 输入复现报告：`{source_report_text}`",
-        "- 复现报告生成入口：`scripts/verify_paper_reproduction.py`",
+        "- 表格评估生成入口：`scripts/reproduce_paper_table_metrics.py`",
         "- 表格验证入口：`scripts/verify_paper_tables.py`",
-        "- 完整包指标证据：`bundles/results_reference/full_jsonl/*/metrics.json`",
-        "- 完整包逐样本证据：`bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`",
+        f"- 指标证据目录：`{metrics_root}/*/metrics.json`",
+        f"- 逐样本证据目录：`{metrics_root}/*/per_sample_metrics.jsonl`",
         "",
         "## 数值对照",
         "",

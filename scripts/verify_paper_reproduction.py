@@ -81,12 +81,18 @@ def verify_figures(
     *,
     require_paper_reference: bool,
     require_generated_figures: bool,
+    generated_figures_dir: Path | None = None,
     figure_items: Iterable[dict[str, str]] = FIGURE_ITEMS,
 ) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     for item in figure_items:
         filename = item["filename"]
         expected_sha256 = item["expected_sha256"]
+        generated_path = (
+            generated_figures_dir / filename
+            if generated_figures_dir is not None
+            else Path(item["generated_path"])
+        )
         checks = {
             "full_bundle_final": file_check(
                 repo_root / "bundles" / "figures" / filename,
@@ -99,7 +105,7 @@ def verify_figures(
                 required=require_paper_reference,
             ),
             "generated_output": file_check(
-                repo_root / item["generated_path"],
+                repo_root / generated_path,
                 expected_sha256,
                 required=require_generated_figures,
             ),
@@ -127,14 +133,17 @@ def verify_figures(
 def verify_paper_reproduction(
     repo_root: Path,
     *,
+    metrics_root: Path | None = None,
+    generated_figures_dir: Path = Path("results/new/figures"),
     require_paper_reference: bool = False,
     require_generated_figures: bool = False,
 ) -> dict[str, Any]:
-    table_report = verify_paper_tables(repo_root)
+    table_report = verify_paper_tables(repo_root, metrics_root=metrics_root)
     figure_report = verify_figures(
         repo_root,
         require_paper_reference=require_paper_reference,
         require_generated_figures=require_generated_figures,
+        generated_figures_dir=generated_figures_dir,
     )
     status = "pass" if table_report["status"] == "pass" and figure_report["status"] == "pass" else "fail"
     return {
@@ -147,6 +156,18 @@ def verify_paper_reproduction(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument(
+        "--metrics-root",
+        type=Path,
+        default=None,
+        help="相对仓库根目录的表格 metrics 根目录；默认使用完整包参考结果。",
+    )
+    parser.add_argument(
+        "--generated-figures-dir",
+        type=Path,
+        default=Path("results/new/figures"),
+        help="相对仓库根目录的本次生成图件目录。",
+    )
     parser.add_argument("--output-json", type=Path)
     parser.add_argument(
         "--require-paper-reference",
@@ -165,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     report = verify_paper_reproduction(
         args.repo_root.resolve(),
+        metrics_root=args.metrics_root,
+        generated_figures_dir=args.generated_figures_dir,
         require_paper_reference=bool(args.require_paper_reference),
         require_generated_figures=bool(args.require_generated_figures),
     )

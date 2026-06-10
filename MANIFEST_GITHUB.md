@@ -66,7 +66,8 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results/README.md`
 - `results/already/README.md`
 - `results/already/figures/*.png`
-- `results/already/evidence/paper_reproduction_report.json`
+- `results/already/evidence/paper_table_reproduction_report.json`
+- `results/already/evidence/table_reproduction_manifest.json`
 - `results/already/tables/paper_table_reproduction_comparison.md`
 - `results/old/README.md`
 - `results/old/figures/.gitkeep`
@@ -77,7 +78,7 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results/new/tables/.gitkeep`
 - `results/new/evidence/.gitkeep`
 
-GitHub 中的结果只保留当前已经生成的复现图、表格对照和验证 JSON。完整 `per_sample_metrics.jsonl` 不进入 GitHub。
+GitHub 中的结果只保留当前已经生成的复现图、表格对照、小型验证 JSON 和评估 manifest。完整 `results/*/evidence/full_jsonl/` 与 `per_sample_metrics.jsonl` 不进入 GitHub。
 
 ## 论文图件脚本
 
@@ -90,12 +91,14 @@ GitHub 中的结果只保留当前已经生成的复现图、表格对照和验�
 
 - `scripts/README.md`
 - `scripts/export_paper_table_comparison.py`
+- `scripts/reproduce_paper_table_metrics.py`
 - `scripts/verify_paper_tables.py`
 - `scripts/verify_paper_reproduction.py`
 
 这些脚本是当前论文结果闭合和人工审查的主要入口：
 
 - `export_paper_table_comparison.py` 从验证 JSON 导出论文值/复现值 Markdown 对照表。
+- `reproduce_paper_table_metrics.py` 从模型和测试集重新生成论文表格固定退化评估 metrics/JSONL。
 - `verify_paper_tables.py` 验证固定退化协议下的论文表格指标。
 - `verify_paper_reproduction.py` 同时验证表格指标、完整包最终图件 SHA256、论文参考图和本地已生成图件。
 
