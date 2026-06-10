@@ -2777,3 +2777,48 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
 - 本轮未修改 checkpoint、数据、完整 JSONL、最终图件或生成图件。
 - 本轮未运行训练、量化、重建、fixed-grid eval 或图件生成。
 - `runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json` 是 ignored 本地审计输出，不进入 GitHub。
+
+## 2026-06-10 - 阶段 14A：复现闭合后的仓库瘦身执行基线
+
+目标：
+
+- 在阶段 13A 论文图表闭合后，重新固定整理阶段的执行基线。
+- 明确后续删除或归档必须守住 `scripts/verify_paper_reproduction.py` 通过。
+- 将非最终图件目录、文档归档、配置瘦身和论文源码格式拆成后续批次。
+
+执行内容：
+
+- 新增 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md`：
+  - 记录当前 Git 跟踪文件总数为 259。
+  - 记录 `docs/` 为 81 个跟踪文件、`paper_artifacts/experiments/` 为 53 个跟踪文件、`tests/` 为 20 个跟踪文件。
+  - 写明后续整理必须运行 `git diff --check`、完整测试和 `scripts/verify_paper_reproduction.py`。
+  - 固定论文表格复现仍以 `478 x 25 = 11950` 为准。
+  - 固定最终图件只包含 `fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`。
+  - 推荐下一步优先执行 14B-1，删除三个历史专用量化候选图目录。
+- 新增 `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md`。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`，把当前推荐顺序改为 14B-1 到 14E。
+- 更新 `docs/STAGE_REVIEW_INDEX.md`。
+
+验证命令：
+
+```bash
+git diff --check
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_reproduction.py \
+  --repo-root . \
+  --require-paper-reference \
+  --require-generated-figures
+```
+
+验证结果：
+
+- `git diff --check` 通过。
+- 完整测试集合：108 个测试通过。
+- 论文图表总验证：退出码 0，总状态 `pass`。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何文件。
+- 本轮未修改运行代码、测试代码、checkpoint、数据、完整 JSONL 或最终图件。
+- 实际删除仍需用户确认。

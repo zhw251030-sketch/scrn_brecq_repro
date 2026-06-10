@@ -791,3 +791,13 @@
 | 修改 | `README.md`、`scripts/README.md` | 修改 | 是 | 是 | 同步用户可见复现命令 | 新增 `verify_paper_reproduction.py` 用法；测试数更新为 108 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 13 标记为已完成第一批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 13A 操作 | 本轮未修改运行代码以外的大文件资产 |
+
+## 阶段 14A：复现闭合后的仓库瘦身执行基线
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` | 生成 | 是 | 是 | 固定阶段 13A 后的仓库瘦身执行基线 | 记录 259 个 Git 跟踪文件、后续验证门槛和 14B-1 到 14E 执行批次 |
+| 新生成 | `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 14A 验收 | 本阶段不删除、不移动、不重命名文件 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 将阶段 12 的旧推荐顺序更新为阶段 14 执行批次 | 当前推荐先执行 14B-1，删除 3 个历史专用量化候选图目录 |
+| 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步阶段索引 | 阶段 14 标记为已完成第一批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 14A 操作 | 实际删除仍需用户确认 |

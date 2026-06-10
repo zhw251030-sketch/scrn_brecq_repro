@@ -249,6 +249,7 @@
 - 阶段 12B-2D 已降级公开图件命令入口；历史专用图件脚本和 common 辅助图件脚本保留为历史记录，不再作为当前公开入口。本阶段未删除或移动完整包资产，未重新生成 SHA256。
 - 阶段 12B-2E 已统一剩余审计文档图件入口口径；最终论文图不包含 single-shot/full-shot，三张量化视觉图均走 selected-patch 最终脚本，但 W4A8 final selected patch 组不同于 W4A32/W4A4。本阶段未删除或移动完整包资产，未重新生成 SHA256。
 - 阶段 13A 已新增论文图表闭合验证脚本；本地输出 `runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json` 受 `.gitignore` 保护，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 14A 已新增复现闭合后的仓库瘦身执行基线文档；该文档随完整包保留为后续删除/归档依据。本阶段未删除、移动或重命名文件，未新增或删除完整包大文件，未重新生成 SHA256。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试

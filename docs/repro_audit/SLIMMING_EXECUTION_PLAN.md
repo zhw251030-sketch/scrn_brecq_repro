@@ -195,11 +195,13 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 ## 当前推荐顺序
 
-1. 决定 12B-2 图件脚本是最终脚本独立化、最小 helper 保留，还是先清理 common 辅助脚本。
-2. 执行 12B-2，并同步测试和 README。
-3. 执行 12B-3 文档归档或压缩。
-4. 复核 12B-4 配置和结果摘要。
-5. 决定并执行 12C 论文源码格式。
+阶段 14A 后续更新：阶段 12B-2A 已完成最终 selected-patch 图脚本独立化，阶段 13A 已完成论文图表总验证。后续不再需要讨论是否先独立化图件脚本，推荐按 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` 执行：
+
+1. 执行 14B-1：删除 3 个历史专用量化候选图目录，并同步 README、figure map、脚本覆盖和职责文档。该批次不删除测试文件，预期仍为 108 个测试。
+2. 执行 14B-2：删除 common 辅助图件目录和 full-shot 测试，并同步 full-shot 历史说明。该批次预期测试数从 108 降为 106。
+3. 执行 14C：压缩公开文档结构，决定历史迁移文档是移入 `docs/archive/` 还是只放完整包。
+4. 执行 14D：复核补充配置和结果摘要，逐项对照 `paper/main.tex` 后再删。
+5. 执行 14E：决定并执行 `paper/` 是否纳入 GitHub 的论文源码格式。
 
 ## 当前待确认项
 
@@ -208,3 +210,9 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 - 非最终图件脚本采用“删除”还是“归档”。
 - 历史迁移文档采用“移入 `docs/archive/`”还是“完整包保留、GitHub 删除”。
 - `paper/` 是否最终纳入 GitHub。
+
+阶段 14A 后推荐的第一个确认项是：
+
+```text
+确认执行批次 14B-1：删除三个历史专用量化候选图目录，并同步更新 README、figure map、脚本覆盖和职责文档。
+```
