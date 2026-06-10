@@ -92,6 +92,7 @@
 | `docs/PAPER_REPRO_MAPPING.md` | 论文图表与资产映射 |
 | `docs/QUANT_EXPERIMENT_OVERVIEW.md` | 量化实验谱系摘要 |
 | `docs/CHECKPOINT_RESULT_AUDIT.md` | checkpoint 与结果资产边界 |
+| `docs/RESULT_CLEANUP_AUDIT.md` | 复现结果清理边界和删除记录 |
 
 ### 复现验证脚本
 

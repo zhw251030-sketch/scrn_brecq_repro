@@ -108,6 +108,7 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 - `docs/PAPER_REPRO_MAPPING.md`
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md`
 - `docs/CHECKPOINT_RESULT_AUDIT.md`
+- `docs/RESULT_CLEANUP_AUDIT.md`
 
 这些文档面向复现和发布。过程记录已从发布清单中移除。
 

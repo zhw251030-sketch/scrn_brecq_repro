@@ -54,6 +54,7 @@
 | `docs/PAPER_REPRO_MAPPING.md` | 论文图表、表格类别、结果对象和仓库资产映射。 |
 | `docs/QUANT_EXPERIMENT_OVERVIEW.md` | 量化实验谱系和当前保留对象说明。 |
 | `docs/CHECKPOINT_RESULT_AUDIT.md` | 模型与结果资产保留边界。 |
+| `docs/RESULT_CLEANUP_AUDIT.md` | 复现结果清理后的保留边界、删除候选和证据链说明。 |
 
 ## 配置
 
