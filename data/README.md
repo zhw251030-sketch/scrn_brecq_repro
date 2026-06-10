@@ -1,55 +1,25 @@
-# 数据
+# data 目录说明
 
-本目录用于区分 GitHub 公开仓库和完整离线包的数据边界。
+本目录是数据文件的挂载位置，并保存公开数据清单。GitHub 仓库只保留说明、清单和目录锚点；实际 `.npy` 数据由完整包提供。
 
-## GitHub 内容
+## 子目录作用
 
-GitHub 只跟踪：
+| 路径 | 作用 |
+| --- | --- |
+| `manifests/` | 保存数据来源、最终数据集摘要和数据准备流程说明。 |
+| `raw_segy/` | 原始 SEG-Y/SGY 的本地挂载位置；当前仓库和完整包不直接包含原始数据。 |
+| `intermediate/` | 中间数据和 FP32 示例图输入挂载位置，例如 `clear.npy` 与 `noise_and_miss.npy`。 |
+| `full/` | 最终主线 train/calibration/test 数据集挂载位置。 |
 
-- 本 README。
-- `data/manifests/` 下的小型说明和 CSV 清单。
-- 数据生成源码：`scrn_brecq/data/paper_scrn_datasets.py`、`scrn_brecq/data/per_patch_normalization.py`。
-- 数据生成命令入口：`scrn_brecq/cli/prepare_scrn_paper_datasets.py`、`scrn_brecq/cli/prepare_per_patch_normalized_datasets.py`。
+## 文件作用
 
-GitHub 不包含 `.segy`、`.sgy`、`.npy` 或完整 `manifest.json`。
-
-## 完整包内容
-
-当前完整离线包应包含：
-
-- `data/intermediate/clear.npy` 和 `data/intermediate/noise_and_miss.npy`：FP32 示例图所需默认样本。
-- `data/full/`：论文主线使用的最终 per-patch absmax 数据集。
-
-大型数组由 Git 忽略，只进入完整包。原始 SEG-Y/SGY 不进入当前 GitHub 仓库或完整包；如需从源重新生成数据，应按 `data/manifests/raw_segy_sources.csv` 另行准备到 `data/raw_segy/`。
-
-## 最终主线数据集
-
-| split | 完整包目标目录 | 样本数 |
-| --- | --- | ---: |
-| train | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | 10750 |
-| calibration | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 1024 |
-| test | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 478 |
-
-详细来源、大小和配比见：
-
-- `data/manifests/raw_segy_sources.csv`
-- `data/manifests/final_dataset_summary.csv`
-- `data/manifests/DATA_PREPARATION.md`
-
-## 数据生成命令
-
-以下命令只用于从源重新生成数据。运行前需自行准备原始 SEG-Y/SGY 到 `data/raw_segy/`：
-
-```bash
-python -m scrn_brecq.cli.prepare_scrn_paper_datasets \
-  --protocol paper5-energy-filtered \
-  --mode all \
-  --raw-segy-dir data/raw_segy \
-  --overwrite
-
-python -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
-  --mode energy-filtered \
-  --overwrite
-```
-
-读取 SEG-Y 需要安装 `segyio`。上述命令使用相对路径，不依赖本机绝对路径。
+| 文件 | 作用 |
+| --- | --- |
+| `README.md` | 说明数据目录结构和数据挂载边界。 |
+| `raw_segy/.gitkeep` | 保留原始数据挂载目录。 |
+| `intermediate/.gitkeep` | 保留中间数据挂载目录。 |
+| `full/.gitkeep` | 保留最终数据集挂载目录。 |
+| `manifests/README.md` | 说明数据清单目录中的文件作用。 |
+| `manifests/raw_segy_sources.csv` | 记录从源重新准备原始 SEG-Y/SGY 时需要的来源清单。 |
+| `manifests/final_dataset_summary.csv` | 记录最终主线 train/calibration/test 数据集摘要。 |
+| `manifests/DATA_PREPARATION.md` | 记录从原始 SEG-Y 到最终数据集的处理流程。 |
