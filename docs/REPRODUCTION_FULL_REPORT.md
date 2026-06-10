@@ -26,6 +26,8 @@ paper_artifacts/final_figures/
 SHA256SUMS.txt
 ```
 
+若完整包保留在 `bundles/scrn_brecq_repro_full/`，可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/scrn_brecq_repro_full/` 中的完整包最终图。
+
 ## 数据资产
 
 原始 SEG-Y/SGY：
@@ -140,7 +142,6 @@ python -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
 
 ```bash
 python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
-  --patch-preset paper-final \
   --device cpu
 ```
 

@@ -34,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--run-name", default="scrn_test", help="run 名称，会和时间戳组合成目录名")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--save-figure", action="store_true", help="保存输入/输出/参考对比图")
+    parser.add_argument("--figure-output", default=None, help="可选：将对比图保存到指定论文图件路径")
     return parser
 
 
@@ -73,7 +74,8 @@ def main() -> None:
     np.save(run_dir / "prediction.npy", prediction)
     write_json(run_dir / "metrics.json", metrics)
     if args.save_figure:
-        _save_comparison_figure(run_dir / "comparison.png", clean, degraded, prediction, metrics)
+        figure_path = Path(args.figure_output) if args.figure_output else run_dir / "comparison.png"
+        _save_comparison_figure(figure_path, clean, degraded, prediction, metrics)
     write_summary(
         run_dir / "summary.md",
         title="SCRN Test Run",
@@ -150,6 +152,7 @@ def _save_comparison_figure(path: Path, clean: np.ndarray, degraded: np.ndarray,
     vmin = -amplitude_limit
     vmax = amplitude_limit
 
+    path.parent.mkdir(parents=True, exist_ok=True)
     im = None
     for axis, (image, title) in zip(axes, panels):
         im = axis.imshow(image, cmap="seismic", aspect="auto", vmin=vmin, vmax=vmax)

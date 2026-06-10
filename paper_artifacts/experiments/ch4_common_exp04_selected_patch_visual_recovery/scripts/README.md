@@ -1,7 +1,7 @@
 # scripts
 
-本目录存放人工挑选 patch 视觉恢复图的本地生成脚本。
+本目录存放最终 selected-patch 量化视觉图生成脚本。
 
-- `make_selected_patch_visual_recovery.py`：根据指定 `test_XXXXX.npy` 列表生成 W4A32、W4A8、W4A4 视觉恢复候选图包。
+- `make_selected_patch_visual_recovery.py`：按论文固定 patch 组生成 W4A32、W4A8、W4A4 三张最终视觉恢复 PNG。
 
-每个图包包含一张三行总图和三张单行图；脚本生成的 PNG、PDF、manifest 和 selection summary 保留在本地，不纳入 git。
+输出固定在 `paper_artifacts/final_figures/`。脚本不生成 PDF、单 patch 图、manifest 或 selection summary。

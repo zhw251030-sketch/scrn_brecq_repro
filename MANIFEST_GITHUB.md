@@ -5,8 +5,8 @@
 ## 发布原则
 
 - GitHub 保留源码、配置、轻量结果摘要、论文图表验证脚本、短时间测试和复现说明。
-- GitHub 不保留原始 SEG-Y、NumPy 数据集、checkpoint、完整 JSONL、最终 PNG/PDF 图件、本地 `runs/` 输出或完整离线包。
-- 论文最终图件只保留生成脚本、来源映射和 manifest；图件本体由完整包提供。
+- GitHub 不保留原始 SEG-Y、NumPy 数据集、checkpoint、完整 JSONL、最终 PNG 图件、本地 `runs/` 输出或完整离线包。
+- 论文最终图件只保留生成脚本、来源映射和 SHA256 清单；图件本体由完整包提供。
 - 所有公开命令使用相对路径。
 
 ## 顶层文件
@@ -77,7 +77,6 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 
 - `paper_artifacts/README.md`
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
-- `paper_artifacts/scripts/README.md`
 - `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
 - `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/`
 
@@ -128,9 +127,6 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 - `results_reference/full_jsonl/**/*`
 - `results_reference/verification/**/*`
 - `paper_artifacts/final_figures/*.png`
-- `paper_artifacts/final_figures/*.pdf`
-- `paper_artifacts/**/candidates/`
 - `paper_artifacts/**/final/*.png`
-- `paper_artifacts/**/final/*.pdf`
 - `__pycache__/`
 - `.pytest_cache/`

@@ -54,6 +54,8 @@ results_reference/verification/
 paper_artifacts/final_figures/
 ```
 
+如果完整包解压在 `bundles/scrn_brecq_repro_full/`，运行生成图件或重新评估前，需要将其中的 `data/`、`checkpoints/`、`results_reference/full_jsonl/` 等大文件目录复制或符号链接到仓库根目录同名位置。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/scrn_brecq_repro_full/` 中的完整包最终图。
+
 主线数据集：
 
 | split | 完整包目标目录 | 样本数 |
@@ -72,7 +74,7 @@ paper_artifacts/final_figures/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-删除非最终图件辅助目录和 full-shot 辅助测试后，当前完整测试集合为 106 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+删除非最终图件辅助目录、full-shot 辅助测试和旧 FP32 双模型对比测试后，当前完整测试集合为 104 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 
@@ -116,10 +118,10 @@ conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
 
 | 图件 | 复现入口 |
 | --- | --- |
-| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure` |
-| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32 --patch-preset paper-final` |
-| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8 --patch-preset paper-final` |
-| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4 --patch-preset paper-final` |
+| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` |
+| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32` |
+| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8` |
+| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4` |
 
 三张量化视觉图不是 single-shot/full-shot 图，而是 selected-patch 图。最终 patch 组为：
 
@@ -133,9 +135,10 @@ conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
 
 ```bash
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
-  --patch-preset paper-final \
   --device cpu
 ```
+
+脚本输出固定为 `paper_artifacts/final_figures/w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`，不再生成 PDF、单 patch 图或候选版本目录。
 
 ## 论文图表总验证
 

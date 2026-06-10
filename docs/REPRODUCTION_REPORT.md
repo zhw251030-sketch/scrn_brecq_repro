@@ -18,7 +18,7 @@ GitHub 不保留：
 - NumPy 数据集。
 - checkpoint。
 - 完整 JSONL。
-- 最终 PNG/PDF 图件。
+- 最终 PNG 图件。
 - 本地 `runs/` 输出和完整离线包。
 
 ## 数据协议
@@ -84,7 +84,6 @@ python scripts/verify_paper_tables.py --repo-root .
 
 ```bash
 python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
-  --patch-preset paper-final \
   --device cpu
 ```
 

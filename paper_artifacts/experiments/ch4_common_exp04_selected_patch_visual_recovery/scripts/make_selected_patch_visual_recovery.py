@@ -1,9 +1,8 @@
-"""Generate visual recovery figure packages for manually selected test patches."""
+"""Generate final paper visual recovery PNGs for selected test patches."""
 
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -45,14 +44,18 @@ from scrn_repro.utils import snr_db, ssim_score  # noqa: E402
 
 
 EXPERIMENT_INFO_PATH = EXPERIMENT_DIR / "experiment_info.json"
+FINAL_FIGURE_DIR = REPO_ROOT / "paper_artifacts" / "final_figures"
 FIGURE_SETS = ("w4a32", "w4a8", "w4a4")
-SHARED_PATCH_FILES = ("test_000376.npy", "test_000388.npy", "test_000397.npy")
-PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET = {
-    "w4a32": SHARED_PATCH_FILES,
-    "w4a8": ("test_000320.npy", "test_000344.npy", "test_000359.npy"),
-    "w4a4": SHARED_PATCH_FILES,
+FINAL_FIGURE_FILENAMES = {
+    "w4a32": "w4a32_visual_results.png",
+    "w4a8": "w4a8_visual_results.png",
+    "w4a4": "w4a4_visual_results.png",
 }
-DEFAULT_PATCH_FILES = SHARED_PATCH_FILES
+PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET = {
+    "w4a32": ("test_000376.npy", "test_000388.npy", "test_000397.npy"),
+    "w4a8": ("test_000320.npy", "test_000344.npy", "test_000359.npy"),
+    "w4a4": ("test_000376.npy", "test_000388.npy", "test_000397.npy"),
+}
 DEFAULT_TESTSET_ID = "paper5_energy_filtered_perpatch_absmax_478"
 DEFAULT_SEED = 20260507
 DEFAULT_CONDITION_INDEX = 12
@@ -71,13 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--figure-set", choices=["all", *FIGURE_SETS], default="all")
     parser.add_argument("--experiment-info", default=str(EXPERIMENT_INFO_PATH))
-    parser.add_argument(
-        "--patch-preset",
-        choices=["paper-final", "shared"],
-        default="paper-final",
-        help="paper-final follows the final paper figure manifests; shared keeps the legacy common three-patch set.",
-    )
-    parser.add_argument("--patch-files", nargs="+", default=None)
+    parser.add_argument("--output-dir", default=str(FINAL_FIGURE_DIR))
     parser.add_argument("--condition-index", type=int, default=DEFAULT_CONDITION_INDEX)
     parser.add_argument("--snr-setting-db", type=float, default=DEFAULT_SNR_SETTING_DB)
     parser.add_argument("--missing-rate", type=float, default=DEFAULT_MISSING_RATE)
@@ -112,7 +109,7 @@ def main() -> None:
     print(f"generated_sets={len(generated)} elapsed={elapsed:.2f}s", flush=True)
     for item in generated:
         print(
-            "figure_set={figure_set} version={version} patches={patches} combined_png={combined_png} manifest={manifest}".format(
+            "figure_set={figure_set} patches={patches} output_png={output_png}".format(
                 **item
             ),
             flush=True,
@@ -127,14 +124,10 @@ def requested_figure_sets(figure_set: str) -> list[str]:
     return [figure_set]
 
 
-def patch_files_for_figure_set(args: argparse.Namespace, figure_set: str) -> tuple[str, ...]:
-    if args.patch_files is not None:
-        return tuple(str(item) for item in args.patch_files)
-    if str(args.patch_preset) == "paper-final":
-        return PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET[figure_set]
-    if str(args.patch_preset) == "shared":
-        return SHARED_PATCH_FILES
-    raise ValueError(f"Unsupported patch_preset: {args.patch_preset}")
+def patch_files_for_figure_set(figure_set: str) -> tuple[str, ...]:
+    if figure_set not in PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET:
+        raise ValueError(f"Unsupported figure_set: {figure_set}")
+    return PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET[figure_set]
 
 
 def cuda_device_index_for_eval(device_arg: str, cuda_device_index: int) -> int | None:
@@ -151,7 +144,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
     metrics_path = repo_path(source_artifacts["per_sample_metrics"])
     eval_dataset_dir = repo_path(source_artifacts["test_dataset"])
     rows = read_jsonl_rows(metrics_path)
-    patch_files = patch_files_for_figure_set(args, figure_set)
+    patch_files = patch_files_for_figure_set(figure_set)
     selected_rows = select_patch_rows(
         rows,
         patch_files=patch_files,
@@ -159,23 +152,18 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         missing_rate=float(args.missing_rate),
         condition_index=int(args.condition_index),
     )
-    version = next_version(candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version="v001")["candidate_dir"])
-    paths = candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version=version, patch_files=patch_files)
+    output_png = final_figure_path(repo_path(args.output_dir), figure_set=figure_set)
     source_map, source_warnings = load_manifest_source_map(eval_dataset_dir)
     scale_map, scale_warnings = load_manifest_scale_map(eval_dataset_dir)
-    metadata_map = load_patch_metadata_map(eval_dataset_dir)
 
     if figure_set == "w4a32":
         bundles = load_w4a32_bundles(source_artifacts, device)
         render_row = render_w4a32_row
-        columns = [label for _key, label in W4A32_COLUMNS]
     else:
         bundles = load_activation_bundles(source_artifacts, device)
         render_row = render_activation_row
-        columns = [label for _key, label in display_activation_columns(activation_label)]
 
     display_rows: list[dict[str, Any]] = []
-    manifest_rows: list[dict[str, Any]] = []
     for selected in selected_rows:
         rendered = render_row(
             selected,
@@ -188,16 +176,9 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
             device=device,
         )
         display_rows.append(rendered)
-        manifest_row = manifest_row_for_figure_set(
-            figure_set=figure_set,
-            selected=selected,
-            rendered=rendered,
-        )
-        manifest_row.update(metadata_map.get(str(selected["patch_file"]), {}))
-        manifest_rows.append(manifest_row)
 
     save_compact_grid(
-        paths["combined_png"],
+        output_png,
         display_rows=display_rows,
         figure_set=figure_set,
         activation_label=activation_label,
@@ -206,172 +187,25 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         column_label_style=str(args.column_label_style),
         colorbar_style=str(args.colorbar_style),
     )
-    save_compact_grid(
-        paths["combined_pdf"],
-        display_rows=display_rows,
-        figure_set=figure_set,
-        activation_label=activation_label,
-        row_label_style=str(args.row_label_style),
-        panel_metric_style=str(args.panel_metric_style),
-        column_label_style=str(args.column_label_style),
-        colorbar_style=str(args.colorbar_style),
-    )
-    for row in display_rows:
-        patch_file = str(row["patch_file"])
-        save_single_row_grid(
-            paths["row_pngs"][patch_file],
-            row=row,
-            figure_set=figure_set,
-            activation_label=activation_label,
-            row_label_style=str(args.row_label_style),
-            panel_metric_style=str(args.panel_metric_style),
-            column_label_style=str(args.column_label_style),
-            colorbar_style=str(args.colorbar_style),
+    if source_warnings or scale_warnings:
+        print(
+            f"figure_set={figure_set} warnings={len(source_warnings) + len(scale_warnings)}",
+            flush=True,
         )
-        save_single_row_grid(
-            paths["row_pdfs"][patch_file],
-            row=row,
-            figure_set=figure_set,
-            activation_label=activation_label,
-            row_label_style=str(args.row_label_style),
-            panel_metric_style=str(args.panel_metric_style),
-            column_label_style=str(args.column_label_style),
-            colorbar_style=str(args.colorbar_style),
-        )
-
-    figure_files = build_figure_files(paths)
-    manifest = build_manifest(
-        version=version,
-        figure_set=figure_set,
-        figure_files=figure_files,
-        source_artifacts=source_artifacts,
-        selected_patch_files=patch_files,
-        condition={
-            "condition_index": int(args.condition_index),
-            "snr_setting_db": float(args.snr_setting_db),
-            "missing_rate": float(args.missing_rate),
-        },
-        seed=int(args.seed),
-        rows=manifest_rows,
-        manifest_warnings=source_warnings + scale_warnings,
-        row_label_style=str(args.row_label_style),
-        panel_metric_style=str(args.panel_metric_style),
-        column_label_style=str(args.column_label_style),
-        colorbar_style=str(args.colorbar_style),
-        columns=columns,
-    )
-    write_json(paths["manifest"], manifest)
-    write_selection_summary(paths["summary"], manifest=manifest)
     del bundles
     if device.type == "cuda":
         torch.cuda.empty_cache()
     return {
         "figure_set": figure_set,
-        "version": version,
         "patches": ",".join(str(item) for item in patch_files),
-        "combined_png": paths["combined_png"],
-        "manifest": paths["manifest"],
+        "output_png": output_png,
     }
 
-def manifest_row_for_figure_set(
-    *,
-    figure_set: str,
-    selected: Mapping[str, Any],
-    rendered: Mapping[str, Any],
-) -> dict[str, Any]:
-    selection = selected["selection"]
-    if figure_set == "w4a32":
-        manifest_row = manifest_row_from_w4a32_metrics(
-            selected,
-            row_label=str(selection["row_label"]),
-            selection_method=str(selection["method"]),
-        )
-    else:
-        manifest_row = manifest_row_from_activation_metrics(
-            selected,
-            row_label=str(selection["row_label"]),
-            selection_method=str(selection["method"]),
-            w4a32_final_snr_db=float(rendered["computed_panel_metrics"]["w4a32_final"]["snr_db"]),
-        )
-    manifest_row["normalization_scale"] = rendered["normalization_scale"]
-    manifest_row["computed_panel_metrics"] = rendered["computed_panel_metrics"]
-    return manifest_row
 
-
-def manifest_row_from_w4a32_metrics(
-    row: Mapping[str, Any],
-    *,
-    row_label: str,
-    selection_method: str,
-) -> dict[str, Any]:
-    required_fields = (
-        "testset_id",
-        "patch_index",
-        "patch_file",
-        "source",
-        "condition_index",
-        "snr_setting_db",
-        "missing_rate",
-        "fp32_snr_db",
-        "quant_pre_recon_snr_db",
-        "quant_post_recon_snr_db",
-        "quant_post_minus_fp32_snr_db",
-    )
-    manifest_row = {field: row[field] for field in required_fields}
-    for optional_field in (
-        "input_snr_db",
-        "input_ssim",
-        "fp32_ssim",
-        "quant_pre_recon_ssim",
-        "quant_post_recon_ssim",
-        "quant_pre_minus_fp32_snr_db",
-        "quant_post_minus_pre_snr_db",
-        "quant_post_minus_pre_ssim",
-    ):
-        if optional_field in row:
-            manifest_row[optional_field] = row[optional_field]
-    manifest_row["selection"] = dict(row.get("selection", {}))
-    manifest_row["selection"].setdefault("row_label", row_label)
-    manifest_row["selection"].setdefault("method", selection_method)
-    return manifest_row
-
-
-def manifest_row_from_activation_metrics(
-    row: Mapping[str, Any],
-    *,
-    row_label: str,
-    selection_method: str,
-    w4a32_final_snr_db: float,
-) -> dict[str, Any]:
-    fields = (
-        "testset_id",
-        "patch_index",
-        "patch_file",
-        "source",
-        "condition_index",
-        "snr_setting_db",
-        "missing_rate",
-        "input_snr_db",
-        "input_ssim",
-        "fp32_snr_db",
-        "fp32_ssim",
-        "quant_pre_recon_snr_db",
-        "quant_pre_recon_ssim",
-        "quant_post_recon_snr_db",
-        "quant_post_recon_ssim",
-        "quant_pre_minus_fp32_snr_db",
-        "quant_post_minus_fp32_snr_db",
-        "quant_post_minus_pre_snr_db",
-    )
-    manifest_row = {field: row[field] for field in fields if field in row}
-    manifest_row["w4a32_final_snr_db"] = float(w4a32_final_snr_db)
-    manifest_row["activation_pre_snr_db"] = float(row["quant_pre_recon_snr_db"])
-    manifest_row["activation_final_snr_db"] = float(row["quant_post_recon_snr_db"])
-    manifest_row["activation_final_minus_fp32_snr_db"] = float(row["quant_post_minus_fp32_snr_db"])
-    manifest_row["selection"] = dict(row.get("selection", {}))
-    manifest_row["selection"].setdefault("row_label", row_label)
-    manifest_row["selection"].setdefault("method", selection_method)
-    return manifest_row
+def final_figure_path(output_dir: Path, *, figure_set: str) -> Path:
+    if figure_set not in FINAL_FIGURE_FILENAMES:
+        raise ValueError(f"Unsupported figure_set: {figure_set}")
+    return output_dir / FINAL_FIGURE_FILENAMES[figure_set]
 
 
 def render_w4a32_row(
@@ -649,29 +483,6 @@ def save_compact_grid(
     plt.close(fig)
 
 
-def save_single_row_grid(
-    path: Path,
-    *,
-    row: Mapping[str, Any],
-    figure_set: str,
-    activation_label: str,
-    row_label_style: str,
-    panel_metric_style: str,
-    column_label_style: str,
-    colorbar_style: str,
-) -> None:
-    save_compact_grid(
-        path,
-        display_rows=[row],
-        figure_set=figure_set,
-        activation_label=activation_label,
-        row_label_style=row_label_style,
-        panel_metric_style=panel_metric_style,
-        column_label_style=column_label_style,
-        colorbar_style=colorbar_style,
-    )
-
-
 def display_columns_for_figure_set(figure_set: str, *, activation_label: str) -> list[tuple[str, str]]:
     if figure_set == "w4a32":
         return W4A32_COLUMNS
@@ -691,17 +502,7 @@ def display_activation_columns(activation_label: str) -> list[tuple[str, str]]:
     ]
 
 
-def single_row_figsize(figure_set: str) -> tuple[float, float]:
-    if figure_set == "w4a32":
-        return (14.2, 2.65)
-    if figure_set in {"w4a8", "w4a4"}:
-        return (16.8, 2.55)
-    raise ValueError(f"Unsupported figure_set: {figure_set}")
-
-
 def grid_figsize(figure_set: str, *, row_count: int) -> tuple[float, float]:
-    if row_count == 1:
-        return single_row_figsize(figure_set)
     if figure_set == "w4a32":
         return (14.2, 7.2)
     if figure_set in {"w4a8", "w4a4"}:
@@ -739,10 +540,6 @@ def compact_panel_aspect() -> str:
     return "auto"
 
 
-def single_row_colorbar_ticks(row_limit: float) -> list[float]:
-    return colorbar_ticks(row_limit)
-
-
 def colorbar_ticks(row_limit: float) -> list[float]:
     limit = float(row_limit)
     return [float(item) for item in np.linspace(-limit, limit, 7)]
@@ -752,28 +549,6 @@ def format_colorbar_tick(value: float) -> str:
     if abs(float(value)) < 0.0005:
         return "0.000"
     return f"{float(value):.3f}"
-
-
-def load_patch_metadata_map(dataset_dir: str | Path) -> dict[str, dict[str, Any]]:
-    manifest = read_json(Path(dataset_dir) / "manifest.json")
-    metadata: dict[str, dict[str, Any]] = {}
-    fields = (
-        "source",
-        "source_file",
-        "region_index",
-        "top",
-        "left",
-        "normalization_scale",
-        "zero_or_tiny_scale",
-        "input_file",
-        "output_sha256",
-    )
-    for sample in manifest.get("samples", []):
-        patch_file = str(sample.get("output_file", ""))
-        if not patch_file:
-            continue
-        metadata[patch_file] = {field: sample[field] for field in fields if field in sample}
-    return metadata
 
 
 def select_patch_rows(
@@ -813,184 +588,6 @@ def select_patch_rows(
         }
         selected.append(row)
     return selected
-
-
-def candidate_paths(
-    experiment_dir: Path,
-    *,
-    figure_set: str,
-    version: str,
-    patch_files: Sequence[str] = DEFAULT_PATCH_FILES,
-) -> dict[str, Any]:
-    if figure_set not in FIGURE_SETS:
-        raise ValueError(f"Unsupported figure_set: {figure_set}")
-    candidate_dir = experiment_dir / "candidates" / f"{figure_set}_selected_patches"
-    stem = f"fig_ch4_selected_patches_{figure_set}_{version}"
-    row_pngs = {
-        str(patch_file): candidate_dir / f"{stem}_{Path(str(patch_file)).stem}.png"
-        for patch_file in patch_files
-    }
-    row_pdfs = {
-        str(patch_file): candidate_dir / f"{stem}_{Path(str(patch_file)).stem}.pdf"
-        for patch_file in patch_files
-    }
-    return {
-        "candidate_dir": candidate_dir,
-        "combined_png": candidate_dir / f"{stem}.png",
-        "combined_pdf": candidate_dir / f"{stem}.pdf",
-        "row_pngs": row_pngs,
-        "row_pdfs": row_pdfs,
-        "manifest": candidate_dir / f"manifest_{version}.json",
-        "summary": candidate_dir / f"selection_summary_{version}.md",
-        # Backward-compatible aliases for old tests/scripts.
-        "png": candidate_dir / f"{stem}.png",
-        "pdf": candidate_dir / f"{stem}.pdf",
-    }
-
-
-def build_figure_files(paths: Mapping[str, Any]) -> dict[str, Any]:
-    return {
-        "combined": {
-            "png": relpath_or_str(paths["combined_png"]),
-            "pdf": relpath_or_str(paths["combined_pdf"]),
-        },
-        "single_rows": {
-            patch_file: {
-                "png": relpath_or_str(paths["row_pngs"][patch_file]),
-                "pdf": relpath_or_str(paths["row_pdfs"][patch_file]),
-            }
-            for patch_file in paths["row_pngs"]
-        },
-    }
-
-
-def build_manifest(
-    *,
-    version: str,
-    figure_set: str,
-    figure_files: Mapping[str, Any],
-    source_artifacts: Mapping[str, Any],
-    selected_patch_files: Sequence[str],
-    condition: Mapping[str, float | int],
-    seed: int,
-    rows: Sequence[Mapping[str, Any]],
-    manifest_warnings: Sequence[str],
-    row_label_style: str,
-    panel_metric_style: str,
-    column_label_style: str,
-    colorbar_style: str,
-    columns: Sequence[str],
-) -> dict[str, Any]:
-    return {
-        "experiment_id": "ch4_common_exp04_selected_patch_visual_recovery",
-        "version": version,
-        "figure_set": figure_set,
-        "created_at": datetime.now().isoformat(timespec="seconds"),
-        "figure_files": dict(figure_files),
-        "source_artifacts": dict(source_artifacts),
-        "selected_patch_files": list(selected_patch_files),
-        "condition": {
-            "condition_index": int(condition["condition_index"]),
-            "snr_setting_db": float(condition["snr_setting_db"]),
-            "missing_rate": float(condition["missing_rate"]),
-        },
-        "seed": int(seed),
-        "selection_policy": {
-            "description": "Use user-selected fixed test patches under the medium degradation condition.",
-            "source": "manual selection from clean patch atlas",
-            "patch_files": list(selected_patch_files),
-        },
-        "display_protocol": {
-            "layout": "combined 3-row figure plus one single-row figure per selected patch",
-            "columns": list(columns),
-            "colormap": "seismic",
-            "amplitude_space": "restored from normalized per-patch absmax for display",
-            "color_scaling": "symmetric per row across all panels",
-            "metric_space": "normalized per-patch absmax",
-            "row_label_style": row_label_style,
-            "panel_metric_style": panel_metric_style,
-            "column_label_style": column_label_style,
-            "colorbar_style": colorbar_style,
-            "single_row_figsize": list(single_row_figsize(figure_set)),
-            "single_row_colorbar_tick_count": len(single_row_colorbar_ticks(1.0)),
-            "compact_layout": {
-                "horizontal_panel_spacing": 0.0,
-                "single_row_spacing": compact_grid_spacing(row_count=1),
-                "combined_spacing": compact_grid_spacing(row_count=max(2, len(rows))),
-            },
-            "colorbar_tick_format": "fixed three-decimal labels for short decimal amplitudes",
-        },
-        "manifest_warnings": list(manifest_warnings),
-        "rows": list(rows),
-    }
-
-
-def write_selection_summary(path: Path, *, manifest: Mapping[str, Any]) -> None:
-    lines = [
-        f"# selected patches {manifest['figure_set']} {manifest['version']}",
-        "",
-        "## 图件文件",
-        "",
-        f"- combined PNG：`{manifest['figure_files']['combined']['png']}`",
-        f"- combined PDF：`{manifest['figure_files']['combined']['pdf']}`",
-        "",
-        "## 单行图",
-        "",
-    ]
-    for patch_file, files in manifest["figure_files"]["single_rows"].items():
-        lines.append(f"- `{patch_file}`：`{files['png']}` / `{files['pdf']}`")
-    lines.extend(
-        [
-            "",
-            "## 选中样本",
-            "",
-            "| row | source | patch_index | patch_file | top | left | FP32 SNR | reference SNR | pre SNR | final SNR | final - FP32 |",
-            "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|",
-        ]
-    )
-    for row in manifest["rows"]:
-        selection = row["selection"]
-        reference_snr = row.get("w4a32_final_snr_db", row.get("quant_post_recon_snr_db", ""))
-        pre_snr = row.get("activation_pre_snr_db", row.get("quant_pre_recon_snr_db", ""))
-        final_snr = row.get("activation_final_snr_db", row.get("quant_post_recon_snr_db", ""))
-        final_delta = row.get("activation_final_minus_fp32_snr_db", row.get("quant_post_minus_fp32_snr_db", ""))
-        lines.append(
-            "| {label} | {source} | {patch_index} | {patch_file} | {top} | {left} | {fp32:.4f} | {reference} | {pre} | {final} | {delta} |".format(
-                label=selection["row_label"],
-                source=row.get("source", "unknown"),
-                patch_index=int(row["patch_index"]),
-                patch_file=row["patch_file"],
-                top=int(row.get("top", -1)),
-                left=int(row.get("left", -1)),
-                fp32=float(row["fp32_snr_db"]),
-                reference=format_optional_float(reference_snr),
-                pre=format_optional_float(pre_snr),
-                final=format_optional_float(final_snr),
-                delta=format_optional_float(final_delta),
-            )
-        )
-    lines.extend(
-        [
-            "",
-            "## 说明",
-            "",
-            "- 本图包使用用户从 clean patch atlas 中人工挑选的三个测试样本。",
-            "- 每个 figure_set 输出 1 张三行总图和 3 张单行图。",
-            "- 三行总图保留原始论文图比例；单行图使用紧凑高度，避免单个 patch 被纵向拉伸。",
-            "- 子图水平间距压缩为 0，仅保留标题和色标需要的空间。",
-            "- 色标按行独立设置，单行图使用更密的色标刻度；短小数按三位小数显示，避免出现 0.00599 这类尾数。",
-            "- 精确样本来源以 manifest 为准。",
-            "",
-        ]
-    )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines), encoding="utf-8")
-
-
-def format_optional_float(value: Any) -> str:
-    if value == "":
-        return ""
-    return f"{float(value):.4f}"
 
 
 def column_title_text(label: str, *, row_index: int, style: str) -> str:
@@ -1051,34 +648,13 @@ def read_jsonl_rows(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def write_json(path: Path, payload: Mapping[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-
 def repo_path(path: str | Path) -> Path:
     candidate = Path(path)
     return candidate if candidate.is_absolute() else REPO_ROOT / candidate
 
 
-def relpath_or_str(path: Path) -> str:
-    try:
-        return str(path.resolve().relative_to(REPO_ROOT))
-    except ValueError:
-        return str(path)
-
-
 def nearly_equal(left: float, right: float, *, tolerance: float = 1e-9) -> bool:
     return abs(float(left) - float(right)) <= float(tolerance)
-
-
-def next_version(candidate_dir: Path) -> str:
-    existing: list[int] = []
-    for path in candidate_dir.glob("manifest_v*.json"):
-        match = re.fullmatch(r"manifest_v(\d{3})\.json", path.name)
-        if match:
-            existing.append(int(match.group(1)))
-    return f"v{(max(existing) + 1 if existing else 1):03d}"
 
 
 if __name__ == "__main__":

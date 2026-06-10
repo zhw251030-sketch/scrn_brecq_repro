@@ -39,8 +39,6 @@ results_reference/full_jsonl/**
 results_reference/verification/**
 paper_artifacts/final_figures/**
 bundles/**
-paper_artifacts/experiments/**/candidates/**
-paper_artifacts/experiments/**/final/**
 
 # 默认不进入 GitHub 跟踪的大型文件类型
 *.npy
@@ -82,8 +80,6 @@ paper_artifacts/experiments/**/final/**
 !results_reference/verification/
 !results_reference/verification/.gitkeep
 !paper_artifacts/README.md
-!paper_artifacts/scripts/
-!paper_artifacts/scripts/**
 !paper_artifacts/final_figures/
 !paper_artifacts/final_figures/.gitkeep
 !paper_artifacts/final_figures/FIGURE_MANIFEST.md

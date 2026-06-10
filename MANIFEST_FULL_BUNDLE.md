@@ -113,7 +113,7 @@ bundles/scrn_brecq_repro_full/
 | `w4a8_visual_results.png` | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
 | `w4a4_visual_results.png` | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
 
-模型结构图和未用于论文实验复现的候选 PNG/PDF 不默认进入完整包。
+模型结构图和未用于论文实验复现的候选图不默认进入完整包。
 
 ## 论文复现验证
 
@@ -152,5 +152,5 @@ sha256sum -c --quiet SHA256SUMS.txt
 - 失败 run。
 - 临时 smoke/probe run。
 - `__pycache__/`、`.pytest_cache/`、conda 环境目录、pip 缓存。
-- 非论文最终图件目录中的候选 PNG/PDF。
+- 非论文最终图件目录中的候选图。
 - 与论文表格、最终图件、checkpoint 验证无关的历史开发日志。

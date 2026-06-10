@@ -31,10 +31,10 @@
 
 | 论文图件 | 复现入口 | 完整包最终图 |
 | --- | --- | --- |
-| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure` | `paper_artifacts/final_figures/fp32_example.png` |
-| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32 --patch-preset paper-final` | `paper_artifacts/final_figures/w4a32_visual_results.png` |
-| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8 --patch-preset paper-final` | `paper_artifacts/final_figures/w4a8_visual_results.png` |
-| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4 --patch-preset paper-final` | `paper_artifacts/final_figures/w4a4_visual_results.png` |
+| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` | `paper_artifacts/final_figures/fp32_example.png` |
+| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32` | `paper_artifacts/final_figures/w4a32_visual_results.png` |
+| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8` | `paper_artifacts/final_figures/w4a8_visual_results.png` |
+| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4` | `paper_artifacts/final_figures/w4a4_visual_results.png` |
 
 量化图件使用 selected-patch 测试集样本：
 

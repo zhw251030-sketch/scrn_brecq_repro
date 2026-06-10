@@ -57,7 +57,7 @@ GitHub 只保留：
 - `epoch_080.pth` 等可由 `best.pth` 替代的训练中间 checkpoint。
 - 名称含 `smoke`、`probe` 或半程测试的 checkpoint。
 - 失败 run、重复 run、缓存。
-- 未用于论文表格或最终图件的候选 PNG/PDF。
+- 未用于论文表格或最终图件的候选图件、单 patch 图和 PDF。
 
 ## 验证
 

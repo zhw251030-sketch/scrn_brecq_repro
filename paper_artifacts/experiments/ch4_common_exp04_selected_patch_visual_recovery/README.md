@@ -14,7 +14,6 @@
 
 ```bash
 python scripts/make_selected_patch_visual_recovery.py \
-  --patch-preset paper-final \
   --device cpu
 ```
 
@@ -22,10 +21,9 @@ python scripts/make_selected_patch_visual_recovery.py \
 
 ```bash
 python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
-  --patch-preset paper-final \
   --device cpu
 ```
 
 ## 输出
 
-脚本输出到 `candidates/<figure_set>_selected_patches/`，目录会自动创建并由 Git 忽略。最终论文 PNG 由完整包 `paper_artifacts/final_figures/` 提供。
+脚本输出到 `paper_artifacts/final_figures/`，只生成三张最终论文 PNG，不生成 PDF、单 patch 图或候选版本目录。

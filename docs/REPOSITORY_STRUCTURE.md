@@ -59,8 +59,8 @@
 | --- | --- |
 | 论文表格验证 | `scripts/verify_paper_tables.py` |
 | 论文图表总验证 | `scripts/verify_paper_reproduction.py` |
-| FP32 单样本图 | `python -m scrn_repro.cli.test_scrn --save-figure` |
-| 三张量化视觉图 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` |
+| FP32 单样本图 | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` |
+| 三张量化视觉图 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` |
 | W4A32 checkpoint 生成 | `python -m scrn_brecq.cli.quantize_scrn --config configs/default_quant_config.json` |
 | W4A8/W4A4/NE009 checkpoint 生成 | `python -m scrn_brecq.cli.activation_only_quantize_scrn --config ...` |
 | 固定退化网格评估 | `python -m scrn_brecq.cli.evaluate_quantized_scrn_grid` |
