@@ -21,6 +21,7 @@
 
 - 表格结果以完整 test set 固定退化协议为准，即 478 个 test patch 乘以 25 个退化条件，共 11950 条样本条件组合。阶段 11G 的 2 样本、1 条件 fixed-grid eval 只证明脚本链路可用，不替代论文表格结果。
 - 图件结果以最终论文指定对象为准。最终量化图采用 selected-patch 口径：W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`；W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。clean atlas、shot window atlas 和 W4A32 full-shot 候选图已证明辅助脚本可运行，但不属于最终论文图清单。
+- 阶段 12B-2D 后，当前公开图件主入口只展示 `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`。历史专用图件脚本和 common 辅助图件脚本的 `--help`/实跑结果保留为历史审计记录，不再作为当前公开复现入口。
 
 本轮未执行 L5，也未执行 FP32 fixed-grid eval 或完整图件复现：
 
@@ -37,7 +38,7 @@
 | 包导入检查 | 通过，`import scrn_repro, scrn_brecq` 成功 |
 | SCRN CLI `--help` | 4 个通过 |
 | BRECQ CLI `--help` | 12 个通过 |
-| 图件脚本 `--help` | 6 个通过 |
+| 图件脚本 `--help` | 历史 6 个通过；当前公开主入口 1 个 |
 | JSON 配置/元信息文件 | 22 个 |
 | 关键输入路径检查 | 56 个，缺失 0 个 |
 | 本机绝对路径命中 | 0 |
@@ -93,12 +94,12 @@
 
 | 脚本 | 对应图件/任务 | 状态 |
 | --- | --- | --- |
-| `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | W4A32 视觉恢复 | L1 通过 |
-| `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | W4A8/W4A4 激活量化视觉恢复 | L1 通过 |
-| `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | L1 通过；阶段 11G 第六批已完成 478 样本、10 页图册 CPU 实跑 |
-| `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | L1 通过；阶段 11G 第六批已完成 Shots0001 五炮、175 个窗口、8 页图册 CPU 实跑 |
-| `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | L1 通过；阶段 11G 第六批已完成 W4A32 full-shot CPU 实跑 |
-| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | L1 通过；阶段 11G 第四批已完成 W4A32/W4A8/W4A4 单 patch CPU 实跑，第五批已完成三样本 CPU 实跑 |
+| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 指定 patch 视觉恢复 | 当前公开图件主入口；L1 通过；阶段 11G 第四批已完成 W4A32/W4A8/W4A4 单 patch CPU 实跑，第五批已完成三样本 CPU 实跑 |
+| `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | W4A32 历史候选视觉恢复 | 历史 L1 通过；阶段 12B-2D 后不作为当前公开入口 |
+| `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | W4A8/W4A4 历史候选激活量化视觉恢复 | 历史 L1 通过；阶段 12B-2D 后不作为当前公开入口 |
+| `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 测试集 clean patch atlas | 历史 L1 通过；阶段 11G 第六批已完成 478 样本、10 页图册 CPU 实跑；阶段 12B-2D 后不作为当前公开入口 |
+| `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | shot/window atlas | 历史 L1 通过；阶段 11G 第六批已完成 Shots0001 五炮、175 个窗口、8 页图册 CPU 实跑；阶段 12B-2D 后不作为当前公开入口 |
+| `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 整炮恢复图 | 历史 L1 通过；阶段 11G 第六批已完成 W4A32 full-shot CPU 实跑；阶段 12B-2D 后不作为当前公开入口 |
 
 ### 仓库级辅助脚本
 
@@ -133,9 +134,9 @@
 | NE009 selector/search realization | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py`、`scrn_brecq/cli/activation_only_quantize_scrn.py` | `configs/activation_quantization/ne009/*.json` | NE008H selector、W4A32 checkpoint、cali 数据 | fixed/budget realization checkpoint | L2 | 通过 | `w4a8-fixed`/`w4a4-fixed` 只作为 NE009 参考 |
 | checkpoint verification | `scrn_brecq/cli/verify_quantized_scrn.py` | 命令参数 | 已有 checkpoint、默认评估样本 | verification JSON | L4 | 通过 | W4A32 single final、W4A8 original final、W4A4 original final 已做 CPU 最小 verification |
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
-| W4A32 图件 | `make_selected_patch_visual_recovery.py`、`make_w4a32_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | `paper-final` 复跑 PNG 与最终论文 PNG 的 SHA256 一致；专用 W4A32 脚本仍只做 `--help` |
-| W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py`、`make_activation_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | W4A8 使用最终论文 patch 组 `test_000320/344/359`；三张量化图已 SHA256 一致，original/fixed 口径保持分离 |
-| 测试样本和 shot 辅助图件 | atlas/full-shot/selected-patch scripts | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选/诊断图 | L3 common 辅助 | 通过 | clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；不作为最终论文图完成证据 |
+| W4A32 图件 | `make_selected_patch_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | `paper-final` 复跑 PNG 与最终论文 PNG 的 SHA256 一致；历史专用 W4A32 脚本不再作为当前入口 |
+| W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | W4A8 使用最终论文 patch 组 `test_000320/344/359`；三张量化图已 SHA256 一致，original/fixed 口径保持分离；历史 activation 图脚本不再作为当前入口 |
+| 测试样本和 shot 辅助图件 | atlas/full-shot 历史辅助脚本 | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选/诊断图 | L3 common 辅助 | 历史通过 | clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；不作为最终论文图完成证据，阶段 12B-2D 后不作为当前公开入口 |
 
 ## L2 路径闭合结果
 

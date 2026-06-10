@@ -1,20 +1,25 @@
 # 图件脚本说明
 
-本目录放置图件脚本的统一说明。具体脚本保留在 `paper_artifacts/experiments/*/scripts/` 下，这样可以保留原图件实验与候选目录的对应关系。
+本目录放置图件脚本的统一说明。公开复现主入口只保留最终论文图件所需脚本；历史候选图、样本选择和 full-shot 诊断脚本不再作为当前主要命令展示。
 
 ## 主要命令
 
-以下命令默认依赖完整包中的数据、checkpoint 和完整 JSONL。阶段 8 只验证脚本语法和帮助信息，不批量生成图件。
+以下命令默认依赖完整包中的数据、checkpoint 和完整 JSONL。
 
 ```bash
-conda run -n quant python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py --help
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 conda run -n quant python -m scrn_brecq.cli.visualize_quantized_scrn_grid --help
 ```
+
+生成最终三张量化视觉图时使用：
+
+```bash
+conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --patch-preset paper-final \
+  --device cpu
+```
+
+阶段 12B-2A 后，最终 selected-patch 图脚本已不再依赖历史 W4A32/W4A8/W4A4 专用图件目录。`ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/`、`ch4_3_exp02_w4a4_visual_recovery/`、`ch4_common_exp01_testset_clean_patch_atlas/`、`ch4_common_exp02_shot_window_visualization/` 和 `ch4_common_exp03_shots0001_full_shot_recovery/` 已列入删除候选，不再作为当前公开图件命令入口。
 
 ## 输出边界
 

@@ -78,9 +78,9 @@ paper/
 | --- | --- | --- | --- |
 | SCRN 整体结构及 FFB 示意图 | `fig:scrn_network_structure` | `paper/figures/scrn_network_structure.png` | 不处理，用户已说明不用管 |
 | FP32 典型恢复结果 | `fig:fp32_example` | `paper/figures/fp32_example.png` | 阶段 11I 已确认可由 `scrn_repro.cli.test_scrn --save-figure` 使用完整包 FP32 checkpoint 和默认样本复现到 SHA256 一致 |
-| W4A32 典型恢复结果 | `fig:w4a32_visual_results` | `paper/figures/w4a32_visual_results.png` | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery` 脚本和最终图 |
-| W4A8 典型恢复结果 | `fig:w4a8_visual_results` | `paper/figures/w4a8_visual_results.png` | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery` 脚本和最终图 |
-| W4A4 典型恢复结果 | `fig:w4a4_visual_results` | `paper/figures/w4a4_visual_results.png` | `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery` 脚本和最终图 |
+| W4A32 典型恢复结果 | `fig:w4a32_visual_results` | `paper/figures/w4a32_visual_results.png` | 阶段 12B-2A 已确认可由 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` 复现到 SHA256 一致 |
+| W4A8 典型恢复结果 | `fig:w4a8_visual_results` | `paper/figures/w4a8_visual_results.png` | 阶段 12B-2A 已确认可由 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` 复现到 SHA256 一致，patch 组为 `test_000320/344/359` |
+| W4A4 典型恢复结果 | `fig:w4a4_visual_results` | `paper/figures/w4a4_visual_results.png` | 阶段 12B-2A 已确认可由 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` 复现到 SHA256 一致 |
 
 注意：`paper/main.tex` 中部分 `includegraphics` 路径未带 `figures/` 前缀，阶段 8 迁移图件脚本时不应直接依赖本地论文路径。
 

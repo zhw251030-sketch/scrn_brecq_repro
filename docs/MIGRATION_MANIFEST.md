@@ -754,3 +754,16 @@
 | 修改 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` | 修改 | 是 | 是 | 补充候选清单后续方案 | 标明推荐删除策略和两批执行 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第七批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2C 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |
+
+## 阶段 12B-2D：公开图件命令入口降级
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 修改 | `paper_artifacts/scripts/README.md` | 修改 | 是 | 是 | 降低公开图件命令入口复杂度 | 当前主要命令只保留最终 selected-patch 图脚本和通用 grid 可视化辅助入口 |
+| 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 同步图件目录状态 | common 辅助图件目录标注为非最终辅助和删除候选 |
+| 修改 | `docs/PAPER_REPRO_MAPPING.md` | 修改 | 是 | 是 | 修正论文图件复现资产映射 | 三张最终量化图统一指向最终 selected-patch 脚本 |
+| 修改 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` | 修改 | 是 | 是 | 区分历史覆盖记录和当前公开入口 | 历史图件脚本标注为不作为当前公开入口 |
+| 修改 | `docs/repro_audit/REPRO_COMMAND_RESULTS.md` | 修改 | 是 | 是 | 保留历史命令结果并补充当前入口说明 | 历史命令不再作为当前公开入口 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2D 验收 | 本阶段不删除、不移动、不重命名文件 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第八批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2D 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |

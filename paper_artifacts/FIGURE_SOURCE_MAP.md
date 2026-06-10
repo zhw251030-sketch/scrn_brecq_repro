@@ -22,20 +22,22 @@
 | SCRN 网络结构图 | 模型结构说明 | 不处理 | 用户已说明模型结构图不用管 | 不作为阶段 8 复现资产 |
 | `empty-resolution.pdf` | 本地论文参考中存在 | 未在 `paper/main.tex` 中发现明确引用 | 无 | 阶段 8 排除 |
 
-## 共同图件实验
+## 图件实验目录状态
 
-| 实验目录 | 脚本 | 作用 | GitHub | 完整包 |
+| 实验目录 | 脚本 | 作用 | GitHub 发布版状态 | 完整包 |
 | --- | --- | --- | --- | --- |
-| `ch4_common_exp01_testset_clean_patch_atlas` | `scripts/make_testset_clean_atlas.py` | 生成测试集 clean patch atlas，用于挑选展示样本 | 脚本和轻量说明 | 生成出的候选图和候选 manifest |
-| `ch4_common_exp02_shot_window_visualization` | `scripts/make_shot_window_atlas.py` | 从 `shots0001_0200.segy` 生成 shot/window 可视化 | 脚本和轻量说明 | 原始 SEG-Y、候选图和候选 manifest |
-| `ch4_common_exp03_shots0001_full_shot_recovery` | `scripts/make_full_shot_recovery.py` | 用 patch 滑窗方式生成整 shot 恢复图 | 脚本和轻量说明 | 原始 SEG-Y、W4A32 checkpoint、候选图和候选 manifest |
-| `ch4_common_exp04_selected_patch_visual_recovery` | `scripts/make_selected_patch_visual_recovery.py` | 对指定测试 patch 生成 W4A32/W4A8/W4A4 对比图 | 脚本和轻量说明 | 三类量化 checkpoint、测试集、完整 JSONL、候选图 |
+| `ch4_common_exp04_selected_patch_visual_recovery` | `scripts/make_selected_patch_visual_recovery.py` | 对指定测试 patch 生成 W4A32/W4A8/W4A4 对比图 | 当前唯一量化图复现入口，必须保留 | 三类量化 checkpoint、测试集、完整 JSONL、候选图 |
+| `ch4_common_exp01_testset_clean_patch_atlas` | `scripts/make_testset_clean_atlas.py` | 生成测试集 clean patch atlas，用于挑选展示样本 | 非最终辅助目录，删除候选，不作为当前入口 | 历史候选图和候选 manifest 可作为诊断痕迹 |
+| `ch4_common_exp02_shot_window_visualization` | `scripts/make_shot_window_atlas.py` | 从 `shots0001_0200.segy` 生成 shot/window 可视化 | 非最终辅助目录，删除候选，不作为当前入口 | 原始 SEG-Y、历史候选图和候选 manifest 可作为诊断痕迹 |
+| `ch4_common_exp03_shots0001_full_shot_recovery` | `scripts/make_full_shot_recovery.py` | 用 patch 滑窗方式生成整 shot 恢复图 | 非最终 full-shot 诊断目录，删除候选，不作为当前入口 | 原始 SEG-Y、W4A32 checkpoint、历史候选图和候选 manifest 可作为诊断痕迹 |
 
 阶段 11G 后续更正：最终论文图清单没有采用 `ch4_common_exp03_shots0001_full_shot_recovery` 的单炮/全炮候选图。`ch4_common_exp01`、`ch4_common_exp02` 和 `ch4_common_exp03` 可作为样本选择、窗口定位或诊断辅助，不作为最终论文图件复现完成证据。最终论文量化图应以 `ch4_common_exp04_selected_patch_visual_recovery` 的 `paper-final` patch preset 为准，其中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`，W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
 
 阶段 11J 进一步复核：三张最终量化视觉图均不是单炮/full-shot 图。它们来自同一个基础测试集 `paper5_energy_filtered_perpatch_absmax_478` 的 selected patch 子集，但三个 figure set 的 selected patch 组不完全相同；表格结果仍使用完整 478 个 test patch 乘以 25 个固定退化条件的 11950 条评估结果。
 
 阶段 12B-2A 进一步整理：`make_selected_patch_visual_recovery.py` 已不再依赖 W4A32/W4A8/W4A4 历史专用图件脚本或历史 `experiment_info.json`。三类最终图的 source artifacts 已并入 `ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json`，并复跑 `paper-final` 到三张 PNG 与论文最终图 SHA256 完全一致。历史专用脚本后续只作为删除或归档候选，不再是最终图复现入口。
+
+阶段 12B-2D 进一步整理：`paper_artifacts/scripts/README.md` 已将历史专用图件脚本和 common 辅助图件脚本从当前主要命令中移除。公开复现入口只展示最终 selected-patch 图脚本和通用 grid 可视化辅助入口。
 
 ## 路径适配
 

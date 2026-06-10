@@ -2661,3 +2661,38 @@ SHA256：
 - 本轮未修改运行代码、测试代码或完整包大文件。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 实际删除仍需用户确认后执行。
+
+## 2026-06-10 - 阶段 12B-2D：公开图件命令入口降级
+
+目标：
+
+- 在实际删除非最终图件目录前，先降低公开说明中的入口复杂度。
+- 让当前公开图件命令只展示最终论文图件所需入口。
+- 保留历史脚本覆盖和 common 辅助图件实跑结果为历史审计记录。
+
+执行内容：
+
+- 修改 `paper_artifacts/scripts/README.md`：
+  - 删除历史 W4A32/W4A8/W4A4 专用脚本、clean atlas、shot window atlas、full-shot 脚本的主要命令展示。
+  - 只保留最终 selected-patch 图脚本和通用 grid 可视化辅助入口。
+- 修改 `paper_artifacts/FIGURE_SOURCE_MAP.md`：
+  - 将 common 图件实验表改为图件实验目录状态表。
+  - 标明 `ch4_common_exp04_selected_patch_visual_recovery/` 是当前唯一量化图复现入口。
+  - 标明 common atlas/full-shot 是非最终辅助目录和删除候选。
+- 修改 `docs/PAPER_REPRO_MAPPING.md`：
+  - 将 W4A32/W4A8/W4A4 三张典型恢复图全部指向最终 selected-patch 脚本。
+- 修改 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`：
+  - 区分历史 `--help` 通过记录和当前公开主入口。
+  - 将历史图件脚本标注为不作为当前公开入口。
+- 修改 `docs/repro_audit/REPRO_COMMAND_RESULTS.md`：
+  - 保留历史命令结果并补充当前入口说明。
+- 新增 `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何文件。
+- 本轮未修改运行代码、测试代码或完整包大文件。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 历史图件目录的实际删除仍需用户确认。

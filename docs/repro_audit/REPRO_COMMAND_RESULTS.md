@@ -13,6 +13,8 @@
 
 ## L1 导入与帮助入口
 
+下表保留阶段 11 实际运行过的历史命令结果。阶段 12B-2D 后，当前公开图件命令入口只展示最终 selected-patch 图脚本；历史专用图件脚本和 common 辅助图件脚本不再作为当前公开入口。
+
 | 命令 | 结果 |
 | --- | --- |
 | `PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -c "import scrn_repro, scrn_brecq; print('import ok')"` | 通过 |
@@ -97,7 +99,7 @@
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后复跑通过，105 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
-| 6 个图件脚本 `--help` | 全部通过 |
+| 6 个图件脚本 `--help` | 历史全部通过；阶段 12B-2D 后当前公开图件主入口为 1 个 selected-patch 脚本 |
 
 边界：本轮未运行训练、量化、fixed-grid eval 或图件生成；`test` conda 环境和 pip 缓存不进入 GitHub 或完整包。
 
