@@ -5,7 +5,7 @@ import unittest
 
 
 SCRIPT_PATH = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[2]
     / "scripts"
     / "figure_reproduction"
     / "make_selected_patch_visual_recovery.py"

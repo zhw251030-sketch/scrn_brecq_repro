@@ -14,7 +14,7 @@
 | `MANIFEST_GITHUB.md` | GitHub 发布内容清单 |
 | `MANIFEST_FULL_BUNDLE.md` | 完整离线包内容清单 |
 
-逐文件职责见 `docs/FILE_ROLE_INDEX.md`。该索引由 `tests/test_repository_file_role_index.py` 检查，保证当前 Git 跟踪文件都有说明。
+逐文件职责见 `docs/FILE_ROLE_INDEX.md`。该索引由 `tests/repository/test_repository_file_role_index.py` 检查，保证当前 Git 跟踪文件都有说明。
 
 ## 源码目录
 
@@ -73,7 +73,7 @@
 
 ## 测试
 
-`tests/` 保留不依赖大数据和 checkpoint 的短时间回归测试，覆盖数据生成、配置、量化模块、packed 工具、评估入口、论文表格验证和最终图件脚本。完整复现能力由单元测试和 `scripts/verify_paper_reproduction.py` 共同确认。
+`tests/` 保留不依赖大数据和 checkpoint 的短时间回归测试，并按 `repository/`、`reproduction/`、`scrn/`、`data/`、`brecq/` 分组。测试覆盖数据生成、配置、量化模块、packed 工具、评估入口、论文表格验证和最终图件脚本。完整复现能力由单元测试和 `scripts/verify_paper_reproduction.py` 共同确认。
 
 ## 文件级索引
 

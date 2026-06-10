@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 
-SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "verify_paper_reproduction.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[2] / "scripts" / "verify_paper_reproduction.py"
 
 
 def load_script_module():

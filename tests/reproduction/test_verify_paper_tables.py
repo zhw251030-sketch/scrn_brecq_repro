@@ -4,8 +4,8 @@ import tempfile
 import unittest
 
 
-SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "verify_paper_tables.py"
-REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_PATH = Path(__file__).resolve().parents[2] / "scripts" / "verify_paper_tables.py"
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_script_module():

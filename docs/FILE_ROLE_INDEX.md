@@ -169,23 +169,29 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `tests/README.md` | 测试边界说明，明确不保留 smoke test。 |
-| `tests/test_repository_file_role_index.py` | 校验本文件覆盖所有 Git 跟踪文件。 |
-| `tests/test_verify_paper_tables.py` | 测试论文表格验证脚本和关键结果行。 |
-| `tests/test_verify_paper_reproduction.py` | 测试论文图表总验证脚本。 |
-| `tests/test_export_paper_table_comparison.py` | 测试表格对照报告导出脚本。 |
-| `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 测试最终 selected-patch 图脚本的样本、文件名和输出策略。 |
-| `tests/test_paper_scrn_datasets.py` | 测试论文数据集生成和 manifest 逻辑。 |
-| `tests/test_per_patch_normalization.py` | 测试 per-patch 归一化数据生成逻辑。 |
-| `tests/test_evaluate_scrn_multi.py` | 测试 FP32 多条件评估入口。 |
-| `tests/test_brecq_activation_only_config.py` | 测试激活量化配置解析和应用。 |
-| `tests/test_brecq_ne009_selector_manifest.py` | 测试 NE009 selector manifest 与配置一致性。 |
-| `tests/test_brecq_activation_precision.py` | 测试 mixed precision 激活选择逻辑。 |
-| `tests/test_brecq_activation_range.py` | 测试激活范围初始化、截断和搜索。 |
-| `tests/test_brecq_activation_scale_constraints.py` | 测试激活量化尺度约束。 |
-| `tests/test_brecq_eval_helpers.py` | 测试量化评估共享工具。 |
-| `tests/test_brecq_evaluate_quantized_scrn_grid.py` | 测试固定退化网格量化评估入口。 |
-| `tests/test_brecq_verify_quantized_scrn.py` | 测试量化 checkpoint verification 逻辑。 |
-| `tests/test_brecq_estimate_deployment_memory.py` | 测试理论峰值显存估计。 |
-| `tests/test_brecq_packed_export.py` | 测试 packed 导出。 |
-| `tests/test_brecq_packed_deployment.py` | 测试 packed 恢复和部署等价性。 |
+| `tests/__init__.py` | 测试包初始化，保证 `unittest discover` 可递归发现子目录测试。 |
+| `tests/README.md` | 测试目录结构、测试边界和逐文件职责说明。 |
+| `tests/repository/__init__.py` | 仓库结构测试子包初始化。 |
+| `tests/repository/test_repository_file_role_index.py` | 校验本文件覆盖所有 Git 跟踪文件。 |
+| `tests/reproduction/__init__.py` | 论文复现输出测试子包初始化。 |
+| `tests/reproduction/test_verify_paper_tables.py` | 测试论文表格验证脚本和关键结果行。 |
+| `tests/reproduction/test_verify_paper_reproduction.py` | 测试论文图表总验证脚本。 |
+| `tests/reproduction/test_export_paper_table_comparison.py` | 测试表格对照报告导出脚本。 |
+| `tests/reproduction/test_figure_reproduction_selected_patch_visual_recovery.py` | 测试最终 selected-patch 图脚本的样本、文件名和输出策略。 |
+| `tests/data/__init__.py` | 数据集测试子包初始化。 |
+| `tests/data/test_paper_scrn_datasets.py` | 测试论文数据集生成和 manifest 逻辑。 |
+| `tests/data/test_per_patch_normalization.py` | 测试 per-patch 归一化数据生成逻辑。 |
+| `tests/scrn/__init__.py` | SCRN FP32 测试子包初始化。 |
+| `tests/scrn/test_evaluate_scrn_multi.py` | 测试 FP32 多条件评估入口。 |
+| `tests/brecq/__init__.py` | BRECQ 量化测试子包初始化。 |
+| `tests/brecq/test_activation_only_config.py` | 测试激活量化配置解析和应用。 |
+| `tests/brecq/test_ne009_selector_manifest.py` | 测试 NE009 selector manifest 与配置一致性。 |
+| `tests/brecq/test_activation_precision.py` | 测试 mixed precision 激活选择逻辑。 |
+| `tests/brecq/test_activation_range.py` | 测试激活范围初始化、截断和搜索。 |
+| `tests/brecq/test_activation_scale_constraints.py` | 测试激活量化尺度约束。 |
+| `tests/brecq/test_eval_helpers.py` | 测试量化评估共享工具。 |
+| `tests/brecq/test_evaluate_quantized_scrn_grid.py` | 测试固定退化网格量化评估入口。 |
+| `tests/brecq/test_verify_quantized_scrn.py` | 测试量化 checkpoint verification 逻辑。 |
+| `tests/brecq/test_estimate_deployment_memory.py` | 测试理论峰值显存估计。 |
+| `tests/brecq/test_packed_export.py` | 测试 packed 导出。 |
+| `tests/brecq/test_packed_deployment.py` | 测试 packed 恢复和部署等价性。 |
