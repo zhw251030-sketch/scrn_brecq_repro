@@ -301,10 +301,18 @@ paper_artifacts/scripts/README.md
 帮助命令：
 
 ```bash
-conda run -n quant python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 ```
+
+阶段 12B-2D 后，历史 W4A32/W4A8/W4A4 专用图件脚本不再作为当前公开图件入口；最终论文三张量化图统一由 selected-patch 脚本复现。
+
+最终论文图清单不包含单炮/full-shot 图件。三张量化视觉图均由 selected-patch 脚本生成，但 W4A8 original 与 W4A32/W4A4 使用的最终样本组不同：
+
+| 图件 | 最终样本 |
+| --- | --- |
+| W4A32 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+| W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
+| W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
 
 ## 阶段 10 状态与待完成事项
 

@@ -103,13 +103,24 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s t
 - `python -m scrn_brecq.cli.activation_only_quantize_scrn --help`
 - `python -m scrn_brecq.cli.materialize_ne008h_activation_selectors --help`
 
-关键“使用模型测试和出图”入口 `--help` 均通过：
+关键“使用模型测试和出图”入口 `--help` 均通过。阶段 12B-2D 后，当前公开图件入口只保留最终 selected-patch 脚本；历史专用图件脚本不再作为当前公开入口。
 
 - `python -m scrn_brecq.cli.evaluate_quantized_scrn_grid --help`
 - `python -m scrn_brecq.cli.verify_quantized_scrn --help`
+- `python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help`
+
+阶段 12B-2E 复核最终论文图清单后确认：单炮/full-shot 图件不是最终论文图完成证据。完整包中的图件复现链路应以 selected-patch 最终脚本为准；三类量化视觉图来自同一个基础测试集 `paper5_energy_filtered_perpatch_absmax_478`，但最终样本组不完全相同：
+
+| 图件 | 最终样本 |
+| --- | --- |
+| W4A32 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+| W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
+| W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+
+历史已验证但已降级的图件入口：
+
 - `python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help`
 - `python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help`
-- `python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help`
 
 本阶段只检查入口解析，不启动长时间训练、量化、fixed-grid eval 或图件生成。
 

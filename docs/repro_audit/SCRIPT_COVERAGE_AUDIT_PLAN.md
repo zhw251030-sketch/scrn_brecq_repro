@@ -119,12 +119,12 @@ docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md
 
 | 论文图件或图件准备 | 脚本 | 主要作用 | 需要确认 |
 | --- | --- | --- | --- |
-| W4A32 视觉恢复 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | 生成 W4A32 pre/weight/final 视觉对比候选图 | 使用 `w4a32-single` checkpoint 和完整 JSONL |
-| W4A8/W4A4 视觉恢复 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | 生成 W4A8 或 W4A4 激活量化视觉恢复图 | W4A8/W4A4 必须指向 original，不指向 fixed |
-| 测试集 clean patch atlas | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 生成测试样本浏览图册 | 需确认输入数据路径和输出目录 |
-| shot/window 可视化 | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | 基于原始 SEG-Y 生成 shot/window 浏览图 | 需要完整包原始 SEG-Y |
-| 整炮恢复图 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 用滑窗推理生成整炮恢复图 | 需要完整包原始 SEG-Y、测试数据和 checkpoint |
-| 指定 patch 对比图 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 生成 W4A32/W4A8/W4A4 指定 patch 对比图 | 需要三类 checkpoint、测试数据和完整 JSONL |
+| 最终 W4A32/W4A8/W4A4 视觉恢复 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 生成最终论文三张量化视觉图 | 当前公开图件主入口；需要三类 checkpoint、测试数据和完整 JSONL；默认 `--patch-preset paper-final` 中 W4A8 使用 `test_000320/344/359`，W4A32/W4A4 使用 `test_000376/388/397` |
+| W4A32 历史候选视觉恢复 | `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | 生成 W4A32 pre/weight/final 候选图 | 历史已验证，阶段 12B-2D 后不作为当前公开入口 |
+| W4A8/W4A4 历史候选视觉恢复 | `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | 生成 W4A8 或 W4A4 激活量化候选图 | 历史已验证，阶段 12B-2D 后不作为当前公开入口 |
+| 测试集 clean patch atlas | `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py` | 生成测试样本浏览图册 | 历史辅助脚本，后续删除候选 |
+| shot/window 可视化 | `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py` | 基于原始 SEG-Y 生成 shot/window 浏览图 | 历史辅助脚本，后续删除候选 |
+| 整炮恢复图 | `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` | 用滑窗推理生成整炮恢复图 | 历史辅助脚本，后续删除候选；最终论文图清单未使用单炮/full-shot |
 
 ## 覆盖矩阵字段
 
@@ -199,13 +199,16 @@ conda run -n quant python -m scrn_brecq.cli.estimate_deployment_memory --help
 图件脚本检查：
 
 ```bash
-conda run -n quant python paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py --help
-conda run -n quant python paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py --help
 conda run -n quant python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --help
 ```
+
+阶段 12B-2D 后，图件脚本当前公开入口只保留 selected-patch 脚本。其余历史图件脚本的 `--help` 结果保留在阶段 11 审计记录中，不再作为当前计划入口。
+
+阶段 12B-2E 复核最终论文图和 selected-patch manifest 后，本计划进一步明确：
+
+- 单炮/full-shot 不是最终论文图目标，不作为图件测试复现优先级。
+- W4A32/W4A8/W4A4 三张最终量化图不强制使用同一组测试 patch。
+- 表格复现仍按完整 test set 固定退化协议，即 478 个 test patch 乘以 25 个退化条件。
 
 记录：
 

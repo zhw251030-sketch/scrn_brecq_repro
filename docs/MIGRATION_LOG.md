@@ -2696,3 +2696,37 @@ SHA256：
 - 本轮未修改运行代码、测试代码或完整包大文件。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 历史图件目录的实际删除仍需用户确认。
+
+## 2026-06-10 - 阶段 12B-2E：剩余审计文档图件入口口径统一
+
+目标：
+
+- 根据最终论文图清单再次复核图件复现目标。
+- 明确单炮/full-shot 不属于最终论文图件。
+- 明确 W4A32、W4A8 original、W4A4 original 三张量化图的 selected patch 组不完全相同。
+- 将剩余审计和报告文档中的当前入口说明统一到最终 selected-patch 脚本。
+
+执行内容：
+
+- 修改 `docs/repro_audit/ENVIRONMENT_AUDIT.md`：
+  - 将阶段 12B-2A 后当前完整测试集合更新为 105 个测试通过。
+  - 补充 `--patch-preset paper-final` 下三类量化图的最终样本组。
+- 修改 `docs/repro_audit/FULL_BUNDLE_AUDIT.md`：
+  - 在图件复现入口中写明 single-shot/full-shot 不是最终论文图完成证据。
+  - 补充 W4A32、W4A8 original、W4A4 original 的最终样本组表。
+- 修改 `docs/REPRODUCTION_FULL_REPORT.md`：
+  - 补充最终论文图不包含 single-shot/full-shot。
+  - 补充三张最终量化图的 selected patch 组差异。
+- 修改 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md`：
+  - 将 full-shot 明确标记为历史辅助脚本。
+  - 补充图件复现和表格复现的边界。
+- 新增 `docs/stage_reviews/STAGE_12B_FIGURE_AUDIT_ENTRY_ALIGNMENT_REVIEW.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何文件。
+- 本轮未修改运行代码、测试代码、checkpoint、数据、完整 JSONL 或最终图件。
+- 本轮未运行训练、量化、重建、fixed-grid eval 或图件生成。
+- 历史图件目录的实际删除仍需用户确认。

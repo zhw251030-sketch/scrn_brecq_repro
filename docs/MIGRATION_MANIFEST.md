@@ -767,3 +767,15 @@
 | 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2D 验收 | 本阶段不删除、不移动、不重命名文件 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第八批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2D 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |
+
+## 阶段 12B-2E：剩余审计文档图件入口口径统一
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 修改 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前入口与测试数量口径 | 阶段 12B-2A 后当前完整测试集合为 105 个；补充最终三类量化图样本组 |
+| 修改 | `docs/repro_audit/FULL_BUNDLE_AUDIT.md` | 修改 | 是 | 是 | 同步完整包图件复现入口边界 | 明确 single-shot/full-shot 非最终论文图，selected-patch 样本组不完全相同 |
+| 修改 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 同步完整复现报告图件口径 | 补充最终论文图不含 full-shot 和三类样本组表 |
+| 修改 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步脚本覆盖计划优先级 | full-shot 标为历史辅助脚本；表格仍按 478x25 fixed-grid 协议 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_AUDIT_ENTRY_ALIGNMENT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2E 验收 | 记录本轮复核依据、结论、修改文件和边界 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第九批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2E 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |

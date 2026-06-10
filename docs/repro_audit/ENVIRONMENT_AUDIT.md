@@ -81,17 +81,23 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后，当前完整测试集合通过，`Ran 104 tests`，`OK`。
+结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后通过，`Ran 104 tests`，`OK`。阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后，当前完整测试集合通过，`Ran 105 tests`，`OK`。
 
 ### CLI 与图件脚本入口
 
-本轮检查 22 个 `--help` 入口，全部通过：
+阶段 11F 曾检查 22 个 `--help` 入口，全部通过。阶段 12B-2D 后，历史图件脚本不再作为当前公开入口；当前公开图件入口只保留最终 selected-patch 脚本。
+
+阶段 12B-2E 复核最终论文图清单后确认：单炮/full-shot 图件没有进入最终论文图；三张量化视觉图均使用 selected-patch 脚本，但各 figure set 的最终样本组不完全相同。当前公开入口的默认 `--patch-preset paper-final` 应保持：
+
+- W4A32：`test_000376.npy`、`test_000388.npy`、`test_000397.npy`
+- W4A8 original：`test_000320.npy`、`test_000344.npy`、`test_000359.npy`
+- W4A4 original：`test_000376.npy`、`test_000388.npy`、`test_000397.npy`
 
 | 类别 | 数量 | 结果 |
 | --- | --- | --- |
 | SCRN CLI | 4 | 通过 |
 | BRECQ CLI | 12 | 通过 |
-| 图件脚本 | 6 | 通过 |
+| 图件脚本 | 历史 6 个，当前公开 1 个 | 历史通过，当前入口已降级 |
 
 覆盖入口：
 
@@ -111,12 +117,15 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 - `scrn_brecq.cli.materialize_ne008h_activation_selectors`
 - `scrn_brecq.cli.estimate_deployment_memory`
 - `scrn_brecq.cli.profile_quantized_scrn_memory`
+- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`
+
+历史已验证但不再作为当前公开入口的图件脚本：
+
 - `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py`
 - `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py`
 - `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/scripts/make_testset_clean_atlas.py`
 - `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/scripts/make_shot_window_atlas.py`
 - `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py`
-- `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`
 
 ## 运行注意事项
 

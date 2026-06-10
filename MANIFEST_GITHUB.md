@@ -322,6 +322,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B-2D 已降级公开图件命令入口：`paper_artifacts/scripts/README.md` 当前只展示最终 selected-patch 图脚本和通用 grid 可视化辅助入口；历史专用图件脚本和 common 辅助图件脚本保留为历史审计记录，不再作为当前公开入口。本阶段新增 `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md`，未删除、移动或重命名任何文件。
 
+阶段 12B-2E 已统一剩余审计文档中的图件入口口径：`docs/repro_audit/ENVIRONMENT_AUDIT.md`、`docs/repro_audit/FULL_BUNDLE_AUDIT.md`、`docs/REPRODUCTION_FULL_REPORT.md` 和 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` 均明确最终论文图不包含 single-shot/full-shot，且 W4A8 final selected patch 组不同于 W4A32/W4A4。本阶段新增 `docs/stage_reviews/STAGE_12B_FIGURE_AUDIT_ENTRY_ALIGNMENT_REVIEW.md`，未删除、移动或重命名任何文件。
+
 阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
 
 ## 待分类内容
