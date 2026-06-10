@@ -42,8 +42,8 @@ from scrn_repro.training import collect_environment, write_json
 
 DATASET_ID = "paper5_energy_filtered_perpatch_absmax_478"
 DEFAULT_TESTSET_DIR = Path("bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478")
-DEFAULT_OUTPUT_ROOT = Path("results/already/evidence/full_jsonl")
-DEFAULT_RUN_MANIFEST = Path("results/already/evidence/table_reproduction_manifest.json")
+DEFAULT_OUTPUT_ROOT = Path("results/new/evidence/full_jsonl")
+DEFAULT_RUN_MANIFEST = Path("results/new/evidence/table_reproduction_manifest.json")
 DEFAULT_SEED = 20260507
 DEFAULT_BATCH_SIZE = 64
 DEFAULT_SNR_SETTINGS = (-2.0, -1.0, 1.0, 5.0, 10.0)

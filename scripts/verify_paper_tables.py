@@ -229,7 +229,7 @@ def verify_paper_tables(repo_root: Path, metrics_root: Path | None = None) -> di
             paper_ssim,
         ):
             status = "pass_display_tolerance_note"
-            note = "论文值与完整包 raw 指标在显示精度容差内一致"
+            note = "论文值与当前 metrics raw 指标在显示精度容差内一致"
 
         report_rows.append(
             {

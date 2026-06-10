@@ -68,14 +68,14 @@
         "W4A32 final"
       ],
       "source_artifacts": {
-        "fp32_checkpoint": "checkpoints/fp32/best.pth",
+        "fp32_checkpoint": "bundles/checkpoints/fp32/best.pth",
         "grid_metrics": "bundles/results_reference/full_jsonl/w4a32/metrics.json",
         "per_sample_metrics": "bundles/results_reference/full_jsonl/w4a32/per_sample_metrics.jsonl",
-        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
-        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
-        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth",
-        "w4a32_pre_recon_checkpoint": "checkpoints/quantized/w4a32/pre_recon.pth",
-        "w4a32_quant_run": "checkpoints/quantized/w4a32"
+        "test_dataset": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "bundles/checkpoints/quantized/w4a32/final.pth",
+        "w4a32_pre_recon_checkpoint": "bundles/checkpoints/quantized/w4a32/pre_recon.pth",
+        "w4a32_quant_run": "bundles/checkpoints/quantized/w4a32"
       }
     },
     "w4a8": {
@@ -90,13 +90,13 @@
       ],
       "source_artifacts": {
         "activation_eval_run": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original",
-        "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
-        "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth",
+        "activation_final_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
+        "activation_pre_act_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth",
         "grid_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json",
         "per_sample_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
-        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
-        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
-        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth"
+        "test_dataset": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "bundles/checkpoints/quantized/w4a32/final.pth"
       }
     },
     "w4a4": {
@@ -111,13 +111,13 @@
       ],
       "source_artifacts": {
         "activation_eval_run": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original",
-        "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
-        "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth",
+        "activation_final_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
+        "activation_pre_act_checkpoint": "bundles/checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth",
         "grid_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json",
         "per_sample_metrics": "bundles/results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
-        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
-        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
-        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32/final.pth"
+        "test_dataset": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "bundles/data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "bundles/checkpoints/quantized/w4a32/final.pth"
       }
     }
   },

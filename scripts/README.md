@@ -52,6 +52,18 @@ python scripts/export_paper_table_comparison.py \
 
 ## 图件复现
 
+FP32 示例图由 `scrn_repro.cli.test_scrn` 生成：
+
+```bash
+python -m scrn_repro.cli.test_scrn \
+  --checkpoint bundles/checkpoints/fp32/best.pth \
+  --clean-path bundles/data/intermediate/clear.npy \
+  --input-path bundles/data/intermediate/noise_and_miss.npy \
+  --save-figure \
+  --figure-output results/new/figures/fp32_example.png \
+  --device cuda
+```
+
 `figure_reproduction/make_selected_patch_visual_recovery.py` 按论文固定 patch 组生成三张量化视觉图：
 
 - `w4a32_visual_results.png`
@@ -84,3 +96,5 @@ python scripts/verify_paper_reproduction.py \
 ```
 
 输出到 `results/new/evidence/` 的 JSON 报告属于读者本次复现证据。
+
+注意：图件总验证中的 `--require-generated-figures` 是二进制 SHA256 级别检查，适合最终确认输出是否与论文参考图完全一致；如果只检查表格复现，应使用 `verify_paper_tables.py` 和 `export_paper_table_comparison.py`。
