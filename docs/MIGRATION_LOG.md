@@ -2535,3 +2535,48 @@ SHA256：
 - 本轮未删除源码、配置、数据说明、结果摘要、测试、图件脚本或完整包资产。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+## 2026-06-10 - 阶段 12B-2A：selected-patch 最终图脚本独立化
+
+目标：
+
+- 解除最终论文量化图脚本对历史 W4A32/W4A8/W4A4 图件目录的运行依赖。
+- 在不删除历史目录的前提下，为后续仓库瘦身提供可验证前置条件。
+- 继续保证三张最终量化图能够由新仓库和完整包资产复现到与论文最终 PNG 完全一致。
+
+执行内容：
+
+- 修改 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py`：
+  - 移除动态导入历史 helper 的逻辑。
+  - 默认参数改为 `--experiment-info`，默认读取自身目录下 `experiment_info.json`。
+  - 将 W4A32、W4A8/W4A4 activation 图件所需的推理、metric、manifest、显示 helper 迁入最终图脚本。
+- 修改 `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json`：
+  - 将 W4A32、W4A8 original、W4A4 original 三类 `source_artifacts` 直接写入最终实验元信息。
+  - 移除对三个历史 `experiment_info.json` 的默认引用。
+- 修改 `tests/test_paper_artifact_selected_patch_visual_recovery.py`：
+  - 增加回归测试，确认最终脚本默认不依赖历史图件实验目录。
+- 新增 `docs/stage_reviews/STAGE_12B_SELECTED_PATCH_SCRIPT_INDEPENDENCE_REVIEW.md`。
+- 更新 `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md`、`docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`、`docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`、`paper_artifacts/FIGURE_SOURCE_MAP.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+
+验证：
+
+- `PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_paper_artifact_selected_patch_visual_recovery`：4 个测试通过。
+- `make_selected_patch_visual_recovery.py --patch-preset paper-final --device cpu`：生成 W4A32/W4A8/W4A4 三组 `v004` 候选图。
+- SHA256 对照：
+  - W4A32：`4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5`，与论文最终 PNG 一致。
+  - W4A8：`8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e`，与论文最终 PNG 一致。
+  - W4A4：`87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7`，与论文最终 PNG 一致。
+
+主要结论：
+
+- 最终 selected-patch 图脚本已经独立，不再依赖 W4A32/W4A8/W4A4 历史 helper 或历史 `experiment_info.json`。
+- 历史专用图件目录可以进入下一批删除或归档候选清单，但不能在未列清单和未确认前直接删除。
+- 三张最终论文量化图复现能力未被破坏。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名历史图件目录。
+- 本轮未运行训练、量化、重建或全量 fixed-grid eval。
+- 本轮生成的 `v004` PNG/PDF/manifest/summary 位于 ignored candidates 目录，不进入 GitHub。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。

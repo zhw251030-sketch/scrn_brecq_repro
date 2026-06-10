@@ -148,9 +148,9 @@
 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 完整包最终图件清单 | 保留 |
 | `paper_artifacts/scripts/README.md` | 图件脚本总说明 | 保留 |
 | `experiments/ch4_common_exp04_selected_patch_visual_recovery/` | 最终 W4A32/W4A8/W4A4 图件生成脚本和元信息 | 保留 |
-| `experiments/ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本；当前被最终 selected-patch 脚本动态导入 helper | 先保留最小 helper，或先重构再删除 |
-| `experiments/ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本；当前被最终 selected-patch 脚本动态导入 helper | 先保留最小 helper，或先重构再删除 |
-| `experiments/ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录；当前提供最终 selected-patch 脚本默认 W4A4 元信息 | 先保留最小元信息，或先重构再删除 |
+| `experiments/ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本；阶段 12B-2A 后不再被最终 selected-patch 脚本依赖 | 删除或归档候选，需先列清单确认 |
+| `experiments/ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本；阶段 12B-2A 后不再被最终 selected-patch 脚本依赖 | 删除或归档候选，需先列清单确认 |
+| `experiments/ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录；阶段 12B-2A 后不再提供最终脚本默认元信息 | 删除或归档候选，需先列清单确认 |
 | `experiments/ch4_common_exp01_testset_clean_patch_atlas/` | clean patch atlas 辅助脚本 | 删除或归档候选 |
 | `experiments/ch4_common_exp02_shot_window_visualization/` | shot/window atlas 辅助脚本 | 删除或归档候选 |
 | `experiments/ch4_common_exp03_shots0001_full_shot_recovery/` | full-shot 候选脚本 | 删除或完整包附录候选 |

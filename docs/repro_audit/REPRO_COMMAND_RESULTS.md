@@ -95,7 +95,7 @@
 | `conda run -n test python -B -c "import sys, torch, numpy, matplotlib, skimage, segyio; ..."` | 通过；Python 3.10.20，torch 2.10.0+cu128，numpy 2.2.6，matplotlib 3.10.8，scikit-image 0.25.2，segyio import 通过 |
 | 静态 import 扫描 `scrn_repro/`、`scrn_brecq/`、`tests/`、`paper_artifacts/experiments/` | 外部依赖集合为 `matplotlib`、`numpy`、`segyio`、`skimage`、`torch` |
 | `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -c "import scrn_repro, scrn_brecq; print('repo import ok')"` | 通过 |
-| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试 |
+| `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"` | 阶段 11F 通过，96 个测试；阶段 11G 新增 3 个回归测试后复跑通过，99 个测试；阶段 11H 新增 3 个回归测试后复跑通过，102 个测试；阶段 11K 新增 2 个论文表格验证测试后复跑通过，104 个测试；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后复跑通过，105 个测试 |
 | 16 个 SCRN/BRECQ CLI `--help` | 全部通过 |
 | 6 个图件脚本 `--help` | 全部通过 |
 
@@ -120,7 +120,7 @@
 收尾验证：
 
 - `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_brecq_evaluate_quantized_scrn_grid`：通过，7 个测试。
-- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：阶段 11H 通过，102 个测试；阶段 11K 新增论文表格验证测试后通过，104 个测试。
+- `MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"`：阶段 11H 通过，102 个测试；阶段 11K 新增论文表格验证测试后通过，104 个测试；阶段 12B-2A 新增最终图脚本独立化回归测试后通过，105 个测试。
 
 | 命令 | 结果 |
 | --- | --- |

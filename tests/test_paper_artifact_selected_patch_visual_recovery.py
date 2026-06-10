@@ -22,6 +22,21 @@ def load_script_module():
 
 
 class SelectedPatchVisualRecoveryScriptTest(unittest.TestCase):
+    def test_script_defaults_do_not_depend_on_legacy_figure_experiments(self) -> None:
+        module = load_script_module()
+        args = module.build_parser().parse_args([])
+        experiment_info_path = getattr(module, "EXPERIMENT_INFO_PATH", None)
+
+        self.assertIsNotNone(experiment_info_path)
+        self.assertEqual(Path(getattr(args, "experiment_info", "")), experiment_info_path)
+        source = SCRIPT_PATH.read_text(encoding="utf-8")
+        for legacy_dir in (
+            "ch4_2_exp01_w4a32_visual_recovery",
+            "ch4_3_exp01_w4a8_visual_recovery",
+            "ch4_3_exp02_w4a4_visual_recovery",
+        ):
+            self.assertNotIn(legacy_dir, source)
+
     def test_paper_final_patch_preset_uses_final_paper_samples_per_figure_set(self) -> None:
         module = load_script_module()
         args = module.build_parser().parse_args([])

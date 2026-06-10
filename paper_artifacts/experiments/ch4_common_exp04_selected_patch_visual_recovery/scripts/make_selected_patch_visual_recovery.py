@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime
-import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 from typing import Any, Mapping, Sequence
@@ -16,30 +16,35 @@ os.environ.setdefault("MPLCONFIGDIR", "runs/paper_artifacts/matplotlib_cache")
 
 SCRIPT_PATH = Path(__file__).resolve()
 EXPERIMENT_DIR = SCRIPT_PATH.parents[1]
-EXPERIMENTS_DIR = SCRIPT_PATH.parents[2]
 REPO_ROOT = SCRIPT_PATH.parents[4]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
 import torch  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib import pyplot as plt  # noqa: E402
 
-BASE_SCRIPT_PATH = (
-    EXPERIMENTS_DIR
-    / "ch4_2_exp01_w4a32_visual_recovery"
-    / "scripts"
-    / "make_w4a32_visual_recovery.py"
+from scrn_brecq.cli.evaluate_quantized_scrn_grid import (  # noqa: E402
+    DegradationCondition,
+    load_degraded_batch,
+    load_manifest_source_map,
 )
-ACTIVATION_SCRIPT_PATH = (
-    EXPERIMENTS_DIR
-    / "ch4_3_exp01_w4a8_visual_recovery"
-    / "scripts"
-    / "make_activation_visual_recovery.py"
+from scrn_brecq.cli.evaluate_quantized_scrn_multi import (  # noqa: E402
+    load_eval_model,
+    select_eval_device,
 )
-DEFAULT_W4A32_INFO = EXPERIMENTS_DIR / "ch4_2_exp01_w4a32_visual_recovery" / "experiment_info.json"
-DEFAULT_W4A8_INFO = EXPERIMENTS_DIR / "ch4_3_exp01_w4a8_visual_recovery" / "experiment_info.json"
-DEFAULT_W4A4_INFO = EXPERIMENTS_DIR / "ch4_3_exp02_w4a4_visual_recovery" / "experiment_info.json"
+from scrn_brecq.cli.visualize_quantized_scrn_grid import (  # noqa: E402
+    load_manifest_scale_map,
+    restore_amplitude,
+    symmetric_abs_limit,
+)
+from scrn_repro.utils import snr_db, ssim_score  # noqa: E402
+
+
+EXPERIMENT_INFO_PATH = EXPERIMENT_DIR / "experiment_info.json"
 FIGURE_SETS = ("w4a32", "w4a8", "w4a4")
 SHARED_PATCH_FILES = ("test_000376.npy", "test_000388.npy", "test_000397.npy")
 PAPER_FINAL_PATCH_FILES_BY_FIGURE_SET = {
@@ -53,37 +58,19 @@ DEFAULT_SEED = 20260507
 DEFAULT_CONDITION_INDEX = 12
 DEFAULT_SNR_SETTING_DB = 1.0
 DEFAULT_MISSING_RATE = 0.18
-_ACTIVATION_MODULE = None
-
-
-def load_base_module():
-    spec = importlib.util.spec_from_file_location("make_w4a32_visual_recovery", BASE_SCRIPT_PATH)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module
-
-
-BASE = load_base_module()
-
-
-def load_activation_module():
-    global _ACTIVATION_MODULE
-    if _ACTIVATION_MODULE is None:
-        spec = importlib.util.spec_from_file_location("make_activation_visual_recovery", ACTIVATION_SCRIPT_PATH)
-        module = importlib.util.module_from_spec(spec)
-        assert spec.loader is not None
-        spec.loader.exec_module(module)
-        _ACTIVATION_MODULE = module
-    return _ACTIVATION_MODULE
+W4A32_COLUMNS = [
+    ("clean", "Clean"),
+    ("degraded", "Degraded input"),
+    ("fp32", "FP32"),
+    ("w4a32_pre", "W4A32 pre"),
+    ("w4a32_final", "W4A32 final"),
+]
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--figure-set", choices=["all", *FIGURE_SETS], default="all")
-    parser.add_argument("--w4a32-experiment-info", default=str(DEFAULT_W4A32_INFO))
-    parser.add_argument("--w4a8-experiment-info", default=str(DEFAULT_W4A8_INFO))
-    parser.add_argument("--w4a4-experiment-info", default=str(DEFAULT_W4A4_INFO))
+    parser.add_argument("--experiment-info", default=str(EXPERIMENT_INFO_PATH))
     parser.add_argument(
         "--patch-preset",
         choices=["paper-final", "shared"],
@@ -107,7 +94,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     started = time.time()
-    device = BASE.select_eval_device(
+    device = select_eval_device(
         str(args.device),
         cuda_device_index_for_eval(str(args.device), int(args.cuda_device_index)),
     )
@@ -157,11 +144,13 @@ def cuda_device_index_for_eval(device_arg: str, cuda_device_index: int) -> int |
 
 
 def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: torch.device) -> dict[str, Any]:
-    info = read_json(experiment_info_path(args, figure_set))
-    source_artifacts = info["source_artifacts"]
+    info = read_json(Path(args.experiment_info))
+    figure_info = info["figure_sets"][figure_set]
+    source_artifacts = figure_info["source_artifacts"]
+    activation_label = str(figure_info.get("activation_label", ""))
     metrics_path = repo_path(source_artifacts["per_sample_metrics"])
     eval_dataset_dir = repo_path(source_artifacts["test_dataset"])
-    rows = BASE.read_jsonl_rows(metrics_path)
+    rows = read_jsonl_rows(metrics_path)
     patch_files = patch_files_for_figure_set(args, figure_set)
     selected_rows = select_patch_rows(
         rows,
@@ -170,21 +159,20 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         missing_rate=float(args.missing_rate),
         condition_index=int(args.condition_index),
     )
-    version = BASE.next_version(candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version="v001")["candidate_dir"])
+    version = next_version(candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version="v001")["candidate_dir"])
     paths = candidate_paths(EXPERIMENT_DIR, figure_set=figure_set, version=version, patch_files=patch_files)
-    source_map, source_warnings = BASE.load_manifest_source_map(eval_dataset_dir)
-    scale_map, scale_warnings = BASE.load_manifest_scale_map(eval_dataset_dir)
+    source_map, source_warnings = load_manifest_source_map(eval_dataset_dir)
+    scale_map, scale_warnings = load_manifest_scale_map(eval_dataset_dir)
     metadata_map = load_patch_metadata_map(eval_dataset_dir)
 
     if figure_set == "w4a32":
-        bundles = BASE.load_w4a32_bundles(source_artifacts, device)
-        render_row = BASE.render_row
-        columns = ["Clean", "Degraded input", "FP32", "W4A32 pre", "W4A32 final"]
+        bundles = load_w4a32_bundles(source_artifacts, device)
+        render_row = render_w4a32_row
+        columns = [label for _key, label in W4A32_COLUMNS]
     else:
-        activation = load_activation_module()
-        bundles = activation.load_bundles(source_artifacts, device)
-        render_row = activation.render_row
-        columns = [label for _key, label in activation.display_columns(str(info["activation_label"]))]
+        bundles = load_activation_bundles(source_artifacts, device)
+        render_row = render_activation_row
+        columns = [label for _key, label in display_activation_columns(activation_label)]
 
     display_rows: list[dict[str, Any]] = []
     manifest_rows: list[dict[str, Any]] = []
@@ -212,7 +200,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         paths["combined_png"],
         display_rows=display_rows,
         figure_set=figure_set,
-        activation_label=str(info.get("activation_label", "")),
+        activation_label=activation_label,
         row_label_style=str(args.row_label_style),
         panel_metric_style=str(args.panel_metric_style),
         column_label_style=str(args.column_label_style),
@@ -222,7 +210,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         paths["combined_pdf"],
         display_rows=display_rows,
         figure_set=figure_set,
-        activation_label=str(info.get("activation_label", "")),
+        activation_label=activation_label,
         row_label_style=str(args.row_label_style),
         panel_metric_style=str(args.panel_metric_style),
         column_label_style=str(args.column_label_style),
@@ -234,7 +222,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
             paths["row_pngs"][patch_file],
             row=row,
             figure_set=figure_set,
-            activation_label=str(info.get("activation_label", "")),
+            activation_label=activation_label,
             row_label_style=str(args.row_label_style),
             panel_metric_style=str(args.panel_metric_style),
             column_label_style=str(args.column_label_style),
@@ -244,7 +232,7 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
             paths["row_pdfs"][patch_file],
             row=row,
             figure_set=figure_set,
-            activation_label=str(info.get("activation_label", "")),
+            activation_label=activation_label,
             row_label_style=str(args.row_label_style),
             panel_metric_style=str(args.panel_metric_style),
             column_label_style=str(args.column_label_style),
@@ -285,17 +273,6 @@ def generate_figure_set(*, args: argparse.Namespace, figure_set: str, device: to
         "manifest": paths["manifest"],
     }
 
-
-def experiment_info_path(args: argparse.Namespace, figure_set: str) -> Path:
-    if figure_set == "w4a32":
-        return Path(args.w4a32_experiment_info)
-    if figure_set == "w4a8":
-        return Path(args.w4a8_experiment_info)
-    if figure_set == "w4a4":
-        return Path(args.w4a4_experiment_info)
-    raise ValueError(f"Unsupported figure_set: {figure_set}")
-
-
 def manifest_row_for_figure_set(
     *,
     figure_set: str,
@@ -304,14 +281,13 @@ def manifest_row_for_figure_set(
 ) -> dict[str, Any]:
     selection = selected["selection"]
     if figure_set == "w4a32":
-        manifest_row = BASE.manifest_row_from_metrics(
+        manifest_row = manifest_row_from_w4a32_metrics(
             selected,
             row_label=str(selection["row_label"]),
             selection_method=str(selection["method"]),
         )
     else:
-        activation = load_activation_module()
-        manifest_row = activation.manifest_row_from_metrics(
+        manifest_row = manifest_row_from_activation_metrics(
             selected,
             row_label=str(selection["row_label"]),
             selection_method=str(selection["method"]),
@@ -320,6 +296,284 @@ def manifest_row_for_figure_set(
     manifest_row["normalization_scale"] = rendered["normalization_scale"]
     manifest_row["computed_panel_metrics"] = rendered["computed_panel_metrics"]
     return manifest_row
+
+
+def manifest_row_from_w4a32_metrics(
+    row: Mapping[str, Any],
+    *,
+    row_label: str,
+    selection_method: str,
+) -> dict[str, Any]:
+    required_fields = (
+        "testset_id",
+        "patch_index",
+        "patch_file",
+        "source",
+        "condition_index",
+        "snr_setting_db",
+        "missing_rate",
+        "fp32_snr_db",
+        "quant_pre_recon_snr_db",
+        "quant_post_recon_snr_db",
+        "quant_post_minus_fp32_snr_db",
+    )
+    manifest_row = {field: row[field] for field in required_fields}
+    for optional_field in (
+        "input_snr_db",
+        "input_ssim",
+        "fp32_ssim",
+        "quant_pre_recon_ssim",
+        "quant_post_recon_ssim",
+        "quant_pre_minus_fp32_snr_db",
+        "quant_post_minus_pre_snr_db",
+        "quant_post_minus_pre_ssim",
+    ):
+        if optional_field in row:
+            manifest_row[optional_field] = row[optional_field]
+    manifest_row["selection"] = dict(row.get("selection", {}))
+    manifest_row["selection"].setdefault("row_label", row_label)
+    manifest_row["selection"].setdefault("method", selection_method)
+    return manifest_row
+
+
+def manifest_row_from_activation_metrics(
+    row: Mapping[str, Any],
+    *,
+    row_label: str,
+    selection_method: str,
+    w4a32_final_snr_db: float,
+) -> dict[str, Any]:
+    fields = (
+        "testset_id",
+        "patch_index",
+        "patch_file",
+        "source",
+        "condition_index",
+        "snr_setting_db",
+        "missing_rate",
+        "input_snr_db",
+        "input_ssim",
+        "fp32_snr_db",
+        "fp32_ssim",
+        "quant_pre_recon_snr_db",
+        "quant_pre_recon_ssim",
+        "quant_post_recon_snr_db",
+        "quant_post_recon_ssim",
+        "quant_pre_minus_fp32_snr_db",
+        "quant_post_minus_fp32_snr_db",
+        "quant_post_minus_pre_snr_db",
+    )
+    manifest_row = {field: row[field] for field in fields if field in row}
+    manifest_row["w4a32_final_snr_db"] = float(w4a32_final_snr_db)
+    manifest_row["activation_pre_snr_db"] = float(row["quant_pre_recon_snr_db"])
+    manifest_row["activation_final_snr_db"] = float(row["quant_post_recon_snr_db"])
+    manifest_row["activation_final_minus_fp32_snr_db"] = float(row["quant_post_minus_fp32_snr_db"])
+    manifest_row["selection"] = dict(row.get("selection", {}))
+    manifest_row["selection"].setdefault("row_label", row_label)
+    manifest_row["selection"].setdefault("method", selection_method)
+    return manifest_row
+
+
+def render_w4a32_row(
+    selected: Mapping[str, Any],
+    *,
+    eval_dataset_dir: Path,
+    testset_id: str,
+    seed: int,
+    source_map: Mapping[str, str],
+    scale_map: Mapping[str, float],
+    bundles: Mapping[str, Mapping[str, Any]],
+    device: torch.device,
+) -> dict[str, Any]:
+    patch_file = str(selected["patch_file"])
+    clean_batch, degraded_batch = load_selected_degraded_batch(
+        selected,
+        eval_dataset_dir=eval_dataset_dir,
+        testset_id=testset_id,
+        seed=seed,
+        source_map=source_map,
+    )
+    clean = clean_batch[0]
+    degraded = degraded_batch[0]
+    input_tensor = torch.from_numpy(degraded_batch[:, None, :, :]).float().to(device)
+    predictions = predict_w4a32_panels(bundles, input_tensor)
+    scale = float(scale_map[patch_file])
+    panels = {
+        "clean": restore_amplitude(clean, scale),
+        "degraded": restore_amplitude(degraded, scale),
+        "fp32": restore_amplitude(predictions["fp32"], scale),
+        "w4a32_pre": restore_amplitude(predictions["w4a32_pre"], scale),
+        "w4a32_final": restore_amplitude(predictions["w4a32_final"], scale),
+    }
+    metrics = {
+        "degraded": metric_pair(degraded, clean),
+        "fp32": metric_pair(predictions["fp32"], clean),
+        "w4a32_pre": metric_pair(predictions["w4a32_pre"], clean),
+        "w4a32_final": metric_pair(predictions["w4a32_final"], clean),
+    }
+    return rendered_row(selected, patch_file=patch_file, normalization_scale=scale, panels=panels, metrics=metrics)
+
+
+def render_activation_row(
+    selected: Mapping[str, Any],
+    *,
+    eval_dataset_dir: Path,
+    testset_id: str,
+    seed: int,
+    source_map: Mapping[str, str],
+    scale_map: Mapping[str, float],
+    bundles: Mapping[str, Mapping[str, Any]],
+    device: torch.device,
+) -> dict[str, Any]:
+    patch_file = str(selected["patch_file"])
+    clean_batch, degraded_batch = load_selected_degraded_batch(
+        selected,
+        eval_dataset_dir=eval_dataset_dir,
+        testset_id=testset_id,
+        seed=seed,
+        source_map=source_map,
+    )
+    clean = clean_batch[0]
+    degraded = degraded_batch[0]
+    input_tensor = torch.from_numpy(degraded_batch[:, None, :, :]).float().to(device)
+    predictions = predict_activation_panels(bundles, input_tensor)
+    scale = float(scale_map[patch_file])
+    panels = {
+        "clean": restore_amplitude(clean, scale),
+        "degraded": restore_amplitude(degraded, scale),
+        "fp32": restore_amplitude(predictions["fp32"], scale),
+        "w4a32_final": restore_amplitude(predictions["w4a32_final"], scale),
+        "activation_pre": restore_amplitude(predictions["activation_pre"], scale),
+        "activation_final": restore_amplitude(predictions["activation_final"], scale),
+    }
+    metrics = {
+        "degraded": metric_pair(degraded, clean),
+        "fp32": metric_pair(predictions["fp32"], clean),
+        "w4a32_final": metric_pair(predictions["w4a32_final"], clean),
+        "activation_pre": metric_pair(predictions["activation_pre"], clean),
+        "activation_final": metric_pair(predictions["activation_final"], clean),
+    }
+    return rendered_row(selected, patch_file=patch_file, normalization_scale=scale, panels=panels, metrics=metrics)
+
+
+def load_selected_degraded_batch(
+    selected: Mapping[str, Any],
+    *,
+    eval_dataset_dir: Path,
+    testset_id: str,
+    seed: int,
+    source_map: Mapping[str, str],
+) -> tuple[np.ndarray, np.ndarray]:
+    condition = DegradationCondition(
+        condition_index=int(selected["condition_index"]),
+        snr_setting_db=float(selected["snr_setting_db"]),
+        missing_rate=float(selected["missing_rate"]),
+    )
+    clean_batch, degraded_batch, _meta = load_degraded_batch(
+        [eval_dataset_dir / str(selected["patch_file"])],
+        testset_id=testset_id,
+        condition=condition,
+        seed=seed,
+        offset=int(selected["patch_index"]),
+        source_map=source_map,
+    )
+    return clean_batch, degraded_batch
+
+
+def rendered_row(
+    selected: Mapping[str, Any],
+    *,
+    patch_file: str,
+    normalization_scale: float,
+    panels: Mapping[str, np.ndarray],
+    metrics: Mapping[str, Mapping[str, float]],
+) -> dict[str, Any]:
+    return {
+        "row_label": selected["selection"]["row_label"],
+        "source": str(selected.get("source", "unknown")),
+        "patch_file": patch_file,
+        "patch_index": int(selected["patch_index"]),
+        "condition_index": int(selected["condition_index"]),
+        "snr_setting_db": float(selected["snr_setting_db"]),
+        "missing_rate": float(selected["missing_rate"]),
+        "normalization_scale": float(normalization_scale),
+        "panels": dict(panels),
+        "computed_panel_metrics": dict(metrics),
+    }
+
+
+def predict_w4a32_panels(
+    bundles: Mapping[str, Mapping[str, Any]],
+    input_tensor: torch.Tensor,
+) -> dict[str, np.ndarray]:
+    final_bundle = bundles["w4a32_final"]
+    pre_bundle = bundles["w4a32_pre"]
+    final_model = final_bundle["model"]
+    pre_model = pre_bundle["model"]
+
+    final_model.set_quant_state(False, False)
+    fp32 = tensor_prediction(final_model, input_tensor)
+
+    pre_model.set_quant_state(bool(pre_bundle["weight_quant"]), bool(pre_bundle["act_quant"]))
+    pre = tensor_prediction(pre_model, input_tensor)
+
+    final_model.set_quant_state(bool(final_bundle["weight_quant"]), bool(final_bundle["act_quant"]))
+    final = tensor_prediction(final_model, input_tensor)
+
+    return {"fp32": fp32, "w4a32_pre": pre, "w4a32_final": final}
+
+
+def predict_activation_panels(
+    bundles: Mapping[str, Mapping[str, Any]],
+    input_tensor: torch.Tensor,
+) -> dict[str, np.ndarray]:
+    w4a32_bundle = bundles["w4a32_final"]
+    pre_bundle = bundles["activation_pre"]
+    final_bundle = bundles["activation_final"]
+
+    w4a32_model = w4a32_bundle["model"]
+    w4a32_model.set_quant_state(False, False)
+    fp32 = tensor_prediction(w4a32_model, input_tensor)
+    w4a32_model.set_quant_state(bool(w4a32_bundle["weight_quant"]), bool(w4a32_bundle["act_quant"]))
+    w4a32_final = tensor_prediction(w4a32_model, input_tensor)
+
+    pre_model = pre_bundle["model"]
+    pre_model.set_quant_state(bool(pre_bundle["weight_quant"]), bool(pre_bundle["act_quant"]))
+    activation_pre = tensor_prediction(pre_model, input_tensor)
+
+    final_model = final_bundle["model"]
+    final_model.set_quant_state(bool(final_bundle["weight_quant"]), bool(final_bundle["act_quant"]))
+    activation_final = tensor_prediction(final_model, input_tensor)
+
+    return {
+        "fp32": fp32,
+        "w4a32_final": w4a32_final,
+        "activation_pre": activation_pre,
+        "activation_final": activation_final,
+    }
+
+
+def load_w4a32_bundles(source_artifacts: Mapping[str, Any], device: torch.device) -> dict[str, Mapping[str, Any]]:
+    return {
+        "w4a32_pre": load_eval_model(repo_path(source_artifacts["w4a32_pre_recon_checkpoint"]), device),
+        "w4a32_final": load_eval_model(repo_path(source_artifacts["w4a32_final_checkpoint"]), device),
+    }
+
+
+def load_activation_bundles(source_artifacts: Mapping[str, Any], device: torch.device) -> dict[str, Mapping[str, Any]]:
+    return {
+        "w4a32_final": load_eval_model(repo_path(source_artifacts["w4a32_final_checkpoint"]), device),
+        "activation_pre": load_eval_model(repo_path(source_artifacts["activation_pre_act_checkpoint"]), device),
+        "activation_final": load_eval_model(repo_path(source_artifacts["activation_final_checkpoint"]), device),
+    }
+
+
+def tensor_prediction(model: torch.nn.Module, input_tensor: torch.Tensor) -> np.ndarray:
+    return model(input_tensor).squeeze(1).detach().cpu().numpy().astype(np.float32)[0]
+
+
+def metric_pair(prediction: np.ndarray, clean: np.ndarray) -> dict[str, float]:
+    return {"snr_db": float(snr_db(prediction, clean)), "ssim": float(ssim_score(prediction, clean))}
 
 
 def save_compact_grid(
@@ -358,18 +612,18 @@ def save_compact_grid(
 
     for row_index, row in enumerate(display_rows):
         panels = row["panels"]
-        row_limit = BASE.symmetric_abs_limit([panels[key] for key, _label in columns])
+        row_limit = symmetric_abs_limit([panels[key] for key, _label in columns])
         image = None
         for col_index, (key, label) in enumerate(columns):
             axis = axes_array[row_index, col_index]
             image = axis.imshow(panels[key], cmap="seismic", aspect=compact_panel_aspect(), vmin=-row_limit, vmax=row_limit)
-            title_text = BASE.column_title_text(label, row_index=row_index, style=column_label_style)
+            title_text = column_title_text(label, row_index=row_index, style=column_label_style)
             if key != "clean" and panel_metric_style == "snr":
                 metric = row["computed_panel_metrics"][key]
                 title_text = f"{title_text}\nSNR {metric['snr_db']:.2f} dB" if title_text else f"SNR {metric['snr_db']:.2f} dB"
             axis.set_title(title_text, fontsize=8, pad=2)
             axis.axis("off")
-        side_label = BASE.row_side_label(row, style=row_label_style)
+        side_label = row_side_label(row, style=row_label_style)
         if side_label:
             axes_array[row_index, 0].text(
                 -0.02,
@@ -380,7 +634,7 @@ def save_compact_grid(
                 va="center",
                 fontsize=8,
             )
-        if image is not None and BASE.should_draw_colorbar(colorbar_style):
+        if image is not None and should_draw_colorbar(colorbar_style):
             colorbar = fig.colorbar(
                 image,
                 ax=axes_array[row_index, :].ravel().tolist(),
@@ -420,17 +674,21 @@ def save_single_row_grid(
 
 def display_columns_for_figure_set(figure_set: str, *, activation_label: str) -> list[tuple[str, str]]:
     if figure_set == "w4a32":
-        return [
-            ("clean", "Clean"),
-            ("degraded", "Degraded input"),
-            ("fp32", "FP32"),
-            ("w4a32_pre", "W4A32 pre"),
-            ("w4a32_final", "W4A32 final"),
-        ]
+        return W4A32_COLUMNS
     if figure_set in {"w4a8", "w4a4"}:
-        activation = load_activation_module()
-        return activation.display_columns(activation_label)
+        return display_activation_columns(activation_label)
     raise ValueError(f"Unsupported figure_set: {figure_set}")
+
+
+def display_activation_columns(activation_label: str) -> list[tuple[str, str]]:
+    return [
+        ("clean", "Clean"),
+        ("degraded", "Degraded input"),
+        ("fp32", "FP32"),
+        ("w4a32_final", "W4A32 final"),
+        ("activation_pre", f"{activation_label} pre-act"),
+        ("activation_final", f"{activation_label} final"),
+    ]
 
 
 def single_row_figsize(figure_set: str) -> tuple[float, float]:
@@ -532,8 +790,8 @@ def select_patch_rows(
             dict(row)
             for row in rows
             if str(row.get("patch_file")) == str(patch_file)
-            and BASE.nearly_equal(float(row["snr_setting_db"]), float(snr_setting_db))
-            and BASE.nearly_equal(float(row["missing_rate"]), float(missing_rate))
+            and nearly_equal(float(row["snr_setting_db"]), float(snr_setting_db))
+            and nearly_equal(float(row["missing_rate"]), float(missing_rate))
             and (condition_index is None or int(row["condition_index"]) == int(condition_index))
         ]
         if not matches:
@@ -735,8 +993,62 @@ def format_optional_float(value: Any) -> str:
     return f"{float(value):.4f}"
 
 
+def column_title_text(label: str, *, row_index: int, style: str) -> str:
+    if style == "none":
+        return ""
+    if style == "labels":
+        return label if row_index == 0 else ""
+    raise ValueError(f"Unknown column label style: {style}")
+
+
+def should_draw_colorbar(style: str) -> bool:
+    if style == "none":
+        return False
+    if style == "per_row":
+        return True
+    raise ValueError(f"Unknown colorbar style: {style}")
+
+
+def row_side_label(row: Mapping[str, Any], *, style: str = "metadata") -> str:
+    if style == "none":
+        return ""
+    if style == "compact":
+        return compact_row_label(str(row["row_label"]))
+    if style == "metadata":
+        return (
+            f"{row['row_label']}\n"
+            f"{row['source']}\n"
+            f"{row['patch_file']}\n"
+            f"SNR={float(row['snr_setting_db']):g}, miss={float(row['missing_rate']):g}"
+        )
+    raise ValueError(f"Unknown row label style: {style}")
+
+
+def compact_row_label(label: str) -> str:
+    mapping = {"light": "Light", "medium": "Medium", "heavy": "Heavy"}
+    if label in mapping:
+        return mapping[label]
+    match = re.fullmatch(r"sample_(\d+)", label)
+    if match:
+        return f"Sample {match.group(1)}"
+    return label.replace("_", " ").title()
+
+
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_jsonl_rows(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line_number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"Invalid JSONL at {path}:{line_number}") from exc
+    return rows
 
 
 def write_json(path: Path, payload: Mapping[str, Any]) -> None:
@@ -754,6 +1066,19 @@ def relpath_or_str(path: Path) -> str:
         return str(path.resolve().relative_to(REPO_ROOT))
     except ValueError:
         return str(path)
+
+
+def nearly_equal(left: float, right: float, *, tolerance: float = 1e-9) -> bool:
+    return abs(float(left) - float(right)) <= float(tolerance)
+
+
+def next_version(candidate_dir: Path) -> str:
+    existing: list[int] = []
+    for path in candidate_dir.glob("manifest_v*.json"):
+        match = re.fullmatch(r"manifest_v(\d{3})\.json", path.name)
+        if match:
+            existing.append(int(match.group(1)))
+    return f"v{(max(existing) + 1 if existing else 1):03d}"
 
 
 if __name__ == "__main__":

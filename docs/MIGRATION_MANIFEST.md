@@ -715,3 +715,19 @@
 | 修改 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 修改 | 是 | 是 | 同步已清理状态 | 8 个冗余 `.gitkeep` 从候选变为已删除 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第四批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-1 操作 | 本轮未修改完整包大文件 |
+
+## 阶段 12B-2A：selected-patch 最终图脚本独立化
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` | 同路径 | 修改 | 是 | 是 | 解除最终图脚本对历史 helper 的动态导入依赖 | 默认改为读取自身 `experiment_info.json`，并内置必要推理/metric/manifest/display helper |
+| `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json` | 同路径 | 修改 | 是 | 是 | 将三类最终图 source artifacts 并入最终实验元信息 | 不再默认引用三个历史 `experiment_info.json` |
+| `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 同路径 | 修改 | 是 | 是 | 增加独立化回归测试 | 确认脚本源码不含历史目录名，默认参数读取最终实验元信息 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_SELECTED_PATCH_SCRIPT_INDEPENDENCE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2A 验收 | 写明命令、输出、SHA256 对照和后续删除/归档边界 |
+| 修改 | `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md` | 修改 | 是 | 是 | 更新图件脚本瘦身影响结论 | 历史专用图件目录不再是最终脚本依赖 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 更新 12B-2 执行状态 | 策略 A 标记为已完成，下一步转入删除/归档清单 |
+| 修改 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 修改 | 是 | 是 | 更新文件职责判断 | 三个历史图件目录改为删除或归档候选 |
+| 修改 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 修改 | 是 | 是 | 同步最终图件入口 | 最终闭合脚本不再列历史脚本为依赖入口 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第五批 |
+| ignored 完整包资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/*/v004` | 运行生成候选图 | 否 | 否 | 验证独立化后的最终图复现能力 | 三张 combined PNG 与论文最终 PNG SHA256 一致；输出不进入 GitHub 或完整包 SHA256 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2A 操作 | 本轮未删除历史目录，未修改完整包大文件 |

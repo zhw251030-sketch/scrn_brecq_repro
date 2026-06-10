@@ -27,48 +27,33 @@
 
 ## 当前依赖关系
 
-虽然最终量化图的公开复现入口是 `ch4_common_exp04_selected_patch_visual_recovery`，但该脚本当前不是完全独立的。
+阶段 12B-2A 已执行策略 A：最终量化图脚本独立化。
 
-`make_selected_patch_visual_recovery.py` 直接依赖以下历史脚本和元信息：
+当前状态：
 
-| 依赖 | 当前用途 | 影响 |
+- `make_selected_patch_visual_recovery.py` 不再动态导入历史 W4A32 或 activation 图件脚本。
+- 该脚本默认只读取自身目录下的 `experiment_info.json`。
+- W4A32、W4A8 original、W4A4 original 三类图件所需的 `source_artifacts` 已并入最终 selected-patch 实验元信息。
+- 复跑 `--patch-preset paper-final --device cpu` 后，三张 combined PNG 与 `paper/figures/` 中最终论文 PNG 的 SHA256 完全一致。
+
+SHA256 验证：
+
+| 图件 | 新生成候选 | SHA256 |
 | --- | --- | --- |
-| `ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | 通过 `BASE_SCRIPT_PATH` 动态导入 W4A32 图件 helper | 直接删除会导致最终 selected-patch 脚本无法导入 |
-| `ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | 通过 `ACTIVATION_SCRIPT_PATH` 动态导入 W4A8/W4A4 图件 helper | 直接删除会导致 W4A8/W4A4 最终图无法生成 |
-| `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json` | 默认 W4A32 图件 source artifacts | 直接删除会导致默认 `--w4a32-experiment-info` 失效 |
-| `ch4_3_exp01_w4a8_visual_recovery/experiment_info.json` | 默认 W4A8 图件 source artifacts | 直接删除会导致默认 `--w4a8-experiment-info` 失效 |
-| `ch4_3_exp02_w4a4_visual_recovery/experiment_info.json` | 默认 W4A4 图件 source artifacts | 直接删除会导致默认 `--w4a4-experiment-info` 失效 |
+| `w4a32_visual_results.png` | `fig_ch4_selected_patches_w4a32_v004.png` | `4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5` |
+| `w4a8_visual_results.png` | `fig_ch4_selected_patches_w4a8_v004.png` | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
+| `w4a4_visual_results.png` | `fig_ch4_selected_patches_w4a4_v004.png` | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
 
-`make_selected_patch_visual_recovery.py` 当前使用的外部 helper 包括：
-
-- `BASE.select_eval_device`
-- `BASE.read_jsonl_rows`
-- `BASE.next_version`
-- `BASE.load_manifest_source_map`
-- `BASE.load_manifest_scale_map`
-- `BASE.load_w4a32_bundles`
-- `BASE.render_row`
-- `BASE.manifest_row_from_metrics`
-- `BASE.symmetric_abs_limit`
-- `BASE.column_title_text`
-- `BASE.row_side_label`
-- `BASE.should_draw_colorbar`
-- `BASE.nearly_equal`
-- `activation.load_bundles`
-- `activation.render_row`
-- `activation.display_columns`
-- `activation.manifest_row_from_metrics`
-
-因此，阶段 12A/12B 中“非最终图件脚本删除或归档”的原始判断需要收紧：这些目录不再是可以整目录直接删除的低风险对象。
+因此，历史专用图件目录不再是最终 selected-patch 脚本的运行依赖。它们是否保留，应按“是否需要公开候选图生成过程或样本选择过程”来决定，而不是按最终论文图复现必需性来决定。
 
 ## 目录处置判断
 
 | 目录 | 是否最终论文图入口 | 当前是否被最终脚本依赖 | 建议 |
 | --- | --- | --- | --- |
 | `ch4_common_exp04_selected_patch_visual_recovery/` | 是 | 是 | 必须保留 |
-| `ch4_2_exp01_w4a32_visual_recovery/` | 否 | 是 | 先保留最小 helper，或先重构后再删 |
-| `ch4_3_exp01_w4a8_visual_recovery/` | 否 | 是 | 先保留最小 helper，或先重构后再删 |
-| `ch4_3_exp02_w4a4_visual_recovery/` | 否 | 是，提供 W4A4 元信息 | 先保留最小元信息，或先把元信息并入最终图脚本目录 |
+| `ch4_2_exp01_w4a32_visual_recovery/` | 否 | 否 | 删除或归档候选；删除前需同步 README、图件映射和脚本覆盖记录 |
+| `ch4_3_exp01_w4a8_visual_recovery/` | 否 | 否 | 删除或归档候选；删除前需同步 README、图件映射和脚本覆盖记录 |
+| `ch4_3_exp02_w4a4_visual_recovery/` | 否 | 否 | 删除或归档候选；删除前需同步 README、图件映射和脚本覆盖记录 |
 | `ch4_common_exp01_testset_clean_patch_atlas/` | 否 | 否 | 可删除或归档为样本选择过程 |
 | `ch4_common_exp02_shot_window_visualization/` | 否 | 否 | 可删除或归档为窗口定位过程 |
 | `ch4_common_exp03_shots0001_full_shot_recovery/` | 否 | 否 | 可删除或放入完整包附录；同步删除或归档对应测试 |
@@ -79,13 +64,15 @@
 
 将 `make_selected_patch_visual_recovery.py` 需要的 W4A32 和 activation helper 抽成新的共享模块，或直接合并到最终图脚本目录中。同时把 W4A32/W4A8/W4A4 的必要 `source_artifacts` 元信息移入最终 `experiment_info.json`。
 
+状态：已完成。阶段 12B-2A 选择直接合并必要 helper，并用三张最终量化图 SHA256 一致完成验收。
+
 完成后可删除或归档：
 
 - `ch4_2_exp01_w4a32_visual_recovery/`
 - `ch4_3_exp01_w4a8_visual_recovery/`
 - `ch4_3_exp02_w4a4_visual_recovery/`
 
-该策略公开仓库最简洁，但需要修改图件脚本并重新验证三张量化图 SHA256 一致。
+该策略公开仓库最简洁。后续若删除或归档历史目录，仍需单独执行文件删除清单、文档同步和全量测试。
 
 ### 策略 B：保留最小 helper 目录
 
@@ -115,14 +102,14 @@
 
 ## 当前建议
 
-在未重构最终图脚本前，不直接删除 `ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/` 和 `ch4_3_exp02_w4a4_visual_recovery/`。
+最终 selected-patch 图脚本独立化已经完成。下一步可以把 `ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/` 和 `ch4_3_exp02_w4a4_visual_recovery/` 列入删除或归档候选，但不能在没有删除清单和用户确认的情况下直接移除。
 
 推荐后续顺序：
 
-1. 先执行低风险 `.gitkeep` 清理。
-2. 再选择图件脚本瘦身策略。
-3. 若目标是最简公开仓库，优先执行策略 A，并用三张最终量化图 SHA256 一致作为验收。
-4. 若目标是低风险快速发布，采用策略 B 和策略 C，只把非最终脚本从 README 主入口中移除或归档。
+1. 先列出历史专用图件目录的删除或归档清单：`ch4_2_exp01_w4a32_visual_recovery/`、`ch4_3_exp01_w4a8_visual_recovery/`、`ch4_3_exp02_w4a4_visual_recovery/`。
+2. 同步列出 common 辅助图件目录的删除或归档清单：`ch4_common_exp01_testset_clean_patch_atlas/`、`ch4_common_exp02_shot_window_visualization/`、`ch4_common_exp03_shots0001_full_shot_recovery/`。
+3. 对每个删除或归档候选，先标明需要同步修改的 README、图件映射、脚本覆盖审计和测试文件。
+4. 等用户确认清单后，再小步执行删除或归档，并重新运行相关测试。
 
 ## 验收要求
 
@@ -137,4 +124,4 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 ## 结论
 
-本轮复查确认：单炮/full-shot 图件不属于最终论文图目标，可以从公开主链路降级；但 W4A32/W4A8/W4A4 历史专用图件目录当前仍是最终 selected-patch 图脚本的代码和元信息依赖。后续瘦身不能把“不是最终入口”误判为“可以直接删除”，必须先重构或保留最小 helper。
+本轮复查确认：单炮/full-shot 图件不属于最终论文图目标，可以从公开主链路降级；阶段 12B-2A 进一步完成最终 selected-patch 图脚本独立化，并通过三张最终量化图 SHA256 一致验证。后续瘦身可以围绕历史图件目录和 common 辅助目录制定删除/归档清单，但仍必须逐项同步文档、测试和 manifest。

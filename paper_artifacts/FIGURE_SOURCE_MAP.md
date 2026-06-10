@@ -16,9 +16,9 @@
 | 论文图件 | 目标用途 | GitHub 脚本或元信息 | 需要的完整包资产 | 当前边界 |
 | --- | --- | --- | --- | --- |
 | `fig:fp32_example` | FP32 典型恢复示例 | `scrn_repro.cli.test_scrn --save-figure` | `checkpoints/fp32/paper5/best.pth`、`data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | 阶段 11I 已复现到与最终论文 PNG 的 SHA256 一致 |
-| `fig:w4a32_visual_results` | W4A32 权重量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final`；候选/历史脚本：`ch4_2_exp01_w4a32_visual_recovery/scripts/make_w4a32_visual_recovery.py` | `checkpoints/fp32/paper5/best.pth`、`checkpoints/quantized/w4a32-single/*`、`data/full/...test_478/`、`results_reference/full_jsonl/w4a32-single/per_sample_metrics.jsonl` | 阶段 11J 复核：最终论文 PNG 对应原仓库 `w4a32_selected_patches/manifest_v006.json`，patch 为 `test_000376/388/397` |
-| `fig:w4a8_visual_results` | W4A8 激活量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final`；候选/历史脚本：`ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py` | `checkpoints/quantized/activation_baseline/w4a8-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl` | 阶段 11J 复核：最终论文 PNG 对应原仓库 `w4a8_selected_patches/manifest_v006.json`，patch 为 `test_000320/344/359` |
-| `fig:w4a4_visual_results` | W4A4 激活量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final`；候选/历史脚本：`ch4_3_exp01_w4a8_visual_recovery/scripts/make_activation_visual_recovery.py --activation-experiment w4a4` | `checkpoints/quantized/activation_baseline/w4a4-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl` | 阶段 11J 复核：最终论文 PNG 对应原仓库 `w4a4_selected_patches/manifest_v005.json`，patch 为 `test_000376/388/397` |
+| `fig:w4a32_visual_results` | W4A32 权重量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` | `checkpoints/fp32/paper5/best.pth`、`checkpoints/quantized/w4a32-single/*`、`data/full/...test_478/`、`results_reference/full_jsonl/w4a32-single/per_sample_metrics.jsonl` | 阶段 12B-2A 后最终脚本已独立；最终论文 PNG 对应原仓库 `w4a32_selected_patches/manifest_v006.json`，patch 为 `test_000376/388/397` |
+| `fig:w4a8_visual_results` | W4A8 激活量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` | `checkpoints/quantized/activation_baseline/w4a8-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl` | 阶段 12B-2A 后最终脚本已独立；最终论文 PNG 对应原仓库 `w4a8_selected_patches/manifest_v006.json`，patch 为 `test_000320/344/359` |
+| `fig:w4a4_visual_results` | W4A4 激活量化视觉恢复 | 最终闭合脚本：`ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --patch-preset paper-final` | `checkpoints/quantized/activation_baseline/w4a4-original/*`、测试集、`results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl` | 阶段 12B-2A 后最终脚本已独立；最终论文 PNG 对应原仓库 `w4a4_selected_patches/manifest_v005.json`，patch 为 `test_000376/388/397` |
 | SCRN 网络结构图 | 模型结构说明 | 不处理 | 用户已说明模型结构图不用管 | 不作为阶段 8 复现资产 |
 | `empty-resolution.pdf` | 本地论文参考中存在 | 未在 `paper/main.tex` 中发现明确引用 | 无 | 阶段 8 排除 |
 
@@ -34,6 +34,8 @@
 阶段 11G 后续更正：最终论文图清单没有采用 `ch4_common_exp03_shots0001_full_shot_recovery` 的单炮/全炮候选图。`ch4_common_exp01`、`ch4_common_exp02` 和 `ch4_common_exp03` 可作为样本选择、窗口定位或诊断辅助，不作为最终论文图件复现完成证据。最终论文量化图应以 `ch4_common_exp04_selected_patch_visual_recovery` 的 `paper-final` patch preset 为准，其中 W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`，W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`。
 
 阶段 11J 进一步复核：三张最终量化视觉图均不是单炮/full-shot 图。它们来自同一个基础测试集 `paper5_energy_filtered_perpatch_absmax_478` 的 selected patch 子集，但三个 figure set 的 selected patch 组不完全相同；表格结果仍使用完整 478 个 test patch 乘以 25 个固定退化条件的 11950 条评估结果。
+
+阶段 12B-2A 进一步整理：`make_selected_patch_visual_recovery.py` 已不再依赖 W4A32/W4A8/W4A4 历史专用图件脚本或历史 `experiment_info.json`。三类最终图的 source artifacts 已并入 `ch4_common_exp04_selected_patch_visual_recovery/experiment_info.json`，并复跑 `paper-final` 到三张 PNG 与论文最终图 SHA256 完全一致。历史专用脚本后续只作为删除或归档候选，不再是最终图复现入口。
 
 ## 路径适配
 

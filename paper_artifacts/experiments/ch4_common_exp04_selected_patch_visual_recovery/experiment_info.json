@@ -73,9 +73,20 @@
         "FP32",
         "W4A32 pre",
         "W4A32 final"
-      ]
+      ],
+      "source_artifacts": {
+        "fp32_checkpoint": "checkpoints/fp32/paper5/best.pth",
+        "grid_metrics": "results_reference/full_jsonl/w4a32-single/metrics.json",
+        "per_sample_metrics": "results_reference/full_jsonl/w4a32-single/per_sample_metrics.jsonl",
+        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32-single/final.pth",
+        "w4a32_pre_recon_checkpoint": "checkpoints/quantized/w4a32-single/pre_recon.pth",
+        "w4a32_quant_run": "checkpoints/quantized/w4a32-single"
+      }
     },
     "w4a8": {
+      "activation_label": "W4A8",
       "candidate_dir": "candidates/w4a8_selected_patches",
       "columns": [
         "Clean",
@@ -84,9 +95,20 @@
         "W4A32 final",
         "W4A8 pre-act",
         "W4A8 final"
-      ]
+      ],
+      "source_artifacts": {
+        "activation_eval_run": "results_reference/full_jsonl/activation_baseline/w4a8-original",
+        "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/final.pth",
+        "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a8-original/pre_act_recon.pth",
+        "grid_metrics": "results_reference/full_jsonl/activation_baseline/w4a8-original/metrics.json",
+        "per_sample_metrics": "results_reference/full_jsonl/activation_baseline/w4a8-original/per_sample_metrics.jsonl",
+        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32-single/final.pth"
+      }
     },
     "w4a4": {
+      "activation_label": "W4A4",
       "candidate_dir": "candidates/w4a4_selected_patches",
       "columns": [
         "Clean",
@@ -95,7 +117,17 @@
         "W4A32 final",
         "W4A4 pre-act",
         "W4A4 final"
-      ]
+      ],
+      "source_artifacts": {
+        "activation_eval_run": "results_reference/full_jsonl/activation_baseline/w4a4-original",
+        "activation_final_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/final.pth",
+        "activation_pre_act_checkpoint": "checkpoints/quantized/activation_baseline/w4a4-original/pre_act_recon.pth",
+        "grid_metrics": "results_reference/full_jsonl/activation_baseline/w4a4-original/metrics.json",
+        "per_sample_metrics": "results_reference/full_jsonl/activation_baseline/w4a4-original/per_sample_metrics.jsonl",
+        "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
+        "test_dataset_manifest": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/manifest.json",
+        "w4a32_final_checkpoint": "checkpoints/quantized/w4a32-single/final.pth"
+      }
     }
   },
   "output_policy": {
@@ -103,12 +135,6 @@
     "combined_figure": true,
     "single_row_figures": 3,
     "colorbar_style": "per_row"
-  },
-  "source_artifacts": {
-    "w4a32_experiment_info": "paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/experiment_info.json",
-    "w4a8_experiment_info": "paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/experiment_info.json",
-    "w4a4_experiment_info": "paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/experiment_info.json",
-    "test_dataset": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478"
   },
   "generated_result_policy": {
     "commit_generated_png_pdf": false,

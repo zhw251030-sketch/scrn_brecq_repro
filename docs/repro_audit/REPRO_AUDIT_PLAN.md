@@ -222,7 +222,7 @@ find paper_artifacts/final_figures -maxdepth 1 -type f | wc -l
 
 目标：确认精简依赖足以支撑当前仓库短时间验证和命令入口。
 
-执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后，当前完整测试集合为 104 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
+执行状态：已完成。用户手动创建 `test` 环境并安装 `requirements.txt`，本阶段在该环境中完成依赖版本确认、静态 import 扫描、包导入、96 个单元测试和 22 个 CLI/图件脚本 `--help` 检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后，当前完整测试集合为 105 个测试通过。详见 `docs/repro_audit/ENVIRONMENT_AUDIT.md` 和 `docs/stage_reviews/STAGE_11F_ENVIRONMENT_AUDIT_REVIEW.md`。
 
 检查内容：
 
