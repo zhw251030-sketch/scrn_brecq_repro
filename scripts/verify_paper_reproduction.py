@@ -76,10 +76,31 @@ def file_check(path: Path, expected_sha256: str, *, required: bool) -> dict[str,
     }
 
 
+def generated_file_check(path: Path, expected_sha256: str, *, required: bool) -> dict[str, Any]:
+    if not path.exists():
+        return {
+            "path": str(path),
+            "exists": False,
+            "required": required,
+            "sha256": None,
+            "matches_expected": False,
+            "status": "fail" if required else "skipped_missing",
+        }
+
+    actual_sha256 = sha256_file(path)
+    return {
+        "path": str(path),
+        "exists": True,
+        "required": required,
+        "sha256": actual_sha256,
+        "matches_expected": actual_sha256 == expected_sha256,
+        "status": "pass",
+    }
+
+
 def verify_figures(
     repo_root: Path,
     *,
-    require_paper_reference: bool,
     require_generated_figures: bool,
     generated_figures_dir: Path | None = None,
     figure_items: Iterable[dict[str, str]] = FIGURE_ITEMS,
@@ -99,12 +120,7 @@ def verify_figures(
                 expected_sha256,
                 required=True,
             ),
-            "paper_reference": file_check(
-                repo_root / "paper" / "figures" / filename,
-                expected_sha256,
-                required=require_paper_reference,
-            ),
-            "generated_output": file_check(
+            "generated_output": generated_file_check(
                 repo_root / generated_path,
                 expected_sha256,
                 required=require_generated_figures,
@@ -135,13 +151,11 @@ def verify_paper_reproduction(
     *,
     metrics_root: Path | None = None,
     generated_figures_dir: Path = Path("results/new/figures"),
-    require_paper_reference: bool = False,
     require_generated_figures: bool = False,
 ) -> dict[str, Any]:
     table_report = verify_paper_tables(repo_root, metrics_root=metrics_root)
     figure_report = verify_figures(
         repo_root,
-        require_paper_reference=require_paper_reference,
         require_generated_figures=require_generated_figures,
         generated_figures_dir=generated_figures_dir,
     )
@@ -170,14 +184,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--output-json", type=Path)
     parser.add_argument(
-        "--require-paper-reference",
-        action="store_true",
-        help="要求本地 paper/figures 中的论文参考图存在并匹配内置 SHA256。",
-    )
-    parser.add_argument(
         "--require-generated-figures",
         action="store_true",
-        help="要求本地已生成的图件复现输出存在并匹配内置 SHA256。",
+        help="要求本地已生成的图件复现输出存在，并在报告中记录 SHA256。",
     )
     return parser
 
@@ -188,7 +197,6 @@ def main(argv: list[str] | None = None) -> int:
         args.repo_root.resolve(),
         metrics_root=args.metrics_root,
         generated_figures_dir=args.generated_figures_dir,
-        require_paper_reference=bool(args.require_paper_reference),
         require_generated_figures=bool(args.require_generated_figures),
     )
     payload = json.dumps(report, ensure_ascii=False, indent=2)

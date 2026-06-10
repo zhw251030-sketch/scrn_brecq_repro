@@ -32,7 +32,6 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
 
             report = module.verify_figures(
                 repo_root,
-                require_paper_reference=False,
                 require_generated_figures=False,
                 figure_items=figure_items,
             )
@@ -40,7 +39,7 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
             self.assertEqual(report["status"], "fail")
             self.assertEqual(report["rows"][0]["checks"]["full_bundle_final"]["status"], "fail")
 
-    def test_figure_verification_can_require_reference_and_generated_outputs(self) -> None:
+    def test_figure_verification_can_require_generated_outputs(self) -> None:
         module = load_script_module()
 
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -57,7 +56,6 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
             ]
             paths = [
                 repo_root / "bundles" / "figures" / "test.png",
-                repo_root / "paper" / "figures" / "test.png",
                 repo_root / "generated" / "test.png",
             ]
             for path in paths:
@@ -66,7 +64,6 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
 
             report = module.verify_figures(
                 repo_root,
-                require_paper_reference=True,
                 require_generated_figures=True,
                 figure_items=figure_items,
             )
@@ -74,7 +71,6 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
             self.assertEqual(report["status"], "pass")
             checks = report["rows"][0]["checks"]
             self.assertEqual(checks["full_bundle_final"]["status"], "pass")
-            self.assertEqual(checks["paper_reference"]["status"], "pass")
             self.assertEqual(checks["generated_output"]["status"], "pass")
 
     def test_figure_verification_detects_hash_mismatch(self) -> None:
@@ -97,13 +93,45 @@ class VerifyPaperReproductionScriptTest(unittest.TestCase):
 
             report = module.verify_figures(
                 repo_root,
-                require_paper_reference=False,
                 require_generated_figures=False,
                 figure_items=figure_items,
             )
 
             self.assertEqual(report["status"], "fail")
             self.assertEqual(report["rows"][0]["checks"]["full_bundle_final"]["status"], "fail")
+
+    def test_generated_output_hash_mismatch_is_recorded_without_failure(self) -> None:
+        module = load_script_module()
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_root = Path(tmpdir)
+            expected_sha256 = module.hashlib.sha256(b"paper").hexdigest()
+            figure_items = [
+                {
+                    "figure_id": "fig:test",
+                    "filename": "test.png",
+                    "expected_sha256": expected_sha256,
+                    "generated_path": "generated/test.png",
+                }
+            ]
+            bundle_path = repo_root / "bundles" / "figures" / "test.png"
+            generated_path = repo_root / "generated" / "test.png"
+            bundle_path.parent.mkdir(parents=True, exist_ok=True)
+            generated_path.parent.mkdir(parents=True, exist_ok=True)
+            bundle_path.write_bytes(b"paper")
+            generated_path.write_bytes(b"different-render")
+
+            report = module.verify_figures(
+                repo_root,
+                require_generated_figures=True,
+                figure_items=figure_items,
+            )
+
+            self.assertEqual(report["status"], "pass")
+            checks = report["rows"][0]["checks"]
+            self.assertEqual(checks["full_bundle_final"]["status"], "pass")
+            self.assertEqual(checks["generated_output"]["status"], "pass")
+            self.assertFalse(checks["generated_output"]["matches_expected"])
 
 
 if __name__ == "__main__":

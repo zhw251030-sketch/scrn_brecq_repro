@@ -255,8 +255,8 @@ conda run -n quant python -B scripts/verify_paper_reproduction.py \
 该命令检查：
 
 - 论文表格指标。
-- `bundles/figures/` 中的原论文目标图。
-- `results/new/figures/` 中本次生成的四张图。
+- `bundles/figures/` 中的原论文目标图是否匹配内置 SHA256。
+- `results/new/figures/` 中本次生成的四张图是否存在，并在报告中记录 SHA256。
 
 ## 当前已完成复现结果
 
@@ -282,7 +282,7 @@ conda run -n quant python -B scripts/verify_paper_reproduction.py \
 | W4A4 重建后 | 12.92 / 0.9396 | 12.9150 / 0.939563 | 一致 |
 | W4A4 + 选择性 A8 | 17.07 / 0.9622 | 17.0693 / 0.962188 | 一致 |
 
-四张图件 SHA256 如下：
+原论文目标图 SHA256 如下。`results/already/figures/` 中的复现图用于视觉对照和脚本可复跑检查，二进制哈希可能因渲染环境或图像元数据存在差异。
 
 | 图件 | SHA256 |
 | --- | --- |
