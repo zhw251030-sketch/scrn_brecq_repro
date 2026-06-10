@@ -20,20 +20,18 @@ from scrn_repro.training import collect_environment, create_run_dir, load_checkp
 from scrn_repro.utils import snr_db, ssim_score
 
 
-PRESET_FP32_TWO_MODEL_TWO_TESTSET_478 = "fp32-two-model-two-testset-478"
+PRESET_FP32_PAPER5_ENERGY_FILTERED_478 = "fp32-paper5-energy-filtered-perpatch-478"
 DEFAULT_RUN_ROOT = "runs/scrn_repro/test_multi"
-DEFAULT_RUN_NAME = "fp32_two_model_two_testset_grid478_seed20260507"
+DEFAULT_RUN_NAME = "fp32_paper5_energy_filtered_perpatch_grid478_seed20260507"
 DEFAULT_SEED = 20260507
 DEFAULT_BATCH_SIZE = 64
 DEFAULT_SNR_SETTINGS = (-2.0, -1.0, 1.0, 5.0, 10.0)
 DEFAULT_MISSING_RATES = (0.02, 0.08, 0.18, 0.28, 0.38)
 DEFAULT_MODEL_SPECS = {
-    "old10750_main": "checkpoints/fp32/old10750_main/best.pth",
     "paper5": "checkpoints/fp32/paper5/best.pth",
 }
 DEFAULT_TESTSET_SPECS = {
-    "legacy478": "data/full/scrn_quant_test_478_legacy_logic",
-    "paper5_478": "data/full/scrn_paper5_test_478",
+    "paper5_energy_filtered_perpatch_absmax_478": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",
 }
 PER_SAMPLE_FIELDS = {
     "model_id",
@@ -58,13 +56,6 @@ _STAT_FIELDS = (
     "output_ssim",
     "ssim_gain",
 )
-_PAIRED_STAT_FIELDS = (
-    "output_snr_db_delta",
-    "output_ssim_delta",
-    "snr_gain_db_delta",
-    "ssim_gain_delta",
-)
-
 
 @dataclass(frozen=True)
 class ModelSpec:
@@ -97,8 +88,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Evaluate FP32 SCRN checkpoints on multiple clean patch test sets.")
     parser.add_argument(
         "--preset",
-        default=PRESET_FP32_TWO_MODEL_TWO_TESTSET_478,
-        choices=[PRESET_FP32_TWO_MODEL_TWO_TESTSET_478],
+        default=PRESET_FP32_PAPER5_ENERGY_FILTERED_478,
+        choices=[PRESET_FP32_PAPER5_ENERGY_FILTERED_478],
         help="Evaluation preset to run.",
     )
     parser.add_argument("--run-root", default=DEFAULT_RUN_ROOT, help="Output run root.")
@@ -183,7 +174,6 @@ def main() -> None:
         "sample_count": len(all_rows),
         "condition_count": len(conditions),
         "groups": aggregate_rows(all_rows),
-        "paired_comparison": build_paired_comparison(all_rows),
     }
     write_json(run_dir / "metrics.json", metrics)
     write_multi_summary(run_dir / "summary.md", run_dir=run_dir, metrics=metrics, config=config)
@@ -279,45 +269,6 @@ def aggregate_rows(rows: Sequence[Mapping[str, Any]]) -> dict[str, list[dict[str
             rows,
             ("model_id", "testset_id", "snr_setting_db", "missing_rate"),
             _STAT_FIELDS,
-        ),
-    }
-
-
-def build_paired_comparison(rows: Sequence[Mapping[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    by_key: dict[tuple[Any, ...], dict[str, Mapping[str, Any]]] = {}
-    for row in rows:
-        key = (row["testset_id"], row["patch_file"], row["snr_setting_db"], row["missing_rate"])
-        by_key.setdefault(key, {})[str(row["model_id"])] = row
-
-    paired_rows = []
-    for model_rows in by_key.values():
-        old = model_rows.get("old10750_main")
-        paper = model_rows.get("paper5")
-        if old is None or paper is None:
-            continue
-        paired_rows.append(
-            {
-                "testset_id": paper["testset_id"],
-                "source": paper["source"],
-                "patch_file": paper["patch_file"],
-                "snr_setting_db": paper["snr_setting_db"],
-                "missing_rate": paper["missing_rate"],
-                "output_snr_db_delta": float(paper["output_snr_db"] - old["output_snr_db"]),
-                "output_ssim_delta": float(paper["output_ssim"] - old["output_ssim"]),
-                "snr_gain_db_delta": float(paper["snr_gain_db"] - old["snr_gain_db"]),
-                "ssim_gain_delta": float(paper["ssim_gain"] - old["ssim_gain"]),
-            }
-        )
-
-    return {
-        "overall": _summarize_groups(paired_rows, ("testset_id",), _PAIRED_STAT_FIELDS),
-        "by_source": _summarize_groups(paired_rows, ("testset_id", "source"), _PAIRED_STAT_FIELDS),
-        "by_snr_setting": _summarize_groups(paired_rows, ("testset_id", "snr_setting_db"), _PAIRED_STAT_FIELDS),
-        "by_missing_rate": _summarize_groups(paired_rows, ("testset_id", "missing_rate"), _PAIRED_STAT_FIELDS),
-        "by_condition": _summarize_groups(
-            paired_rows,
-            ("testset_id", "snr_setting_db", "missing_rate"),
-            _PAIRED_STAT_FIELDS,
         ),
     }
 
@@ -468,7 +419,7 @@ def write_jsonl_rows(path: str | Path, rows: Iterable[Mapping[str, Any]]) -> Non
 
 def write_multi_summary(path: str | Path, *, run_dir: Path, metrics: Mapping[str, Any], config: Mapping[str, Any]) -> None:
     lines = [
-        "# FP32 SCRN Multi-Eval Run",
+        "# FP32 SCRN Paper Grid Eval Run",
         "",
         "## Run",
         "",
@@ -486,20 +437,6 @@ def write_multi_summary(path: str | Path, *, run_dir: Path, metrics: Mapping[str
         lines.append(
             "| {model_id} | {testset_id} | {sample_count} | {output_snr_db_mean:.6f} | "
             "{output_ssim_mean:.6f} | {snr_gain_db_mean:.6f} | {ssim_gain_mean:.6f} |".format(**row)
-        )
-    lines.extend(
-        [
-            "",
-            "## Paired Deltas",
-            "",
-            "| testset | count | paper5_minus_old_snr_mean | paper5_minus_old_ssim_mean |",
-            "|---|---:|---:|---:|",
-        ]
-    )
-    for row in metrics["paired_comparison"]["overall"]:
-        lines.append(
-            "| {testset_id} | {sample_count} | {output_snr_db_delta_mean:.6f} | "
-            "{output_ssim_delta_mean:.6f} |".format(**row)
         )
     lines.append("")
     Path(path).write_text("\n".join(lines), encoding="utf-8")

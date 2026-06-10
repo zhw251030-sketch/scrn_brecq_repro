@@ -99,6 +99,17 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 
 被验证的主对象包括 FP32、W4A32、W4A8 original、W4A4 original 和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
 
+如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
+
+```bash
+conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
+  --preset fp32-paper5-energy-filtered-perpatch-478 \
+  --device cuda \
+  --cuda-device-index 0
+```
+
+该入口默认读取 `checkpoints/fp32/paper5/best.pth` 和 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`，输出 `metrics.json` 与 `per_sample_metrics.jsonl` 到 `runs/scrn_repro/test_multi/`。
+
 ## 论文图件复现
 
 最终实验图件为四张：

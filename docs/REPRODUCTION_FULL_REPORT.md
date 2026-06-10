@@ -104,6 +104,15 @@ W4A32 分布式重跑 checkpoint 可作为旁证保留在 `checkpoints/quantized
 python scripts/verify_paper_tables.py --repo-root .
 ```
 
+从 FP32 checkpoint 重新生成 FP32 固定退化评估结果：
+
+```bash
+python -m scrn_repro.cli.evaluate_scrn_multi \
+  --preset fp32-paper5-energy-filtered-perpatch-478 \
+  --device cuda \
+  --cuda-device-index 0
+```
+
 总验证：
 
 ```bash

@@ -12,7 +12,6 @@ from scrn_repro.cli.evaluate_scrn_multi import (
     aggregate_rows,
     build_degradation_conditions,
     build_metric_row,
-    build_paired_comparison,
     build_preset_eval_matrix,
     load_manifest_source_map,
 )
@@ -29,17 +28,14 @@ class EvaluateScrnMultiTest(unittest.TestCase):
         if self.tmp_root.exists():
             shutil.rmtree(self.tmp_root)
 
-    def test_preset_matrix_expands_two_models_by_two_testsets(self) -> None:
+    def test_preset_matrix_uses_paper5_model_and_final_testset(self) -> None:
         jobs = build_preset_eval_matrix()
 
-        self.assertEqual(len(jobs), 4)
+        self.assertEqual(len(jobs), 1)
         self.assertEqual(
             {(job.model_id, job.testset_id) for job in jobs},
             {
-                ("old10750_main", "legacy478"),
-                ("old10750_main", "paper5_478"),
-                ("paper5", "legacy478"),
-                ("paper5", "paper5_478"),
+                ("paper5", "paper5_energy_filtered_perpatch_absmax_478"),
             },
         )
 
@@ -55,7 +51,7 @@ class EvaluateScrnMultiTest(unittest.TestCase):
     def test_metric_row_contains_required_snr_ssim_and_gain_fields(self) -> None:
         row = build_metric_row(
             model_id="paper5",
-            testset_id="paper5_478",
+            testset_id="paper5_energy_filtered_perpatch_absmax_478",
             source="Shots0001",
             patch_file="test_000001.npy",
             patch_index=0,
@@ -75,37 +71,23 @@ class EvaluateScrnMultiTest(unittest.TestCase):
 
     def test_aggregate_rows_computes_bucket_statistics(self) -> None:
         rows = [
-            _row("old10750_main", "legacy478", "A", "p1.npy", -2.0, 0.02, 1.0, 0.1, 3.0, 0.3),
-            _row("old10750_main", "legacy478", "A", "p2.npy", -2.0, 0.02, 2.0, 0.2, 5.0, 0.6),
-            _row("paper5", "legacy478", "B", "p1.npy", -2.0, 0.02, 1.0, 0.1, 4.0, 0.4),
+            _row("paper5", "paper5_energy_filtered_perpatch_absmax_478", "A", "p1.npy", -2.0, 0.02, 1.0, 0.1, 3.0, 0.3),
+            _row("paper5", "paper5_energy_filtered_perpatch_absmax_478", "A", "p2.npy", -2.0, 0.02, 2.0, 0.2, 5.0, 0.6),
+            _row("paper5", "paper5_energy_filtered_perpatch_absmax_478", "B", "p3.npy", -2.0, 0.02, 1.0, 0.1, 4.0, 0.4),
         ]
 
         metrics = aggregate_rows(rows)
         old_bucket = next(
             item
             for item in metrics["overall"]
-            if item["model_id"] == "old10750_main" and item["testset_id"] == "legacy478"
+            if item["model_id"] == "paper5" and item["testset_id"] == "paper5_energy_filtered_perpatch_absmax_478"
         )
 
-        self.assertEqual(old_bucket["sample_count"], 2)
-        self.assertEqual(old_bucket["input_snr_db_mean"], 1.5)
+        self.assertEqual(old_bucket["sample_count"], 3)
+        self.assertEqual(old_bucket["input_snr_db_mean"], 4.0 / 3.0)
         self.assertEqual(old_bucket["output_snr_db_median"], 4.0)
-        self.assertEqual(old_bucket["snr_gain_db_mean"], 2.5)
-        self.assertAlmostEqual(old_bucket["output_ssim_mean"], 0.45)
-
-    def test_paired_comparison_aligns_same_patch_and_condition(self) -> None:
-        rows = [
-            _row("old10750_main", "legacy478", "A", "p1.npy", -2.0, 0.02, 1.0, 0.1, 3.0, 0.3),
-            _row("paper5", "legacy478", "A", "p1.npy", -2.0, 0.02, 1.0, 0.1, 4.5, 0.5),
-            _row("old10750_main", "legacy478", "A", "p2.npy", -2.0, 0.02, 1.0, 0.1, 6.0, 0.6),
-        ]
-
-        paired = build_paired_comparison(rows)
-        overall = paired["overall"][0]
-
-        self.assertEqual(overall["sample_count"], 1)
-        self.assertEqual(overall["output_snr_db_delta_mean"], 1.5)
-        self.assertAlmostEqual(overall["output_ssim_delta_mean"], 0.2)
+        self.assertEqual(old_bucket["snr_gain_db_mean"], 8.0 / 3.0)
+        self.assertAlmostEqual(old_bucket["output_ssim_mean"], 1.3 / 3.0)
 
     def test_manifest_source_mapping_uses_sample_output_files(self) -> None:
         dataset_dir = self.tmp_root / "dataset"
