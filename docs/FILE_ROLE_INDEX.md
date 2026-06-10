@@ -123,6 +123,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | `scrn_brecq/__init__.py` | BRECQ 包初始化。 |
+| `scrn_brecq/README.md` | SCRN-BRECQ 量化复现包的目录职责、逐文件作用和保留边界说明。 |
 | `scrn_brecq/model/__init__.py` | BRECQ 模型适配子包初始化。 |
 | `scrn_brecq/model/scrn_loader.py` | 加载 FP32 SCRN checkpoint 并适配量化流程。 |
 | `scrn_brecq/data/__init__.py` | BRECQ 数据子包初始化。 |

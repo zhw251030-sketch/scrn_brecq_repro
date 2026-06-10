@@ -29,6 +29,7 @@
 - `scrn_brecq/`
   - BRECQ 权重量化、激活量化、mixed precision、显存估计、packed 导出和验证。
   - 支撑 W4A32、W4A8 original、W4A4 original、NE009 选择性 A8 方案。
+  - `scrn_brecq/README.md` 说明该包的文件职责、复现链路和保留边界。
 
 ## 配置
 
