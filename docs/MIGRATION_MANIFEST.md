@@ -731,3 +731,15 @@
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第五批 |
 | ignored 完整包资产挂载 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/candidates/*/v004` | 运行生成候选图 | 否 | 否 | 验证独立化后的最终图复现能力 | 三张 combined PNG 与论文最终 PNG SHA256 一致；输出不进入 GitHub 或完整包 SHA256 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2A 操作 | 本轮未删除历史目录，未修改完整包大文件 |
+
+## 阶段 12B-2B：图件目录删除/归档候选清单
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` | 生成 | 是 | 是 | 列出非最终图件目录删除/归档候选 | 记录 6 个候选目录、44 个 Git 跟踪文件、ignored 输出边界和后续同步范围 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_CANDIDATES_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2B 验收 | 本阶段不删除、不移动、不重命名文件 |
+| 修改 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 修改 | 是 | 是 | 更新图件脚本瘦身判断 | 历史 W4A32/W4A8/W4A4 图件目录不再是最终脚本依赖 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 指向删除/归档候选清单 | 后续实际删除或归档需用户确认 |
+| 修改 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 修改 | 是 | 是 | 同步图件目录职责判断 | 6 个非最终图件目录以后续候选清单为准 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第六批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2B 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |

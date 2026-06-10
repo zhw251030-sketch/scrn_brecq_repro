@@ -85,6 +85,8 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 - `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/`
 - `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/`
 
+阶段 12B-2B 后续更新：已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`，把上述 6 个目录整理为删除/归档候选清单，并明确每个目录的 Git 跟踪文件、复现关系、同步修改范围和验收命令。本批次尚未删除或移动文件。
+
 可选策略：
 
 - 策略 A：将最终 selected-patch 脚本独立化，把所需 helper 和 W4A32/W4A8/W4A4 source artifacts 元信息移入最终图脚本目录；重新验证三张量化图 SHA256 一致后再删除历史 helper 目录。状态：已完成。

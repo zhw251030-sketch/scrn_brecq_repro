@@ -2580,3 +2580,50 @@ SHA256：
 - 本轮未运行训练、量化、重建或全量 fixed-grid eval。
 - 本轮生成的 `v004` PNG/PDF/manifest/summary 位于 ignored candidates 目录，不进入 GitHub。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+## 2026-06-10 - 阶段 12B-2B：图件目录删除/归档候选清单
+
+目标：
+
+- 在最终 selected-patch 图脚本独立化后，列出不再属于最终论文图表复现主链路的图件目录。
+- 为后续实际删除或归档提供逐目录依据和同步修改范围。
+- 继续遵守“删除前先列清单并确认”的整理协议。
+
+执行内容：
+
+- 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`：
+  - 记录必须保留的最终图件目录 `ch4_common_exp04_selected_patch_visual_recovery/`。
+  - 列出 6 个删除/归档候选目录。
+  - 记录候选目录共 44 个 Git 跟踪文件。
+  - 区分 Git 跟踪文件和 ignored 本地候选输出。
+  - 写明每个候选目录的当前职责、处置建议、理由和后续同步文件。
+- 新增 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_CANDIDATES_REVIEW.md`。
+- 更新 `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md`：
+  - 将历史 W4A32/W4A8/W4A4 图件目录从“当前 helper 依赖”更新为“删除或归档候选”。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` 和 `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`：
+  - 指向新候选清单。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+
+候选目录：
+
+- `paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/`
+- `paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/`
+- `paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/`
+- `paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/`
+- `paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/`
+
+验证：
+
+- `git status --short`：执行前仓库干净。
+- `git ls-files <6 个候选目录>`：共 44 个 Git 跟踪文件。
+- `git status --ignored --short <common candidates>`：确认 common atlas/full-shot 候选 PNG/PDF/manifest/CSV/summary 为 ignored 本地输出。
+- 本阶段只修改文档，后续提交前运行 `git diff --check`。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何图件目录。
+- 本轮未修改运行代码、测试代码或完整包大文件。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 实际删除或归档仍需用户确认后分批执行。

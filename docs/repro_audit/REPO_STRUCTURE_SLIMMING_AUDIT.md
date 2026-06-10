@@ -127,9 +127,9 @@
 | 目录 | 作用 | 当前复现证据 | 瘦身判断 |
 | --- | --- | --- | --- |
 | `ch4_common_exp04_selected_patch_visual_recovery/` | 生成三张最终量化视觉图 | 阶段 11H/11J SHA256 一致 | 必须保留 |
-| `ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本 | 不是最终图公开入口，但当前提供最终 selected-patch 脚本所需 helper | 先保留最小 helper，或重构后删除 |
-| `ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本 | 不是最终图公开入口，但当前提供最终 selected-patch 脚本所需 helper | 先保留最小 helper，或重构后删除 |
-| `ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录，无独立脚本 | 不是最终图公开入口，但当前提供 W4A4 默认元信息 | 先保留最小元信息，或重构后删除 |
+| `ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本 | 不是最终图公开入口；阶段 12B-2A 后不再被最终脚本依赖 | 删除或归档候选 |
+| `ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本 | 不是最终图公开入口；阶段 12B-2A 后不再被最终脚本依赖 | 删除或归档候选 |
+| `ch4_3_exp02_w4a4_visual_recovery/` | W4A4 候选图目录，无独立脚本 | 不是最终图公开入口；阶段 12B-2A 后不再提供最终脚本默认元信息 | 删除或归档候选 |
 | `ch4_common_exp01_testset_clean_patch_atlas/` | 测试集 clean atlas | 辅助挑样，不是最终图 | 从 GitHub 删除或放入 `docs/archive/figure_selection/` |
 | `ch4_common_exp02_shot_window_visualization/` | shot/window atlas | 辅助定位，不是最终图 | 从 GitHub 删除或放入 `docs/archive/figure_selection/` |
 | `ch4_common_exp03_shots0001_full_shot_recovery/` | full-shot 候选图 | 明确未进入最终论文图 | 从 GitHub 删除或放入完整包附录 |
@@ -141,7 +141,7 @@
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md` 中 common atlas/full-shot 覆盖结论
 - README 中关于候选/历史图件脚本的说明
 
-阶段 12B 后续复核更正：`ch4_2_exp01`、`ch4_3_exp01` 和 `ch4_3_exp02` 虽不是最终论文图公开入口，但当前仍是 `ch4_common_exp04_selected_patch_visual_recovery` 的 helper 或元信息依赖。它们不能作为低风险整目录删除项；删除前必须先重构最终图脚本，或保留最小 helper/元信息。
+阶段 12B 后续复核更正：阶段 12B-2A 已完成最终 selected-patch 图脚本独立化，`ch4_2_exp01`、`ch4_3_exp01` 和 `ch4_3_exp02` 不再是最终图脚本运行依赖。阶段 12B-2B 已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`，后续可按该清单在用户确认后执行删除或归档。
 
 ## 文档瘦身判断
 

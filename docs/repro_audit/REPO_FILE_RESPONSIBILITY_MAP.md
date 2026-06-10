@@ -155,6 +155,8 @@
 | `experiments/ch4_common_exp02_shot_window_visualization/` | shot/window atlas 辅助脚本 | 删除或归档候选 |
 | `experiments/ch4_common_exp03_shots0001_full_shot_recovery/` | full-shot 候选脚本 | 删除或完整包附录候选 |
 
+阶段 12B-2B 已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`，上述 6 个非最终图件目录的后续删除/归档应以该清单为准，并在用户确认后分批执行。
+
 ## `scripts/` 和 `tests/` 职责
 
 | 文件 | 职责 | 当前判断 |

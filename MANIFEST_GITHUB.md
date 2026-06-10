@@ -316,6 +316,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B-2A 已完成最终 selected-patch 图脚本独立化：`make_selected_patch_visual_recovery.py` 不再动态导入历史 helper，也不再默认读取三个历史 `experiment_info.json`；三类图件所需 source artifacts 已并入最终 selected-patch 实验元信息。复跑 `--patch-preset paper-final --device cpu` 后，W4A32、W4A8 original、W4A4 original 三张最终量化 PNG 与 `paper/figures/` 中最终论文图 SHA256 完全一致。本阶段新增 `docs/stage_reviews/STAGE_12B_SELECTED_PATCH_SCRIPT_INDEPENDENCE_REVIEW.md`，并新增 1 个回归测试；候选 `v004` PNG/PDF/manifest/summary 仍为 ignored 本地输出，不进入 GitHub。
 
+阶段 12B-2B 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_CANDIDATES_REVIEW.md`。本阶段只列出 `paper_artifacts/experiments/` 下 6 个非最终图件目录的删除/归档候选，记录 44 个 Git 跟踪文件、ignored 候选输出边界、同步修改范围和后续验收命令；未删除、移动或重命名任何文件。
+
 阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
 
 ## 待分类内容

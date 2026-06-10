@@ -244,6 +244,7 @@
 - 阶段 12B 补充新增图件脚本瘦身影响审计和验收记录，随完整包保留为后续整理依据；本阶段只修正文档口径，未新增或删除完整包大文件，未重新生成 SHA256。
 - 阶段 12B-1 已删除 8 个 GitHub 冗余 `.gitkeep` 文件；完整包挂载目录所需 `.gitkeep` 继续保留。本阶段未新增或删除完整包大文件，未重新生成 SHA256。
 - 阶段 12B-2A 已完成最终 selected-patch 图脚本独立化，新增 `docs/stage_reviews/STAGE_12B_SELECTED_PATCH_SCRIPT_INDEPENDENCE_REVIEW.md`；复跑 `paper-final` 后三张最终量化 PNG 与论文最终 PNG 的 SHA256 完全一致。新生成 `v004` 候选 PNG/PDF/manifest/summary 位于本地 ignored candidates 目录，不属于已纳入完整包并重新生成 SHA256 的资产。
+- 阶段 12B-2B 已新增图件目录删除/归档候选清单和验收记录；6 个非最终图件目录均不是完整包最终图表复现必需入口，相关 ignored 候选输出可作为本地诊断痕迹，但不纳入完整包 SHA256 资产。实际删除或归档仍需后续确认后执行。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试
