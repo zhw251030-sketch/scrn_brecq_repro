@@ -44,6 +44,70 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 
 更细的目录职责见各目录下的 `README.md`。
 
+仓库结构总览：
+
+```text
+scrn_brecq_repro/
+  README.md
+  .gitignore
+  environment.yml
+  requirements.txt
+  pyproject.toml
+
+  scrn_repro/
+    cli/
+    data/
+    model/
+    training/
+    utils/
+
+  scrn_brecq/
+    cli/
+    data/
+    model/
+    quant/
+    utils/
+
+  configs/
+    default_quant_config.json
+    activation_quantization/
+      baseline/
+      ne009/
+
+  scripts/
+    figure_reproduction/
+
+  tests/
+    reproduction/
+    scrn/
+    data/
+    brecq/
+
+  data/
+    manifests/
+    raw_segy/
+    intermediate/
+    full/
+
+  checkpoints/
+    fp32/
+    quantized/
+    packed/
+
+  results/
+    already/
+      figures/
+      tables/
+      evidence/
+    new/
+      figures/
+      tables/
+      evidence/
+
+  bundles/        # 本地完整离线包，Git 忽略
+  paper/          # 本地论文材料，Git 忽略
+```
+
 ## 资产边界
 
 GitHub 不包含 `.npy`、`.pth`、`.pt`、`.ckpt`、`.jsonl`、`runs/`、完整数据集或 checkpoint。复现论文图表前，需要在仓库根目录准备完整包：
@@ -256,7 +320,9 @@ conda run -n quant python -B -m scrn_repro.cli.train_scrn \
   --run-name paper5_fp32
 ```
 
-运行 W4A32 权重量化：
+下面的量化命令不只是生成简单 fake-quant 模型，也会执行对应的 BRECQ 重建过程：W4A32 执行权重重建，W4A8、W4A4 和 NE009 mixed precision 执行激活重建。
+
+运行 W4A32 权重量化与权重重建：
 
 ```bash
 conda run -n quant python -B -m scrn_brecq.cli.quantize_scrn \
@@ -265,7 +331,7 @@ conda run -n quant python -B -m scrn_brecq.cli.quantize_scrn \
   --gpus 0
 ```
 
-运行 W4A8、W4A4 和 NE009 mixed precision 激活量化：
+运行 W4A8、W4A4 和 NE009 mixed precision 激活量化与激活重建：
 
 ```bash
 conda run -n quant python -B -m scrn_brecq.cli.activation_only_quantize_scrn \
