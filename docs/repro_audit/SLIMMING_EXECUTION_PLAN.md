@@ -28,9 +28,11 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 ## 批次 12B-1：低风险 `.gitkeep` 清理
 
+状态：已完成。阶段 12B-1 已删除 8 个冗余 `.gitkeep`，并保留 8 个完整包挂载目录所需 `.gitkeep`。
+
 目的：删除已有实际文件的目录锚点，降低无意义文件数量。
 
-候选文件：
+已删除文件：
 
 - `configs/.gitkeep`
 - `data/manifests/.gitkeep`
@@ -192,18 +194,16 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 ## 当前推荐顺序
 
-1. 执行 12B-1 `.gitkeep` 清理。
-2. 决定 12B-2 图件脚本是删除还是归档。
-3. 执行 12B-2，并同步测试和 README。
-4. 执行 12B-3 文档归档或压缩。
-5. 复核 12B-4 配置和结果摘要。
-6. 决定并执行 12C 论文源码格式。
+1. 决定 12B-2 图件脚本是最终脚本独立化、最小 helper 保留，还是先清理 common 辅助脚本。
+2. 执行 12B-2，并同步测试和 README。
+3. 执行 12B-3 文档归档或压缩。
+4. 复核 12B-4 配置和结果摘要。
+5. 决定并执行 12C 论文源码格式。
 
 ## 当前待确认项
 
 执行删除前需要用户确认：
 
-- 是否允许先删除 12B-1 的 8 个冗余 `.gitkeep` 文件。
 - 非最终图件脚本采用“删除”还是“归档”。
 - 历史迁移文档采用“移入 `docs/archive/`”还是“完整包保留、GitHub 删除”。
 - `paper/` 是否最终纳入 GitHub。

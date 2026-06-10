@@ -314,6 +314,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B 补充新增 `docs/repro_audit/FIGURE_SCRIPT_SLIMMING_IMPACT_AUDIT.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_SCRIPT_DEPENDENCY_REVIEW.md`。本轮复核确认：单炮/full-shot 图件不属于最终论文图目标，但最终 selected-patch 图脚本当前仍动态依赖 W4A32/W4A8/W4A4 历史 helper 和元信息；因此相关历史图件目录不能整目录直接删除，必须先重构或最小保留。
 
+阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
+
 ## 待分类内容
 
 阶段一审计后，以下类别初步确定为 GitHub 候选，但仍需在对应迁移阶段逐文件确认：

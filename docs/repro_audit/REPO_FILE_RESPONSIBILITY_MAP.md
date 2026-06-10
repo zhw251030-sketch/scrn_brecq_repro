@@ -38,7 +38,6 @@
 | `data/manifests/DATA_PREPARATION.md` | 原始 SEG-Y 到最终数据集流程 | 是 | 是 | 保留 |
 | `data/manifests/final_dataset_summary.csv` | train/cali/test 数量和数据集摘要 | 是 | 是 | 保留 |
 | `data/manifests/raw_segy_sources.csv` | 原始 SEG-Y 来源清单 | 是 | 是 | 保留 |
-| `data/manifests/.gitkeep` | 目录锚点 | 是 | 是 | 删除候选，目录已有实际文件 |
 | `checkpoints/README.md` | checkpoint 目录和完整包边界说明 | 是 | 是 | 保留 |
 | `checkpoints/fp32/.gitkeep` | FP32 checkpoint 挂载目录 | 是 | 是 | 保留 |
 | `checkpoints/quantized/.gitkeep` | quantized checkpoint 挂载目录 | 是 | 是 | 保留 |
@@ -126,7 +125,6 @@
 | `budget-640.json`、`budget-680.json` | 预算搜索轨迹补充 | 暂保留，归档候选 |
 | `ne007b-fixed.json`、`ne007c-fixed.json`、`ne007g-fixed.json`、`ne007i-fixed.json` | mixed precision 补充候选 | 暂保留，归档候选 |
 | `w4a4-fixed.json`、`w4a8-fixed.json` | NE009 fixed 参考，不是 original 主实验 | 暂保留 |
-| `configs/.gitkeep` | 目录锚点 | 删除候选 |
 
 ## `results_reference/` 职责
 
@@ -140,7 +138,6 @@
 | `summaries/checkpoint_source_map.md` | checkpoint 来源和完整包目标 | 保留 |
 | `full_jsonl/.gitkeep` | 完整包 full JSONL 挂载锚点 | 保留 |
 | `verification/.gitkeep` | 完整包 verification 挂载锚点 | 保留 |
-| `metrics/.gitkeep`、`paper_tables/.gitkeep`、`summaries/.gitkeep` | 已有实际文件的目录锚点 | 删除候选 |
 
 ## `paper_artifacts/` 职责
 
@@ -149,9 +146,7 @@
 | `paper_artifacts/README.md` | 图件资产总说明 | 保留 |
 | `paper_artifacts/FIGURE_SOURCE_MAP.md` | 论文图件到脚本/资产映射 | 保留，后续随脚本瘦身同步改 |
 | `paper_artifacts/final_figures/FIGURE_MANIFEST.md` | 完整包最终图件清单 | 保留 |
-| `paper_artifacts/final_figures/.gitkeep` | 目录锚点 | 删除候选，目录已有 manifest |
 | `paper_artifacts/scripts/README.md` | 图件脚本总说明 | 保留 |
-| `paper_artifacts/scripts/.gitkeep` | 目录锚点 | 删除候选 |
 | `experiments/ch4_common_exp04_selected_patch_visual_recovery/` | 最终 W4A32/W4A8/W4A4 图件生成脚本和元信息 | 保留 |
 | `experiments/ch4_2_exp01_w4a32_visual_recovery/` | W4A32 专用候选图脚本；当前被最终 selected-patch 脚本动态导入 helper | 先保留最小 helper，或先重构再删除 |
 | `experiments/ch4_3_exp01_w4a8_visual_recovery/` | W4A8/W4A4 专用候选图脚本；当前被最终 selected-patch 脚本动态导入 helper | 先保留最小 helper，或先重构再删除 |
@@ -166,7 +161,6 @@
 | --- | --- | --- |
 | `scripts/verify_paper_tables.py` | 程序化验证论文质量主表和主汇总表 | 保留 |
 | `scripts/README.md` | 仓库级辅助脚本说明 | 保留 |
-| `scripts/.gitkeep` | 目录锚点 | 删除候选 |
 | `tests/test_verify_paper_tables.py` | 表格验证脚本回归测试 | 保留 |
 | `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 最终 selected-patch 图件脚本回归测试 | 保留 |
 | `tests/test_paper_artifact_full_shot_recovery.py` | full-shot 辅助脚本回归测试 | 若删除 full-shot 脚本，同步删除 |
@@ -209,7 +203,7 @@
 
 ## 下一步动作依赖
 
-- 删除 `.gitkeep`：低风险，但仍需要按协议确认后执行。
+- 冗余 `.gitkeep`：阶段 12B-1 已清理；保留的 `.gitkeep` 仅用于完整包挂载目录。
 - 删除非最终图件脚本：需要同步删除或改写对应测试、README、figure map 和 script coverage 文档。
 - 归档历史文档：需要先确定 GitHub 是否保留迁移历史，还是只放最终复现文档。
 - 纳入 `paper/`：需要先确定论文源码发布格式和是否提供 `.bib`、cls/style、最终图件。

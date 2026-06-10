@@ -65,7 +65,7 @@
 | `scrn_repro/` | FP32 SCRN 数据、模型、训练、测试 | 必须保留 | 保留 | 保留 |
 | `scrn_brecq/` | BRECQ 量化、评估、导出和验证 | 必须保留 | 保留 | 保留，但后续可检查辅助 CLI 是否都进入 README |
 | `configs/` | 量化和 NE009 配置 | 必须保留一部分 | 保留 | 见配置瘦身表 |
-| `scripts/` | 仓库级验证脚本 | 必须保留 | 保留 | `verify_paper_tables.py` 保留，`.gitkeep` 可删 |
+| `scripts/` | 仓库级验证脚本 | 必须保留 | 保留 | `verify_paper_tables.py` 保留，阶段 12B-1 已删除冗余 `.gitkeep` |
 | `tests/` | 非冒烟回归测试 | 建议保留 | 保留 | 若删除辅助图件脚本，对应测试同步删除 |
 | `data/` | 数据说明和完整包挂载位置 | 必须保留 README/manifest | 完整包放数据本体 | 保留目录锚点和说明 |
 | `checkpoints/` | checkpoint 说明和完整包挂载位置 | 必须保留 README/锚点 | 完整包放 checkpoint | 保留目录锚点和说明 |
@@ -156,20 +156,20 @@
 
 文档是当前公开仓库最主要的“臃肿感”来源。它们体量不大，但会让读者难以判断真正入口。最终建议保留 5 到 8 个面向复现用户的文档，其余作为 `docs/archive/` 或不进入 GitHub release。
 
-## 可立即清理但需确认的轻量文件
+## 已清理的轻量文件
 
-这些文件不是功能风险点，但属于明显冗余：
+阶段 12B-1 已删除以下冗余 `.gitkeep`。这些文件不是功能风险点，且所在目录均已有其它 Git 跟踪文件：
 
 | 文件 | 原因 | 建议 |
 | --- | --- | --- |
-| `configs/.gitkeep` | `configs/` 已有实际文件 | 删除 |
-| `data/manifests/.gitkeep` | `data/manifests/` 已有实际文件 | 删除 |
-| `results_reference/metrics/.gitkeep` | `metrics/` 已有实际文件 | 删除 |
-| `results_reference/paper_tables/.gitkeep` | `paper_tables/` 已有实际文件 | 删除 |
-| `results_reference/summaries/.gitkeep` | `summaries/` 已有实际文件 | 删除 |
-| `paper_artifacts/scripts/.gitkeep` | `paper_artifacts/scripts/` 已有 README | 删除 |
-| `scripts/.gitkeep` | `scripts/` 已有 README 和脚本 | 删除 |
-| `paper_artifacts/final_figures/.gitkeep` | `final_figures/` 已有 manifest | 删除 |
+| `configs/.gitkeep` | `configs/` 已有实际文件 | 已删除 |
+| `data/manifests/.gitkeep` | `data/manifests/` 已有实际文件 | 已删除 |
+| `results_reference/metrics/.gitkeep` | `metrics/` 已有实际文件 | 已删除 |
+| `results_reference/paper_tables/.gitkeep` | `paper_tables/` 已有实际文件 | 已删除 |
+| `results_reference/summaries/.gitkeep` | `summaries/` 已有实际文件 | 已删除 |
+| `paper_artifacts/scripts/.gitkeep` | `paper_artifacts/scripts/` 已有 README | 已删除 |
+| `scripts/.gitkeep` | `scripts/` 已有 README 和脚本 | 已删除 |
+| `paper_artifacts/final_figures/.gitkeep` | `final_figures/` 已有 manifest | 已删除 |
 
 ## 本地 ignored 内容处理
 
@@ -194,7 +194,6 @@
 
 ## 建议下一步
 
-1. 先执行轻量 `.gitkeep` 清理。
-2. 再确认是否删除或归档非最终图件脚本目录。
-3. 之后压缩公开文档结构，把迁移历史移入 archive 或完整包。
-4. 最后处理 `paper/` 是否进入 GitHub 的论文源码发布格式。
+1. 再确认图件脚本采用最终脚本独立化、最小 helper 保留，还是先清理 common 辅助脚本。
+2. 之后压缩公开文档结构，把迁移历史移入 archive 或完整包。
+3. 最后处理 `paper/` 是否进入 GitHub 的论文源码发布格式。

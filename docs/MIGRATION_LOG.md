@@ -2446,7 +2446,7 @@ SHA256：
 
 当前待确认项：
 
-- 是否允许先删除 12B-1 中 8 个冗余 `.gitkeep` 文件。
+- 12B-1 中 8 个冗余 `.gitkeep` 文件已在后续阶段完成删除。
 - 非最终图件脚本采用删除还是归档。
 - 历史迁移文档采用移入 `docs/archive/` 还是完整包保留、GitHub 删除。
 - `paper/` 是否最终纳入 GitHub。
@@ -2489,5 +2489,49 @@ SHA256：
 - 本轮未修改原仓库。
 - 本轮未删除、移动或重命名新仓库既有文件。
 - 本轮未修改源码、配置或测试。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。
+
+## 2026-06-10 - 阶段 12B-1：冗余目录锚点清理
+
+目标：
+
+- 删除已有实际 Git 跟踪文件的目录锚点。
+- 保留完整包挂载目录所需 `.gitkeep`。
+- 在不影响论文图表复现能力的前提下减少无功能文件。
+
+执行内容：
+
+- 删除 8 个冗余 `.gitkeep`：
+  - `configs/.gitkeep`
+  - `data/manifests/.gitkeep`
+  - `results_reference/metrics/.gitkeep`
+  - `results_reference/paper_tables/.gitkeep`
+  - `results_reference/summaries/.gitkeep`
+  - `paper_artifacts/scripts/.gitkeep`
+  - `paper_artifacts/final_figures/.gitkeep`
+  - `scripts/.gitkeep`
+- 保留 8 个完整包挂载目录 `.gitkeep`：
+  - `checkpoints/fp32/.gitkeep`
+  - `checkpoints/quantized/.gitkeep`
+  - `checkpoints/packed/.gitkeep`
+  - `data/raw_segy/.gitkeep`
+  - `data/full/.gitkeep`
+  - `data/intermediate/.gitkeep`
+  - `results_reference/full_jsonl/.gitkeep`
+  - `results_reference/verification/.gitkeep`
+- 新增 `docs/stage_reviews/STAGE_12B_GITKEEP_CLEANUP_REVIEW.md`。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`、`docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`、`docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md`。
+- 更新 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` 和 `docs/MIGRATION_MANIFEST.md`。
+
+验证：
+
+- `git ls-files '*gitkeep'` 只剩 8 个完整包挂载目录锚点。
+- 被清理的目录均仍有其它 Git 跟踪文件。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除源码、配置、数据说明、结果摘要、测试、图件脚本或完整包资产。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 本轮未修改完整包大文件，未重新生成 `SHA256SUMS.txt`。

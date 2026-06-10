@@ -703,3 +703,15 @@
 | 修改 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 修改 | 是 | 是 | 同步结构瘦身判断 | 避免把“非最终入口”误写为“可直接删除” |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第三批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B 补充操作 | 本轮未删除文件，未修改完整包大文件 |
+
+## 阶段 12B-1：冗余目录锚点清理
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新仓库冗余目录锚点 | `configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep`、`scripts/.gitkeep` | 删除 | 否 | 否 | 所在目录已有其它 Git 跟踪文件 | 只删除无功能锚点，不影响目录存在 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_GITKEEP_CLEANUP_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-1 验收 | 写明删除文件、保留文件、验证和边界 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 标记 12B-1 已完成 | 当前推荐顺序转向图件脚本和文档瘦身 |
+| 修改 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 修改 | 是 | 是 | 移除已删除锚点职责项 | 继续保留完整包挂载目录 `.gitkeep` |
+| 修改 | `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` | 修改 | 是 | 是 | 同步已清理状态 | 8 个冗余 `.gitkeep` 从候选变为已删除 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第四批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-1 操作 | 本轮未修改完整包大文件 |
