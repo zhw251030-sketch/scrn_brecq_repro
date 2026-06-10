@@ -111,7 +111,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_pap
 PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -v
 ```
 
-当前测试总数预计仍为 105 个。批次 1 不删除测试文件。
+当前测试总数预计仍为 108 个。批次 1 不删除测试文件。
 
 还需运行：
 
@@ -140,7 +140,7 @@ paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/
 tests/test_paper_artifact_full_shot_recovery.py
 ```
 
-三个 common 辅助目录对应 21 个 Git 跟踪文件；`test_paper_artifact_full_shot_recovery.py` 有 2 个测试，删除后完整测试数预计从 105 降为 103。
+三个 common 辅助目录对应 21 个 Git 跟踪文件；`test_paper_artifact_full_shot_recovery.py` 有 2 个测试，删除后完整测试数预计从 108 降为 106。
 
 ### 删除命令
 
@@ -165,7 +165,7 @@ git rm -r \
 - `docs/repro_audit/SCRIPT_COVERAGE_AUDIT.md`
   - 将 common 图件从当前可运行脚本覆盖项移除。
   - 将“common atlas/full-shot 图件复现”改为历史诊断记录。
-  - 更新当前测试数为 103。
+  - 更新当前测试数为 106。
 - `docs/repro_audit/REPRO_COMMAND_RESULTS.md`
   - 将 common atlas/full-shot 命令移为历史记录或标注已移出公开入口。
 - `docs/repro_audit/TEST_REPRO_COMMAND_PLAN.md`
@@ -194,7 +194,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 预期完整测试：
 
 ```text
-Ran 103 tests
+Ran 106 tests
 OK
 ```
 
@@ -234,7 +234,7 @@ git commit -m "删除辅助图件目录"
 - 图件复现当前命令只指向最终 selected-patch 脚本。
 - 论文表格复现仍由 `scripts/verify_paper_tables.py` 和完整 fixed-grid metrics/JSONL 支撑。
 - `README.md`、manifest、图件映射、脚本覆盖审计和迁移记录口径一致。
-- 完整测试通过，预计为 103 个测试。
+- 完整测试通过，预计为 106 个测试。
 - `git status --short` 干净。
 
 ## 当前阶段结论

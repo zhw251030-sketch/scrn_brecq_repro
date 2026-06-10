@@ -161,8 +161,10 @@
 
 | 文件 | 职责 | 当前判断 |
 | --- | --- | --- |
+| `scripts/verify_paper_reproduction.py` | 统一验证论文主表指标和四张最终实验图 SHA256 | 保留 |
 | `scripts/verify_paper_tables.py` | 程序化验证论文质量主表和主汇总表 | 保留 |
 | `scripts/README.md` | 仓库级辅助脚本说明 | 保留 |
+| `tests/test_verify_paper_reproduction.py` | 论文图表闭合验证脚本回归测试 | 保留 |
 | `tests/test_verify_paper_tables.py` | 表格验证脚本回归测试 | 保留 |
 | `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 最终 selected-patch 图件脚本回归测试 | 保留 |
 | `tests/test_paper_artifact_full_shot_recovery.py` | full-shot 辅助脚本回归测试 | 若删除 full-shot 脚本，同步删除 |

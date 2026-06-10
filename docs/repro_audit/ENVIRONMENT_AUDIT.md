@@ -81,7 +81,7 @@ MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run 
 MPLCONFIGDIR=/tmp/mplconfig-scrn-brecq-test PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -p "test_*.py"
 ```
 
-结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后通过，`Ran 104 tests`，`OK`。阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后，当前完整测试集合通过，`Ran 105 tests`，`OK`。
+结果：阶段 11F 通过，`Ran 96 tests`，`OK`。阶段 11G 新增 3 个回归测试后通过，`Ran 99 tests`，`OK`。阶段 11H 新增 3 个 selected-patch patch preset 回归测试后通过，`Ran 102 tests`，`OK`。阶段 11K 新增 2 个论文表格验证测试后通过，`Ran 104 tests`，`OK`。阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后通过，`Ran 105 tests`，`OK`。阶段 13A 新增 3 个论文图表闭合验证脚本测试后，当前完整测试集合通过，`Ran 108 tests`，`OK`。
 
 ### CLI 与图件脚本入口
 

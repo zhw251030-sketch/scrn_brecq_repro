@@ -29,6 +29,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `configs/`
 - `scripts/`
 - `scripts/README.md`
+- `scripts/verify_paper_reproduction.py`
 - `scripts/verify_paper_tables.py`
 - `tests/`
 - `data/README.md`
@@ -163,6 +164,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `scrn_brecq/data/per_patch_normalization.py`
 - `tests/test_paper_scrn_datasets.py`
 - `tests/test_per_patch_normalization.py`
+- `tests/test_verify_paper_reproduction.py`
 - `tests/test_verify_paper_tables.py`
 
 阶段六只纳入轻量源码、说明和小型 CSV 清单，不包含原始 SEG-Y、NumPy 数据集或完整数据集 manifest。
@@ -306,7 +308,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 - `docs/stage_reviews/STAGE_11K_PAPER_TABLE_METRICS_REPRO_REVIEW.md`
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md`
 
-阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、脚本覆盖确认、文档一致性审计、环境复核、分层复现实跑和问题修复。当前已完成公开仓库边界、模型资产、完整包、文档一致性、环境和脚本覆盖审计；主表 5 个对象的轻量摘要、完整包 metrics 和完整 JSONL 行数已闭合；阶段 11K 已新增 `scripts/verify_paper_tables.py`，可程序化验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 JSONL 行数。`fp32_example.png`、W4A32、W4A8 original、W4A4 original 四张最终实验图已可由完整包资产复现到与最终论文 PNG 的 SHA256 一致。阶段 12B-2A 后当前完整测试集合为 105 个测试通过。clean atlas、shot window atlas 和 full-shot recovery 只作为样本选择或诊断辅助，不作为最终论文图完成证据；阶段 11J 已复核最终三张量化图使用 selected-patch 口径，W4A8 的 patch 组不同于 W4A32/W4A4。阶段 11 进入 GitHub 的只有源码、测试和轻量文档，不包含 checkpoint、完整 JSONL、`.npy`、L4/L3 输出 JSON/JSONL、FP32 单样本 `prediction.npy`、图件候选 PNG/PDF/manifest/metrics/CSV/summary、conda 环境目录、pip 缓存或 packed `.bin` 文件；`.gitignore` 已补充保护图件脚本候选输出 `paper_artifacts/experiments/**/candidates/**`、`final/**` 和 `runs/**`，仅保留 README 锚点可跟踪。
+阶段 11 计划文档纳入 GitHub，用于指导后续公开仓库边界审计、完整包审计、脚本覆盖确认、文档一致性审计、环境复核、分层复现实跑和问题修复。当前已完成公开仓库边界、模型资产、完整包、文档一致性、环境和脚本覆盖审计；主表 5 个对象的轻量摘要、完整包 metrics 和完整 JSONL 行数已闭合；阶段 11K 已新增 `scripts/verify_paper_tables.py`，可程序化验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 JSONL 行数。`fp32_example.png`、W4A32、W4A8 original、W4A4 original 四张最终实验图已可由完整包资产复现到与最终论文 PNG 的 SHA256 一致。阶段 13A 后当前完整测试集合为 108 个测试通过，并新增 `scripts/verify_paper_reproduction.py` 统一检查论文表格和四张最终图件 SHA256。clean atlas、shot window atlas 和 full-shot recovery 只作为样本选择或诊断辅助，不作为最终论文图完成证据；阶段 11J 已复核最终三张量化图使用 selected-patch 口径，W4A8 的 patch 组不同于 W4A32/W4A4。阶段 11 进入 GitHub 的只有源码、测试和轻量文档，不包含 checkpoint、完整 JSONL、`.npy`、L4/L3 输出 JSON/JSONL、FP32 单样本 `prediction.npy`、图件候选 PNG/PDF/manifest/metrics/CSV/summary、conda 环境目录、pip 缓存或 packed `.bin` 文件；`.gitignore` 已补充保护图件脚本候选输出 `paper_artifacts/experiments/**/candidates/**`、`final/**` 和 `runs/**`，仅保留 README 锚点可跟踪。
 
 阶段 12A 新增 `docs/repro_audit/REPO_STRUCTURE_SLIMMING_AUDIT.md` 和 `docs/stage_reviews/STAGE_12A_REPO_STRUCTURE_SLIMMING_AUDIT_REVIEW.md`，用于指导后续公开仓库瘦身。当前结论是 Git 跟踪内容体量约 2.6 MiB，大文件未误入 GitHub；真正需要瘦身的是历史文档和非最终图件脚本。阶段 12A 只列候选，不删除文件。
 
@@ -323,6 +325,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 阶段 12B-2D 已降级公开图件命令入口：`paper_artifacts/scripts/README.md` 当前只展示最终 selected-patch 图脚本和通用 grid 可视化辅助入口；历史专用图件脚本和 common 辅助图件脚本保留为历史审计记录，不再作为当前公开入口。本阶段新增 `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md`，未删除、移动或重命名任何文件。
 
 阶段 12B-2E 已统一剩余审计文档中的图件入口口径：`docs/repro_audit/ENVIRONMENT_AUDIT.md`、`docs/repro_audit/FULL_BUNDLE_AUDIT.md`、`docs/REPRODUCTION_FULL_REPORT.md` 和 `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` 均明确最终论文图不包含 single-shot/full-shot，且 W4A8 final selected patch 组不同于 W4A32/W4A4。本阶段新增 `docs/stage_reviews/STAGE_12B_FIGURE_AUDIT_ENTRY_ALIGNMENT_REVIEW.md`，未删除、移动或重命名任何文件。
+
+阶段 13A 新增 `scripts/verify_paper_reproduction.py`、`tests/test_verify_paper_reproduction.py` 和 `docs/stage_reviews/STAGE_13A_PAPER_REPRODUCTION_CLOSURE_REVIEW.md`。该脚本统一调用表格验证，并检查四张最终实验图件 SHA256；在本地完整审计模式下，同时要求 `paper/figures/` 参考图和已生成图件输出存在并匹配。阶段 13A 后当前完整测试集合为 108 个测试通过。
 
 阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
 

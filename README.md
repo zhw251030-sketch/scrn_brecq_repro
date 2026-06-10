@@ -74,7 +74,7 @@ PyTorch wheel 与本机 CUDA/驱动相关。当前验证环境为 `torch 2.10.0+
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后，当前完整测试集合为 105 个测试通过。
+阶段 9A 验证结果为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后为 105 个测试通过；阶段 13A 新增 3 个论文图表闭合验证脚本测试后，当前完整测试集合为 108 个测试通过。
 
 ## 数据准备
 
@@ -238,6 +238,18 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 ```
 
 该脚本读取 GitHub 轻量摘要、完整包 `metrics.json` 和 `per_sample_metrics.jsonl` 行数，验证论文固定退化质量表和主汇总表中的 SNR/SSIM 口径。阶段 11K 验证结果为 21 行表格指标通过；其中少数行使用论文 `paper_reported` 或显示值差分口径，脚本会显式标注。
+
+论文图表闭合验证可同时检查表格指标和四张最终实验图件 SHA256：
+
+```bash
+conda run -n quant python scripts/verify_paper_reproduction.py \
+  --repo-root . \
+  --require-paper-reference \
+  --require-generated-figures \
+  --output-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json
+```
+
+该命令要求本地 `paper/figures/` 论文参考图、完整包 `paper_artifacts/final_figures/` 和已生成图件输出同时存在，并验证它们的 SHA256 是否与论文最终图一致。若只检查完整包最终图和表格指标，可去掉两个 `--require-*` 参数。
 
 ## 论文图件
 

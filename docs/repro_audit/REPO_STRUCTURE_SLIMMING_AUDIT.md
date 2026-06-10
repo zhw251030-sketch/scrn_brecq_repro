@@ -52,7 +52,7 @@
 | `fig:w4a8_visual_results` | 同上，`figure-set=w4a8`，patch 为 `test_000320/344/359` | 阶段 11H/11J 已 SHA256 一致 |
 | `fig:w4a4_visual_results` | 同上，`figure-set=w4a4`，patch 为 `test_000376/388/397` | 阶段 11H/11J 已 SHA256 一致 |
 
-单炮/full-shot、clean atlas、shot window atlas 和旧专用视觉脚本都不是最终论文图件完成证据。
+单炮/full-shot、clean atlas、shot window atlas 和旧专用视觉脚本都不是最终论文图件完成证据。阶段 13A 已新增 `scripts/verify_paper_reproduction.py`，用于把论文主表验证和四张最终实验图 SHA256 验证合并为一个整理验收入口。
 
 ## 顶层目录职责
 

@@ -772,10 +772,22 @@
 
 | 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 修改 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前入口与测试数量口径 | 阶段 12B-2A 后当前完整测试集合为 105 个；补充最终三类量化图样本组 |
+| 修改 | `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 修改 | 是 | 是 | 同步当前入口与测试数量口径 | 阶段 12B-2A 后当时完整测试集合为 105 个，阶段 13A 后当前值已更新为 108 个；补充最终三类量化图样本组 |
 | 修改 | `docs/repro_audit/FULL_BUNDLE_AUDIT.md` | 修改 | 是 | 是 | 同步完整包图件复现入口边界 | 明确 single-shot/full-shot 非最终论文图，selected-patch 样本组不完全相同 |
 | 修改 | `docs/REPRODUCTION_FULL_REPORT.md` | 修改 | 是 | 是 | 同步完整复现报告图件口径 | 补充最终论文图不含 full-shot 和三类样本组表 |
 | 修改 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 修改 | 是 | 是 | 同步脚本覆盖计划优先级 | full-shot 标为历史辅助脚本；表格仍按 478x25 fixed-grid 协议 |
 | 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_AUDIT_ENTRY_ALIGNMENT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2E 验收 | 记录本轮复核依据、结论、修改文件和边界 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第九批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2E 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |
+
+## 阶段 13A：论文图表复现闭合验证
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `scripts/verify_paper_reproduction.py` | 生成 | 是 | 是 | 统一验证论文表格和最终图件 SHA256 | 调用表格验证脚本，检查完整包最终图、可选论文参考图和本地生成图 |
+| 新生成 | `tests/test_verify_paper_reproduction.py` | 生成 | 是 | 是 | 增加总验证脚本回归测试 | 覆盖缺失、通过和 SHA256 不匹配路径 |
+| ignored 本地输出 | `runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json` | 运行生成 | 否 | 否 | 保存本轮论文图表闭合验证报告 | 总状态 `pass`，不进入 GitHub 或完整包 SHA256 |
+| 新生成 | `docs/stage_reviews/STAGE_13A_PAPER_REPRODUCTION_CLOSURE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 13A 验收 | 写明命令、结果、图表覆盖和边界 |
+| 修改 | `README.md`、`scripts/README.md` | 修改 | 是 | 是 | 同步用户可见复现命令 | 新增 `verify_paper_reproduction.py` 用法；测试数更新为 108 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 13 标记为已完成第一批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 13A 操作 | 本轮未修改运行代码以外的大文件资产 |

@@ -43,8 +43,8 @@ tests/test_paper_artifact_full_shot_recovery.py
 
 ## 风险说明
 
-- 批次 1 不删除测试文件，预计完整测试数仍为 105。
-- 批次 2 删除 full-shot 测试文件，预计完整测试数从 105 降为 103。
+- 批次 1 不删除测试文件；阶段 12B-2C 当时预计完整测试数仍为 105，阶段 13A 后实际执行应按 108 个测试作为基准。
+- 批次 2 删除 full-shot 测试文件；阶段 12B-2C 当时预计完整测试数从 105 降为 103，阶段 13A 后实际执行应按 108 降为 106 作为基准。
 - `git rm -r` 只移除 Git 跟踪文件，不清理 ignored 本地候选 PNG/PDF/manifest/CSV/summary。
 - 本地 ignored 输出如需清理，必须另行确认后执行文件系统删除命令。
 

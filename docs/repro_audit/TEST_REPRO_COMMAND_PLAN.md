@@ -393,6 +393,7 @@ conda run -n test python -B \
 - FP32 fixed-grid eval、W4A32 专用视觉脚本、W4A8/W4A4 activation 专用视觉脚本和 L5 从头完整复现的现有限制被清楚记录，不伪装成已完成全量复现。
 - 最终论文图件复现已按论文真实对象闭合：单炮/full-shot 不作为最终论文图，W4A8 使用不同于 W4A32/W4A4 的 selected patch 组。
 - 论文主质量表复现已按完整 test set 固定退化协议闭合：5 个主对象均为 11950 条结果，21 行表格指标通过程序化验证。
+- 阶段 13A 已新增 `scripts/verify_paper_reproduction.py`，可一次性检查论文主表和四张最终实验图 SHA256；该脚本用于整理验收，不重新训练、量化或生成 full JSONL。
 
 ## 需用户确认的执行点
 

@@ -13,6 +13,7 @@
 - L3：W4A32 single、W4A8 original、W4A4 original 三个论文主线量化对象的小样本 fixed-grid eval 已通过。
 - 结果资产对照：`main_metrics_summary.json` / `.csv` 与完整包 full metrics/JSONL 对照通过。
 - 论文表格验证：`scripts/verify_paper_tables.py` 已验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 JSONL 行数。
+- 论文图表闭合验证：`scripts/verify_paper_reproduction.py` 已统一调用表格验证，并校验四张最终实验图在完整包最终图、`paper/figures/` 参考图和本地生成输出中的 SHA256 一致。
 - FP32 单样本测试：`scrn_repro.cli.test_scrn --save-figure` 使用完整包 FP32 checkpoint 和默认样本通过 CPU 实跑，生成 `comparison.png` 与最终论文 `fp32_example.png` 的 SHA256 一致。
 - selected-patch 图件：`make_selected_patch_visual_recovery.py` 已补充 `paper-final` patch preset，并已使用完整包资产生成 W4A32、W4A8 original、W4A4 original 三张最终论文量化图；新生成 PNG 与 `paper/figures/` 最终 PNG 的 SHA256 一致。
 - common 图件：`make_testset_clean_atlas.py`、`make_shot_window_atlas.py` 和 `make_full_shot_recovery.py` 使用完整包资产生成测试集图册、shot/window 图册和 W4A32 full-shot 候选图；这些结果只作为样本选择或诊断辅助，不作为最终论文图复现完成证据。
@@ -51,6 +52,7 @@
 | L3 第一批小样本 fixed-grid eval | 3 个量化对象，全部通过 |
 | 结果资产对照 | 5 个主表对象，全部通过 |
 | 论文表格质量指标验证 | 21 行表格指标通过；5 个完整包 metrics/JSONL 行数通过 |
+| 论文图表闭合验证 | 21 行表格指标和 4 张最终实验图 SHA256 通过 |
 | FP32 单样本测试复现 | 1 个 FP32 checkpoint，默认样本通过 |
 | selected-patch 图件复现 | 3 个 figure set 已按 `paper-final` 复跑，生成 PNG 与最终论文 PNG 的 SHA256 一致 |
 | common atlas/full-shot 图件复现 | 3 个辅助脚本通过；不作为最终论文图完成证据 |
@@ -136,6 +138,7 @@
 | packed 部署格式 | `scrn_brecq/utils/packed_export.py`、`scrn_brecq/utils/packed_deployment.py` | 模块调用 | W4A32/W4A8/W4A4 checkpoint 或 packed 目录 | packed 四件套 | L0 | 非主线辅助 | 完整包已有 packed 资产；当前无独立 packed CLI |
 | W4A32 图件 | `make_selected_patch_visual_recovery.py` | `experiment_info.json` | W4A32 checkpoint、FP32 checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | `paper-final` 复跑 PNG 与最终论文 PNG 的 SHA256 一致；历史专用 W4A32 脚本不再作为当前入口 |
 | W4A8/W4A4 图件 | `make_selected_patch_visual_recovery.py` | `experiment_info.json` | original checkpoint、test 数据、JSONL | 候选图/最终图 | L3 paper-final 三样本 | 通过 | W4A8 使用最终论文 patch 组 `test_000320/344/359`；三张量化图已 SHA256 一致，original/fixed 口径保持分离；历史 activation 图脚本不再作为当前入口 |
+| 论文图表总验证 | `scripts/verify_paper_reproduction.py` | 内置论文最终图 SHA256、`table_metric_mapping.csv` | GitHub 轻量摘要、完整包 metrics/JSONL、最终图件 | 本地验证 JSON | L3/L4 汇总 | 通过 | 统一验证表格和四张最终图；不替代训练、量化或重新生成 full JSONL |
 | 测试样本和 shot 辅助图件 | atlas/full-shot 历史辅助脚本 | `experiment_info.json` 或命令参数 | 原始 SEG-Y、test 数据、checkpoint | 候选/诊断图 | L3 common 辅助 | 历史通过 | clean patch atlas、shot window atlas 和 W4A32 full-shot 已实跑；不作为最终论文图完成证据，阶段 12B-2D 后不作为当前公开入口 |
 
 ## L2 路径闭合结果

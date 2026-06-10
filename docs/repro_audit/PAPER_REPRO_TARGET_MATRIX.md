@@ -34,6 +34,7 @@
 - `w4a8-fixed` 和 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验。
 - 小样本 fixed-grid eval 只验证脚本链路，不能替代论文主表结果。
 - `scripts/verify_paper_tables.py` 已验证 21 行论文质量指标表格、5 个完整包 metrics 和 5 个 `per_sample_metrics.jsonl` 行数。少数论文表格行使用 `paper_reported` 或显示值差分口径，脚本会标记为带说明通过。
+- `scripts/verify_paper_reproduction.py` 在表格验证基础上继续验证四张最终实验图的 SHA256；本地完整审计模式会同时要求完整包最终图、`paper/figures/` 参考图和已生成复现输出一致。
 
 ## 图件目标
 

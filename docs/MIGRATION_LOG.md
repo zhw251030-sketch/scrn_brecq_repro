@@ -2651,8 +2651,8 @@ SHA256：
 主要结论：
 
 - 推荐下一步优先执行批次 1：删除历史专用量化候选图目录。
-- 批次 1 不删除测试文件，预计完整测试数仍为 105。
-- 批次 2 删除 `tests/test_paper_artifact_full_shot_recovery.py`，预计完整测试数从 105 降为 103。
+- 批次 1 不删除测试文件；阶段 12B-2C 当时预计完整测试数仍为 105，阶段 13A 后实际执行应按 108 个测试作为基准。
+- 批次 2 删除 `tests/test_paper_artifact_full_shot_recovery.py`；阶段 12B-2C 当时预计完整测试数从 105 降为 103，阶段 13A 后实际执行应按 108 降为 106 作为基准。
 
 边界：
 
@@ -2709,7 +2709,7 @@ SHA256：
 执行内容：
 
 - 修改 `docs/repro_audit/ENVIRONMENT_AUDIT.md`：
-  - 将阶段 12B-2A 后当前完整测试集合更新为 105 个测试通过。
+  - 当时将阶段 12B-2A 后完整测试集合更新为 105 个测试通过；阶段 13A 后该当前值已由后续记录更新为 108。
   - 补充 `--patch-preset paper-final` 下三类量化图的最终样本组。
 - 修改 `docs/repro_audit/FULL_BUNDLE_AUDIT.md`：
   - 在图件复现入口中写明 single-shot/full-shot 不是最终论文图完成证据。
@@ -2730,3 +2730,50 @@ SHA256：
 - 本轮未修改运行代码、测试代码、checkpoint、数据、完整 JSONL 或最终图件。
 - 本轮未运行训练、量化、重建、fixed-grid eval 或图件生成。
 - 历史图件目录的实际删除仍需用户确认。
+
+## 2026-06-10 - 阶段 13A：论文图表复现闭合验证
+
+目标：
+
+- 将论文表格验证和最终图件 SHA256 验证合并为一个仓库级命令。
+- 明确当前复现仓库加完整包资产是否足以证明论文主要图表结果可复现。
+- 为后续仓库瘦身提供“复现闭合后再整理”的依据。
+
+执行内容：
+
+- 新增 `scripts/verify_paper_reproduction.py`：
+  - 调用 `scripts/verify_paper_tables.py` 验证论文表格。
+  - 检查完整包四张最终实验图件 SHA256。
+  - 可选要求本地 `paper/figures/` 论文参考图存在并匹配。
+  - 可选要求本地已生成图件输出存在并匹配。
+- 新增 `tests/test_verify_paper_reproduction.py`：
+  - 覆盖完整包最终图缺失。
+  - 覆盖要求论文参考图和已生成图时的通过路径。
+  - 覆盖 SHA256 不匹配失败路径。
+- 修改 `README.md`、`scripts/README.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+- 新增 `docs/stage_reviews/STAGE_13A_PAPER_REPRODUCTION_CLOSURE_REVIEW.md`。
+
+验证命令：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_verify_paper_reproduction
+PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_reproduction.py \
+  --repo-root . \
+  --require-paper-reference \
+  --require-generated-figures \
+  --output-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json
+```
+
+验证结果：
+
+- 新增测试：3 个测试通过。
+- 论文图表闭合验证：退出码 0，总状态 `pass`。
+- 表格：21 行论文指标通过，5 个对象的完整包 JSONL 行数均为 11950，退化条件数为 25。
+- 图件：`fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png` 的完整包最终图、论文参考图和本地生成图均匹配内置 SHA256。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未修改 checkpoint、数据、完整 JSONL、最终图件或生成图件。
+- 本轮未运行训练、量化、重建、fixed-grid eval 或图件生成。
+- `runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json` 是 ignored 本地审计输出，不进入 GitHub。

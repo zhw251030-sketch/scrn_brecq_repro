@@ -41,7 +41,7 @@
 
 | 文件 | 修改内容 |
 | --- | --- |
-| `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 更新当前测试数量为 105，并补充最终量化图 selected patch 组差异 |
+| `docs/repro_audit/ENVIRONMENT_AUDIT.md` | 当时更新测试数量为 105，并补充最终量化图 selected patch 组差异；阶段 13A 后当前测试数量已更新为 108 |
 | `docs/repro_audit/FULL_BUNDLE_AUDIT.md` | 在图件复现入口处补充 full-shot 排除和三类样本组表 |
 | `docs/REPRODUCTION_FULL_REPORT.md` | 补充最终论文图不含 single-shot/full-shot，以及三类样本组 |
 | `docs/repro_audit/SCRIPT_COVERAGE_AUDIT_PLAN.md` | 将 full-shot 明确标为历史辅助脚本，并补充图件与表格复现边界 |

@@ -229,7 +229,7 @@
 - `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` 随完整包保留，作为论文表格与图件复现目标矩阵。
 - 阶段 11D 已补齐默认评估样本；`SHA256SUMS.txt` 已重新生成并校验通过，当前条目数为 12394。
 - 阶段 11 L4 已使用完整包中的 W4A32 single final、W4A8 original final、W4A4 original final 执行 CPU 最小 verification；输出 JSON 当前保留在本地 `runs/repro_audit/script_coverage/l4_verification/`，不属于已纳入完整包并重新生成 SHA256 的资产。
-- 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后，当前完整测试集合为 105 个测试通过；conda 环境目录和 pip 缓存不属于完整包资产。
+- 阶段 11F 已在用户创建的 `test` 环境中验证 `requirements.txt`，通过包导入、96 个单元测试和 22 个 CLI/图件脚本入口检查；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后为 105 个测试通过；阶段 13A 新增 3 个论文图表闭合验证脚本测试后，当前完整测试集合为 108 个测试通过；conda 环境目录和 pip 缓存不属于完整包资产。
 - 阶段 11G-L3 已生成测试复现命令计划，并完成 W4A32 single、W4A8 original、W4A4 original 三个量化对象的小样本 fixed-grid eval；输出位于本地 `runs/repro_audit/test_repro/grid_eval/`，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 阶段 11G 第二批结果资产对照已确认 5 个主表对象的 GitHub 轻量摘要、完整包 metrics 和完整 JSONL 行数闭合；本轮不新增完整包大文件，也未重新生成 SHA256。
 - 阶段 11G 第三批已完成 FP32 单样本测试复现；输出位于本地 `runs/repro_audit/test_repro/fp32_single/`，不属于已纳入完整包并重新生成 SHA256 的资产。
@@ -248,6 +248,7 @@
 - 阶段 12B-2C 已新增图件目录实际瘦身执行计划和验收记录；推荐 GitHub 发布版删除非最终图件目录，不在公开仓库内归档。本阶段未删除或移动完整包资产，未重新生成 SHA256。
 - 阶段 12B-2D 已降级公开图件命令入口；历史专用图件脚本和 common 辅助图件脚本保留为历史记录，不再作为当前公开入口。本阶段未删除或移动完整包资产，未重新生成 SHA256。
 - 阶段 12B-2E 已统一剩余审计文档图件入口口径；最终论文图不包含 single-shot/full-shot，三张量化视觉图均走 selected-patch 最终脚本，但 W4A8 final selected patch 组不同于 W4A32/W4A4。本阶段未删除或移动完整包资产，未重新生成 SHA256。
+- 阶段 13A 已新增论文图表闭合验证脚本；本地输出 `runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json` 受 `.gitignore` 保护，不属于已纳入完整包并重新生成 SHA256 的资产。
 - 图件脚本候选输出和实验 `final/` 输出受 `.gitignore` 保护；若后续要把新生成图件纳入完整包，应先确认最终文件，再重新生成完整包 `SHA256SUMS.txt`。
 
 ### 测试
