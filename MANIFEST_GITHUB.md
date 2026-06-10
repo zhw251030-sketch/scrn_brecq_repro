@@ -67,6 +67,7 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results_reference/metrics/main_metrics_summary.json`
 - `results_reference/metrics/ne009_selector_summary.csv`
 - `results_reference/paper_tables/table_metric_mapping.csv`
+- `results_reference/paper_tables/paper_table_coverage.csv`
 - `results_reference/summaries/result_source_map.md`
 - `results_reference/summaries/checkpoint_source_map.md`
 - `results_reference/full_jsonl/.gitkeep`
@@ -97,6 +98,7 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 ## 文档
 
 - `docs/REPOSITORY_STRUCTURE.md`
+- `docs/FILE_ROLE_INDEX.md`
 - `docs/REPRODUCTION_REPORT.md`
 - `docs/REPRODUCTION_FULL_REPORT.md`
 - `docs/DEPENDENCY_AUDIT.md`

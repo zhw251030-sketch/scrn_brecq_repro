@@ -14,6 +14,8 @@
 | `MANIFEST_GITHUB.md` | GitHub 发布内容清单 |
 | `MANIFEST_FULL_BUNDLE.md` | 完整离线包内容清单 |
 
+逐文件职责见 `docs/FILE_ROLE_INDEX.md`。该索引由 `tests/test_repository_file_role_index.py` 检查，保证当前 Git 跟踪文件都有说明。
+
 ## 源码目录
 
 | 路径 | 职责 | 支撑的复现功能 |
@@ -37,7 +39,7 @@
 | `configs/activation_quantization/baseline/` | 论文原始 W4A8/W4A4 激活量化配置 |
 | `configs/activation_quantization/ne009/` | 保留的 NE009 selector/search realization 和 mixed precision 配置 |
 | `results_reference/metrics/` | GitHub 轻量指标摘要 |
-| `results_reference/paper_tables/` | 论文表格到结果来源的映射 |
+| `results_reference/paper_tables/` | 论文所有表格覆盖清单和结果表来源映射 |
 | `results_reference/summaries/` | checkpoint 与结果来源说明 |
 | `results_reference/full_jsonl/` | 完整包 full JSONL 挂载目录，GitHub 只保留目录锚点 |
 | `results_reference/verification/` | 完整包 verification 挂载目录，GitHub 只保留目录锚点 |
@@ -83,6 +85,7 @@
 | `requirements.txt` | pip 依赖摘要 |
 | `pyproject.toml` | Python 包安装元数据 |
 | `docs/DEPENDENCY_AUDIT.md` | 最小依赖说明 |
+| `docs/FILE_ROLE_INDEX.md` | 当前 Git 跟踪文件的职责索引 |
 | `docs/REPRODUCTION_REPORT.md` | GitHub 复现报告 |
 | `docs/REPRODUCTION_FULL_REPORT.md` | 完整包复现报告 |
 | `docs/PAPER_REPRO_MAPPING.md` | 论文图表与资产映射 |
@@ -113,6 +116,7 @@
 | `results_reference/metrics/main_metrics_summary.csv` / `.json` | 论文主汇总轻量指标 |
 | `results_reference/metrics/ne009_selector_summary.csv` | NE009 selector realization 摘要 |
 | `results_reference/paper_tables/table_metric_mapping.csv` | 论文表格到结果来源映射 |
+| `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
 | `results_reference/summaries/result_source_map.md` | metrics/JSONL 来源映射 |
 | `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源映射 |
 

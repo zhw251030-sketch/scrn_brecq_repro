@@ -2,6 +2,8 @@
 
 本文档面向公开 GitHub 仓库，说明在完整包资产就位后如何复现论文主表和最终实验图件。
 
+论文所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`；当前脚本直接验证其中的实验质量 SNR/SSIM 表格。
+
 ## 复现范围
 
 GitHub 保留：

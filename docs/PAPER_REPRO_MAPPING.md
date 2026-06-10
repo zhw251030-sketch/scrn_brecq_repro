@@ -25,7 +25,13 @@
 | 显存约束搜索 | `activation_granularity/ne006r-rerun2`、`ne009/ne006r-fixed`、`ne009/budget-500`、`mixed_precision/ne007a-original`、`ne009/ne007a-fixed` | `ne009_selector_summary.csv` 与完整包 JSONL |
 | 论文主汇总 | FP32、W4A32、W4A8 original、W4A4 original、NE007A fixed | `results_reference/metrics/main_metrics_summary.csv` |
 
-表格到指标字段的具体映射见 `results_reference/paper_tables/table_metric_mapping.csv`。当前验证脚本覆盖 39 行固定退化 SNR/SSIM。
+论文表格分为三类：
+
+- 说明性表格：符号、SCRN 可量化模块等，由论文正文和源码结构支撑，不需要数值复现。
+- 配置/数据表格：数据划分、模型参数、训练和量化参数，由 `data/manifests/`、`configs/` 和源码入口支撑。
+- 实验结果表格：固定退化质量指标、资源估计、诊断和 mixed precision 结果，由 `results_reference/` 和完整包资产支撑。
+
+所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`。需要 SNR/SSIM 数值验证的表格到指标字段的具体映射见 `results_reference/paper_tables/table_metric_mapping.csv`。当前验证脚本覆盖 39 行固定退化 SNR/SSIM。
 
 ## 论文图件映射
 

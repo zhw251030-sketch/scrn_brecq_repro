@@ -22,7 +22,7 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `runs/` | 本地复现/验证输出，Git 忽略 |
 | `paper/` | 本地论文正文和参考图，当前 Git 忽略 |
 
-更细的文件职责见 `docs/REPOSITORY_STRUCTURE.md`。
+更细的目录职责见 `docs/REPOSITORY_STRUCTURE.md`，逐文件职责见 `docs/FILE_ROLE_INDEX.md`。
 
 ## 环境
 
@@ -74,7 +74,7 @@ paper_artifacts/final_figures/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-删除非最终图件辅助目录、full-shot 辅助测试和旧 FP32 双模型对比测试后，当前完整测试集合为 105 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+删除非最终图件辅助目录、full-shot 辅助测试和旧 FP32 双模型对比测试后，当前完整测试集合为 108 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 
@@ -100,6 +100,8 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 - 完整包中的 `results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 
 该脚本当前验证 39 行固定退化 SNR/SSIM，覆盖 FP32、W4A32、W4A8 original、W4A4 original、人工 mixed precision、显存约束搜索和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
+
+论文所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`。其中配置表和数据表由源码、配置与 manifest 覆盖；实验质量表由 `scripts/verify_paper_tables.py` 验证。
 
 如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
 
