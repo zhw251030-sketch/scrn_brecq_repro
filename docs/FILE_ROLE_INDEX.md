@@ -153,8 +153,7 @@
 | `scrn_brecq/cli/evaluate_quantized_scrn.py` | 单配置量化模型评估入口。 |
 | `scrn_brecq/cli/evaluate_quantized_scrn_grid.py` | 固定退化网格量化评估入口。 |
 | `scrn_brecq/cli/verify_quantized_scrn.py` | 量化 checkpoint 结构和可加载性验证。 |
-| `scrn_brecq/cli/estimate_deployment_memory.py` | 理论部署峰值显存估计。 |
-| `scrn_brecq/cli/profile_quantized_scrn_memory.py` | 量化模型显存 profiling 辅助入口。 |
+| `scrn_brecq/cli/estimate_deployment_memory.py` | 论文资源表使用的理论部署峰值显存估计。 |
 | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | 从 NE008H 搜索结果 materialize 保留的 NE009 selector 配置。 |
 
 ## 测试
@@ -179,6 +178,5 @@
 | `tests/test_brecq_evaluate_quantized_scrn_grid.py` | 测试固定退化网格量化评估入口。 |
 | `tests/test_brecq_verify_quantized_scrn.py` | 测试量化 checkpoint verification 逻辑。 |
 | `tests/test_brecq_estimate_deployment_memory.py` | 测试理论峰值显存估计。 |
-| `tests/test_brecq_profile_quantized_scrn_memory.py` | 测试显存 profiling 辅助逻辑。 |
 | `tests/test_brecq_packed_export.py` | 测试 packed 导出。 |
 | `tests/test_brecq_packed_deployment.py` | 测试 packed 恢复和部署等价性。 |

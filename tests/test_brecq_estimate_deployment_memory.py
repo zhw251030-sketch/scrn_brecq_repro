@@ -4,6 +4,7 @@ from scrn_brecq.cli.estimate_deployment_memory import (
     BYTES_PER_MIB,
     build_stage_estimate_row,
     compute_bits_for_mode,
+    default_model_inventory,
     deployment_module_bits,
     deployment_stage_bits,
     mib_from_bytes,
@@ -14,6 +15,20 @@ from scrn_brecq.cli.estimate_deployment_memory import (
 
 
 class EstimateDeploymentMemoryTest(unittest.TestCase):
+    def test_default_model_inventory_uses_repro_checkpoint_paths(self) -> None:
+        inventory = default_model_inventory()
+
+        self.assertEqual(set(inventory), {"fp32", "w4a32", "w4a8", "w4a4", "ne007a", "ne007b", "ne007c"})
+        self.assertEqual(inventory["fp32"].checkpoint_path, inventory["w4a32"].checkpoint_path)
+        self.assertEqual(inventory["fp32"].weight_quant, False)
+        self.assertEqual(inventory["fp32"].act_quant, False)
+        self.assertIn("checkpoints/quantized/w4a32-single", inventory["w4a32"].checkpoint_path)
+        self.assertIn("activation_baseline/w4a8-original", inventory["w4a8"].checkpoint_path)
+        self.assertIn("activation_baseline/w4a4-original", inventory["w4a4"].checkpoint_path)
+        self.assertIn("mixed_precision/ne007a-original", inventory["ne007a"].checkpoint_path)
+        self.assertIn("mixed_precision/ne007b-original", inventory["ne007b"].checkpoint_path)
+        self.assertIn("mixed_precision/ne007c-original", inventory["ne007c"].checkpoint_path)
+
     def test_parse_model_labels_accepts_commas_and_rejects_unknown(self) -> None:
         self.assertEqual(parse_model_labels("fp32,w4a32,ne007c"), ["fp32", "w4a32", "ne007c"])
         self.assertEqual(parse_model_labels("ne007a,ne007b,ne007c"), ["ne007a", "ne007b", "ne007c"])

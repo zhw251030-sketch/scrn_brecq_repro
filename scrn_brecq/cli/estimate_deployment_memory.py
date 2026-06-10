@@ -4,16 +4,13 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 from datetime import datetime
 import json
 from pathlib import Path
 import re
 from typing import Any, Iterable, Mapping, Sequence
 
-from scrn_brecq.cli.profile_quantized_scrn_memory import (
-    REQUIRED_MODEL_LABELS,
-    default_model_inventory,
-)
 from scrn_repro.training import collect_environment, create_run_dir, write_json
 
 
@@ -45,6 +42,73 @@ NE007_FULL_CONV_STAGE_A8_STAGES = {
     "ne007b": {"stage2", "stage3"},
     "ne007c": {"stage1", "stage2", "stage3", "stage4", "stage5"},
 }
+REQUIRED_MODEL_LABELS = (
+    "fp32",
+    "w4a32",
+    "w4a8",
+    "w4a4",
+    "ne007a",
+    "ne007b",
+    "ne007c",
+)
+
+
+@dataclass(frozen=True)
+class ModelProfileSpec:
+    """One model path and final quantization state for deployment estimates."""
+
+    label: str
+    checkpoint_path: str
+    weight_quant: bool
+    act_quant: bool
+    description: str
+
+
+def default_model_inventory() -> dict[str, ModelProfileSpec]:
+    """Return the fixed paper resource-estimate model inventory."""
+    w4a32 = (
+        "checkpoints/quantized/w4a32-single/"
+        "quantized_scrn_brecq.pth"
+    )
+    return {
+        "fp32": ModelProfileSpec("fp32", w4a32, False, False, "FP32 path from the W4A32 QuantModel with quantization disabled."),
+        "w4a32": ModelProfileSpec("w4a32", w4a32, True, False, "W4 weights with activation quantization disabled."),
+        "w4a8": ModelProfileSpec(
+            "w4a8",
+            "checkpoints/quantized/activation_baseline/w4a8-original/quantized_scrn_brecq.pth",
+            True,
+            True,
+            "W4 weights with original A8 activation quantization.",
+        ),
+        "w4a4": ModelProfileSpec(
+            "w4a4",
+            "checkpoints/quantized/activation_baseline/w4a4-original/quantized_scrn_brecq.pth",
+            True,
+            True,
+            "W4 weights with original A4 activation quantization.",
+        ),
+        "ne007a": ModelProfileSpec(
+            "ne007a",
+            "checkpoints/quantized/mixed_precision/ne007a-original/quantized_scrn_brecq.pth",
+            True,
+            True,
+            "NE007a W4A4 mixed precision stage1/4/5 Conv2d A8 anchor.",
+        ),
+        "ne007b": ModelProfileSpec(
+            "ne007b",
+            "checkpoints/quantized/mixed_precision/ne007b-original/quantized_scrn_brecq.pth",
+            True,
+            True,
+            "NE007b W4A4 mixed precision stage2/3 Conv2d A8 diagnostic.",
+        ),
+        "ne007c": ModelProfileSpec(
+            "ne007c",
+            "checkpoints/quantized/mixed_precision/ne007c-original/quantized_scrn_brecq.pth",
+            True,
+            True,
+            "NE007c W4A4 mixed precision quality anchor.",
+        ),
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
