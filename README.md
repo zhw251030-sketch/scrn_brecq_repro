@@ -2,160 +2,125 @@
 
 SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 
-本仓库用于复现论文中的主要表格和最终实验图件。GitHub 只保留源码、配置、轻量结果摘要、复现脚本和说明；NumPy 数据集、checkpoint、完整 JSONL 和最终图件本体由完整离线包提供。原始 SEG-Y/SGY 体积过大，当前仓库和完整包只保留来源清单，不直接打包原始数据。
+本仓库用于复现论文中的主要表格指标和最终实验图件。GitHub 仓库保留源码、配置、复现脚本、轻量结果和说明；数据集、checkpoint、完整 JSONL 评估结果和原论文目标图表由本地完整包 `bundles/` 提供。原始 SEG-Y/SGY 体积过大，当前 GitHub 仓库和完整包均不直接包含，只保留来源清单。
 
-## 仓库结构
+## 复现目标
 
-| 路径 | 作用 |
+本仓库面向两个核心复现目标：
+
+| 目标 | 输出位置 |
 | --- | --- |
-| `scrn_repro/` | SCRN FP32 数据退化、数据集、模型、训练、评估和单样本图件生成 |
-| `scrn_brecq/` | BRECQ 权重量化、激活量化、mixed precision、评估、显存估计、packed 导出和验证 |
-| `configs/` | 论文主线 W4A32、W4A8 original、W4A4 original、NE009 mixed precision 配置 |
-| `scripts/` | 论文表格验证、图件复现和结果导出脚本 |
-| `results/` | 复现运行得到的轻量结果，分为 `already/` 和 `new/` |
-| `data/` | 数据说明和完整包数据挂载目录 |
-| `checkpoints/` | 完整包 checkpoint 挂载目录 |
-| `tests/` | 不依赖大数据和 checkpoint 的短时间回归测试 |
-| `bundles/` | 本地完整离线包，Git 忽略 |
-| `paper/` | 本地论文正文和参考图，当前 Git 忽略 |
+| 论文表格指标复现 | `results/new/tables/` 和 `results/new/evidence/` |
+| 四张论文最终图件复现 | `results/new/figures/` |
 
-更细的目录职责见各目录下的 `README.md`，例如 `scrn_repro/README.md`、`scrn_brecq/README.md`、`data/README.md`、`checkpoints/README.md`、`configs/README.md`、`scripts/README.md`、`results/README.md` 和 `tests/README.md`。
+当前已经完成并保留的复现结果位于 `results/already/`。读者重新运行命令时，默认输出到 `results/new/`。
 
-## 环境
+## 仓库内容
+
+### 源码
+
+| 路径 | 主要结构 | 作用 |
+| --- | --- | --- |
+| `scrn_repro/` | `cli/`、`data/`、`model/`、`training/`、`utils/` | FP32 SCRN 的模型、数据退化、训练、测试、固定退化评估和基础指标计算。 |
+| `scrn_brecq/` | `cli/`、`data/`、`model/`、`quant/`、`utils/` | SCRN 上的 BRECQ 权重量化、激活量化、mixed precision、评估、验证、资源估计和 packed 工具。 |
+
+### 配置、脚本和测试
+
+| 路径 | 主要结构 | 作用 |
+| --- | --- | --- |
+| `configs/` | `activation_quantization/baseline/`、`activation_quantization/ne009/` | 论文主线 W4A32、W4A8 original、W4A4 original 和 NE009 mixed precision 配置。 |
+| `scripts/` | `figure_reproduction/` | 论文表格重评估、表格验证、表格对照导出、图件生成和总验证脚本。 |
+| `tests/` | `reproduction/`、`scrn/`、`data/`、`brecq/` | 不依赖大数据和 checkpoint 的短时间回归测试。 |
+
+### 数据、模型和结果
+
+| 路径 | 主要结构 | 作用 |
+| --- | --- | --- |
+| `data/` | `manifests/`、`raw_segy/`、`intermediate/`、`full/` | GitHub 中的数据清单和目录锚点；完整数据由 `bundles/data/` 提供。 |
+| `checkpoints/` | `fp32/`、`quantized/`、`packed/` | GitHub 中的模型目录锚点；实际模型由 `bundles/checkpoints/` 提供。 |
+| `bundles/` | `data/`、`checkpoints/`、`figures/`、`results_reference/`、`tables/` | 本地完整离线包，Git 忽略。提供复现所需大文件资产和原论文目标图表。 |
+| `results/` | `already/`、`new/` | 复现输出目录。`already/` 保存当前已完成结果，`new/` 留给读者重新复现。 |
+| `paper/` | `figures/` 等本地论文材料 | 本地论文正文和参考图，Git 忽略，不作为公开仓库内容。 |
+
+更细的目录职责见各目录下的 `README.md`。
+
+## 资产边界
+
+GitHub 不包含 `.npy`、`.pth`、`.pt`、`.ckpt`、`.jsonl`、`runs/`、完整数据集或 checkpoint。复现论文图表前，需要在仓库根目录准备完整包：
+
+```text
+bundles/
+  data/
+  checkpoints/
+  figures/
+  results_reference/
+  tables/
+```
+
+其中：
+
+| 路径 | 内容 |
+| --- | --- |
+| `bundles/data/full/` | train、calibration、test 三个最终主线数据集。 |
+| `bundles/data/intermediate/` | FP32 示例图所需 `clear.npy` 和 `noise_and_miss.npy`。 |
+| `bundles/checkpoints/` | FP32、W4A32、W4A8 original、W4A4 original、mixed precision、NE009 和 packed 资产。 |
+| `bundles/results_reference/full_jsonl/` | 从原始仓库整理出的完整 fixed-grid 参考评估结果。 |
+| `bundles/figures/` | 原论文最终目标图。 |
+| `bundles/tables/` | 原论文表格目标值。 |
+
+读者重新运行得到的新结果应写入 `results/new/`，不要写回 `bundles/`。
+
+## 环境安装
 
 ```bash
 conda env create -f environment.yml
 conda activate quant
-```
-
-也可以使用 pip 依赖摘要：
-
-```bash
-pip install -r requirements.txt
 pip install -e .
 ```
 
-直接依赖为 `torch`、`numpy`、`matplotlib`、`scikit-image`、`segyio`。PyTorch wheel 需要按复现机器的 CUDA/驱动选择；当前验证环境为 `torch 2.10.0+cu128`。
+也可以参考 `requirements.txt` 使用 pip 安装依赖。直接依赖为 `torch`、`numpy`、`matplotlib`、`scikit-image`、`segyio`。PyTorch 需要按本机 CUDA/驱动选择合适版本；当前验证环境为 `torch 2.10.0+cu128`。
 
-## 完整包边界
+## 快速检查
 
-GitHub 不包含大文件。完整离线包需要补齐同名目录：
-
-```text
-data/intermediate/
-data/full/
-checkpoints/
-bundles/results_reference/full_jsonl/
-bundles/results_reference/verification/
-figures/
-tables/
-```
-
-当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。完整包不是原始仓库备份，只保留论文复现所需的数据、模型、完整评估证据和原论文目标图表；重复 run、失败 run、临时 probe/smoke 输出、缓存和原始 SEG-Y/SGY 不进入当前完整包。
-
-GitHub 只保留源码、配置、复现脚本、短时间测试、必要 README、轻量验证结果和必要 PNG。`.npy`、`.pth`、`.jsonl`、`runs/`、`bundles/`、完整数据集和 checkpoint 均不进入 GitHub。`bundles/results_reference/full_jsonl/` 是原始仓库整理出的论文表格参考结果；真正重新评估生成的新表格数据应输出到 `results/new/evidence/full_jsonl/` 或当前审查用的 `results/already/evidence/full_jsonl/`。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
-
-主线数据集：
-
-| split | 完整包目标目录 | 样本数 |
-| --- | --- | ---: |
-| train | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | 10750 |
-| calibration | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 1024 |
-| test | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 478 |
-
-数据来源和生成流程见 `data/manifests/DATA_PREPARATION.md`。
-
-## 快速验证
-
-不需要完整包的大文件测试：
+该检查不依赖完整数据、checkpoint 或 GPU：
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-当前测试集合只覆盖不依赖大数据、checkpoint 和 GPU 的短时间回归检查。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+## 复现论文图件
 
-## 论文表格复现
+最终图件共四张：
 
-论文质量表格使用完整测试集固定退化协议：
+| 图件 | 输出 |
+| --- | --- |
+| FP32 单样本图 | `results/new/figures/fp32_example.png` |
+| W4A32 selected-patch 图 | `results/new/figures/w4a32_visual_results.png` |
+| W4A8 original selected-patch 图 | `results/new/figures/w4a8_visual_results.png` |
+| W4A4 original selected-patch 图 | `results/new/figures/w4a4_visual_results.png` |
 
-```text
-test patch 数: 478
-退化条件数: 25
-样本条件组合数: 11950
-seed: 20260507
-```
-
-重新生成表格评估数据：
+生成 FP32 示例图：
 
 ```bash
-conda run -n quant python scripts/reproduce_paper_table_metrics.py \
-  --output-root results/new/evidence/full_jsonl \
-  --manifest-json results/new/evidence/table_reproduction_manifest.json \
+conda run -n quant python -B -m scrn_repro.cli.test_scrn \
+  --checkpoint bundles/checkpoints/fp32/best.pth \
+  --clean-path bundles/data/intermediate/clear.npy \
+  --input-path bundles/data/intermediate/noise_and_miss.npy \
+  --save-figure \
+  --figure-output results/new/figures/fp32_example.png \
+  --device cuda
+```
+
+生成三张量化 selected-patch 图：
+
+```bash
+conda run -n quant python -B scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
+  --figure-set all \
   --device cuda \
   --cuda-device-index 0
 ```
 
-验证命令：
-
-```bash
-conda run -n quant python scripts/verify_paper_tables.py \
-  --repo-root . \
-  --metrics-root results/new/evidence/full_jsonl \
-  --output-json results/new/evidence/paper_table_reproduction_report.json
-```
-
-该脚本读取本次重新生成的：
-
-- `results/new/evidence/full_jsonl/*/metrics.json`
-- `results/new/evidence/full_jsonl/*/per_sample_metrics.jsonl`
-
-该脚本当前验证 39 行固定退化 SNR/SSIM，覆盖 FP32、W4A32、W4A8 original、W4A4 original、人工 mixed precision、显存约束搜索和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
-
-如需查看人可读的论文值/复现值逐行对照表，先生成 `paper_table_reproduction_report.json`，再运行：
-
-```bash
-conda run -n quant python scripts/export_paper_table_comparison.py \
-  --input-json results/new/evidence/paper_table_reproduction_report.json \
-  --output-md results/new/tables/paper_table_reproduction_comparison.md
-```
-
-仓库中已保留一份当前已生成对照：`results/already/tables/paper_table_reproduction_comparison.md`。该文件由 `results/already/evidence/paper_table_reproduction_report.json` 导出；底层指标证据来自 `results/already/evidence/full_jsonl/`。
-
-如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
-
-```bash
-conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
-  --preset fp32-paper5-energy-filtered-perpatch-478 \
-  --device cuda \
-  --cuda-device-index 0
-```
-
-该入口默认读取 `checkpoints/fp32/best.pth` 和 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`，输出 `metrics.json` 与 `per_sample_metrics.jsonl` 到 `runs/scrn_repro/test_multi/`。
-
-## 复现结果目录
-
-复现运行结果统一放在 `results/`：
-
-| 目录 | 作用 |
-| --- | --- |
-| `results/already/` | 整理过程中已经得到的四张复现图、表格对照和证据文件。 |
-| `results/new/` | 读者执行复现命令时的默认输出位置。 |
-
-两个子目录都按 `figures/`、`tables/`、`evidence/` 三类组织。
-
-## 论文图件复现
-
-最终实验图件为四张：
-
-| 图件 | 复现入口 |
-| --- | --- |
-| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output results/new/figures/fp32_example.png` |
-| `w4a32_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a32` |
-| `w4a8_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a8` |
-| `w4a4_visual_results.png` | `make_selected_patch_visual_recovery.py --figure-set w4a4` |
-
-三张量化视觉图不是 single-shot/full-shot 图，而是 selected-patch 图。最终 patch 组为：
+三张量化图使用论文最终选定 patch 组：
 
 | 图件 | patch |
 | --- | --- |
@@ -163,41 +128,86 @@ conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
 | W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
 | W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
 
-生成三张量化图：
+## 复现论文表格
+
+论文表格使用完整测试集固定退化协议：
+
+| 项 | 数值 |
+| --- | ---: |
+| test patch 数 | 478 |
+| 退化条件数 | 25 |
+| 样本条件组合数 | 11950 |
+| seed | 20260507 |
+
+重新生成表格评估数据：
 
 ```bash
-conda run -n quant python scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
-  --device cpu
+conda run -n quant python -B scripts/reproduce_paper_table_metrics.py \
+  --output-root results/new/evidence/full_jsonl \
+  --manifest-json results/new/evidence/table_reproduction_manifest.json \
+  --device cuda \
+  --cuda-device-index 0
 ```
 
-脚本输出固定为 `results/new/figures/w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`，不再生成 PDF、单 patch 图或候选版本目录。
+重复运行同一输出目录时增加 `--overwrite`。
 
-## 论文图表总验证
-
-完整闭合验证命令：
+验证表格指标：
 
 ```bash
-conda run -n quant python scripts/verify_paper_reproduction.py \
+conda run -n quant python -B scripts/verify_paper_tables.py \
+  --repo-root . \
+  --metrics-root results/new/evidence/full_jsonl \
+  --output-json results/new/evidence/paper_table_reproduction_report.json
+```
+
+导出人可读表格对照：
+
+```bash
+conda run -n quant python -B scripts/export_paper_table_comparison.py \
+  --input-json results/new/evidence/paper_table_reproduction_report.json \
+  --output-md results/new/tables/paper_table_reproduction_comparison.md
+```
+
+该流程会生成：
+
+| 输出 | 作用 |
+| --- | --- |
+| `results/new/evidence/full_jsonl/` | 本次重新评估的完整 metrics 和 per-sample JSONL。 |
+| `results/new/evidence/table_reproduction_manifest.json` | 本次重评估对象、路径、环境和耗时记录。 |
+| `results/new/evidence/paper_table_reproduction_report.json` | 表格验证 JSON 报告。 |
+| `results/new/tables/paper_table_reproduction_comparison.md` | 论文值与复现值的 Markdown 对照表。 |
+
+## 总验证
+
+图件和表格都生成后，运行：
+
+```bash
+conda run -n quant python -B scripts/verify_paper_reproduction.py \
   --repo-root . \
   --metrics-root results/new/evidence/full_jsonl \
   --generated-figures-dir results/new/figures \
-  --require-paper-reference \
   --require-generated-figures \
   --output-json results/new/evidence/paper_reproduction_report.json
 ```
 
-该命令同时检查：
+该命令检查：
 
 - 论文表格指标。
-- 完整包最终图件 SHA256。
-- 本地 `paper/figures/` 参考图 SHA256。
-- 本地已生成图件输出 SHA256。
+- `bundles/figures/` 中的原论文目标图。
+- `results/new/figures/` 中本次生成的四张图。
 
-如果只检查完整包最终图和表格指标，可去掉两个 `--require-*` 参数。
+## 当前已完成复现结果
 
-## 当前复现结果
+仓库已保留一份当前复现结果：
 
-表格复现结果如下。验证脚本共检查 39 行固定退化 SNR/SSIM；论文表格值与当前复现 raw 指标一致，少数行存在论文显示值或 `paper_reported` 口径，验证脚本会显式标注。下表列出主汇总对象：
+| 内容 | 路径 |
+| --- | --- |
+| 四张复现图 | `results/already/figures/` |
+| 表格复现对照 | `results/already/tables/paper_table_reproduction_comparison.md` |
+| 表格验证报告 | `results/already/evidence/paper_table_reproduction_report.json` |
+| 表格重评估 manifest | `results/already/evidence/table_reproduction_manifest.json` |
+
+主表汇总如下，完整逐行对照见 `results/already/tables/paper_table_reproduction_comparison.md`。
 
 | 对象 | 论文 SNR / SSIM | 当前复现 SNR / SSIM | 结论 |
 | --- | ---: | ---: | --- |
@@ -210,7 +220,7 @@ conda run -n quant python scripts/verify_paper_reproduction.py \
 | W4A4 重建后 | 12.92 / 0.9396 | 12.9150 / 0.939563 | 一致 |
 | W4A4 + 选择性 A8 | 17.07 / 0.9622 | 17.0693 / 0.962188 | 一致 |
 
-最终图件复现结果如下。SHA256 一致表示完整包最终图、`paper/figures/` 参考图和本地已生成图件内容一致。
+四张图件 SHA256 如下：
 
 | 图件 | SHA256 |
 | --- | --- |
@@ -219,18 +229,20 @@ conda run -n quant python scripts/verify_paper_reproduction.py \
 | `w4a8_visual_results.png` | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
 | `w4a4_visual_results.png` | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
 
-## 从头复现实验
+## 从头生成数据和模型
 
-如需从原始 SEG-Y 重新生成主线数据，需要先按 `data/manifests/raw_segy_sources.csv` 另行准备原始文件到 `data/raw_segy/`。当前 GitHub 仓库和完整包不直接包含这些原始 SEG-Y/SGY：
+这一部分用于复现实验产物来源，不属于快速复现默认流程。重新生成主线数据需要先按 `data/manifests/raw_segy_sources.csv` 准备原始 SEG-Y/SGY 到 `data/raw_segy/`。
+
+生成数据集：
 
 ```bash
-conda run -n quant python -m scrn_brecq.cli.prepare_scrn_paper_datasets \
+conda run -n quant python -B -m scrn_brecq.cli.prepare_scrn_paper_datasets \
   --protocol paper5-energy-filtered \
   --mode all \
   --raw-segy-dir data/raw_segy \
   --overwrite
 
-conda run -n quant python -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
+conda run -n quant python -B -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
   --mode energy-filtered \
   --overwrite
 ```
@@ -238,7 +250,7 @@ conda run -n quant python -m scrn_brecq.cli.prepare_per_patch_normalized_dataset
 训练 FP32 SCRN：
 
 ```bash
-conda run -n quant python -m scrn_repro.cli.train_scrn \
+conda run -n quant python -B -m scrn_repro.cli.train_scrn \
   --dataset-dir data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750 \
   --run-root runs/scrn_repro/train \
   --run-name paper5_fp32
@@ -247,43 +259,31 @@ conda run -n quant python -m scrn_repro.cli.train_scrn \
 运行 W4A32 权重量化：
 
 ```bash
-conda run -n quant python -m scrn_brecq.cli.quantize_scrn \
+conda run -n quant python -B -m scrn_brecq.cli.quantize_scrn \
   --config configs/default_quant_config.json \
   --device cuda \
   --gpus 0
 ```
 
-运行 W4A8 / W4A4 / mixed precision 激活量化：
+运行 W4A8、W4A4 和 NE009 mixed precision 激活量化：
 
 ```bash
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
+conda run -n quant python -B -m scrn_brecq.cli.activation_only_quantize_scrn \
   --config configs/activation_quantization/baseline/w4a8-original.json \
   --device cuda \
   --gpus 0
 
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
+conda run -n quant python -B -m scrn_brecq.cli.activation_only_quantize_scrn \
   --config configs/activation_quantization/baseline/w4a4-original.json \
   --device cuda \
   --gpus 0
 
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
+conda run -n quant python -B -m scrn_brecq.cli.activation_only_quantize_scrn \
   --config configs/activation_quantization/ne009/ne007a-fixed.json \
   --device cuda \
   --gpus 0
 ```
 
-长时间训练、量化和 full fixed-grid eval 不作为快速验证默认运行。
+## 目录说明
 
-## 关键说明文件
-
-| 文件 | 作用 |
-| --- | --- |
-| `README.md` | 仓库总入口、复现命令、当前复现结果和从头复现实验说明 |
-| `data/README.md`、`data/manifests/README.md` | 数据目录边界和数据清单说明 |
-| `checkpoints/README.md` | checkpoint 挂载目录和完整包模型边界 |
-| `configs/README.md` | 量化配置目录说明 |
-| `scripts/README.md` | 表格复现、图件生成和总验证脚本说明 |
-| `results/README.md` | 复现结果目录说明 |
-| `scrn_repro/README.md` | SCRN FP32 源码包说明 |
-| `scrn_brecq/README.md` | BRECQ 量化源码包说明 |
-| `tests/README.md` | 测试目录结构和各测试文件作用 |
+各一级目录下均有 `README.md` 说明该目录的子目录结构和文件作用。根 README 只提供仓库入口、资产边界和复现流程。
