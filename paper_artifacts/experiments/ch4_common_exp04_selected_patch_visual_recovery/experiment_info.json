@@ -7,7 +7,7 @@
     "note": "最终论文量化图来自 selected-patch 测试样本，W4A8 与 W4A32/W4A4 使用的 patch 组不同。"
   },
   "selected_samples": {
-    "selection_source": "user_manual_selection_from_clean_patch_atlas",
+    "selection_source": "user_manual_selection_for_final_paper_figure",
     "per_figure_set": {
       "w4a32": {
         "patch_files": [

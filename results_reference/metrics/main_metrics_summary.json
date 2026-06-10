@@ -20,7 +20,7 @@
     "GitHub 只保留轻量摘要和来源映射，不包含 checkpoint、完整 JSONL 或 run 目录。",
     "paper_reported 字段仅记录论文正文报告值；source_run_measured 字段记录源 metrics.json 提取值。",
     "W4A8 与 W4A4 主表和图件采用 NE000 原始激活量化实验口径；NE009 fixed 对象只作为 selector realization/优化结果保留。",
-    "W4A32 主来源使用论文图件和源日志引用的单卡 run；分布式 W4A32 结果保留为完整包旁证。"
+    "W4A32 主来源使用论文图件和源日志引用的单卡 run；分布式 W4A32 重跑不进入当前复现清单。"
   ],
   "rows": [
     {

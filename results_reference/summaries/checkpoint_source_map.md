@@ -10,8 +10,6 @@
 | `w4a32-single-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32-single/pre_recon.pth` | 保留，论文图件和主 W4A32 run 来源 |
 | `w4a32-single-weight` | 同 run 的 `checkpoints/quantized_scrn_brecq_weight_recon.pth` | `checkpoints/quantized/w4a32-single/weight_recon.pth` | 保留，权重重建过程 checkpoint |
 | `w4a32-single-final` | 同 run 的 `checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32-single/final.pth` | 保留，论文 W4A32 主 checkpoint |
-| `w4a32-dist4-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_182611_normalized_w4a32_1024cali_w20000_dist4_bsz32_global128/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32/pre_recon.pth` | 保留为分布式重跑旁证 |
-| `w4a32-dist4-final` | 同 run 的 `checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32/final.pth` | 保留为分布式重跑旁证 |
 
 ## 激活量化 checkpoint
 
@@ -46,12 +44,6 @@
 | `ne006r-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_ne006r_fixed_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/ne006r-fixed/` | 保留 |
 | `budget-500` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_152044_ne009_budget_500_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/budget-500/` | 保留 |
 | `ne007a-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_ne007a_fixed_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/ne007a-fixed/` | 保留 |
-| `budget-640` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_budget_640_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/budget-640/` | 可选 |
-| `budget-680` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_161153_ne009_budget_680_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/budget-680/` | 可选 |
-| `ne007g-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_165343_ne009_ne007g_fixed_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/ne007g-fixed/` | 可选 |
-| `ne007i-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_165343_ne009_ne007i_fixed_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/ne007i-fixed/` | 可选，可与 `ne007g-fixed` 二选一 |
-| `ne007c-fixed` | `SCRN_BRECQ_app/scrn_brecq/runs/activation_quantization/NE009_selector_realization_quality_eval/quant/20260518_165343_ne009_ne007c_fixed_selector_realization_g4_a5000_1024cali` | `quantized_scrn_brecq_pre_act_recon.pth`、`quantized_scrn_brecq.pth` | `checkpoints/quantized/ne009/ne007c-fixed/` | 可选 |
-
 ## 排除项
 
 - `epoch_*.pth`

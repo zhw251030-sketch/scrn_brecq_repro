@@ -74,7 +74,7 @@ SHA256SUMS.txt
 - `checkpoints/packed/w4a8/`
 - `checkpoints/packed/w4a4/`
 
-W4A32 分布式重跑 checkpoint 可作为旁证保留在 `checkpoints/quantized/w4a32/`。
+W4A32 论文主来源为 `checkpoints/quantized/w4a32-single/`，不再保留分布式重跑旁证。
 
 ## 结果资产
 

@@ -35,7 +35,7 @@
 | --- | --- |
 | `configs/default_quant_config.json` | W4A32 权重量化主配置 |
 | `configs/activation_quantization/baseline/` | 论文原始 W4A8/W4A4 激活量化配置 |
-| `configs/activation_quantization/ne009/` | NE009 selector/search realization 和 mixed precision 配置 |
+| `configs/activation_quantization/ne009/` | 保留的 NE009 selector/search realization 和 mixed precision 配置 |
 | `results_reference/metrics/` | GitHub 轻量指标摘要 |
 | `results_reference/paper_tables/` | 论文表格到结果来源的映射 |
 | `results_reference/summaries/` | checkpoint 与结果来源说明 |
@@ -48,7 +48,7 @@
 | --- | --- | --- |
 | `data/` | 数据说明、小型 CSV、目录锚点 | 原始 SEG-Y、中间数据、最终 train/cali/test 数据集 |
 | `checkpoints/` | checkpoint 说明和目录锚点 | FP32、W4A32、W4A8 original、W4A4 original、mixed precision、packed 资产 |
-| `paper_artifacts/` | 最终 selected-patch 图件脚本、图件来源映射、最终图件 manifest | 四张最终实验图 |
+| `paper_artifacts/` | 最终 selected-patch 图件脚本、图件来源映射、最终图件 manifest | 四张最终实验 PNG；不保留 PDF、单 patch 图或候选图 |
 | `bundles/` | 不进入 Git | 本地完整离线包根目录 |
 | `runs/` | 不进入 Git | 本地复现和验证输出 |
 | `paper/` | 不进入 Git | 本地论文正文和参考图 |
@@ -93,7 +93,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/verify_paper_tables.py` | 验证论文表格指标和 full JSONL 行数 |
+| `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM 和 full JSONL 行数 |
 | `scripts/verify_paper_reproduction.py` | 验证论文表格和四张最终图件 SHA256 |
 | `scripts/README.md` | 两个验证脚本的命令说明 |
 

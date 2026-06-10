@@ -6,6 +6,7 @@
 
 - 完整包包含论文复现所需的大文件资产：原始 SEG-Y、最终数据集、checkpoint、完整 JSONL、verification 输出、最终图件和 SHA256 校验和。
 - 完整包不包含重复 run、失败 run、临时 probe/smoke run、缓存或与论文图表无关的历史开发产物。
+- 完整包也按论文复现目标整理，不作为原始仓库备份；结果资产只保留论文表格需要的固定退化全测试集 JSONL 和最终图件需要的 PNG。
 - GitHub 中的源码、配置、README、测试和文档应随完整包一起保留。
 - 每次新增或替换完整包大文件后，需要重新生成并验证 `SHA256SUMS.txt`。
 
@@ -50,7 +51,6 @@ bundles/scrn_brecq_repro_full/
 | --- | --- |
 | `checkpoints/fp32/paper5/` | FP32 `best.pth` |
 | `checkpoints/quantized/w4a32-single/` | W4A32 单卡 pre-recon、weight-recon、final |
-| `checkpoints/quantized/w4a32/` | W4A32 分布式重跑旁证 |
 | `checkpoints/quantized/activation_baseline/w4a8-original/` | 论文原始 W4A8 pre-act-recon 和 final |
 | `checkpoints/quantized/activation_baseline/w4a4-original/` | 论文原始 W4A4 pre-act-recon 和 final |
 | `checkpoints/quantized/activation_granularity/ne006r-rerun2/` | 原始 A4-G4 低显存参考 |
@@ -66,13 +66,7 @@ bundles/scrn_brecq_repro_full/
 | `checkpoints/packed/w4a8/` | W4A8 packed 部署格式 |
 | `checkpoints/packed/w4a4/` | W4A4 packed 部署格式 |
 
-可选补充 checkpoint：
-
-- `checkpoints/quantized/ne009/budget-640/`
-- `checkpoints/quantized/ne009/budget-680/`
-- `checkpoints/quantized/ne009/ne007g-fixed/`
-- `checkpoints/quantized/ne009/ne007i-fixed/`
-- `checkpoints/quantized/ne009/ne007c-fixed/`
+其它 NE009 历史候选 checkpoint 不进入当前完整包；GitHub 也不保留对应配置。
 
 论文主实验中的 `W4A8` 和 `W4A4` 指原始统一激活量化配置；`w4a8-fixed` 和 `w4a4-fixed` 是 NE009 selector/search realization 结果，不能混写。
 
@@ -82,7 +76,6 @@ bundles/scrn_brecq_repro_full/
 
 - `results_reference/full_jsonl/fp32/`
 - `results_reference/full_jsonl/w4a32-single/`
-- `results_reference/full_jsonl/w4a32/`
 - `results_reference/full_jsonl/activation_baseline/w4a8-original/`
 - `results_reference/full_jsonl/activation_baseline/w4a4-original/`
 - `results_reference/full_jsonl/activation_granularity/ne006r-rerun2/`
@@ -113,7 +106,7 @@ bundles/scrn_brecq_repro_full/
 | `w4a8_visual_results.png` | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
 | `w4a4_visual_results.png` | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
 
-模型结构图和未用于论文实验复现的候选图不默认进入完整包。
+其中三张量化图均为论文使用的 selected-patch 三样本合成 PNG。模型结构图由论文材料单独管理；未用于论文实验复现的候选图、单 patch 图、PDF 和历史 atlas 图不进入当前完整包。
 
 ## 论文复现验证
 
@@ -153,4 +146,5 @@ sha256sum -c --quiet SHA256SUMS.txt
 - 临时 smoke/probe run。
 - `__pycache__/`、`.pytest_cache/`、conda 环境目录、pip 缓存。
 - 非论文最终图件目录中的候选图。
+- 单 patch 图、PDF 图件、历史 atlas 图和其它未进入论文最终结果的视觉中间产物。
 - 与论文表格、最终图件、checkpoint 验证无关的历史开发日志。

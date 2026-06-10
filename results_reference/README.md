@@ -13,12 +13,12 @@
 
 ## 完整包内容
 
-- `full_jsonl/`：必要的完整 `metrics.json` 和 `per_sample_metrics.jsonl`。
+- `full_jsonl/`：论文表格需要的完整固定退化协议 `metrics.json` 和 `per_sample_metrics.jsonl`。
 - `verification/`：checkpoint verification 输出。
 
 论文 W4A8/W4A4 主表和图件使用 `activation_baseline/w4a8-original/` 与 `activation_baseline/w4a4-original/`。NE009 `w4a8-fixed` 与 `w4a4-fixed` 只作为 selector/search realization 参考结果保留。
 
-主表对象的 full JSONL 行数应为 `11950`，对应 `478` 个测试 patch 与 `25` 个固定退化条件。
+被 `scripts/verify_paper_tables.py` 验证的 fixed-grid 表格对象，其 full JSONL 行数应为 `11950`，对应 `478` 个测试 patch 与 `25` 个固定退化条件。当前验证范围为 39 行 SNR/SSIM。
 
 ## 验证
 
@@ -30,5 +30,5 @@ python scripts/verify_paper_tables.py --repo-root .
 
 - checkpoint。
 - 完整 run 目录。
-- 单样本预测 `.npy`。
+- 单样本预测 `.npy`、单 patch 结果、非论文最终图件结果。
 - 重复 run、失败 run、临时 smoke/probe run。

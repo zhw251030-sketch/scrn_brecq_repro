@@ -26,6 +26,7 @@ class VerifyPaperTablesScriptTest(unittest.TestCase):
         self.assertEqual(report["sample_count"], 11950)
         self.assertEqual(report["condition_count"], 25)
         self.assertEqual(report["status"], "pass")
+        self.assertEqual(len(report["rows"]), 39)
 
         rows = {row["key"]: row for row in report["rows"]}
         self.assertEqual(rows["tab:w4a8_overall_results:W4A8 重建后"]["paper_snr_db"], "17.45")
@@ -38,6 +39,22 @@ class VerifyPaperTablesScriptTest(unittest.TestCase):
         self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建变化"]["status"], "pass_rounded_note")
         self.assertEqual(rows["tab:fp32_baseline_results:FP32"]["status"], "pass_paper_reported_note")
         self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建后"]["status"], "pass_paper_reported_note")
+        self.assertEqual(
+            rows["tab:mixed_precision_results:第2、3阶段卷积层 重建后"]["object_id"],
+            "ne007b-original",
+        )
+        self.assertEqual(
+            rows["tab:mixed_precision_results:第2、3阶段卷积层 重建后"]["computed_snr_db"],
+            "13.98",
+        )
+        self.assertEqual(
+            rows["tab:memory_constrained_results:500 MiB显存选择性A8 重建后"]["object_id"],
+            "budget-500",
+        )
+        self.assertEqual(
+            rows["tab:memory_constrained_results:中显存约束选择性A8 重建后"]["computed_ssim"],
+            "0.9622",
+        )
 
         for row in report["rows"]:
             self.assertIn(row["status"], {"pass", "pass_rounded_note", "pass_paper_reported_note"})

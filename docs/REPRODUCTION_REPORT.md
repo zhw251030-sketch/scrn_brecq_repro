@@ -46,7 +46,7 @@ GitHub 不保留：
 python scripts/verify_paper_tables.py --repo-root .
 ```
 
-当前主表复现结果：
+当前表格复现验证共检查 39 行固定退化 SNR/SSIM，覆盖主质量表、人工 mixed precision 表、显存约束搜索表和主汇总表。下表列出主汇总对象：
 
 | 对象 | 论文 SNR / SSIM | 当前复现 SNR / SSIM | 结论 |
 | --- | ---: | ---: | --- |

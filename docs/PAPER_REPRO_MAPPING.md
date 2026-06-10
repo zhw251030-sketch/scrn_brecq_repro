@@ -22,10 +22,10 @@
 | W4A4 原始激活量化 | `activation_baseline/w4a4-original` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` |
 | A4-G4 低显存参考 | `activation_granularity/ne006r-rerun2`、`ne009/ne006r-fixed` | 完整包 JSONL 与 `ne009_selector_summary.csv` |
 | 人工 mixed precision | `mixed_precision/ne007a-original`、`ne007b-original`、`ne007c-original` | 完整包 JSONL |
-| 显存约束搜索 | `ne009/budget-500`、`ne009/ne007a-fixed` 等 | `ne009_selector_summary.csv` 与完整包 JSONL |
+| 显存约束搜索 | `activation_granularity/ne006r-rerun2`、`ne009/ne006r-fixed`、`ne009/budget-500`、`mixed_precision/ne007a-original`、`ne009/ne007a-fixed` | `ne009_selector_summary.csv` 与完整包 JSONL |
 | 论文主汇总 | FP32、W4A32、W4A8 original、W4A4 original、NE007A fixed | `results_reference/metrics/main_metrics_summary.csv` |
 
-表格到指标字段的具体映射见 `results_reference/paper_tables/table_metric_mapping.csv`。
+表格到指标字段的具体映射见 `results_reference/paper_tables/table_metric_mapping.csv`。当前验证脚本覆盖 39 行固定退化 SNR/SSIM。
 
 ## 论文图件映射
 

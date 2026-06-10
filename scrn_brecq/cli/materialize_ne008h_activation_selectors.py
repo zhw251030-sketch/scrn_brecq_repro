@@ -14,15 +14,9 @@ from scrn_brecq.quant.activation_diagnostics import infer_quantizer_structure
 ALL_NE009_OBJECT_IDS = (
     "w4a4-fixed",
     "ne006r-fixed",
-    "ne007b-fixed",
     "ne007a-fixed",
-    "ne007g-fixed",
-    "ne007i-fixed",
-    "ne007c-fixed",
     "w4a8-fixed",
     "budget-500",
-    "budget-640",
-    "budget-680",
 )
 DEFAULT_NE008H_RUN_DIRS = (
     Path(

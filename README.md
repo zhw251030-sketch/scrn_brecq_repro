@@ -74,7 +74,7 @@ paper_artifacts/final_figures/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-删除非最终图件辅助目录、full-shot 辅助测试和旧 FP32 双模型对比测试后，当前完整测试集合为 104 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+删除非最终图件辅助目录、full-shot 辅助测试和旧 FP32 双模型对比测试后，当前完整测试集合为 105 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 
@@ -99,7 +99,7 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 - 完整包中的 `results_reference/full_jsonl/*/metrics.json`
 - 完整包中的 `results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 
-被验证的主对象包括 FP32、W4A32、W4A8 original、W4A4 original 和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
+该脚本当前验证 39 行固定退化 SNR/SSIM，覆盖 FP32、W4A32、W4A8 original、W4A4 original、人工 mixed precision、显存约束搜索和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
 
 如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
 
@@ -163,7 +163,7 @@ conda run -n quant python scripts/verify_paper_reproduction.py \
 
 ## 当前复现结果
 
-表格复现结果如下。论文表格值与当前复现 raw 指标一致；少数行存在论文显示值或 `paper_reported` 口径，验证脚本会显式标注。
+表格复现结果如下。验证脚本共检查 39 行固定退化 SNR/SSIM；论文表格值与当前复现 raw 指标一致，少数行存在论文显示值或 `paper_reported` 口径，验证脚本会显式标注。下表列出主汇总对象：
 
 | 对象 | 论文 SNR / SSIM | 当前复现 SNR / SSIM | 结论 |
 | --- | ---: | ---: | --- |

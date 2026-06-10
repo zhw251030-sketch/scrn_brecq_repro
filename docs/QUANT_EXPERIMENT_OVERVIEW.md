@@ -13,7 +13,7 @@
 | 激活量化诊断 | effective levels、outlier、sensitivity | 轻量摘要和说明，不整目录保留历史 run |
 | 粒度优化 | NE006r A4-G4 | 低显存参考 checkpoint、metrics、JSONL |
 | 人工 mixed precision | NE007a/b/c original | 结构组合结果、checkpoint、metrics、JSONL |
-| 显存约束搜索 | NE009 | selector realization 配置、NE006r-fixed、budget-500、ne007a-fixed 等结果 |
+| 显存约束搜索 | NE009 | selector realization 配置、NE006r-fixed、budget-500、ne007a-fixed 和必要 fixed anchor |
 | packed 部署 | W4A32/W4A8/W4A4 packed | packed 文件和恢复一致性相关工具 |
 
 ## W4A8/W4A4 与 fixed 后缀
@@ -40,7 +40,7 @@ NE009 中的 `w4a8-fixed` 和 `w4a4-fixed` 是 selector/search realization 结�
 | budget-500 | 14.4219 | 0.950700 | 500 MiB 预算方案 |
 | NE007A fixed | 17.0693 | 0.962188 | W4A4 + 选择性 A8 主方案 |
 
-更完整的 selector 结果见 `results_reference/metrics/ne009_selector_summary.csv`。
+保留的 selector 结果见 `results_reference/metrics/ne009_selector_summary.csv`。其它 NE009 历史候选不进入当前 GitHub 清单或完整包清单。
 
 ## 保留边界
 

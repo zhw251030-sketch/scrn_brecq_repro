@@ -584,7 +584,7 @@ def select_patch_rows(
         row["selection"] = {
             "row_label": Path(str(patch_file)).stem,
             "method": "manual_user_selected_patch_medium_condition",
-            "selection_note": "Selected by user from clean patch atlas for visual effect display.",
+            "selection_note": "Selected by user for the final paper visual comparison.",
         }
         selected.append(row)
     return selected

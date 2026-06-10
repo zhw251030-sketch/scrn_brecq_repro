@@ -19,6 +19,12 @@ FULL_BUNDLE_METRICS = {
     "w4a32": "w4a32-single",
     "w4a8-original": "activation_baseline/w4a8-original",
     "w4a4-original": "activation_baseline/w4a4-original",
+    "ne006r-rerun2": "activation_granularity/ne006r-rerun2",
+    "ne007a-original": "mixed_precision/ne007a-original",
+    "ne007b-original": "mixed_precision/ne007b-original",
+    "ne007c-original": "mixed_precision/ne007c-original",
+    "ne006r-fixed": "ne009/ne006r-fixed",
+    "budget-500": "ne009/budget-500",
     "ne007a-fixed": "ne009/ne007a-fixed",
 }
 
@@ -44,6 +50,24 @@ EXPECTED_TABLE_ROWS = [
     ("tab:quant_main_summary", "W4A8", "w4a8-original", "final", "17.45", "0.9629"),
     ("tab:quant_main_summary", "W4A4 + 选择性A8", "ne007a-fixed", "final", "17.07", "0.9622"),
     ("tab:quant_main_summary", "W4A4", "w4a4-original", "final", "12.92", "0.9396"),
+    ("tab:mixed_precision_results", "第1、4、5阶段卷积层（g4） 重建前", "ne006r-rerun2", "pre", "12.64", "0.9331"),
+    ("tab:mixed_precision_results", "第1、4、5阶段卷积层（g4） 重建后", "ne006r-rerun2", "final", "13.81", "0.9451"),
+    ("tab:mixed_precision_results", "第1、4、5阶段卷积层 重建前", "ne007a-original", "pre", "15.21", "0.9560"),
+    ("tab:mixed_precision_results", "第1、4、5阶段卷积层 重建后", "ne007a-original", "final", "16.13", "0.9578"),
+    ("tab:mixed_precision_results", "第2、3阶段卷积层 重建前", "ne007b-original", "pre", "13.00", "0.9348"),
+    ("tab:mixed_precision_results", "第2、3阶段卷积层 重建后", "ne007b-original", "final", "13.98", "0.9457"),
+    ("tab:mixed_precision_results", "除首层外全部卷积层 重建前", "ne007c-original", "pre", "15.98", "0.9564"),
+    ("tab:mixed_precision_results", "除首层外全部卷积层 重建后", "ne007c-original", "final", "17.02", "0.9589"),
+    ("tab:memory_constrained_results", "低显存基线 重建前", "ne006r-rerun2", "pre", "12.64", "0.9331"),
+    ("tab:memory_constrained_results", "低显存基线 重建后", "ne006r-rerun2", "final", "13.81", "0.9451"),
+    ("tab:memory_constrained_results", "低显存约束选择性A8 重建前", "ne006r-fixed", "pre", "12.96", "0.9374"),
+    ("tab:memory_constrained_results", "低显存约束选择性A8 重建后", "ne006r-fixed", "final", "13.87", "0.9468"),
+    ("tab:memory_constrained_results", "500 MiB显存选择性A8 重建前", "budget-500", "pre", "13.53", "0.9442"),
+    ("tab:memory_constrained_results", "500 MiB显存选择性A8 重建后", "budget-500", "final", "14.42", "0.9507"),
+    ("tab:memory_constrained_results", "中显存选择性A8基线 重建前", "ne007a-original", "pre", "15.21", "0.9560"),
+    ("tab:memory_constrained_results", "中显存选择性A8基线 重建后", "ne007a-original", "final", "16.13", "0.9578"),
+    ("tab:memory_constrained_results", "中显存约束选择性A8 重建前", "ne007a-fixed", "pre", "16.05", "0.9621"),
+    ("tab:memory_constrained_results", "中显存约束选择性A8 重建后", "ne007a-fixed", "final", "17.07", "0.9622"),
 ]
 
 
@@ -110,6 +134,25 @@ def metric_values(summary: dict[str, str], kind: str) -> tuple[float, float]:
     if snr is None or ssim is None:
         raise ValueError(f"{kind} metrics missing for {summary['object_id']}")
     return snr, ssim
+
+
+def full_bundle_metric_values(full_bundle: dict[str, Any], kind: str) -> tuple[float, float]:
+    overall = full_bundle["overall"]
+    final_snr_key, final_ssim_key, pre_snr_key, pre_ssim_key = expected_full_bundle_fields("")
+    if kind == "pre":
+        if pre_snr_key is None or pre_ssim_key is None:
+            raise ValueError("full bundle pre metrics are unavailable for FP32")
+        return float(overall[pre_snr_key]), float(overall[pre_ssim_key])
+    if kind == "final":
+        return float(overall[final_snr_key]), float(overall[final_ssim_key])
+    if kind == "delta":
+        if pre_snr_key is None or pre_ssim_key is None:
+            raise ValueError("full bundle delta metrics are unavailable for FP32")
+        return (
+            float(overall[final_snr_key]) - float(overall[pre_snr_key]),
+            float(overall[final_ssim_key]) - float(overall[pre_ssim_key]),
+        )
+    raise ValueError(f"unsupported row kind: {kind}")
 
 
 def expected_full_bundle_fields(object_id: str) -> tuple[str, str, str | None, str | None]:
@@ -223,7 +266,14 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
         object_id: load_full_bundle_overall(repo_root, object_id) for object_id in FULL_BUNDLE_METRICS
     }
     for object_id, full_bundle in full_bundle_by_object.items():
-        assert_full_bundle_matches_summary(object_id, summary_by_object[object_id], full_bundle)
+        if object_id in summary_by_object:
+            assert_full_bundle_matches_summary(object_id, summary_by_object[object_id], full_bundle)
+        elif full_bundle["sample_count"] != SAMPLE_COUNT:
+            raise AssertionError(f"{object_id} sample_count mismatch: {full_bundle['sample_count']}")
+        elif full_bundle["condition_count"] != CONDITION_COUNT:
+            raise AssertionError(f"{object_id} condition_count mismatch: {full_bundle['condition_count']}")
+        elif full_bundle["jsonl_line_count"] != SAMPLE_COUNT:
+            raise AssertionError(f"{object_id} JSONL line count mismatch: {full_bundle['jsonl_line_count']}")
 
     expected_rows = [
         {
@@ -238,15 +288,18 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
     ]
     report_rows: list[dict[str, str]] = []
     for table_id, label, object_id, kind, paper_snr, paper_ssim in EXPECTED_TABLE_ROWS:
-        summary = summary_by_object[object_id]
-        snr_value, ssim_value = metric_values(summary, kind)
+        summary = summary_by_object.get(object_id)
+        if summary is not None:
+            snr_value, ssim_value = metric_values(summary, kind)
+        else:
+            snr_value, ssim_value = full_bundle_metric_values(full_bundle_by_object[object_id], kind)
         signed = kind == "delta"
         computed_snr = format_snr(snr_value, signed=signed)
         computed_ssim = format_ssim(ssim_value, signed=signed)
 
         status = "pass" if computed_snr == paper_snr and computed_ssim == paper_ssim else "fail"
         note = ""
-        if status == "fail" and kind == "delta":
+        if status == "fail" and kind == "delta" and summary is not None:
             displayed_snr, displayed_ssim = displayed_delta_from_displayed_values(summary)
             expected_delta = expected_delta_from_paper_rows(table_id, object_id, expected_rows)
             if displayed_snr == paper_snr and displayed_ssim == paper_ssim:
@@ -255,7 +308,7 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
             elif expected_delta and expected_delta == (paper_snr, paper_ssim):
                 status = "pass_rounded_note"
                 note = "论文变化量等于论文表格显示的重建前/后差值"
-        if status == "fail":
+        if status == "fail" and summary is not None:
             reported_snr, reported_ssim = paper_reported_values(summary, kind)
             if reported_snr == paper_snr and reported_ssim == paper_ssim:
                 status = "pass_paper_reported_note"

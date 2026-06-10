@@ -11,7 +11,7 @@
 | `w4a8_visual_results.png` | `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --figure-set w4a8` | W4A8 original pre/final checkpoint、test 478 数据集、W4A8 original full JSONL | 可复现到与论文 PNG SHA256 一致 |
 | `w4a4_visual_results.png` | `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --figure-set w4a4` | W4A4 original pre/final checkpoint、test 478 数据集、W4A4 original full JSONL | 可复现到与论文 PNG SHA256 一致 |
 
-SCRN 网络结构图由用户单独提供，不属于本仓库实验复现链路。`empty-resolution.pdf` 未作为最终实验图件保留。
+SCRN 网络结构图由用户单独提供，不属于本仓库实验复现链路。`empty-resolution.pdf` 和其它 PDF 图件未作为最终实验图件保留。
 
 ## Selected-Patch 样本
 

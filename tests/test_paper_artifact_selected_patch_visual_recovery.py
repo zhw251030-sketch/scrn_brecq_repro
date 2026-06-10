@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import unittest
 
@@ -65,6 +66,20 @@ class SelectedPatchVisualRecoveryScriptTest(unittest.TestCase):
         self.assertEqual(module.final_figure_path(output_dir, figure_set="w4a32"), output_dir / "w4a32_visual_results.png")
         self.assertEqual(module.final_figure_path(output_dir, figure_set="w4a8"), output_dir / "w4a8_visual_results.png")
         self.assertEqual(module.final_figure_path(output_dir, figure_set="w4a4"), output_dir / "w4a4_visual_results.png")
+
+    def test_experiment_info_declares_final_png_only_policy(self) -> None:
+        module = load_script_module()
+        info = json.loads(Path(module.EXPERIMENT_INFO_PATH).read_text(encoding="utf-8"))
+        policy = info["generated_result_policy"]
+        output_policy = info["output_policy"]
+
+        self.assertEqual(policy["output_dir"], "paper_artifacts/final_figures")
+        self.assertEqual(policy["output_format"], "png")
+        self.assertFalse(policy["generate_pdf"])
+        self.assertFalse(policy["generate_manifest"])
+        self.assertFalse(policy["generate_selection_summary"])
+        self.assertEqual(output_policy["figures_per_figure_set"], 1)
+        self.assertEqual(output_policy["single_row_figures"], 0)
 
 
 if __name__ == "__main__":
