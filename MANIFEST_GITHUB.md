@@ -81,7 +81,6 @@ GitHub 中的结果只保留当前已经生成的复现图、表格对照和验�
 
 ## 论文图件脚本
 
-- `scripts/figure_reproduction/README.md`
 - `scripts/figure_reproduction/experiment_info.json`
 - `scripts/figure_reproduction/make_selected_patch_visual_recovery.py`
 

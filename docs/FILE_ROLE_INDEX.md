@@ -80,7 +80,6 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/figure_reproduction/README.md` | selected-patch 图生成脚本说明。 |
 | `scripts/figure_reproduction/experiment_info.json` | 三张量化图的 patch、退化条件、列定义和输出策略。 |
 | `scripts/figure_reproduction/make_selected_patch_visual_recovery.py` | 生成 W4A32、W4A8、W4A4 三张最终 selected-patch PNG。 |
 
@@ -88,7 +87,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `scripts/README.md` | 论文结果验证脚本说明。 |
+| `scripts/README.md` | 论文表格验证、图件生成和总验证脚本说明。 |
 | `scripts/export_paper_table_comparison.py` | 从论文复现 JSON 导出可读 Markdown 表格对照。 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM、完整 JSONL 行数和 full bundle metrics。 |
 | `scripts/verify_paper_reproduction.py` | 汇总验证表格指标、完整包最终图、论文参考图和本地已生成图。 |

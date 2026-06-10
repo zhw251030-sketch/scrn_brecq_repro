@@ -102,7 +102,7 @@
 | `scripts/export_paper_table_comparison.py` | 从验证 JSON 导出论文值/复现值 Markdown 对照表 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM 和 full JSONL 行数 |
 | `scripts/verify_paper_reproduction.py` | 验证论文表格和四张最终图件 SHA256 |
-| `scripts/README.md` | 复现验证和表格对照导出脚本的命令说明 |
+| `scripts/README.md` | 复现验证、表格对照导出和图件生成脚本的命令说明 |
 
 ### 图件资产
 

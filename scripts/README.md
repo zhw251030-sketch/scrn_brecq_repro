@@ -1,22 +1,26 @@
-# 辅助脚本
+# 复现脚本
 
-本目录放置仓库级复现验证脚本。
+本目录只放置论文复现需要的可执行脚本和脚本配置，不存放模型、数据或运行结果。读者复现生成的结果应写入 `results/new/`。
 
-## `verify_paper_tables.py`
+## 文件作用
 
-用途：
+| 文件 | 作用 | 是否必需 |
+| --- | --- | --- |
+| `verify_paper_tables.py` | 表格复现核心脚本。读取 `bundles/results_reference/full_jsonl/` 中的 `metrics.json` 和 `per_sample_metrics.jsonl`，验证论文表格中的 SNR/SSIM、完整 JSONL 行数和主表覆盖情况。 | 是 |
+| `export_paper_table_comparison.py` | 将验证 JSON 导出为可读 Markdown 对照表，逐行列出论文值、复现值、差值和状态。 | 是 |
+| `verify_paper_reproduction.py` | 总验证入口。调用表格验证脚本，并检查四张最终论文图件是否存在和匹配。 | 是 |
+| `figure_reproduction/experiment_info.json` | 图件复现元数据，记录固定 patch 组、退化条件、模型路径、输入数据和输出策略。 | 是 |
+| `figure_reproduction/make_selected_patch_visual_recovery.py` | 图件复现核心脚本，生成 W4A32、W4A8、W4A4 三张 selected-patch 视觉恢复 PNG。 | 是 |
 
-- 读取完整包中的 `bundles/results_reference/full_jsonl/*/metrics.json`。
-- 检查对应 `per_sample_metrics.jsonl` 行数是否为 `11950`。
-- 验证论文固定退化质量指标表、人工 mixed precision 表、显存约束搜索表和主汇总表中的 SNR/SSIM 是否与当前复现结果一致。
+## 表格复现
 
-命令：
+先验证论文表格指标：
 
 ```bash
 python scripts/verify_paper_tables.py --repo-root .
 ```
 
-可选输出 JSON：
+如需保存验证证据：
 
 ```bash
 python scripts/verify_paper_tables.py \
@@ -24,18 +28,7 @@ python scripts/verify_paper_tables.py \
   --output-json results/new/evidence/paper_table_metrics_report.json
 ```
 
-输出到 `results/new/evidence/` 的报告属于读者本次复现证据。
-
-## `export_paper_table_comparison.py`
-
-用途：
-
-- 读取 `verify_paper_reproduction.py` 或 `verify_paper_tables.py` 生成的 JSON 报告。
-- 导出 Markdown 对照表，逐行列出论文 SNR/SSIM、复现 SNR/SSIM、差值、状态和备注。
-- 在 Markdown 中记录生成证据，包括输入复现报告、验证脚本、表格映射、轻量摘要和完整包 JSONL。
-- 用于人工检查论文表格是否真正复现，而不是只看 `pass/fail`。
-
-命令：
+再导出人可读的表格对照：
 
 ```bash
 python scripts/export_paper_table_comparison.py \
@@ -43,18 +36,26 @@ python scripts/export_paper_table_comparison.py \
   --output-md results/new/tables/paper_table_reproduction_comparison.md
 ```
 
-输出到 `results/new/tables/` 的对照表属于读者本次复现结果；仓库同时保留一份轻量公开参考：
+## 图件复现
 
-- `results/already/tables/paper_table_reproduction_comparison.md`
+`figure_reproduction/make_selected_patch_visual_recovery.py` 按论文固定 patch 组生成三张量化视觉图：
 
-## `verify_paper_reproduction.py`
+- `w4a32_visual_results.png`
+- `w4a8_visual_results.png`
+- `w4a4_visual_results.png`
 
-用途：
+默认输出目录为 `results/new/figures/`。该脚本不生成 PDF、单 patch 图、manifest 或 selection summary。
 
-- 调用 `verify_paper_tables.py` 验证论文表格指标。
-- 检查完整包 `bundles/figures/` 中四张最终实验图件的 SHA256。
-- 可选检查本地 `paper/figures/` 论文参考图和已生成图件输出。
-- 用于确认当前仓库与完整包是否能复现论文图表结果。
+示例命令：
+
+```bash
+python scripts/figure_reproduction/make_selected_patch_visual_recovery.py \
+  --figure-set all \
+  --device cuda \
+  --cuda-device-index 0
+```
+
+## 总验证
 
 完整闭合验证命令：
 
@@ -66,4 +67,4 @@ python scripts/verify_paper_reproduction.py \
   --output-json results/new/evidence/paper_reproduction_report.json
 ```
 
-输出到 `results/new/evidence/` 的报告属于读者本次复现证据。
+输出到 `results/new/evidence/` 的 JSON 报告属于读者本次复现证据。
