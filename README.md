@@ -12,7 +12,7 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `scrn_brecq/` | BRECQ 权重量化、激活量化、mixed precision、评估、显存估计、packed 导出和验证 |
 | `configs/` | 论文主线 W4A32、W4A8 original、W4A4 original、NE009 mixed precision 配置 |
 | `scripts/` | 论文表格验证、图件复现和结果导出脚本 |
-| `results/` | 复现运行得到的轻量结果，分为 `already/`、`old/`、`new/` |
+| `results/` | 复现运行得到的轻量结果，分为 `already/` 和 `new/` |
 | `data/` | 数据说明和完整包数据挂载目录 |
 | `checkpoints/` | 完整包 checkpoint 挂载目录 |
 | `tests/` | 不依赖大数据和 checkpoint 的短时间回归测试 |
@@ -140,10 +140,9 @@ conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
 | 目录 | 作用 |
 | --- | --- |
 | `results/already/` | 整理过程中已经得到的四张复现图、表格对照和证据文件。 |
-| `results/old/` | 整理完成后内部复跑的临时归档位置。 |
 | `results/new/` | 读者执行复现命令时的默认输出位置。 |
 
-每个子目录都按 `figures/`、`tables/`、`evidence/` 三类组织。
+两个子目录都按 `figures/`、`tables/`、`evidence/` 三类组织。
 
 ## 论文图件复现
 

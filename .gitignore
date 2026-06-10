@@ -36,9 +36,6 @@ data/full/*
 data/intermediate/*
 checkpoints/**
 bundles/**
-results/old/figures/*
-results/old/tables/*
-results/old/evidence/*
 results/new/figures/*
 results/new/tables/*
 results/new/evidence/*
@@ -72,9 +69,6 @@ results/*/evidence/full_jsonl/
 !checkpoints/quantized/.gitkeep
 !checkpoints/packed/
 !checkpoints/packed/.gitkeep
-!results/old/figures/.gitkeep
-!results/old/tables/.gitkeep
-!results/old/evidence/.gitkeep
 !results/new/figures/.gitkeep
 !results/new/tables/.gitkeep
 !results/new/evidence/.gitkeep
