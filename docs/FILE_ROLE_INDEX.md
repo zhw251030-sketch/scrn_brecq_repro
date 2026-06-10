@@ -38,6 +38,8 @@
 | `results_reference/metrics/ne009_selector_summary.csv` | NE009 selector realization、A8 数量和理论 peak memory 摘要。 |
 | `results_reference/paper_tables/table_metric_mapping.csv` | 需要数值验证的论文结果表到来源文件的映射。 |
 | `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略。 |
+| `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
+| `results_reference/paper_tables/paper_table_reproduction_comparison.csv` | 同一逐行对照的 CSV 版本。 |
 | `results_reference/summaries/result_source_map.md` | metrics、JSONL、资源分析结果来源和完整包目标路径。 |
 | `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源路径和完整包目标路径。 |
 
@@ -85,6 +87,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | `scripts/README.md` | 论文结果验证脚本说明。 |
+| `scripts/export_paper_table_comparison.py` | 从论文复现 JSON 导出可读 Markdown/CSV 表格对照。 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM、完整 JSONL 行数和 full bundle metrics。 |
 | `scripts/verify_paper_reproduction.py` | 汇总验证表格指标、完整包最终图、论文参考图和本地已生成图。 |
 
@@ -165,6 +168,7 @@
 | `tests/test_paper_table_coverage.py` | 校验论文表格覆盖清单和数值验证清单一致。 |
 | `tests/test_verify_paper_tables.py` | 测试论文表格验证脚本和关键结果行。 |
 | `tests/test_verify_paper_reproduction.py` | 测试论文图表总验证脚本。 |
+| `tests/test_export_paper_table_comparison.py` | 测试表格对照报告导出脚本。 |
 | `tests/test_paper_artifact_selected_patch_visual_recovery.py` | 测试最终 selected-patch 图脚本的样本、文件名和输出策略。 |
 | `tests/test_paper_scrn_datasets.py` | 测试论文数据集生成和 manifest 逻辑。 |
 | `tests/test_per_patch_normalization.py` | 测试 per-patch 归一化数据生成逻辑。 |

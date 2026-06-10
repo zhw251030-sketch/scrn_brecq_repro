@@ -39,7 +39,7 @@
 | `configs/activation_quantization/baseline/` | 论文原始 W4A8/W4A4 激活量化配置 |
 | `configs/activation_quantization/ne009/` | 保留的 NE009 selector/search realization 和 mixed precision 配置 |
 | `results_reference/metrics/` | GitHub 轻量指标摘要 |
-| `results_reference/paper_tables/` | 论文所有表格覆盖清单和结果表来源映射 |
+| `results_reference/paper_tables/` | 论文所有表格覆盖清单、结果表来源映射和逐行复现对照 |
 | `results_reference/summaries/` | checkpoint 与结果来源说明 |
 | `results_reference/full_jsonl/` | 完整包 full JSONL 挂载目录，GitHub 只保留目录锚点 |
 | `results_reference/verification/` | 完整包 verification 挂载目录，GitHub 只保留目录锚点 |
@@ -60,6 +60,7 @@
 | 任务 | 入口 |
 | --- | --- |
 | 论文表格验证 | `scripts/verify_paper_tables.py` |
+| 论文表格可读对照导出 | `scripts/export_paper_table_comparison.py` |
 | 论文图表总验证 | `scripts/verify_paper_reproduction.py` |
 | FP32 单样本图 | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` |
 | 三张量化视觉图 | `paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py` |
@@ -96,9 +97,10 @@
 
 | 文件 | 职责 |
 | --- | --- |
+| `scripts/export_paper_table_comparison.py` | 从验证 JSON 导出论文值/复现值 Markdown/CSV 对照表 |
 | `scripts/verify_paper_tables.py` | 验证论文 fixed-grid 表格 SNR/SSIM 和 full JSONL 行数 |
 | `scripts/verify_paper_reproduction.py` | 验证论文表格和四张最终图件 SHA256 |
-| `scripts/README.md` | 两个验证脚本的命令说明 |
+| `scripts/README.md` | 复现验证和表格对照导出脚本的命令说明 |
 
 ### 图件资产
 
@@ -117,6 +119,8 @@
 | `results_reference/metrics/ne009_selector_summary.csv` | NE009 selector realization 摘要 |
 | `results_reference/paper_tables/table_metric_mapping.csv` | 论文表格到结果来源映射 |
 | `results_reference/paper_tables/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
+| `results_reference/paper_tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
+| `results_reference/paper_tables/paper_table_reproduction_comparison.csv` | 同一逐行对照的 CSV 版本 |
 | `results_reference/summaries/result_source_map.md` | metrics/JSONL 来源映射 |
 | `results_reference/summaries/checkpoint_source_map.md` | checkpoint 来源映射 |
 

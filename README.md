@@ -74,7 +74,7 @@ paper_artifacts/final_figures/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-删除非最终图件辅助目录、full-shot 辅助测试、旧 FP32 双模型对比测试、历史多样本量化评估入口和 fake-quant 显存 profiling 入口后，当前完整测试集合为 100 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+删除非最终图件辅助目录、full-shot 辅助测试、旧 FP32 双模型对比测试、历史多样本量化评估入口和 fake-quant 显存 profiling 入口后，当前完整测试集合为 101 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 
@@ -100,6 +100,17 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 - 完整包中的 `results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 
 该脚本当前验证 39 行固定退化 SNR/SSIM，覆盖 FP32、W4A32、W4A8 original、W4A4 original、人工 mixed precision、显存约束搜索和 W4A4 + 选择性 A8。`w4a8-fixed` 与 `w4a4-fixed` 是 NE009 selector/search realization 结果，不是论文原始 W4A8/W4A4 主实验来源。
+
+如需查看人可读的论文值/复现值逐行对照表，先生成 `paper_reproduction_report.json`，再运行：
+
+```bash
+conda run -n quant python scripts/export_paper_table_comparison.py \
+  --input-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json \
+  --output-md runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md \
+  --output-csv runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.csv
+```
+
+仓库中已保留一份轻量公开对照：`results_reference/paper_tables/paper_table_reproduction_comparison.md` 和 `results_reference/paper_tables/paper_table_reproduction_comparison.csv`。
 
 论文所有表格的覆盖类型、证据来源和验证策略见 `results_reference/paper_tables/paper_table_coverage.csv`。其中配置表和数据表由源码、配置与 manifest 覆盖；实验质量表由 `scripts/verify_paper_tables.py` 验证。
 

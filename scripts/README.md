@@ -27,6 +27,28 @@ python scripts/verify_paper_tables.py \
 
 输出到 `runs/` 的报告属于本地验证产物，不进入 GitHub。
 
+## `export_paper_table_comparison.py`
+
+用途：
+
+- 读取 `verify_paper_reproduction.py` 或 `verify_paper_tables.py` 生成的 JSON 报告。
+- 导出 Markdown/CSV 对照表，逐行列出论文 SNR/SSIM、复现 SNR/SSIM、差值、状态和备注。
+- 用于人工检查论文表格是否真正复现，而不是只看 `pass/fail`。
+
+命令：
+
+```bash
+python scripts/export_paper_table_comparison.py \
+  --input-json runs/repro_audit/test_repro/paper_reproduction/paper_reproduction_report.json \
+  --output-md runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.md \
+  --output-csv runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.csv
+```
+
+输出到 `runs/` 的对照表属于本地验证产物；仓库同时保留一份轻量公开参考：
+
+- `results_reference/paper_tables/paper_table_reproduction_comparison.md`
+- `results_reference/paper_tables/paper_table_reproduction_comparison.csv`
+
 ## `verify_paper_reproduction.py`
 
 用途：

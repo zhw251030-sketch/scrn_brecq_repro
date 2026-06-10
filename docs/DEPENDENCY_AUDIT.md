@@ -49,4 +49,4 @@ PYTHONDONTWRITEBYTECODE=1 python -B -c "import scrn_repro, scrn_brecq; print('re
 PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-当前短时间测试集合为 100 个测试通过；完整论文图表闭合由 `scripts/verify_paper_reproduction.py` 负责。
+当前短时间测试集合为 101 个测试通过；完整论文图表闭合由 `scripts/verify_paper_reproduction.py` 负责。
