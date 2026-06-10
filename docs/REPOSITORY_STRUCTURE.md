@@ -22,7 +22,7 @@
 | `scrn_repro/data/` | 数据集、退化协议、patch 工具 | FP32 训练/测试、固定退化表格评估 |
 | `scrn_repro/training/` | checkpoint 和训练 run 管理 | 从头训练 FP32 SCRN |
 | `scrn_repro/utils/` | SNR、SSIM 等工具函数 | 表格指标和图件指标 |
-| `scrn_repro/cli/` | SCRN 数据准备、训练、测试入口 | FP32 训练、FP32 单样本图复现、FP32 评估 |
+| `scrn_repro/cli/` | SCRN 训练、测试和 FP32 评估入口 | FP32 训练、FP32 单样本图复现、FP32 评估 |
 | `scrn_brecq/model/` | SCRN checkpoint 加载适配 | BRECQ 量化入口 |
 | `scrn_brecq/data/` | 校准数据、论文数据集生成、per-patch 归一化 | 数据集复现、校准集加载 |
 | `scrn_brecq/quant/` | 权重量化、激活量化、重建、诊断、mixed precision 核心逻辑 | W4A32、W4A8 original、W4A4 original、NE009 方案 |
@@ -120,7 +120,7 @@
 
 | 目录 | 关键文件职责 |
 | --- | --- |
-| `scrn_repro/cli/` | SCRN 数据准备、训练、测试、FP32 多条件评估入口 |
+| `scrn_repro/cli/` | SCRN 训练、测试、FP32 多条件评估入口 |
 | `scrn_repro/data/` | 数据集封装、退化协议、patch 生成 |
 | `scrn_repro/model/scrn.py` | SCRN 模型定义 |
 | `scrn_repro/training/` | checkpoint 与训练 run 管理 |
