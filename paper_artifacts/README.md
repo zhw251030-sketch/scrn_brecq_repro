@@ -1,15 +1,19 @@
-# 论文产物
+# 论文图件产物
 
-本目录用于论文图件和相关产物复现。
+本目录保存论文最终实验图件的复现入口、来源映射和完整包清单。
 
-GitHub 跟踪区域：
+GitHub 跟踪：
 
-- `FIGURE_SOURCE_MAP.md`：论文图件、生成脚本、源资产和完整包目标之间的映射。
-- `scripts/`：图件脚本的统一说明。
-- `experiments/`：从原仓库迁移的图件实验脚本和轻量元信息。
+- `FIGURE_SOURCE_MAP.md`：论文图件到脚本、数据、checkpoint 和完整包资产的映射。
+- `scripts/README.md`：图件脚本入口说明。
+- `experiments/ch4_common_exp04_selected_patch_visual_recovery/`：最终 selected-patch 量化图脚本和轻量元信息。
+- `final_figures/FIGURE_MANIFEST.md`：完整包最终图件清单和 SHA256。
 
-完整包专属区域：
+完整包提供：
 
-- `final_figures/`：论文选用的最终渲染图件。
+- `paper_artifacts/final_figures/fp32_example.png`
+- `paper_artifacts/final_figures/w4a32_visual_results.png`
+- `paper_artifacts/final_figures/w4a8_visual_results.png`
+- `paper_artifacts/final_figures/w4a4_visual_results.png`
 
-生成的图件文件、候选 PNG/PDF、候选 manifest 和最终渲染图默认由 Git 忽略。阶段 8 只迁移脚本和来源映射，不把候选图或最终图件放入 GitHub。
+脚本生成的 PNG/PDF、manifest、summary 和候选目录由 Git 忽略。当前论文最终图不使用 single-shot/full-shot 图件。

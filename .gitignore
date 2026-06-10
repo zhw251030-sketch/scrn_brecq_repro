@@ -87,5 +87,3 @@ paper_artifacts/experiments/**/final/**
 !paper_artifacts/final_figures/
 !paper_artifacts/final_figures/.gitkeep
 !paper_artifacts/final_figures/FIGURE_MANIFEST.md
-!paper_artifacts/experiments/**/candidates/**/README.md
-!paper_artifacts/experiments/**/final/**/README.md

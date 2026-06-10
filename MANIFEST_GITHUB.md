@@ -15,6 +15,7 @@
 - `.gitignore`
 - `environment.yml`
 - `requirements.txt`
+- `pyproject.toml`
 - `MANIFEST_GITHUB.md`
 - `MANIFEST_FULL_BUNDLE.md`
 
@@ -103,7 +104,7 @@ GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载�
 - `docs/QUANT_EXPERIMENT_OVERVIEW.md`
 - `docs/CHECKPOINT_RESULT_AUDIT.md`
 
-这些文档面向复现和发布。迁移协议、迁移日志、过程验收和过程审计计划已从发布清单中移除。
+这些文档面向复现和发布。过程记录已从发布清单中移除。
 
 ## 测试
 

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrn-brecq-repro"
+version = "0.1.0"
+description = "SCRN 地震数据重建与 BRECQ 后训练量化论文复现源码"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["scrn_repro*", "scrn_brecq*"]

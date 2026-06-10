@@ -1,36 +1,12 @@
-# 最终图件完整包清单
+# 最终图件清单
 
-## 当前状态
+GitHub 只保留本清单，不保留最终 PNG/PDF 本体。完整包应在 `paper_artifacts/final_figures/` 下提供四张最终实验图。
 
-阶段 8 没有把最终图件文件放入 GitHub。原仓库 `paper_artifacts/experiments/*/final/` 只包含 README，没有最终 PNG/PDF 本体；本地 `paper/figures/` 中有用户复制的论文图件，但该目录默认只作为参考材料。
+| 文件 | 对应论文图件 | SHA256 |
+| --- | --- | --- |
+| `fp32_example.png` | FP32 典型恢复示例 | `7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9` |
+| `w4a32_visual_results.png` | W4A32 权重量化视觉恢复 | `4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5` |
+| `w4a8_visual_results.png` | W4A8 original 激活量化视觉恢复 | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
+| `w4a4_visual_results.png` | W4A4 original 激活量化视觉恢复 | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
 
-阶段 10D 已将四张最终实验图复制到完整包目录：
-
-```text
-bundles/scrn_brecq_repro_full/paper_artifacts/final_figures/
-```
-
-阶段 11B 已修正 W4A8/W4A4 图件的实验结果来源：`w4a8_visual_results.png` 与 `w4a4_visual_results.png` 应对应 NE000 原始激活量化结果，而不是 NE009 `w4a8-fixed` / `w4a4-fixed` realization。
-
-阶段 11H/11I 已完成四张最终实验图件复现验证：`fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png` 均可由完整包资产生成，并与 `paper/figures/` 中最终 PNG 的 SHA256 一致。
-
-## 完整包目标
-
-阶段 10D 已按用户确认将以下四张论文图件放入完整包目标目录：
-
-| 目标文件 | 对应论文图件 | 来源候选 | 当前状态 |
-| --- | --- | --- | --- |
-| `paper_artifacts/final_figures/fp32_example.png` | `fig:fp32_example` | `paper/figures/fp32_example.png` | 已复制到完整包；阶段 11I 已复现到 SHA256 一致 |
-| `paper_artifacts/final_figures/w4a32_visual_results.png` | `fig:w4a32_visual_results` | `paper/figures/w4a32_visual_results.png` | 已复制到完整包；阶段 11H 已复现到 SHA256 一致 |
-| `paper_artifacts/final_figures/w4a8_visual_results.png` | `fig:w4a8_visual_results` | `paper/figures/w4a8_visual_results.png` | 已复制到完整包；阶段 11H 已复现到 SHA256 一致 |
-| `paper_artifacts/final_figures/w4a4_visual_results.png` | `fig:w4a4_visual_results` | `paper/figures/w4a4_visual_results.png` | 已复制到完整包；阶段 11H 已复现到 SHA256 一致 |
-
-`scrn_network_structure.png` 本轮不处理；`empty-resolution.pdf` 未发现论文正文引用，暂不列入完整包目标。
-
-## 后续验证
-
-阶段 10E 和阶段 11D 已完成：
-
-- 生成 `bundles/scrn_brecq_repro_full/SHA256SUMS.txt`。
-- 阶段 11D 补齐默认评估样本后重新生成并校验 `SHA256SUMS.txt`，当前条目数为 12394。
-- 确认最终图件不进入 GitHub 跟踪文件。
+这些 SHA256 同时用于检查完整包最终图、`paper/figures/` 参考图和本地重新生成图。

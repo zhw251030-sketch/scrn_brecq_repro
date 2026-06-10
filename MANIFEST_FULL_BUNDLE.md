@@ -140,7 +140,7 @@ python scripts/verify_paper_reproduction.py \
 
 - `SHA256SUMS.txt`
 
-当前完整包已生成并验证过 SHA256；若后续移动、替换或新增任何大文件，需要重新生成该文件，并运行：
+当前完整包已生成并验证过 SHA256；若移动、替换或新增任何大文件，需要重新生成该文件，并运行：
 
 ```bash
 sha256sum -c --quiet SHA256SUMS.txt

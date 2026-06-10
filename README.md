@@ -16,10 +16,10 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `results_reference/` | GitHub 轻量指标摘要、论文表格映射、checkpoint/result 来源映射 |
 | `data/` | 数据说明和完整包数据挂载目录 |
 | `checkpoints/` | 完整包 checkpoint 挂载目录 |
-| `docs/` | 精简复现报告、依赖审计、结果映射和仓库结构说明 |
+| `docs/` | 精简复现报告、依赖说明、结果映射和仓库结构说明 |
 | `tests/` | 不依赖大数据和 checkpoint 的短时间回归测试 |
 | `bundles/` | 本地完整离线包，Git 忽略 |
-| `runs/` | 本地复现/审计输出，Git 忽略 |
+| `runs/` | 本地复现/验证输出，Git 忽略 |
 | `paper/` | 本地论文正文和参考图，当前 Git 忽略 |
 
 更细的文件职责见 `docs/REPOSITORY_STRUCTURE.md`。
@@ -35,6 +35,7 @@ conda activate quant
 
 ```bash
 pip install -r requirements.txt
+pip install -e .
 ```
 
 直接依赖为 `torch`、`numpy`、`matplotlib`、`scikit-image`、`segyio`。PyTorch wheel 需要按复现机器的 CUDA/驱动选择；当前验证环境为 `torch 2.10.0+cu128`。
