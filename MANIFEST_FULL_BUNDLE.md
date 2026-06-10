@@ -7,6 +7,7 @@
 - 完整包包含论文复现所需的大文件资产：最终数据集、checkpoint、完整 JSONL、verification 输出和最终图件。
 - 完整包不包含重复 run、失败 run、临时 probe/smoke run、缓存或与论文图表无关的历史开发产物。
 - 完整包也按论文复现目标整理，不作为原始仓库备份；结果资产只保留论文表格需要的固定退化全测试集 JSONL 和最终图件需要的 PNG。
+- 完整包额外提供原论文表格目标值 Markdown，作为读者查看“需要复现什么”的阅读入口；该文件不记录本次复现值。
 - GitHub 中的源码、配置、README、测试和文档应随完整包一起保留。
 - 原始 SEG-Y/SGY 体积过大，当前完整包不直接包含；仅在 GitHub 的 `data/manifests/raw_segy_sources.csv` 中保留来源清单。
 
@@ -82,6 +83,14 @@ bundles/
 - `results_reference/resource_analysis/ne008/`
 
 表格验证要求主表对象的 `per_sample_metrics.jsonl` 行数为 `478 x 25 = 11950`。GitHub 只保留轻量 CSV/JSON 摘要和 source map。
+
+## 原论文表格目标值
+
+完整包应包含：
+
+- `tables/paper_table_values.md`
+
+该文件只记录原论文中需要复现的表格目标值，包括表格 ID、论文行、对象、类型、论文 SNR 和论文 SSIM；不记录本次复现值、差值或验证状态。复现对照由 GitHub 中的 `results_reference/paper_tables/paper_table_reproduction_comparison.md` 提供。
 
 ## 最终图件
 

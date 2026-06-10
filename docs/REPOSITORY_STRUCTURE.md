@@ -51,7 +51,7 @@
 | `data/` | 数据说明、小型 CSV、目录锚点 | 最终 train/cali/test 数据集和 FP32 示例输入；原始 SEG-Y 只保留来源清单 |
 | `checkpoints/` | checkpoint 说明和目录锚点 | FP32、W4A32、W4A8 original、W4A4 original、mixed precision、packed 资产 |
 | `paper_artifacts/` | 最终 selected-patch 图件脚本、图件来源映射、最终图件 manifest | 图件生成逻辑；最终 PNG 在完整包 `figures/` 中提供 |
-| `bundles/` | 不进入 Git | 本地完整离线包根目录 |
+| `bundles/` | 不进入 Git | 本地完整离线包根目录，包含大文件资产、最终图和原论文表格目标值 |
 | `runs/` | 不进入 Git | 本地复现和验证输出 |
 | `paper/` | 不进入 Git | 本地论文正文和参考图 |
 

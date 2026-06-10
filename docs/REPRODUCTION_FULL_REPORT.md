@@ -22,9 +22,10 @@ results_reference/full_jsonl/
 results_reference/verification/
 results_reference/resource_analysis/
 figures/
+tables/
 ```
 
-当前本地完整包直接以 `bundles/` 作为根目录。可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/figures/` 中的完整包最终图。
+当前本地完整包直接以 `bundles/` 作为根目录。可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/figures/` 中的完整包最终图。`bundles/tables/paper_table_values.md` 是原论文表格目标值阅读入口，不记录复现值。
 
 ## 数据资产
 
@@ -76,6 +77,14 @@ W4A32 论文主来源为 `checkpoints/quantized/w4a32/`，不再保留分布式�
 - NE008 理论 packed memory 和 selector/search 相关结果。
 
 主表对象的 JSONL 行数应为 `11950`，对应 `478` 个测试 patch 和 `25` 个固定退化条件。
+
+## 原论文表格目标值
+
+完整包应保留：
+
+- `tables/paper_table_values.md`
+
+该文件只列原论文中需要复现的表格目标值，方便读者直接查看论文目标结果。复现值、差值和状态仍由 `results_reference/paper_tables/paper_table_reproduction_comparison.md` 表示。
 
 ## 最终图件
 

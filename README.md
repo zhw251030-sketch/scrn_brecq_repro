@@ -51,9 +51,10 @@ checkpoints/
 results_reference/full_jsonl/
 results_reference/verification/
 figures/
+tables/
 ```
 
-当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/` 和 `figures/` 直接位于该目录下。运行生成图件或重新评估前，需要将完整包中的 `data/`、`checkpoints/`、`results_reference/full_jsonl/` 等大文件目录复制或符号链接到仓库根目录同名位置。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/figures/` 中的完整包最终图。
+当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。运行生成图件或重新评估前，需要将完整包中的 `data/`、`checkpoints/`、`results_reference/full_jsonl/` 等大文件目录复制或符号链接到仓库根目录同名位置。`scripts/verify_paper_reproduction.py` 会同时检查 `bundles/figures/` 中的完整包最终图。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
 
 主线数据集：
 
