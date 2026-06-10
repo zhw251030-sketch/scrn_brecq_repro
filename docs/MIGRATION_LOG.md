@@ -2627,3 +2627,37 @@ SHA256：
 - 本轮未修改运行代码、测试代码或完整包大文件。
 - 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
 - 实际删除或归档仍需用户确认后分批执行。
+
+## 2026-06-10 - 阶段 12B-2C：图件目录实际瘦身执行计划
+
+目标：
+
+- 将阶段 12B-2B 的删除/归档候选清单转化为可执行计划。
+- 明确推荐策略、删除批次、同步修改范围和验收命令。
+- 继续保持不经确认不删除文件的约束。
+
+执行内容：
+
+- 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md`：
+  - 推荐 GitHub 发布版删除 6 个非最终图件目录，而不是在公开仓库内归档。
+  - 将实际删除拆成两批：
+    - 批次 1：历史专用量化候选图目录。
+    - 批次 2：common 辅助图件目录和 full-shot 测试。
+  - 写明每批 `git rm -r` 命令、需要同步修改的文档、预期测试数量和验收命令。
+  - 明确 `git rm -r` 不清理本地 ignored PNG/PDF/manifest/CSV/summary 输出。
+- 新增 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md`。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`、`docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`、`MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md` 和 `docs/STAGE_REVIEW_INDEX.md`。
+
+主要结论：
+
+- 推荐下一步优先执行批次 1：删除历史专用量化候选图目录。
+- 批次 1 不删除测试文件，预计完整测试数仍为 105。
+- 批次 2 删除 `tests/test_paper_artifact_full_shot_recovery.py`，预计完整测试数从 105 降为 103。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何文件。
+- 本轮未修改运行代码、测试代码或完整包大文件。
+- 本轮未运行训练、量化、重建、全量 fixed-grid eval 或图件生成。
+- 实际删除仍需用户确认后执行。

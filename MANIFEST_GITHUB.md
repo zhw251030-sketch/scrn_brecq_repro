@@ -318,6 +318,8 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B-2B 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_CANDIDATES_REVIEW.md`。本阶段只列出 `paper_artifacts/experiments/` 下 6 个非最终图件目录的删除/归档候选，记录 44 个 Git 跟踪文件、ignored 候选输出边界、同步修改范围和后续验收命令；未删除、移动或重命名任何文件。
 
+阶段 12B-2C 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md`。本阶段推荐 GitHub 发布版采用删除策略而不是仓库内归档，并将实际删除拆成两批：先删除历史专用量化候选图目录，再删除 common 辅助图件目录和 full-shot 测试；未删除、移动或重命名任何文件。
+
 阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
 
 ## 待分类内容

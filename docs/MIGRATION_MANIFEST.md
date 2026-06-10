@@ -743,3 +743,14 @@
 | 修改 | `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 修改 | 是 | 是 | 同步图件目录职责判断 | 6 个非最终图件目录以后续候选清单为准 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第六批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2B 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |
+
+## 阶段 12B-2C：图件目录实际瘦身执行计划
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 新生成 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` | 生成 | 是 | 是 | 将 6 个非最终图件目录候选转化为可执行删除计划 | 推荐 GitHub 发布版删除而不是仓库内归档，拆成两批执行 |
+| 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2C 验收 | 本阶段不删除、不移动、不重命名文件 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 同步实际瘦身策略 | 指向 12B-2C 执行计划 |
+| 修改 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` | 修改 | 是 | 是 | 补充候选清单后续方案 | 标明推荐删除策略和两批执行 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第七批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2C 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |

@@ -302,3 +302,5 @@ tests/test_paper_artifact_full_shot_recovery.py
 ## 本阶段结论
 
 当前仓库已经具备“只用最终 selected-patch 入口复现三张量化图”的能力。上述 6 个目录不再是最终论文图表复现的必要入口，可以进入删除或归档确认环节。下一步不能直接删除，应先由用户确认采用“删除”还是“归档”策略。
+
+阶段 12B-2C 后续补充：`docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 已给出推荐执行方案。推荐 GitHub 发布版采用删除策略，不在公开仓库内归档；实际删除分两批执行，且仍需用户确认。
