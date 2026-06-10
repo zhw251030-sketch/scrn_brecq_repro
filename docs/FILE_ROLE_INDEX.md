@@ -60,6 +60,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
+| `configs/README.md` | 说明配置目录边界、保留理由和各配置子目录作用。 |
 | `configs/default_quant_config.json` | W4A32 权重量化主配置。 |
 | `configs/activation_quantization/baseline/w4a8-original.json` | 论文原始 W4A8 激活量化配置。 |
 | `configs/activation_quantization/baseline/w4a4-original.json` | 论文原始 W4A4 激活量化配置。 |

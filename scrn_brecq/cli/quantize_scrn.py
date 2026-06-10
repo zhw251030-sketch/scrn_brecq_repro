@@ -340,8 +340,8 @@ def normalize_config(config: dict[str, Any]) -> dict[str, Any]:
     defaults = {
         "run_root": "runs/scrn_brecq/quant",
         "run_name": "scrn_brecq_quant",
-        "eval_clean_path": "data/intermediate/scrn_main_test/clear.npy",
-        "eval_input_path": "data/intermediate/scrn_main_test/noise_and_miss.npy",
+        "eval_clean_path": "data/intermediate/clear.npy",
+        "eval_input_path": "data/intermediate/noise_and_miss.npy",
         "save_figure": False,
         "opt_mode": "mse",
         "asym": True,

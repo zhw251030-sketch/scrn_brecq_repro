@@ -31,6 +31,7 @@
 
 ## 配置
 
+- `configs/README.md`
 - `configs/default_quant_config.json`
 - `configs/activation_quantization/baseline/w4a8-original.json`
 - `configs/activation_quantization/baseline/w4a4-original.json`

@@ -372,8 +372,8 @@ def default_config() -> dict[str, Any]:
     return {
         "weight_recon_checkpoint": str(DEFAULT_WEIGHT_RECON_CHECKPOINT),
         "calibration_dataset_dir": str(DEFAULT_CALIBRATION_DATASET_DIR),
-        "eval_clean_path": "data/intermediate/scrn_main_test/clear.npy",
-        "eval_input_path": "data/intermediate/scrn_main_test/noise_and_miss.npy",
+        "eval_clean_path": "data/intermediate/clear.npy",
+        "eval_input_path": "data/intermediate/noise_and_miss.npy",
         "run_root": str(DEFAULT_RUN_ROOT),
         "run_name": "activation_only_init",
         "device": "cuda",

@@ -18,7 +18,7 @@ from scrn_repro.model import SCRN, SCRNConfig, build_scrn_from_config
 
 # 默认指向完整包阶段整理后的 FP32 主线 checkpoint。
 # 具体 checkpoint 文件会在模型检查点与结果参考阶段最终确认。
-DEFAULT_RECOMMENDED_SCRN_CHECKPOINT = Path("checkpoints/fp32/paper5/best.pth")
+DEFAULT_RECOMMENDED_SCRN_CHECKPOINT = Path("checkpoints/fp32/best.pth")
 
 
 @dataclass(frozen=True)
