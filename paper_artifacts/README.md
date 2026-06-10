@@ -10,9 +10,9 @@ GitHub 跟踪：
 
 完整包提供：
 
-- `paper_artifacts/final_figures/fp32_example.png`
-- `paper_artifacts/final_figures/w4a32_visual_results.png`
-- `paper_artifacts/final_figures/w4a8_visual_results.png`
-- `paper_artifacts/final_figures/w4a4_visual_results.png`
+- `bundles/figures/fp32_example.png`
+- `bundles/figures/w4a32_visual_results.png`
+- `bundles/figures/w4a8_visual_results.png`
+- `bundles/figures/w4a4_visual_results.png`
 
-脚本只生成最终论文 PNG，输出到 `paper_artifacts/final_figures/`，由 Git 忽略。当前论文最终图不使用 single-shot/full-shot 图件。
+脚本只生成最终论文 PNG，本地输出到 `paper_artifacts/final_figures/`，由 Git 忽略。当前论文最终图不使用 single-shot/full-shot 图件。
