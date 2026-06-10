@@ -40,7 +40,6 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `checkpoints/` | `fp32/`、`quantized/`、`packed/` | GitHub 中的模型目录锚点；实际模型由 `bundles/checkpoints/` 提供。 |
 | `bundles/` | `data/`、`checkpoints/`、`figures/`、`results_reference/`、`tables/` | 本地完整离线包，Git 忽略。提供复现所需大文件资产和原论文目标图表。 |
 | `results/` | `already/`、`new/` | 复现输出目录。`already/` 保存当前已完成结果，`new/` 留给读者重新复现。 |
-| `paper/` | `figures/` 等本地论文材料 | 本地论文正文和参考图，Git 忽略，不作为公开仓库内容。 |
 
 更细的目录职责见各目录下的 `README.md`。
 
@@ -105,7 +104,6 @@ scrn_brecq_repro/
       evidence/
 
   bundles/        # 本地完整离线包，Git 忽略
-  paper/          # 本地论文材料，Git 忽略
 ```
 
 ## 资产边界

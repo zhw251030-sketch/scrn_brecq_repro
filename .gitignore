@@ -26,10 +26,6 @@ wandb/
 tensorboard/
 .cache/
 
-# 本地论文正文参考材料
-# 用于整理阶段对照论文表格、图件和实验描述，默认不进入 GitHub。
-paper/
-
 # 仅属于完整包的大型资产
 data/raw_segy/*
 data/full/*
