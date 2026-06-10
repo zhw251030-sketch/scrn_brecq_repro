@@ -1,6 +1,6 @@
 # 测试目录说明
 
-`tests/` 存放仓库整理后保留的短时间、确定性、CPU 兼容回归测试。测试目标不是启动完整训练或长时间量化，而是保护源码、配置、路径、论文图表验证脚本和关键量化工具不被整理过程破坏。
+`tests/` 存放短时间、确定性、CPU 兼容回归测试。测试目标不是启动完整训练或长时间量化，而是保护源码、配置、路径、论文图表验证脚本和关键量化工具在后续维护中保持可用。
 
 本目录不保留 smoke test、临时 smoke 命令或 smoke run 产物。
 
@@ -8,7 +8,6 @@
 
 | 目录 | 作用 |
 | --- | --- |
-| `repository/` | 仓库结构和文件职责索引约束。 |
 | `reproduction/` | 论文图件、表格验证和表格对照报告脚本测试。 |
 | `scrn/` | SCRN FP32 评估入口和固定退化网格逻辑测试。 |
 | `data/` | 论文数据集生成和 per-patch absmax 归一化测试。 |
@@ -19,8 +18,6 @@
 | 文件 | 作用 |
 | --- | --- |
 | `__init__.py` | 测试包初始化，保证 `unittest discover` 可递归发现子目录测试。 |
-| `repository/__init__.py` | 仓库结构测试子包初始化。 |
-| `repository/test_repository_file_role_index.py` | 校验 `docs/FILE_ROLE_INDEX.md` 覆盖所有 Git 跟踪文件。 |
 | `reproduction/__init__.py` | 论文复现输出测试子包初始化。 |
 | `reproduction/test_verify_paper_tables.py` | 测试论文表格验证脚本和关键结果行。 |
 | `reproduction/test_verify_paper_reproduction.py` | 测试论文图表总验证脚本。 |

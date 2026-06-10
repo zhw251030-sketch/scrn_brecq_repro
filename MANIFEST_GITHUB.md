@@ -104,19 +104,20 @@ GitHub 中的结果只保留当前已经生成的复现图、表格对照、小�
 - `verify_paper_tables.py` 验证固定退化协议下的论文表格指标。
 - `verify_paper_reproduction.py` 同时验证表格指标、完整包最终图件 SHA256、论文参考图和本地已生成图件。
 
-## 文档
+## 说明文档
 
-- `docs/REPOSITORY_STRUCTURE.md`
-- `docs/FILE_ROLE_INDEX.md`
-- `docs/REPRODUCTION_REPORT.md`
-- `docs/REPRODUCTION_FULL_REPORT.md`
-- `docs/DEPENDENCY_AUDIT.md`
-- `docs/PAPER_REPRO_MAPPING.md`
-- `docs/QUANT_EXPERIMENT_OVERVIEW.md`
-- `docs/CHECKPOINT_RESULT_AUDIT.md`
-- `docs/RESULT_CLEANUP_AUDIT.md`
+最终源码仓库不保留整理过程日志或额外单独文档目录。说明内容分散在根目录和各功能目录的 README 中：
 
-这些文档面向复现和发布。过程记录已从发布清单中移除。
+- `README.md`
+- `data/README.md`
+- `data/manifests/README.md`
+- `checkpoints/README.md`
+- `configs/README.md`
+- `scripts/README.md`
+- `results/README.md`
+- `scrn_repro/README.md`
+- `scrn_brecq/README.md`
+- `tests/README.md`
 
 ## 测试
 

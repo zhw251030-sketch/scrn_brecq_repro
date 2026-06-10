@@ -15,12 +15,11 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `results/` | 复现运行得到的轻量结果，分为 `already/`、`old/`、`new/` |
 | `data/` | 数据说明和完整包数据挂载目录 |
 | `checkpoints/` | 完整包 checkpoint 挂载目录 |
-| `docs/` | 精简复现报告、依赖说明、结果映射和仓库结构说明 |
 | `tests/` | 不依赖大数据和 checkpoint 的短时间回归测试 |
 | `bundles/` | 本地完整离线包，Git 忽略 |
 | `paper/` | 本地论文正文和参考图，当前 Git 忽略 |
 
-更细的目录职责见 `docs/REPOSITORY_STRUCTURE.md`，逐文件职责见 `docs/FILE_ROLE_INDEX.md`。
+更细的目录职责见各目录下的 `README.md`，例如 `scrn_repro/README.md`、`scrn_brecq/README.md`、`data/README.md`、`checkpoints/README.md`、`configs/README.md`、`scripts/README.md`、`results/README.md` 和 `tests/README.md`。
 
 ## 环境
 
@@ -72,7 +71,7 @@ tables/
 PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
-删除非最终图件辅助目录、full-shot 辅助测试、旧 FP32 双模型对比测试、历史多样本量化评估入口和 fake-quant 显存 profiling 入口后，当前完整测试集合为 101 个测试通过。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
+当前测试集合只覆盖不依赖大数据、checkpoint 和 GPU 的短时间回归检查。论文图表验证以 `scripts/verify_paper_reproduction.py` 为准。
 
 ## 论文表格复现
 
@@ -274,15 +273,18 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 
 长时间训练、量化和 full fixed-grid eval 不作为快速验证默认运行。
 
-## 关键文档
+## 关键说明文件
 
 | 文件 | 作用 |
 | --- | --- |
-| `docs/REPRODUCTION_REPORT.md` | GitHub 精简复现报告 |
-| `docs/REPRODUCTION_FULL_REPORT.md` | 完整离线包复现报告 |
-| `docs/REPOSITORY_STRUCTURE.md` | 当前仓库目录和文件职责 |
-| `docs/DEPENDENCY_AUDIT.md` | 环境依赖来源 |
-| `docs/PAPER_REPRO_MAPPING.md` | 论文图表到代码/资产映射 |
-| `docs/CHECKPOINT_RESULT_AUDIT.md` | checkpoint 和结果资产边界 |
+| `README.md` | 仓库总入口、复现命令、当前复现结果和从头复现实验说明 |
 | `MANIFEST_GITHUB.md` | GitHub 发布内容边界 |
 | `MANIFEST_FULL_BUNDLE.md` | 完整离线包内容边界 |
+| `data/README.md`、`data/manifests/README.md` | 数据目录边界和数据清单说明 |
+| `checkpoints/README.md` | checkpoint 挂载目录和完整包模型边界 |
+| `configs/README.md` | 量化配置目录说明 |
+| `scripts/README.md` | 表格复现、图件生成和总验证脚本说明 |
+| `results/README.md` | 复现结果目录说明 |
+| `scrn_repro/README.md` | SCRN FP32 源码包说明 |
+| `scrn_brecq/README.md` | BRECQ 量化源码包说明 |
+| `tests/README.md` | 测试目录结构和各测试文件作用 |
