@@ -1,178 +1,110 @@
-# 复现实验报告（GitHub 精简版）
+# GitHub 复现报告
 
-生成日期：2026-06-09
+本文档面向公开 GitHub 仓库，说明在完整包资产就位后如何复现论文主表和最终实验图件。
 
-本报告面向公开 GitHub 仓库，说明当前仓库已经保留哪些复现材料、哪些实验结果可以从轻量摘要追踪、哪些内容必须依赖完整离线包。GitHub 版本不包含原始 SEG-Y、NumPy 数据集、模型检查点、完整 JSONL、checkpoint verification 原始输出和最终论文图件。
+## 复现范围
 
-## 仓库边界
+GitHub 保留：
 
-GitHub 当前提供：
+- SCRN FP32 与 BRECQ 量化源码。
+- 论文主线配置。
+- 表格验证脚本和图件验证脚本。
+- 轻量指标摘要和来源映射。
+- 不依赖大文件的短时间测试。
 
-- SCRN FP32 训练、评估和数据准备源码。
-- BRECQ 权重量化、激活量化、mixed precision selector、评估、验证和图件脚本。
-- 论文主表轻量指标、NE009 selector 摘要、结果来源映射和 checkpoint 来源映射。
-- 精简环境文件、短时间测试和阶段迁移记录。
+GitHub 不保留：
 
-完整实验复现仍需要完整离线包补齐：
+- 原始 SEG-Y/SGY。
+- NumPy 数据集。
+- checkpoint。
+- 完整 JSONL。
+- 最终 PNG/PDF 图件。
+- 本地 `runs/` 输出和完整离线包。
 
-- `data/raw_segy/`
-- `data/full/`
-- `checkpoints/fp32/`
-- `checkpoints/quantized/`
-- `results_reference/full_jsonl/`
-- `results_reference/verification/`
-- `paper_artifacts/final_figures/`
-- `SHA256SUMS.txt`
+## 数据协议
 
-## 环境与短时间验证
+论文主表使用完整测试集固定退化协议：
 
-当前精简依赖来自阶段 9A 的源码 import 审计：
+| 项目 | 数值 |
+| --- | ---: |
+| test patch 数 | 478 |
+| 退化条件数 | 25 |
+| 样本条件组合数 | 11950 |
+| seed | 20260507 |
 
-```text
-torch
-numpy
-matplotlib
-scikit-image
-segyio
-```
+完整包需要提供：
 
-环境创建：
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
+- `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
 
-```bash
-conda env create -f environment.yml
-conda activate quant
-```
+## 表格复现结果
 
-短时间测试：
+表格验证入口：
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 conda run -n quant python -B -m unittest discover -s tests -p 'test_*.py'
+python scripts/verify_paper_tables.py --repo-root .
 ```
 
-阶段 9A 和阶段 9B 的验证结果均为 96 个测试通过；阶段 11G 新增 3 个回归测试后为 99 个测试通过；阶段 11H 新增 3 个 selected-patch patch preset 回归测试后为 102 个测试通过；阶段 11K 新增 2 个论文表格验证测试后为 104 个测试通过；阶段 12B-2A 新增 1 个最终图脚本独立化回归测试后为 105 个测试通过；阶段 13A 新增 3 个论文图表闭合验证脚本测试后，当前完整测试集合为 108 个测试通过。阶段 9C 只生成报告，不运行长时间训练、量化、固定网格评估或图件生成。
+当前主表复现结果：
 
-## 数据复现边界
+| 对象 | 论文 SNR / SSIM | 当前复现 SNR / SSIM | 结论 |
+| --- | ---: | ---: | --- |
+| FP32 | 17.83 / 0.9643 | 17.8346 / 0.964373 | 一致 |
+| W4A32 重建前 | 16.61 / 0.9355 | 16.6142 / 0.935462 | 一致 |
+| W4A32 重建后 | 17.79 / 0.9641 | 17.7856 / 0.964137 | 一致 |
+| W4A8 重建前 | 17.37 / 0.9627 | 17.3727 / 0.962674 | 一致 |
+| W4A8 重建后 | 17.45 / 0.9629 | 17.4495 / 0.962868 | 一致 |
+| W4A4 重建前 | 11.17 / 0.9415 | 11.1727 / 0.941492 | 一致 |
+| W4A4 重建后 | 12.92 / 0.9396 | 12.9150 / 0.939563 | 一致 |
+| W4A4 + 选择性 A8 | 17.07 / 0.9622 | 17.0693 / 0.962188 | 一致 |
 
-最终主线数据集为 energy-filtered + per-patch absmax 三个 split：
+说明：论文中的 W4A8/W4A4 主实验使用原始统一激活量化结果；`w4a8-fixed` 和 `w4a4-fixed` 是 NE009 selector/search realization 结果，不替代原始 W4A8/W4A4。
 
-| split | 完整包目标目录 | 样本数 |
-| --- | --- | ---: |
-| train | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/` | 10750 |
-| calibration | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/` | 1024 |
-| test | `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/` | 478 |
+## 图件复现结果
 
-如果完整包提供原始 SEG-Y，可重新生成数据：
+最终论文实验图件为四张：
+
+| 图件 | SHA256 |
+| --- | --- |
+| `fp32_example.png` | `7d58f8377b0abf43d7d0a51212f24daf44326f1b020ae5713c10703fa864d4f9` |
+| `w4a32_visual_results.png` | `4b6d5b354bae68199ed9ce34a1018e64307ff91b6b8b3b9d9d821dc88748abb5` |
+| `w4a8_visual_results.png` | `8f9c8a655d4a7f7a5f67c02dbd67c1b740ba5b289d414e03b04b53179f19b23e` |
+| `w4a4_visual_results.png` | `87173289a9b49f2f1077203c1926458d84a1dacf5fac44cfcd05616269bf56b7` |
+
+三张量化图均为 selected-patch 图，不是 single-shot/full-shot 图。
+
+| 图件 | patch |
+| --- | --- |
+| W4A32 | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+| W4A8 original | `test_000320.npy`、`test_000344.npy`、`test_000359.npy` |
+| W4A4 original | `test_000376.npy`、`test_000388.npy`、`test_000397.npy` |
+
+生成三张量化图：
 
 ```bash
-conda run -n quant python -m scrn_brecq.cli.prepare_scrn_paper_datasets \
-  --protocol paper5-energy-filtered \
-  --mode all \
-  --raw-segy-dir data/raw_segy \
-  --overwrite
+python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py \
+  --patch-preset paper-final \
+  --device cpu
 ```
+
+## 总验证命令
 
 ```bash
-conda run -n quant python -m scrn_brecq.cli.prepare_per_patch_normalized_datasets \
-  --mode energy-filtered \
-  --overwrite
+python scripts/verify_paper_reproduction.py \
+  --repo-root . \
+  --require-paper-reference \
+  --require-generated-figures
 ```
 
-数据协议与原始文件清单见 `data/manifests/DATA_PREPARATION.md`。
+该命令同时检查论文表格、完整包最终图件、本地论文参考图和本地已生成图件。若只检查完整包和轻量结果，可去掉两个 `--require-*` 参数。
 
-## 论文主表指标
-
-GitHub 保留 `results_reference/metrics/main_metrics_summary.csv` 和 `results_reference/metrics/main_metrics_summary.json`。主线指标如下：
-
-| 对象 | 说明 | source final SNR/dB | source final SSIM | 论文报告值 |
-| --- | --- | ---: | ---: | --- |
-| FP32 SCRN | 全精度基线 | 17.8346 | 0.96437 | 17.83 / 0.9643 |
-| W4A32 | 权重量化基线，单卡主来源 | 17.7856 | 0.96414 | 同源 run measured |
-| W4A8 original | 论文原始全激活 A8 主实验 | 17.4495 | 0.96287 | 17.45 / 0.9629 |
-| W4A4 + 选择性 A8 | 论文 mixed precision 主方案 | 17.0693 | 0.96219 | 17.07 / 0.9622 |
-| W4A4 original | 论文原始全激活 A4 主实验 | 12.9150 | 0.93956 | 12.92 / 0.9396 |
-
-W4A8 和 W4A4 的论文主表与图件使用 NE000 原始激活量化结果；`w4a8-fixed` 与 `w4a4-fixed` 属于后续 NE009 selector/search realization，不作为论文原始 W4A8/W4A4 主实验来源。固定网格评估的测试样本数为 478，缺失率与噪声组合为 25 个条件，总样本条件数为 11950。
-
-## 主要复现命令
-
-FP32 训练：
-
-```bash
-conda run -n quant python -m scrn_repro.cli.train_scrn \
-  --dataset-dir data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750 \
-  --run-root runs/scrn_repro/train \
-  --run-name paper5_fp32
-```
-
-W4A32 权重量化：
-
-```bash
-conda run -n quant python -m scrn_brecq.cli.quantize_scrn \
-  --config configs/default_quant_config.json \
-  --device cuda \
-  --gpus 0
-```
-
-W4A8 激活量化：
-
-```bash
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/baseline/w4a8-original.json \
-  --device cuda \
-  --gpus 0
-```
-
-W4A4 激活量化：
-
-```bash
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/baseline/w4a4-original.json \
-  --device cuda \
-  --gpus 0
-```
-
-选择性 A8 mixed precision 主方案：
-
-```bash
-conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
-  --config configs/activation_quantization/ne009/ne007a-fixed.json \
-  --device cuda \
-  --gpus 0
-```
-
-固定网格评估示例：
-
-```bash
-conda run -n quant python -m scrn_brecq.cli.evaluate_quantized_scrn_grid \
-  --checkpoint checkpoints/quantized/ne009/ne007a-fixed/quantized_scrn_brecq.pth \
-  --pre-recon-checkpoint checkpoints/quantized/ne009/ne007a-fixed/quantized_scrn_brecq_pre_act_recon.pth \
-  --eval-dataset-dir data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478 \
-  --run-root runs/scrn_brecq/eval \
-  --run-name ne007a_fixed_grid478
-```
-
-以上命令中的数据和 checkpoint 需要完整包提供。公开仓库阶段默认不重跑长时间实验。
-
-## 图件复现
-
-GitHub 保留图件脚本和来源映射，不保留最终 PNG/PDF。图件资产边界见：
-
-- `paper_artifacts/FIGURE_SOURCE_MAP.md`
-- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
-- `paper_artifacts/scripts/README.md`
-
-阶段 10D 已将四张最终实验图件复制到完整包；阶段 11 脚本覆盖审计已再次确认图件脚本 `--help` 可运行。GitHub 只保留图件脚本、来源映射和最终图件 manifest，不保留 PNG/PDF 本体。
-
-## 来源追踪
-
-本报告依赖以下轻量文件：
+## 来源文件
 
 - `results_reference/metrics/main_metrics_summary.csv`
-- `results_reference/metrics/ne009_selector_summary.csv`
+- `results_reference/paper_tables/table_metric_mapping.csv`
 - `results_reference/summaries/result_source_map.md`
 - `results_reference/summaries/checkpoint_source_map.md`
-- `data/manifests/DATA_PREPARATION.md`
-- `docs/CHECKPOINT_RESULT_AUDIT.md`
 - `paper_artifacts/FIGURE_SOURCE_MAP.md`
-
-完整包资产复制和 SHA256 校验已在阶段 11D 补齐默认评估样本后再次完成；当前完整包 SHA256 条目数为 12394。压缩包生成、远端发布准备和发布前最终检查仍属于后续发布阶段。
+- `paper_artifacts/final_figures/FIGURE_MANIFEST.md`
+- `docs/CHECKPOINT_RESULT_AUDIT.md`

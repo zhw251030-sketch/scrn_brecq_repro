@@ -16,13 +16,13 @@ SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 | `results_reference/` | GitHub 轻量指标摘要、论文表格映射、checkpoint/result 来源映射 |
 | `data/` | 数据说明和完整包数据挂载目录 |
 | `checkpoints/` | 完整包 checkpoint 挂载目录 |
-| `docs/` | 精简复现报告、依赖审计、结果映射和仓库职责说明 |
+| `docs/` | 精简复现报告、依赖审计、结果映射和仓库结构说明 |
 | `tests/` | 不依赖大数据和 checkpoint 的短时间回归测试 |
 | `bundles/` | 本地完整离线包，Git 忽略 |
 | `runs/` | 本地复现/审计输出，Git 忽略 |
 | `paper/` | 本地论文正文和参考图，当前 Git 忽略 |
 
-更细的文件职责见 `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md`。该文件会在后续瘦身后继续压缩。
+更细的文件职责见 `docs/REPOSITORY_STRUCTURE.md`。
 
 ## 环境
 
@@ -223,17 +223,17 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
   --gpus 0
 ```
 
-长时间训练、量化和 full fixed-grid eval 不在仓库整理阶段默认运行。
+长时间训练、量化和 full fixed-grid eval 不作为快速验证默认运行。
 
 ## 关键文档
 
 | 文件 | 作用 |
 | --- | --- |
 | `docs/REPRODUCTION_REPORT.md` | GitHub 精简复现报告 |
+| `docs/REPRODUCTION_FULL_REPORT.md` | 完整离线包复现报告 |
+| `docs/REPOSITORY_STRUCTURE.md` | 当前仓库目录和文件职责 |
 | `docs/DEPENDENCY_AUDIT.md` | 环境依赖来源 |
 | `docs/PAPER_REPRO_MAPPING.md` | 论文图表到代码/资产映射 |
 | `docs/CHECKPOINT_RESULT_AUDIT.md` | checkpoint 和结果资产边界 |
-| `docs/repro_audit/PAPER_REPRO_TARGET_MATRIX.md` | 当前论文图表复现目标 |
-| `docs/repro_audit/REPO_FILE_RESPONSIBILITY_MAP.md` | 当前文件职责总表 |
-
-迁移日志和阶段验收文档保留为整理过程记录，最终发布前会继续归档或压缩。
+| `MANIFEST_GITHUB.md` | GitHub 发布内容边界 |
+| `MANIFEST_FULL_BUNDLE.md` | 完整离线包内容边界 |
