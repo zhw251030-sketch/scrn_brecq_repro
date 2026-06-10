@@ -11,17 +11,16 @@ GitHub 只跟踪：
 - 数据生成源码：`scrn_brecq/data/paper_scrn_datasets.py`、`scrn_brecq/data/per_patch_normalization.py`。
 - 数据生成命令入口：`scrn_brecq/cli/prepare_scrn_paper_datasets.py`、`scrn_brecq/cli/prepare_per_patch_normalized_datasets.py`。
 
-GitHub 不包含 `.segy`、`.sgy`、`.npy`、完整 `manifest.json` 或完整包校验和。
+GitHub 不包含 `.segy`、`.sgy`、`.npy` 或完整 `manifest.json`。
 
 ## 完整包内容
 
-完整离线包应包含：
+当前完整离线包应包含：
 
-- `data/raw_segy/`：五个原始 SEG-Y/SGY 文件。
-- `data/intermediate/`：从原始 SEG-Y 生成最终主线数据集时需要的中间 energy-filtered 数据。
+- `data/intermediate/clear.npy` 和 `data/intermediate/noise_and_miss.npy`：FP32 示例图所需默认样本。
 - `data/full/`：论文主线使用的最终 per-patch absmax 数据集。
 
-大型数组和 SEG-Y 文件由 Git 忽略，只进入完整包。
+大型数组由 Git 忽略，只进入完整包。原始 SEG-Y/SGY 不进入当前 GitHub 仓库或完整包；如需从源重新生成数据，应按 `data/manifests/raw_segy_sources.csv` 另行准备到 `data/raw_segy/`。
 
 ## 最终主线数据集
 
@@ -38,6 +37,8 @@ GitHub 不包含 `.segy`、`.sgy`、`.npy`、完整 `manifest.json` 或完整包
 - `data/manifests/DATA_PREPARATION.md`
 
 ## 数据生成命令
+
+以下命令只用于从源重新生成数据。运行前需自行准备原始 SEG-Y/SGY 到 `data/raw_segy/`：
 
 ```bash
 python -m scrn_brecq.cli.prepare_scrn_paper_datasets \

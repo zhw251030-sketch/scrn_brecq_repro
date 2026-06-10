@@ -15,7 +15,7 @@
 | `numpy` | 数据、指标、JSONL 汇总和图件输入输出 |
 | `matplotlib` | 论文图件生成 |
 | `scikit-image` | SSIM 指标 |
-| `segyio` | 原始 SEG-Y/SGY 数据读取 |
+| `segyio` | 可选从源重建数据时读取外部原始 SEG-Y/SGY |
 
 ## 已验证环境
 

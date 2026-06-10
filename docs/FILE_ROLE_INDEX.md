@@ -19,11 +19,11 @@
 | 文件 | 职责 |
 | --- | --- |
 | `data/README.md` | 说明 GitHub 数据目录和完整包数据目录的边界。 |
-| `data/raw_segy/.gitkeep` | 保留原始 SEG-Y 挂载目录。 |
+| `data/raw_segy/.gitkeep` | 可选原始 SEG-Y 外部挂载目录；当前 GitHub 和完整包不直接包含原始数据。 |
 | `data/intermediate/.gitkeep` | 保留中间数据挂载目录。 |
 | `data/full/.gitkeep` | 保留最终数据集挂载目录。 |
 | `data/manifests/README.md` | 数据 manifest 文件说明。 |
-| `data/manifests/DATA_PREPARATION.md` | 从原始 SEG-Y 到 train/cali/test 数据集的生成流程。 |
+| `data/manifests/DATA_PREPARATION.md` | 从外部原始 SEG-Y 到 train/cali/test 数据集的生成流程。 |
 | `data/manifests/raw_segy_sources.csv` | 原始 SEG-Y/SGY 来源清单。 |
 | `data/manifests/final_dataset_summary.csv` | 论文最终数据集划分和样本数量摘要。 |
 | `checkpoints/README.md` | checkpoint 挂载目录和完整包模型边界说明。 |

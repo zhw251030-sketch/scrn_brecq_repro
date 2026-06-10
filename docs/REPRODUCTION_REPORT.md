@@ -40,6 +40,8 @@ GitHub 不保留：
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
 
+原始 SEG-Y/SGY 不进入当前完整包；如需从源重新生成数据，按 `data/manifests/raw_segy_sources.csv` 另行准备到 `data/raw_segy/`。
+
 ## 表格复现结果
 
 表格验证入口：

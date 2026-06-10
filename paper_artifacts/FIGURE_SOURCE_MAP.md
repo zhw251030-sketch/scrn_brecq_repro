@@ -6,7 +6,7 @@
 
 | 论文图件 | 复现脚本 | 必要完整包资产 | 当前结论 |
 | --- | --- | --- | --- |
-| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` | `checkpoints/fp32/paper5/best.pth`、`data/intermediate/scrn_main_test/{clear.npy,noise_and_miss.npy}` | 可复现到与论文 PNG SHA256 一致 |
+| `fp32_example.png` | `python -m scrn_repro.cli.test_scrn --save-figure --figure-output paper_artifacts/final_figures/fp32_example.png` | `checkpoints/fp32/best.pth`、`data/intermediate/{clear.npy,noise_and_miss.npy}` | 可复现到与论文 PNG SHA256 一致 |
 | `w4a32_visual_results.png` | `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --figure-set w4a32` | FP32 checkpoint、W4A32 single pre/final checkpoint、test 478 数据集、W4A32 full JSONL | 可复现到与论文 PNG SHA256 一致 |
 | `w4a8_visual_results.png` | `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --figure-set w4a8` | W4A8 original pre/final checkpoint、test 478 数据集、W4A8 original full JSONL | 可复现到与论文 PNG SHA256 一致 |
 | `w4a4_visual_results.png` | `ch4_common_exp04_selected_patch_visual_recovery/scripts/make_selected_patch_visual_recovery.py --figure-set w4a4` | W4A4 original pre/final checkpoint、test 478 数据集、W4A4 original full JSONL | 可复现到与论文 PNG SHA256 一致 |

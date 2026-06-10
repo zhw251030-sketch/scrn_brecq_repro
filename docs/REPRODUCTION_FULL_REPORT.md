@@ -13,7 +13,6 @@ bundles/scrn_brecq_repro_full/
 完整包应包含：
 
 ```text
-data/raw_segy/
 data/intermediate/
 data/full/
 checkpoints/fp32/
@@ -23,22 +22,13 @@ results_reference/full_jsonl/
 results_reference/verification/
 results_reference/resource_analysis/
 paper_artifacts/final_figures/
-SHA256SUMS.txt
 ```
 
 若完整包保留在 `bundles/scrn_brecq_repro_full/`，可用复制或符号链接方式将其中的大文件目录挂载到仓库根目录同名路径。图件生成脚本和评估 CLI 默认读取根目录相对路径；总验证脚本会额外检查 `bundles/scrn_brecq_repro_full/` 中的完整包最终图。
 
 ## 数据资产
 
-原始 SEG-Y/SGY：
-
-| 文件 | 字节数 |
-| --- | ---: |
-| `1997_2.5D_shots.segy` | 175046160 |
-| `7m_shots_0201_0329.segy` | 947884560 |
-| `Anisotropic_FD_Model_Shots_part1.sgy` | 1937603600 |
-| `Kerry3D.segy` | 1107042960 |
-| `shots0001_0200.segy` | 1980212400 |
+当前完整包不直接包含原始 SEG-Y/SGY。若需要从源重新生成数据，应按 `data/manifests/raw_segy_sources.csv` 另行准备原始文件到 `data/raw_segy/`。
 
 最终主线数据集：
 
@@ -50,14 +40,14 @@ SHA256SUMS.txt
 
 默认评估样本：
 
-- `data/intermediate/scrn_main_test/clear.npy`
-- `data/intermediate/scrn_main_test/noise_and_miss.npy`
+- `data/intermediate/clear.npy`
+- `data/intermediate/noise_and_miss.npy`
 
 ## 模型资产
 
 必选 checkpoint：
 
-- `checkpoints/fp32/paper5/best.pth`
+- `checkpoints/fp32/best.pth`
 - `checkpoints/quantized/w4a32-single/`
 - `checkpoints/quantized/activation_baseline/w4a8-original/`
 - `checkpoints/quantized/activation_baseline/w4a4-original/`
@@ -124,7 +114,7 @@ python scripts/verify_paper_reproduction.py \
   --require-generated-figures
 ```
 
-从原始 SEG-Y 生成数据：
+如需从原始 SEG-Y 重新生成数据，需要先另行准备原始文件到 `data/raw_segy/`：
 
 ```bash
 python -m scrn_brecq.cli.prepare_scrn_paper_datasets \
@@ -145,12 +135,4 @@ python paper_artifacts/experiments/ch4_common_exp04_selected_patch_visual_recove
   --device cpu
 ```
 
-## 校验
-
-完整包根目录应包含 `SHA256SUMS.txt`。校验命令：
-
-```bash
-sha256sum -c --quiet SHA256SUMS.txt
-```
-
-若替换任何数据、checkpoint、JSONL 或最终图件，必须重新生成并验证该文件。
+当前完整包不保留 `SHA256SUMS.txt`。完整性由论文表格验证、图件验证和 checkpoint verification 结果共同支撑。

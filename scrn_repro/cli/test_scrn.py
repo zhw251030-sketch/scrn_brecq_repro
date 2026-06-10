@@ -20,8 +20,8 @@ from scrn_repro.training import collect_environment, create_run_dir, load_checkp
 from scrn_repro.utils import snr_db, ssim_score
 
 
-DEFAULT_CLEAN_PATH = "data/intermediate/scrn_main_test/clear.npy"
-DEFAULT_INPUT_PATH = "data/intermediate/scrn_main_test/noise_and_miss.npy"
+DEFAULT_CLEAN_PATH = "data/intermediate/clear.npy"
+DEFAULT_INPUT_PATH = "data/intermediate/noise_and_miss.npy"
 DEFAULT_RUN_ROOT = "runs/scrn_repro/test"
 
 

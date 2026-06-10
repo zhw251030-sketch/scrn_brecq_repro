@@ -6,7 +6,7 @@
 
 | object_id | source checkpoint | 完整包目标 | 处理判断 |
 | --- | --- | --- | --- |
-| `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/checkpoints/best.pth` | `checkpoints/fp32/paper5/best.pth` | 保留 |
+| `fp32` | `SCRN_BRECQ_app/scrn_repro/runs/train/20260508_194718_paper5_energy_filtered_perpatch_absmax_10750_ddp3_seed20260425_nodecay_lr1e-3/checkpoints/best.pth` | `checkpoints/fp32/best.pth` | 保留 |
 | `w4a32-single-pre` | `SCRN_BRECQ_app/scrn_brecq/runs/quant/20260509_144941_normalized_w4a32_1024cali_w20000_single_gpu1/checkpoints/quantized_scrn_brecq_pre_recon.pth` | `checkpoints/quantized/w4a32-single/pre_recon.pth` | 保留，论文图件和主 W4A32 run 来源 |
 | `w4a32-single-weight` | 同 run 的 `checkpoints/quantized_scrn_brecq_weight_recon.pth` | `checkpoints/quantized/w4a32-single/weight_recon.pth` | 保留，权重重建过程 checkpoint |
 | `w4a32-single-final` | 同 run 的 `checkpoints/quantized_scrn_brecq.pth` | `checkpoints/quantized/w4a32-single/final.pth` | 保留，论文 W4A32 主 checkpoint |

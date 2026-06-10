@@ -28,7 +28,7 @@ DEFAULT_BATCH_SIZE = 64
 DEFAULT_SNR_SETTINGS = (-2.0, -1.0, 1.0, 5.0, 10.0)
 DEFAULT_MISSING_RATES = (0.02, 0.08, 0.18, 0.28, 0.38)
 DEFAULT_MODEL_SPECS = {
-    "paper5": "checkpoints/fp32/paper5/best.pth",
+    "paper5": "checkpoints/fp32/best.pth",
 }
 DEFAULT_TESTSET_SPECS = {
     "paper5_energy_filtered_perpatch_absmax_478": "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478",

@@ -4,11 +4,11 @@
 
 ## 完整包原则
 
-- 完整包包含论文复现所需的大文件资产：原始 SEG-Y、最终数据集、checkpoint、完整 JSONL、verification 输出、最终图件和 SHA256 校验和。
+- 完整包包含论文复现所需的大文件资产：最终数据集、checkpoint、完整 JSONL、verification 输出和最终图件。
 - 完整包不包含重复 run、失败 run、临时 probe/smoke run、缓存或与论文图表无关的历史开发产物。
 - 完整包也按论文复现目标整理，不作为原始仓库备份；结果资产只保留论文表格需要的固定退化全测试集 JSONL 和最终图件需要的 PNG。
 - GitHub 中的源码、配置、README、测试和文档应随完整包一起保留。
-- 每次新增或替换完整包大文件后，需要重新生成并验证 `SHA256SUMS.txt`。
+- 原始 SEG-Y/SGY 体积过大，当前完整包不直接包含；仅在 GitHub 的 `data/manifests/raw_segy_sources.csv` 中保留来源清单。
 
 ## 完整包根目录
 
@@ -24,16 +24,11 @@ bundles/scrn_brecq_repro_full/
 
 完整包应包含：
 
-- `data/raw_segy/1997_2.5D_shots.segy`
-- `data/raw_segy/7m_shots_0201_0329.segy`
-- `data/raw_segy/Anisotropic_FD_Model_Shots_part1.sgy`
-- `data/raw_segy/Kerry3D.segy`
-- `data/raw_segy/shots0001_0200.segy`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_train_10750/`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_cali_1024_stratified/`
 - `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`
-- `data/intermediate/scrn_main_test/clear.npy`
-- `data/intermediate/scrn_main_test/noise_and_miss.npy`
+- `data/intermediate/clear.npy`
+- `data/intermediate/noise_and_miss.npy`
 
 可选保留的中间数据：
 
@@ -49,7 +44,7 @@ bundles/scrn_brecq_repro_full/
 
 | 目标目录 | 内容 |
 | --- | --- |
-| `checkpoints/fp32/paper5/` | FP32 `best.pth` |
+| `checkpoints/fp32/best.pth` | FP32 `best.pth` |
 | `checkpoints/quantized/w4a32-single/` | W4A32 单卡 pre-recon、weight-recon、final |
 | `checkpoints/quantized/activation_baseline/w4a8-original/` | 论文原始 W4A8 pre-act-recon 和 final |
 | `checkpoints/quantized/activation_baseline/w4a4-original/` | 论文原始 W4A4 pre-act-recon 和 final |
@@ -127,20 +122,10 @@ python scripts/verify_paper_reproduction.py \
 
 其中 `--require-paper-reference` 需要本地 `paper/figures/` 参考图；`--require-generated-figures` 需要先用仓库脚本生成对应图件输出。
 
-## 校验和
-
-完整包根目录应包含：
-
-- `SHA256SUMS.txt`
-
-当前完整包已生成并验证过 SHA256；若移动、替换或新增任何大文件，需要重新生成该文件，并运行：
-
-```bash
-sha256sum -c --quiet SHA256SUMS.txt
-```
-
 ## 明确排除
 
+- 原始 SEG-Y/SGY。
+- `SHA256SUMS.txt`。
 - 重复 run。
 - 失败 run。
 - 临时 smoke/probe run。

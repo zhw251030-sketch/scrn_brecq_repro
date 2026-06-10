@@ -55,6 +55,15 @@ GitHub 保留：
 - 已废弃的本地表格对照 CSV：`runs/repro_audit/test_repro/paper_reproduction/paper_table_comparison.csv`
 - 已废弃的公开表格对照 CSV：`results_reference/paper_tables/paper_table_reproduction_comparison.csv`
 
+## 完整包结构调整
+
+后续完整包审查中进一步收缩 `bundles/scrn_brecq_repro_full/`：
+
+- 删除 `SHA256SUMS.txt`；当前完整性由表格验证、图件验证和 checkpoint verification 结果支撑。
+- 删除 `data/raw_segy/`；原始 SEG-Y/SGY 体积过大，当前仓库和完整包只保留来源清单。
+- 将 `checkpoints/fp32/paper5/best.pth` 调整为 `checkpoints/fp32/best.pth`。
+- 将 `data/intermediate/scrn_main_test/clear.npy` 和 `noise_and_miss.npy` 调整为 `data/intermediate/clear.npy` 和 `data/intermediate/noise_and_miss.npy`。
+
 ## 当前结果边界
 
 清理后，论文复现结果由三部分组成：

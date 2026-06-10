@@ -48,7 +48,7 @@
 
 | 路径 | GitHub 内容 | 完整包内容 |
 | --- | --- | --- |
-| `data/` | 数据说明、小型 CSV、目录锚点 | 原始 SEG-Y、中间数据、最终 train/cali/test 数据集 |
+| `data/` | 数据说明、小型 CSV、目录锚点 | 最终 train/cali/test 数据集和 FP32 示例输入；原始 SEG-Y 只保留来源清单 |
 | `checkpoints/` | checkpoint 说明和目录锚点 | FP32、W4A32、W4A8 original、W4A4 original、mixed precision、packed 资产 |
 | `paper_artifacts/` | 最终 selected-patch 图件脚本、图件来源映射、最终图件 manifest | 四张最终实验 PNG；不保留 PDF、单 patch 图或候选图 |
 | `bundles/` | 不进入 Git | 本地完整离线包根目录 |

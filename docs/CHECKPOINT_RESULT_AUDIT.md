@@ -6,7 +6,7 @@
 
 | 对象 | checkpoint 目标 | 结果目标 | 说明 |
 | --- | --- | --- | --- |
-| FP32 | `checkpoints/fp32/paper5/best.pth` | `results_reference/full_jsonl/fp32/` | 全精度基准 |
+| FP32 | `checkpoints/fp32/best.pth` | `results_reference/full_jsonl/fp32/` | 全精度基准 |
 | W4A32 | `checkpoints/quantized/w4a32-single/` | `results_reference/full_jsonl/w4a32-single/` | 论文 W4A32 主来源 |
 | W4A8 original | `checkpoints/quantized/activation_baseline/w4a8-original/` | `results_reference/full_jsonl/activation_baseline/w4a8-original/` | 原始 W4A8 主实验 |
 | W4A4 original | `checkpoints/quantized/activation_baseline/w4a4-original/` | `results_reference/full_jsonl/activation_baseline/w4a4-original/` | 原始 W4A4 主实验 |

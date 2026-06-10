@@ -32,6 +32,7 @@ class EvaluateScrnMultiTest(unittest.TestCase):
         jobs = build_preset_eval_matrix()
 
         self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0].checkpoint_path, Path("checkpoints/fp32/best.pth"))
         self.assertEqual(
             {(job.model_id, job.testset_id) for job in jobs},
             {

@@ -7,7 +7,7 @@
 | 论文内容 | GitHub 内容 | 完整包内容 |
 | --- | --- | --- |
 | 数据集划分 | `data/manifests/final_dataset_summary.csv` | train 10750、cali 1024、test 478 数据集 |
-| 原始数据来源 | `data/manifests/raw_segy_sources.csv` | 五个原始 SEG-Y/SGY 文件 |
+| 原始数据来源 | `data/manifests/raw_segy_sources.csv` | 当前完整包不打包原始 SEG-Y/SGY；从源重建时按清单另行准备 |
 | SCRN 模型结构 | `scrn_repro/model/scrn.py` | FP32 `best.pth` |
 | FP32 训练入口 | `scrn_repro/cli/train_scrn.py` | FP32 checkpoint 与训练产物 |
 | 固定退化测试协议 | `scrn_repro/data/degradation.py`、`evaluate_*_grid.py` | 完整 JSONL 和 metrics |

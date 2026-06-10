@@ -2,7 +2,7 @@
 
 SCRN 地震数据重建与 BRECQ 后训练量化论文复现仓库。
 
-本仓库用于复现论文中的主要表格和最终实验图件。GitHub 只保留源码、配置、轻量结果摘要、复现脚本和说明；原始 SEG-Y、NumPy 数据集、checkpoint、完整 JSONL 和最终图件本体由完整离线包提供。
+本仓库用于复现论文中的主要表格和最终实验图件。GitHub 只保留源码、配置、轻量结果摘要、复现脚本和说明；NumPy 数据集、checkpoint、完整 JSONL 和最终图件本体由完整离线包提供。原始 SEG-Y/SGY 体积过大，当前仓库和完整包只保留来源清单，不直接打包原始数据。
 
 ## 仓库结构
 
@@ -45,7 +45,6 @@ pip install -e .
 GitHub 不包含大文件。完整离线包需要补齐同名目录：
 
 ```text
-data/raw_segy/
 data/intermediate/
 data/full/
 checkpoints/
@@ -122,7 +121,7 @@ conda run -n quant python -m scrn_repro.cli.evaluate_scrn_multi \
   --cuda-device-index 0
 ```
 
-该入口默认读取 `checkpoints/fp32/paper5/best.pth` 和 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`，输出 `metrics.json` 与 `per_sample_metrics.jsonl` 到 `runs/scrn_repro/test_multi/`。
+该入口默认读取 `checkpoints/fp32/best.pth` 和 `data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478/`，输出 `metrics.json` 与 `per_sample_metrics.jsonl` 到 `runs/scrn_repro/test_multi/`。
 
 ## 论文图件复现
 
@@ -199,7 +198,7 @@ conda run -n quant python scripts/verify_paper_reproduction.py \
 
 ## 从头复现实验
 
-从原始 SEG-Y 生成主线数据：
+如需从原始 SEG-Y 重新生成主线数据，需要先按 `data/manifests/raw_segy_sources.csv` 另行准备原始文件到 `data/raw_segy/`。当前 GitHub 仓库和完整包不直接包含这些原始 SEG-Y/SGY：
 
 ```bash
 conda run -n quant python -m scrn_brecq.cli.prepare_scrn_paper_datasets \
