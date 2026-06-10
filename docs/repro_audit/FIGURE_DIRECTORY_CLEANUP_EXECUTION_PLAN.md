@@ -8,6 +8,8 @@
 
 推荐策略：GitHub 发布版删除 6 个非最终图件目录，不在公开仓库内归档这些目录。
 
+阶段 14B 预检更正：本文档原先把删除拆成“先删除历史专用量化候选图目录，再删除 common 辅助图件目录和 full-shot 测试”两批。后续只读预检发现 `ch4_common_exp03_shots0001_full_shot_recovery` 仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。因此不应单独执行原批次 1；当前推荐改为一次性执行合并图件瘦身批次，删除全部 6 个非最终图件目录和 `tests/test_paper_artifact_full_shot_recovery.py`。
+
 理由：
 
 - 论文源码复现仓库应面向最终图表复现，而不是保留所有图件探索过程。
@@ -24,7 +26,9 @@
 - 最终 selected-patch 脚本仍不依赖历史图件目录。
 - 不修改完整包大文件，不重新生成 `SHA256SUMS.txt`，除非后续明确涉及完整包资产。
 
-## 批次 1：删除历史专用量化候选图目录
+## 原批次 1：历史专用量化候选图目录
+
+阶段 14B 预检后，本批次不再建议单独执行。以下范围仍作为合并图件瘦身批次的一部分。
 
 ### 删除范围
 
@@ -62,7 +66,7 @@ paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/scripts/README.md
 paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/shortlisted/README.md
 ```
 
-### 删除命令
+### 原删除命令
 
 ```bash
 git rm -r \
@@ -71,7 +75,7 @@ git rm -r \
   paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery
 ```
 
-说明：该命令只处理 Git 跟踪文件。本地 ignored 候选输出若仍存在，不会进入 GitHub；是否清理本地 ignored 输出需要另行确认。
+说明：阶段 14B 后不建议单独运行该命令，因为 full-shot 辅助图件脚本仍依赖其中的 W4A32 `experiment_info.json`。如果要删除，应与原批次 2 合并执行。
 
 ### 同步修改
 
@@ -111,7 +115,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest tests.test_pap
 PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s tests -v
 ```
 
-当前测试总数预计仍为 108 个。批次 1 不删除测试文件。
+阶段 14B 后不再采用该验收口径。若合并执行全部非最终图件目录删除，完整测试数应从 108 降为 106。
 
 还需运行：
 
@@ -122,14 +126,16 @@ rg -n 'ch4_2_exp01_w4a32_visual_recovery|ch4_3_exp01_w4a8_visual_recovery|ch4_3_
 
 允许命中历史迁移日志和阶段验收记录；不允许命中当前命令入口、最终图件映射或 README 当前操作步骤。
 
-### 批次 1 提交
+### 原批次 1 提交
 
 ```bash
 git add -A
 git commit -m "删除历史量化候选图目录"
 ```
 
-## 批次 2：删除 common 辅助图件目录
+阶段 14B 后不建议使用该独立提交信息；合并批次应使用新的中文提交信息，例如 `删除非最终图件目录`。
+
+## 原批次 2：common 辅助图件目录和 full-shot 测试
 
 ### 删除范围
 
@@ -228,7 +234,7 @@ git commit -m "删除辅助图件目录"
 
 ## 最终验收标准
 
-两批执行完成后，公开仓库应满足：
+合并图件瘦身批次执行完成后，公开仓库应满足：
 
 - `paper_artifacts/experiments/` 下只保留 `ch4_common_exp04_selected_patch_visual_recovery/` 作为最终量化图入口。
 - 图件复现当前命令只指向最终 selected-patch 脚本。
@@ -239,4 +245,4 @@ git commit -m "删除辅助图件目录"
 
 ## 当前阶段结论
 
-推荐下一步执行批次 1：删除历史专用量化候选图目录。该批次不会删除测试文件，风险低于 common 辅助目录批次；执行前仍需要用户确认。
+阶段 14B 预检后，推荐下一步执行合并图件瘦身批次：删除 6 个非最终图件目录和 `tests/test_paper_artifact_full_shot_recovery.py`，并同步 README、figure map、脚本覆盖、职责文档和测试数量。执行前仍需要用户确认。

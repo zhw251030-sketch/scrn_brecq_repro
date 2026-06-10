@@ -36,7 +36,7 @@
 
 ## 推荐下一步
 
-优先执行批次 14B-1：
+阶段 14B 预检前的建议是优先执行批次 14B-1：
 
 ```text
 paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/
@@ -45,6 +45,8 @@ paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/
 ```
 
 这三个目录共 23 个 Git 跟踪文件，已经不再被最终 selected-patch 图脚本依赖。该批次不删除测试文件，预期完整测试数仍为 108。
+
+阶段 14B 预检后更正：`ch4_common_exp03_shots0001_full_shot_recovery` 仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。因此不应单独删除上述三个目录。后续推荐合并删除全部 6 个非最终图件目录和 `tests/test_paper_artifact_full_shot_recovery.py`，执行后预期测试数从 108 降为 106。
 
 ## 验证命令
 

@@ -748,10 +748,10 @@
 
 | 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 新生成 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` | 生成 | 是 | 是 | 将 6 个非最终图件目录候选转化为可执行删除计划 | 推荐 GitHub 发布版删除而不是仓库内归档，拆成两批执行 |
+| 新生成 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` | 生成 | 是 | 是 | 将 6 个非最终图件目录候选转化为可执行删除计划 | 阶段 12B-2C 当时拆成两批执行；阶段 14B 已更正为合并执行 |
 | 新生成 | `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 12B-2C 验收 | 本阶段不删除、不移动、不重命名文件 |
 | 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 同步实际瘦身策略 | 指向 12B-2C 执行计划 |
-| 修改 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` | 修改 | 是 | 是 | 补充候选清单后续方案 | 标明推荐删除策略和两批执行 |
+| 修改 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` | 修改 | 是 | 是 | 补充候选清单后续方案 | 阶段 12B-2C 当时标明两批执行；阶段 14B 已更正为合并执行 |
 | 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 12 标记为已完成第七批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 12B-2C 操作 | 本轮未修改运行代码、测试代码或完整包大文件 |
 
@@ -796,8 +796,20 @@
 
 | 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 新生成 | `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` | 生成 | 是 | 是 | 固定阶段 13A 后的仓库瘦身执行基线 | 记录 259 个 Git 跟踪文件、后续验证门槛和 14B-1 到 14E 执行批次 |
+| 新生成 | `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` | 生成 | 是 | 是 | 固定阶段 13A 后的仓库瘦身执行基线 | 阶段 14A 当时记录 14B-1 到 14E；阶段 14B 已更正为合并图件瘦身批次 |
 | 新生成 | `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 14A 验收 | 本阶段不删除、不移动、不重命名文件 |
-| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 将阶段 12 的旧推荐顺序更新为阶段 14 执行批次 | 当前推荐先执行 14B-1，删除 3 个历史专用量化候选图目录 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 将阶段 12 的旧推荐顺序更新为阶段 14 执行批次 | 阶段 14A 当时推荐先执行 14B-1；阶段 14B 已更正为不单独执行 |
 | 修改 | `docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步阶段索引 | 阶段 14 标记为已完成第一批 |
 | 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 14A 操作 | 实际删除仍需用户确认 |
+
+## 阶段 14B：图件瘦身预检与论文图件口径复核
+
+| 来源 | 目标 | 动作 | GitHub | 完整包 | 原因 | 备注 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 只读查询 `paper/main.tex`、最终图脚本和原仓库 selected-patch manifest | 无新资产 | 查询 | 否 | 否 | 复核最终论文图件是否使用 full-shot，以及三张量化图的最终 patch 组 | 原仓库只读；确认 W4A8 patch 组不同于 W4A32/W4A4 |
+| 新生成 | `docs/stage_reviews/STAGE_14B_FIGURE_SLIMMING_PREFLIGHT_REVIEW.md` | 生成 | 是 | 是 | 记录阶段 14B 预检验收 | 本阶段不删除文件，只记录断引用风险和修正后的合并瘦身建议 |
+| 修改 | `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` | 修改 | 是 | 是 | 修正阶段 14A 后续执行基线 | 明确最终论文图不包含 single-shot/full-shot，表格仍为完整 478x25 口径 |
+| 修改 | `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` | 修改 | 是 | 是 | 修正后续瘦身顺序 | 不再推荐单独执行 14B-1，改为合并图件瘦身批次 |
+| 修改 | `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`、`docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md`、`docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md`、`docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md` | 修改 | 是 | 是 | 标记早期两批删除计划已被 14B 预检更正 | 避免留下 full-shot 辅助脚本断引用 |
+| 修改 | `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` | 修改 | 是 | 是 | 同步公开仓库、完整包和阶段索引 | 阶段 14 标记为已完成第二批 |
+| 修改 | `docs/MIGRATION_LOG.md`、`docs/MIGRATION_MANIFEST.md` | 修改 | 是 | 是 | 记录阶段 14B 操作 | 实际删除仍需用户确认 |

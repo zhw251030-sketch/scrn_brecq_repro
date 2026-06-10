@@ -320,7 +320,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 12B-2B 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_CANDIDATES_REVIEW.md`。本阶段只列出 `paper_artifacts/experiments/` 下 6 个非最终图件目录的删除/归档候选，记录 44 个 Git 跟踪文件、ignored 候选输出边界、同步修改范围和后续验收命令；未删除、移动或重命名任何文件。
 
-阶段 12B-2C 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md`。本阶段推荐 GitHub 发布版采用删除策略而不是仓库内归档，并将实际删除拆成两批：先删除历史专用量化候选图目录，再删除 common 辅助图件目录和 full-shot 测试；未删除、移动或重命名任何文件。
+阶段 12B-2C 新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 和 `docs/stage_reviews/STAGE_12B_FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN_REVIEW.md`。本阶段推荐 GitHub 发布版采用删除策略而不是仓库内归档；阶段 14B 预检后已更正执行顺序，不再建议先单独删除历史专用量化候选图目录，而是合并删除全部 6 个非最终图件目录和 full-shot 辅助测试。当前仍未删除、移动或重命名任何文件。
 
 阶段 12B-2D 已降级公开图件命令入口：`paper_artifacts/scripts/README.md` 当前只展示最终 selected-patch 图脚本和通用 grid 可视化辅助入口；历史专用图件脚本和 common 辅助图件脚本保留为历史审计记录，不再作为当前公开入口。本阶段新增 `docs/stage_reviews/STAGE_12B_FIGURE_COMMAND_ENTRY_CLEANUP_REVIEW.md`，未删除、移动或重命名任何文件。
 
@@ -328,7 +328,7 @@ GitHub 不应包含原始 SEG-Y 文件、NumPy 数据集、模型检查点、完
 
 阶段 13A 新增 `scripts/verify_paper_reproduction.py`、`tests/test_verify_paper_reproduction.py` 和 `docs/stage_reviews/STAGE_13A_PAPER_REPRODUCTION_CLOSURE_REVIEW.md`。该脚本统一调用表格验证，并检查四张最终实验图件 SHA256；在本地完整审计模式下，同时要求 `paper/figures/` 参考图和已生成图件输出存在并匹配。阶段 13A 后当前完整测试集合为 108 个测试通过。
 
-阶段 14A 新增 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` 和 `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md`。该阶段在论文图表复现闭合后重新固定整理执行基线：后续仓库瘦身必须保持 `scripts/verify_paper_reproduction.py` 通过；推荐下一步优先删除 3 个历史专用量化候选图目录，共 23 个 Git 跟踪文件；common 辅助图件目录和 full-shot 测试作为第二批，若执行后完整测试数应从 108 降为 106。本阶段仍未删除、移动或重命名任何文件。
+阶段 14A 新增 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` 和 `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md`。该阶段在论文图表复现闭合后重新固定整理执行基线：后续仓库瘦身必须保持 `scripts/verify_paper_reproduction.py` 通过。阶段 14B 预检新增 `docs/stage_reviews/STAGE_14B_FIGURE_SLIMMING_PREFLIGHT_REVIEW.md`，发现 full-shot 辅助脚本仍引用 W4A32 历史目录，因此推荐下一步合并删除 6 个非最终图件目录和 full-shot 辅助测试；执行后完整测试数应从 108 降为 106。本阶段仍未删除、移动或重命名任何文件。
 
 阶段 12B-1 已删除 8 个冗余目录锚点：`configs/.gitkeep`、`data/manifests/.gitkeep`、`results_reference/metrics/.gitkeep`、`results_reference/paper_tables/.gitkeep`、`results_reference/summaries/.gitkeep`、`paper_artifacts/scripts/.gitkeep`、`paper_artifacts/final_figures/.gitkeep` 和 `scripts/.gitkeep`。这些目录均已有其它 Git 跟踪文件。保留的 `.gitkeep` 仅用于 checkpoint、data 和 full JSONL/verification 等完整包挂载目录。
 

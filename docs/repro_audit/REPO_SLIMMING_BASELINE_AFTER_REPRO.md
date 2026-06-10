@@ -36,7 +36,9 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
   --require-generated-figures
 ```
 
-如果某批次删除 `tests/test_paper_artifact_full_shot_recovery.py`，完整测试数会从 108 降为 106；这不代表复现能力下降，因为 full-shot 不是最终论文图目标。该批次必须同时更新文档中的测试数量和 full-shot 历史说明。
+阶段 14B 预检发现：`ch4_common_exp03_shots0001_full_shot_recovery/scripts/make_full_shot_recovery.py` 和该目录的 `experiment_info.json` 仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。因此不能把“删除历史专用量化候选图目录”作为完全独立的低风险批次执行；否则会留下 full-shot 辅助脚本的断引用。
+
+如果删除 `tests/test_paper_artifact_full_shot_recovery.py`，完整测试数会从 108 降为 106；这不代表复现能力下降，因为 full-shot 不是最终论文图目标。该批次必须同时更新文档中的测试数量和 full-shot 历史说明。
 
 ## 必须保留的论文复现主链路
 
@@ -88,9 +90,11 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
 - shot/window atlas。
 - 旧的 W4A32/W4A8/W4A4 专用候选图脚本。
 
+图件样本口径补充：三张量化视觉图都不是 single-shot/full-shot 图，均由 selected-patch 脚本生成；但三者不是完全相同的 patch 组。W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`，W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。表格指标不要使用这些 3-patch 图件样本推断，仍以完整 `478 x 25 = 11950` 固定退化结果为准。
+
 ## 推荐执行批次
 
-### 批次 14B-1：删除历史专用量化候选图目录
+### 批次 14B-1：历史专用量化候选图目录
 
 候选：
 
@@ -110,8 +114,9 @@ paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/
 
 预期影响：
 
-- 不删除测试文件。
-- 完整测试数仍应为 108。
+- 不能单独执行删除，因为 full-shot 辅助脚本仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。
+- 如果一定要保留 full-shot 辅助脚本，则必须先把 W4A32 source artifacts 信息复制进 full-shot 自身元信息或脚本默认配置。
+- 由于 full-shot 不是最终论文图目标，推荐不要为保留它继续改代码。
 - 三张量化图仍由 `ch4_common_exp04_selected_patch_visual_recovery/` 生成。
 
 需要同步修改：
@@ -228,10 +233,22 @@ paper/figures/w4a8_visual_results.png
 
 ## 当前建议
 
-下一步建议执行批次 14B-1。它只删除不再被最终 selected-patch 图脚本依赖的历史专用量化候选图目录，不删除测试文件，风险低于 full-shot/common 辅助目录批次。
+阶段 14B 预检后，下一步不再建议单独执行 14B-1。当前推荐改为一次性执行“合并图件瘦身批次”：
+
+```text
+paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/
+paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/
+paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/
+paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/
+paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/
+paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/
+tests/test_paper_artifact_full_shot_recovery.py
+```
+
+这样可以同时移除历史专用候选图目录、common 辅助图件目录和 full-shot 断引用源头。执行后预期完整测试数从 108 降为 106，`scripts/verify_paper_reproduction.py` 必须继续通过。
 
 执行前需要用户确认：
 
 ```text
-确认执行批次 14B-1：删除三个历史专用量化候选图目录，并同步更新 README、figure map、脚本覆盖和职责文档。
+确认执行合并图件瘦身批次：删除 6 个非最终图件目录和 full-shot 辅助测试，并同步更新 README、figure map、脚本覆盖、职责文档和测试数量。
 ```

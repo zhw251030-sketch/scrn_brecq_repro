@@ -87,7 +87,7 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 阶段 12B-2B 后续更新：已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`，把上述 6 个目录整理为删除/归档候选清单，并明确每个目录的 Git 跟踪文件、复现关系、同步修改范围和验收命令。本批次尚未删除或移动文件。
 
-阶段 12B-2C 后续更新：已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md`，推荐 GitHub 发布版采用删除策略而不是仓库内归档，并将实际删除拆成两批：先删除历史专用量化候选图目录，再删除 common 辅助图件目录和 full-shot 测试。本批次仍未删除或移动文件。
+阶段 12B-2C 后续更新：已新增 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md`，当时推荐 GitHub 发布版采用删除策略而不是仓库内归档，并将实际删除拆成两批：先删除历史专用量化候选图目录，再删除 common 辅助图件目录和 full-shot 测试。本批次仍未删除或移动文件。阶段 14B 预检后，该两批执行方案已更正为合并图件瘦身批次，不再建议先单独删除历史专用量化候选图目录。
 
 可选策略：
 
@@ -197,11 +197,13 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 
 阶段 14A 后续更新：阶段 12B-2A 已完成最终 selected-patch 图脚本独立化，阶段 13A 已完成论文图表总验证。后续不再需要讨论是否先独立化图件脚本，推荐按 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md` 执行：
 
-1. 执行 14B-1：删除 3 个历史专用量化候选图目录，并同步 README、figure map、脚本覆盖和职责文档。该批次不删除测试文件，预期仍为 108 个测试。
-2. 执行 14B-2：删除 common 辅助图件目录和 full-shot 测试，并同步 full-shot 历史说明。该批次预期测试数从 108 降为 106。
+1. 执行合并图件瘦身批次：删除 6 个非最终图件目录和 full-shot 辅助测试，并同步 README、figure map、脚本覆盖和职责文档。阶段 14B 预检发现 full-shot 辅助脚本仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`，因此不建议先单独删除 3 个历史专用量化候选图目录。
+2. 合并批次后，完整测试数预期从 108 降为 106，`scripts/verify_paper_reproduction.py` 必须继续通过。
 3. 执行 14C：压缩公开文档结构，决定历史迁移文档是移入 `docs/archive/` 还是只放完整包。
 4. 执行 14D：复核补充配置和结果摘要，逐项对照 `paper/main.tex` 后再删。
 5. 执行 14E：决定并执行 `paper/` 是否纳入 GitHub 的论文源码格式。
+
+阶段 14B 再次查询补充：最终论文图不包含 single-shot/full-shot recovery。三张量化图虽然共用 selected-patch 最终脚本，但 W4A8 的最终 patch 组不同于 W4A32/W4A4；表格仍按完整 test set 的 478 个 patch 与 25 个固定退化条件验证。后续瘦身时不能把 full-shot 辅助链路当作论文图目标，也不能把三张量化图误写为同一组三个测试样本。
 
 ## 当前待确认项
 
@@ -211,8 +213,8 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B -m unittest discover -s te
 - 历史迁移文档采用“移入 `docs/archive/`”还是“完整包保留、GitHub 删除”。
 - `paper/` 是否最终纳入 GitHub。
 
-阶段 14A 后推荐的第一个确认项是：
+阶段 14B 预检后推荐的第一个确认项是：
 
 ```text
-确认执行批次 14B-1：删除三个历史专用量化候选图目录，并同步更新 README、figure map、脚本覆盖和职责文档。
+确认执行合并图件瘦身批次：删除 6 个非最终图件目录和 full-shot 辅助测试，并同步更新 README、figure map、脚本覆盖、职责文档和测试数量。
 ```

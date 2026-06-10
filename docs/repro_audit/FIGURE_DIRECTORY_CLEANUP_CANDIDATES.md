@@ -259,27 +259,29 @@ candidates/w4a32_full_shot/README.md
 
 ## 建议执行顺序
 
-建议分两批执行，不做一次性大删除。
+阶段 14B 预检后更正：不再建议分两批执行。原因是 `ch4_common_exp03_shots0001_full_shot_recovery` 仍引用 `ch4_2_exp01_w4a32_visual_recovery/experiment_info.json`。如果先删除历史专用量化候选图目录，会留下 full-shot 辅助脚本断引用。
 
-第一批：历史专用量化候选图目录。
+同时需要明确：最终论文图没有采用 single-shot/full-shot recovery；三张量化视觉图均来自 selected-patch 脚本，但 W4A8 的最终 patch 组不同于 W4A32/W4A4：
+
+```text
+W4A32: test_000376.npy, test_000388.npy, test_000397.npy
+W4A8 : test_000320.npy, test_000344.npy, test_000359.npy
+W4A4 : test_000376.npy, test_000388.npy, test_000397.npy
+```
+
+当前推荐执行合并图件瘦身批次：
 
 ```text
 paper_artifacts/experiments/ch4_2_exp01_w4a32_visual_recovery/
 paper_artifacts/experiments/ch4_3_exp01_w4a8_visual_recovery/
 paper_artifacts/experiments/ch4_3_exp02_w4a4_visual_recovery/
-```
-
-原因：阶段 12B-2A 已解除最终图脚本对它们的运行依赖；删除后主要影响文档引用和历史 help 命令记录。
-
-第二批：common 辅助图件目录。
-
-```text
 paper_artifacts/experiments/ch4_common_exp01_testset_clean_patch_atlas/
 paper_artifacts/experiments/ch4_common_exp02_shot_window_visualization/
 paper_artifacts/experiments/ch4_common_exp03_shots0001_full_shot_recovery/
+tests/test_paper_artifact_full_shot_recovery.py
 ```
 
-原因：这三者是样本选择、窗口定位和 full-shot 诊断辅助，不是最终图表复现主链路；但 `ch4_common_exp03` 关联测试和历史问题记录，需要单独处理。
+原因：这七项均不属于最终论文图表复现主链路；final selected-patch 脚本已经独立，论文图表总验证也不依赖它们。合并删除能一次性移除历史候选图、样本选择辅助、shot/window 辅助和 full-shot 诊断链路，避免留下跨目录断引用。
 
 ## 执行后的最小验收
 
@@ -303,4 +305,4 @@ tests/test_paper_artifact_full_shot_recovery.py
 
 当前仓库已经具备“只用最终 selected-patch 入口复现三张量化图”的能力。上述 6 个目录不再是最终论文图表复现的必要入口，可以进入删除或归档确认环节。下一步不能直接删除，应先由用户确认采用“删除”还是“归档”策略。
 
-阶段 12B-2C 后续补充：`docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 已给出推荐执行方案。推荐 GitHub 发布版采用删除策略，不在公开仓库内归档；实际删除分两批执行，且仍需用户确认。
+阶段 12B-2C 后续补充：`docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_EXECUTION_PLAN.md` 曾给出两批执行方案。该方案已被阶段 14B 预检更正；当前推荐合并执行，且仍需用户确认。

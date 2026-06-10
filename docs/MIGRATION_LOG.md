@@ -2650,7 +2650,7 @@ SHA256：
 
 主要结论：
 
-- 推荐下一步优先执行批次 1：删除历史专用量化候选图目录。
+- 当时推荐下一步优先执行批次 1：删除历史专用量化候选图目录。阶段 14B 预检后该建议已废止，不再建议单独执行。
 - 批次 1 不删除测试文件；阶段 12B-2C 当时预计完整测试数仍为 105，阶段 13A 后实际执行应按 108 个测试作为基准。
 - 批次 2 删除 `tests/test_paper_artifact_full_shot_recovery.py`；阶段 12B-2C 当时预计完整测试数从 105 降为 103，阶段 13A 后实际执行应按 108 降为 106 作为基准。
 
@@ -2794,9 +2794,9 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
   - 写明后续整理必须运行 `git diff --check`、完整测试和 `scripts/verify_paper_reproduction.py`。
   - 固定论文表格复现仍以 `478 x 25 = 11950` 为准。
   - 固定最终图件只包含 `fp32_example.png`、`w4a32_visual_results.png`、`w4a8_visual_results.png`、`w4a4_visual_results.png`。
-  - 推荐下一步优先执行 14B-1，删除三个历史专用量化候选图目录。
+  - 当时推荐下一步优先执行 14B-1，删除三个历史专用量化候选图目录；阶段 14B 预检后该建议已废止。
 - 新增 `docs/stage_reviews/STAGE_14A_REPO_SLIMMING_BASELINE_REVIEW.md`。
-- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`，把当前推荐顺序改为 14B-1 到 14E。
+- 更新 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md`，当时把推荐顺序改为 14B-1 到 14E；阶段 14B 后续更正为合并图件瘦身批次。
 - 更新 `docs/STAGE_REVIEW_INDEX.md`。
 
 验证命令：
@@ -2821,4 +2821,40 @@ PYTHONDONTWRITEBYTECODE=1 conda run -n test python -B scripts/verify_paper_repro
 - 本轮未修改原仓库。
 - 本轮未删除、移动或重命名任何文件。
 - 本轮未修改运行代码、测试代码、checkpoint、数据、完整 JSONL 或最终图件。
+- 实际删除仍需用户确认。
+
+## 2026-06-10 - 阶段 14B：图件瘦身预检与论文图件口径复核
+
+目标：
+
+- 在实际删除非最终图件目录前，复核历史专用图件目录和 common 辅助图件目录之间是否存在断引用风险。
+- 根据用户复核意见再次确认最终论文图件是否使用 single-shot/full-shot。
+- 明确三张量化视觉图的最终 selected patch 组并不完全相同。
+
+执行内容：
+
+- 新增 `docs/stage_reviews/STAGE_14B_FIGURE_SLIMMING_PREFLIGHT_REVIEW.md`：
+  - 记录原计划 14B-1 三个历史专用量化候选图目录不能单独删除。
+  - 记录 `ch4_common_exp03_shots0001_full_shot_recovery` 仍引用 W4A32 历史目录。
+  - 记录重新查询 `paper/main.tex`、最终 selected-patch 脚本、最终 `experiment_info.json` 和原仓库最终候选 manifest 的结论。
+- 修改 `docs/repro_audit/REPO_SLIMMING_BASELINE_AFTER_REPRO.md`：
+  - 标明最终论文图不包含 single-shot/full-shot recovery。
+  - 标明 W4A32/W4A4 使用 `test_000376.npy`、`test_000388.npy`、`test_000397.npy`，W4A8 使用 `test_000320.npy`、`test_000344.npy`、`test_000359.npy`。
+  - 标明论文表格仍以完整 `478 x 25 = 11950` 固定退化结果为准。
+- 修改 `docs/repro_audit/SLIMMING_EXECUTION_PLAN.md` 和 `docs/repro_audit/FIGURE_DIRECTORY_CLEANUP_CANDIDATES.md`：
+  - 废止阶段 12B-2C 的“两批删除”执行建议。
+  - 推荐后续如执行图件瘦身，应合并处理 6 个非最终图件目录和 full-shot 辅助测试。
+- 修改 `MANIFEST_GITHUB.md`、`MANIFEST_FULL_BUNDLE.md`、`docs/STAGE_REVIEW_INDEX.md` 以及相关阶段验收文档，统一阶段 14B 口径。
+
+验证：
+
+- 本阶段先执行只读查询和文档修正。
+- 提交前运行 `git diff --check`、完整测试集合和 `scripts/verify_paper_reproduction.py`。
+
+边界：
+
+- 本轮未修改原仓库。
+- 本轮未删除、移动或重命名任何文件。
+- 本轮未修改运行代码、测试代码、checkpoint、数据、完整 JSONL 或最终图件。
+- 本轮未运行训练、量化、重建、fixed-grid eval 或图件生成。
 - 实际删除仍需用户确认。
