@@ -93,7 +93,6 @@ conda run -n quant python scripts/verify_paper_tables.py --repo-root .
 
 该脚本读取：
 
-- `results/already/evidence/main_metrics_summary.csv`
 - 完整包中的 `bundles/results_reference/full_jsonl/*/metrics.json`
 - 完整包中的 `bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 
@@ -107,9 +106,7 @@ conda run -n quant python scripts/export_paper_table_comparison.py \
   --output-md results/new/tables/paper_table_reproduction_comparison.md
 ```
 
-仓库中已保留一份轻量公开对照：`results/already/tables/paper_table_reproduction_comparison.md`。该文件同时记录生成证据，包括输入复现报告、验证脚本、表格映射、轻量摘要和完整包 JSONL。
-
-论文所有表格的覆盖类型、证据来源和验证策略见 `results/already/evidence/paper_table_coverage.csv`。其中配置表和数据表由源码、配置与 manifest 覆盖；实验质量表由 `scripts/verify_paper_tables.py` 验证。
+仓库中已保留一份轻量公开对照：`results/already/tables/paper_table_reproduction_comparison.md`。该文件由 `results/already/evidence/paper_reproduction_report.json` 导出；底层指标证据来自完整包 JSONL。
 
 如需从 FP32 checkpoint 重新生成 FP32 固定退化评估结果，使用：
 

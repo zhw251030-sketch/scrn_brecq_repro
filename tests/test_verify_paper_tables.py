@@ -17,7 +17,7 @@ def load_script_module():
 
 
 class VerifyPaperTablesScriptTest(unittest.TestCase):
-    def test_expected_table_metrics_match_github_summary_and_full_bundle(self) -> None:
+    def test_expected_table_metrics_match_full_bundle(self) -> None:
         module = load_script_module()
 
         report = module.verify_paper_tables(REPO_ROOT)
@@ -37,8 +37,8 @@ class VerifyPaperTablesScriptTest(unittest.TestCase):
         self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建变化"]["paper_snr_db"], "+1.75")
         self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建变化"]["computed_snr_db"], "+1.74")
         self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建变化"]["status"], "pass_rounded_note")
-        self.assertEqual(rows["tab:fp32_baseline_results:FP32"]["status"], "pass_paper_reported_note")
-        self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建后"]["status"], "pass_paper_reported_note")
+        self.assertEqual(rows["tab:fp32_baseline_results:FP32"]["status"], "pass_display_tolerance_note")
+        self.assertEqual(rows["tab:w4a4_overall_results:W4A4 重建后"]["status"], "pass_display_tolerance_note")
         self.assertEqual(
             rows["tab:mixed_precision_results:第2、3阶段卷积层 重建后"]["object_id"],
             "ne007b-original",
@@ -57,7 +57,7 @@ class VerifyPaperTablesScriptTest(unittest.TestCase):
         )
 
         for row in report["rows"]:
-            self.assertIn(row["status"], {"pass", "pass_rounded_note", "pass_paper_reported_note"})
+            self.assertIn(row["status"], {"pass", "pass_rounded_note", "pass_display_tolerance_note"})
 
     def test_cli_writes_json_report(self) -> None:
         module = load_script_module()

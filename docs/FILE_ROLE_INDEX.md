@@ -36,18 +36,8 @@
 | `results/already/figures/w4a32_visual_results.png` | 整理阶段已生成的 W4A32 selected-patch 复现图。 |
 | `results/already/figures/w4a8_visual_results.png` | 整理阶段已生成的 W4A8 selected-patch 复现图。 |
 | `results/already/figures/w4a4_visual_results.png` | 整理阶段已生成的 W4A4 selected-patch 复现图。 |
-| `results/already/evidence/main_metrics_summary.csv` | 论文主汇总质量指标轻量 CSV。 |
-| `results/already/evidence/main_metrics_summary.json` | 论文主汇总质量指标结构化 JSON。 |
-| `results/already/evidence/ne009_selector_summary.csv` | NE009 selector realization、A8 数量和理论 peak memory 摘要。 |
-| `results/already/evidence/table_metric_mapping.csv` | 需要数值验证的论文结果表到来源文件的映射。 |
-| `results/already/evidence/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略。 |
 | `results/already/evidence/paper_reproduction_report.json` | 当前已通过的论文表格与完整包图件验证 JSON，是表格对照 Markdown 的直接输入。 |
 | `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照。 |
-| `results/already/evidence/result_source_map.md` | metrics、JSONL、资源分析结果来源和完整包目标路径。 |
-| `results/already/evidence/checkpoint_source_map.md` | checkpoint 来源路径和完整包目标路径。 |
-| `results/already/evidence/figure_source_map.md` | 四张最终实验图到脚本、数据和 checkpoint 的映射。 |
-| `results/already/evidence/figure_manifest.md` | 完整包四张最终 PNG 的 SHA256 清单。 |
-| `results/already/evidence/figure_sha256.txt` | 当前 `results/already/figures/` 四张 PNG 的 SHA256。 |
 | `results/old/README.md` | 说明整理完成后内部复跑结果的预留位置。 |
 | `results/old/figures/.gitkeep` | 保留内部复跑图件目录。 |
 | `results/old/tables/.gitkeep` | 保留内部复跑表格目录。 |
@@ -177,7 +167,6 @@
 | --- | --- |
 | `tests/README.md` | 测试边界说明，明确不保留 smoke test。 |
 | `tests/test_repository_file_role_index.py` | 校验本文件覆盖所有 Git 跟踪文件。 |
-| `tests/test_paper_table_coverage.py` | 校验论文表格覆盖清单和数值验证清单一致。 |
 | `tests/test_verify_paper_tables.py` | 测试论文表格验证脚本和关键结果行。 |
 | `tests/test_verify_paper_reproduction.py` | 测试论文图表总验证脚本。 |
 | `tests/test_export_paper_table_comparison.py` | 测试表格对照报告导出脚本。 |

@@ -95,8 +95,8 @@
         "paper_ssim": "0.9643",
         "computed_snr_db": "17.83",
         "computed_ssim": "0.9644",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:w4a32_overall_results:FP32",
@@ -108,8 +108,8 @@
         "paper_ssim": "0.9643",
         "computed_snr_db": "17.83",
         "computed_ssim": "0.9644",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:w4a32_overall_results:W4A32 重建前",
@@ -160,8 +160,8 @@
         "paper_ssim": "0.9643",
         "computed_snr_db": "17.83",
         "computed_ssim": "0.9644",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:w4a8_overall_results:W4A32 重建后",
@@ -225,8 +225,8 @@
         "paper_ssim": "0.9643",
         "computed_snr_db": "17.83",
         "computed_ssim": "0.9644",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:w4a4_overall_results:W4A32 重建后",
@@ -277,8 +277,8 @@
         "paper_ssim": "0.9396",
         "computed_snr_db": "12.91",
         "computed_ssim": "0.9396",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:w4a4_overall_results:W4A4 重建变化",
@@ -303,8 +303,8 @@
         "paper_ssim": "0.9643",
         "computed_snr_db": "17.83",
         "computed_ssim": "0.9644",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:quant_main_summary:W4A32",
@@ -355,8 +355,8 @@
         "paper_ssim": "0.9396",
         "computed_snr_db": "12.91",
         "computed_ssim": "0.9396",
-        "status": "pass_paper_reported_note",
-        "note": "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        "status": "pass_display_tolerance_note",
+        "note": "论文值与完整包 raw 指标在显示精度容差内一致"
       },
       {
         "key": "tab:mixed_precision_results:第1、4、5阶段卷积层（g4） 重建前",

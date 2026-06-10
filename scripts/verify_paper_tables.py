@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from pathlib import Path
 from typing import Any
@@ -71,12 +70,6 @@ EXPECTED_TABLE_ROWS = [
 ]
 
 
-def load_summary_rows(repo_root: Path) -> dict[str, dict[str, str]]:
-    path = repo_root / "results" / "already" / "evidence" / "main_metrics_summary.csv"
-    with path.open(newline="", encoding="utf-8") as handle:
-        return {row["object_id"]: row for row in csv.DictReader(handle)}
-
-
 def load_full_bundle_overall(repo_root: Path, object_id: str) -> dict[str, Any]:
     relative = FULL_BUNDLE_METRICS[object_id]
     metrics_path = (
@@ -105,39 +98,9 @@ def load_full_bundle_overall(repo_root: Path, object_id: str) -> dict[str, Any]:
     }
 
 
-def parse_float(value: str | None) -> float | None:
-    if value in (None, "", "NA"):
-        return None
-    return float(value)
-
-
-def metric_values(summary: dict[str, str], kind: str) -> tuple[float, float]:
-    if kind == "pre":
-        snr = parse_float(summary["pre_snr_db_mean"])
-        ssim = parse_float(summary["pre_ssim_mean"])
-    elif kind == "final":
-        snr = parse_float(summary["final_snr_db_mean"])
-        ssim = parse_float(summary["final_ssim_mean"])
-    elif kind == "delta":
-        pre_snr = parse_float(summary["pre_snr_db_mean"])
-        pre_ssim = parse_float(summary["pre_ssim_mean"])
-        final_snr = parse_float(summary["final_snr_db_mean"])
-        final_ssim = parse_float(summary["final_ssim_mean"])
-        if pre_snr is None or pre_ssim is None or final_snr is None or final_ssim is None:
-            raise ValueError(f"delta requires pre/final metrics: {summary['object_id']}")
-        snr = final_snr - pre_snr
-        ssim = final_ssim - pre_ssim
-    else:
-        raise ValueError(f"unsupported row kind: {kind}")
-
-    if snr is None or ssim is None:
-        raise ValueError(f"{kind} metrics missing for {summary['object_id']}")
-    return snr, ssim
-
-
-def full_bundle_metric_values(full_bundle: dict[str, Any], kind: str) -> tuple[float, float]:
+def full_bundle_metric_values(object_id: str, full_bundle: dict[str, Any], kind: str) -> tuple[float, float]:
     overall = full_bundle["overall"]
-    final_snr_key, final_ssim_key, pre_snr_key, pre_ssim_key = expected_full_bundle_fields("")
+    final_snr_key, final_ssim_key, pre_snr_key, pre_ssim_key = expected_full_bundle_fields(object_id)
     if kind == "pre":
         if pre_snr_key is None or pre_ssim_key is None:
             raise ValueError("full bundle pre metrics are unavailable for FP32")
@@ -165,39 +128,13 @@ def expected_full_bundle_fields(object_id: str) -> tuple[str, str, str | None, s
     )
 
 
-def assert_full_bundle_matches_summary(
-    object_id: str,
-    summary: dict[str, str],
-    full_bundle: dict[str, Any],
-) -> None:
+def assert_full_bundle_shape(object_id: str, full_bundle: dict[str, Any]) -> None:
     if full_bundle["sample_count"] != SAMPLE_COUNT:
         raise AssertionError(f"{object_id} sample_count mismatch: {full_bundle['sample_count']}")
     if full_bundle["condition_count"] != CONDITION_COUNT:
         raise AssertionError(f"{object_id} condition_count mismatch: {full_bundle['condition_count']}")
     if full_bundle["jsonl_line_count"] != SAMPLE_COUNT:
         raise AssertionError(f"{object_id} JSONL line count mismatch: {full_bundle['jsonl_line_count']}")
-
-    overall = full_bundle["overall"]
-    final_snr_key, final_ssim_key, pre_snr_key, pre_ssim_key = expected_full_bundle_fields(object_id)
-    pairs = [
-        (summary["final_snr_db_mean"], overall[final_snr_key], "final_snr_db_mean"),
-        (summary["final_ssim_mean"], overall[final_ssim_key], "final_ssim_mean"),
-    ]
-    if pre_snr_key and pre_ssim_key:
-        pairs.extend(
-            [
-                (summary["pre_snr_db_mean"], overall[pre_snr_key], "pre_snr_db_mean"),
-                (summary["pre_ssim_mean"], overall[pre_ssim_key], "pre_ssim_mean"),
-            ]
-        )
-    for summary_value, bundle_value, field_name in pairs:
-        parsed = parse_float(summary_value)
-        if parsed is None:
-            raise AssertionError(f"{object_id} summary field is missing: {field_name}")
-        if abs(parsed - float(bundle_value)) > 1e-9:
-            raise AssertionError(
-                f"{object_id} {field_name} mismatch: summary={parsed} bundle={bundle_value}"
-            )
 
 
 def format_snr(value: float, *, signed: bool = False) -> str:
@@ -207,15 +144,6 @@ def format_snr(value: float, *, signed: bool = False) -> str:
 
 def format_ssim(value: float, *, signed: bool = False) -> str:
     return f"{value:+.4f}" if signed else f"{value:.4f}"
-
-
-def displayed_delta_from_displayed_values(summary: dict[str, str]) -> tuple[str, str]:
-    pre_snr, pre_ssim = metric_values(summary, "pre")
-    final_snr, final_ssim = metric_values(summary, "final")
-    return (
-        format_snr(float(f"{final_snr:.2f}") - float(f"{pre_snr:.2f}"), signed=True),
-        format_ssim(float(f"{final_ssim:.4f}") - float(f"{pre_ssim:.4f}"), signed=True),
-    )
 
 
 def expected_delta_from_paper_rows(
@@ -251,28 +179,27 @@ def expected_delta_from_paper_rows(
     )
 
 
-def paper_reported_values(summary: dict[str, str], kind: str) -> tuple[str | None, str | None]:
-    if kind != "final":
-        return None, None
-    snr = summary.get("paper_reported_final_snr_db")
-    ssim = summary.get("paper_reported_final_ssim")
-    return (None if snr in ("", "NA", None) else snr, None if ssim in ("", "NA", None) else ssim)
+def matches_display_tolerance(
+    snr_value: float,
+    ssim_value: float,
+    paper_snr: str,
+    paper_ssim: str,
+    *,
+    snr_tolerance: float = 0.01,
+    ssim_tolerance: float = 0.0001,
+) -> bool:
+    return (
+        abs(float(snr_value) - float(paper_snr)) <= snr_tolerance + 1e-12
+        and abs(float(ssim_value) - float(paper_ssim)) <= ssim_tolerance + 1e-12
+    )
 
 
 def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
-    summary_by_object = load_summary_rows(repo_root)
     full_bundle_by_object = {
         object_id: load_full_bundle_overall(repo_root, object_id) for object_id in FULL_BUNDLE_METRICS
     }
     for object_id, full_bundle in full_bundle_by_object.items():
-        if object_id in summary_by_object:
-            assert_full_bundle_matches_summary(object_id, summary_by_object[object_id], full_bundle)
-        elif full_bundle["sample_count"] != SAMPLE_COUNT:
-            raise AssertionError(f"{object_id} sample_count mismatch: {full_bundle['sample_count']}")
-        elif full_bundle["condition_count"] != CONDITION_COUNT:
-            raise AssertionError(f"{object_id} condition_count mismatch: {full_bundle['condition_count']}")
-        elif full_bundle["jsonl_line_count"] != SAMPLE_COUNT:
-            raise AssertionError(f"{object_id} JSONL line count mismatch: {full_bundle['jsonl_line_count']}")
+        assert_full_bundle_shape(object_id, full_bundle)
 
     expected_rows = [
         {
@@ -287,31 +214,26 @@ def verify_paper_tables(repo_root: Path) -> dict[str, Any]:
     ]
     report_rows: list[dict[str, str]] = []
     for table_id, label, object_id, kind, paper_snr, paper_ssim in EXPECTED_TABLE_ROWS:
-        summary = summary_by_object.get(object_id)
-        if summary is not None:
-            snr_value, ssim_value = metric_values(summary, kind)
-        else:
-            snr_value, ssim_value = full_bundle_metric_values(full_bundle_by_object[object_id], kind)
+        snr_value, ssim_value = full_bundle_metric_values(object_id, full_bundle_by_object[object_id], kind)
         signed = kind == "delta"
         computed_snr = format_snr(snr_value, signed=signed)
         computed_ssim = format_ssim(ssim_value, signed=signed)
 
         status = "pass" if computed_snr == paper_snr and computed_ssim == paper_ssim else "fail"
         note = ""
-        if status == "fail" and kind == "delta" and summary is not None:
-            displayed_snr, displayed_ssim = displayed_delta_from_displayed_values(summary)
+        if status == "fail" and kind == "delta":
             expected_delta = expected_delta_from_paper_rows(table_id, object_id, expected_rows)
-            if displayed_snr == paper_snr and displayed_ssim == paper_ssim:
-                status = "pass_rounded_note"
-                note = "论文变化量等于 raw 指标四舍五入显示后的重建前/后差值"
-            elif expected_delta and expected_delta == (paper_snr, paper_ssim):
+            if expected_delta and expected_delta == (paper_snr, paper_ssim):
                 status = "pass_rounded_note"
                 note = "论文变化量等于论文表格显示的重建前/后差值"
-        if status == "fail" and summary is not None:
-            reported_snr, reported_ssim = paper_reported_values(summary, kind)
-            if reported_snr == paper_snr and reported_ssim == paper_ssim:
-                status = "pass_paper_reported_note"
-                note = "论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同"
+        if status == "fail" and kind != "delta" and matches_display_tolerance(
+            snr_value,
+            ssim_value,
+            paper_snr,
+            paper_ssim,
+        ):
+            status = "pass_display_tolerance_note"
+            note = "论文值与完整包 raw 指标在显示精度容差内一致"
 
         report_rows.append(
             {

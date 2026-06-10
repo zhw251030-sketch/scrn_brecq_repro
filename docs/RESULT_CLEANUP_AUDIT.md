@@ -38,10 +38,6 @@ GitHub 保留：
 保留生成表格复现 Markdown 所需证据：
 
 - `results/already/evidence/paper_reproduction_report.json`
-- `results/already/evidence/main_metrics_summary.csv`
-- `results/already/evidence/main_metrics_summary.json`
-- `results/already/evidence/table_metric_mapping.csv`
-- `results/already/evidence/paper_table_coverage.csv`
 - `bundles/results_reference/full_jsonl/*/metrics.json`
 - `bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 - `scripts/verify_paper_tables.py`

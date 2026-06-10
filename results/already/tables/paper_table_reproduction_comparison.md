@@ -16,9 +16,6 @@
 - 输入复现报告：`results/already/evidence/paper_reproduction_report.json`
 - 复现报告生成入口：`scripts/verify_paper_reproduction.py`
 - 表格验证入口：`scripts/verify_paper_tables.py`
-- 论文表格来源映射：`results/already/evidence/table_metric_mapping.csv`
-- 论文表格覆盖清单：`results/already/evidence/paper_table_coverage.csv`
-- GitHub 轻量指标摘要：`results/already/evidence/main_metrics_summary.csv` 和 `results/already/evidence/main_metrics_summary.json`
 - 完整包指标证据：`bundles/results_reference/full_jsonl/*/metrics.json`
 - 完整包逐样本证据：`bundles/results_reference/full_jsonl/*/per_sample_metrics.jsonl`
 
@@ -29,13 +26,13 @@
 
 | 论文行 | 对象 | 类型 | 论文 SNR | 复现 SNR | 差值 | 论文 SSIM | 复现 SSIM | 差值 | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 
 ### `tab:w4a32_overall_results`
 
 | 论文行 | 对象 | 类型 | 论文 SNR | 复现 SNR | 差值 | 论文 SSIM | 复现 SSIM | 差值 | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 | W4A32 重建前 | `w4a32` | `pre` | 16.61 | 16.61 | +0.00 | 0.9355 | 0.9355 | +0.0000 | `pass` |  |
 | W4A32 重建后 | `w4a32` | `final` | 17.79 | 17.79 | +0.00 | 0.9641 | 0.9641 | +0.0000 | `pass` |  |
 | 重建提升 | `w4a32` | `delta` | +1.17 | +1.17 | +0.00 | +0.0287 | +0.0287 | +0.0000 | `pass` |  |
@@ -44,7 +41,7 @@
 
 | 论文行 | 对象 | 类型 | 论文 SNR | 复现 SNR | 差值 | 论文 SSIM | 复现 SSIM | 差值 | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 | W4A32 重建后 | `w4a32` | `final` | 17.79 | 17.79 | +0.00 | 0.9641 | 0.9641 | +0.0000 | `pass` |  |
 | W4A8 重建前 | `w4a8-original` | `pre` | 17.37 | 17.37 | +0.00 | 0.9627 | 0.9627 | +0.0000 | `pass` |  |
 | W4A8 重建后 | `w4a8-original` | `final` | 17.45 | 17.45 | +0.00 | 0.9629 | 0.9629 | +0.0000 | `pass` |  |
@@ -54,22 +51,22 @@
 
 | 论文行 | 对象 | 类型 | 论文 SNR | 复现 SNR | 差值 | 论文 SSIM | 复现 SSIM | 差值 | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 | W4A32 重建后 | `w4a32` | `final` | 17.79 | 17.79 | +0.00 | 0.9641 | 0.9641 | +0.0000 | `pass` |  |
 | W4A8 重建后 | `w4a8-original` | `final` | 17.45 | 17.45 | +0.00 | 0.9629 | 0.9629 | +0.0000 | `pass` |  |
 | W4A4 重建前 | `w4a4-original` | `pre` | 11.17 | 11.17 | +0.00 | 0.9415 | 0.9415 | +0.0000 | `pass` |  |
-| W4A4 重建后 | `w4a4-original` | `final` | 12.92 | 12.91 | -0.01 | 0.9396 | 0.9396 | +0.0000 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| W4A4 重建后 | `w4a4-original` | `final` | 12.92 | 12.91 | -0.01 | 0.9396 | 0.9396 | +0.0000 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 | W4A4 重建变化 | `w4a4-original` | `delta` | +1.75 | +1.74 | -0.01 | -0.0019 | -0.0019 | +0.0000 | `pass_rounded_note` | 论文变化量等于论文表格显示的重建前/后差值 |
 
 ### `tab:quant_main_summary`
 
 | 论文行 | 对象 | 类型 | 论文 SNR | 复现 SNR | 差值 | 论文 SSIM | 复现 SSIM | 差值 | 状态 | 备注 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| FP32 | `fp32` | `final` | 17.83 | 17.83 | +0.00 | 0.9643 | 0.9644 | +0.0001 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 | W4A32 | `w4a32` | `final` | 17.79 | 17.79 | +0.00 | 0.9641 | 0.9641 | +0.0000 | `pass` |  |
 | W4A8 | `w4a8-original` | `final` | 17.45 | 17.45 | +0.00 | 0.9629 | 0.9629 | +0.0000 | `pass` |  |
 | W4A4 + 选择性A8 | `ne007a-fixed` | `final` | 17.07 | 17.07 | +0.00 | 0.9622 | 0.9622 | +0.0000 | `pass` |  |
-| W4A4 | `w4a4-original` | `final` | 12.92 | 12.91 | -0.01 | 0.9396 | 0.9396 | +0.0000 | `pass_paper_reported_note` | 论文值匹配轻量摘要中的 paper_reported 字段；raw 指标显示四舍五入口径不同 |
+| W4A4 | `w4a4-original` | `final` | 12.92 | 12.91 | -0.01 | 0.9396 | 0.9396 | +0.0000 | `pass_display_tolerance_note` | 论文值与完整包 raw 指标在显示精度容差内一致 |
 
 ### `tab:mixed_precision_results`
 

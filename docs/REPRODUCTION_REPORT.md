@@ -2,7 +2,7 @@
 
 本文档面向公开 GitHub 仓库，说明在完整包资产就位后如何复现论文主表和最终实验图件。
 
-论文所有表格的覆盖类型、证据来源和验证策略见 `results/already/evidence/paper_table_coverage.csv`；当前脚本直接验证其中的实验质量 SNR/SSIM 表格。
+当前脚本直接验证论文实验质量 SNR/SSIM 表格；验证报告保存在 `results/already/evidence/paper_reproduction_report.json`。
 
 ## 复现范围
 
@@ -104,10 +104,5 @@ python scripts/verify_paper_reproduction.py \
 
 ## 来源文件
 
-- `results/already/evidence/main_metrics_summary.csv`
-- `results/already/evidence/table_metric_mapping.csv`
-- `results/already/evidence/result_source_map.md`
-- `results/already/evidence/checkpoint_source_map.md`
-- `results/already/evidence/figure_source_map.md`
-- `results/already/evidence/figure_manifest.md`
+- `results/already/evidence/paper_reproduction_report.json`
 - `docs/CHECKPOINT_RESULT_AUDIT.md`

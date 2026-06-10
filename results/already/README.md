@@ -6,4 +6,4 @@
 | --- | --- |
 | `figures/` | 已生成的四张论文复现图。 |
 | `tables/` | 已导出的论文表格复现 Markdown 对照。 |
-| `evidence/` | 表格验证、来源映射、图件 manifest 和轻量指标摘要。 |
+| `evidence/` | 已通过的论文表格与完整包图件验证 JSON。 |

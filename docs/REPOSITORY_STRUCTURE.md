@@ -108,9 +108,6 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `results/already/evidence/figure_source_map.md` | 图件到脚本、数据、checkpoint 的映射 |
-| `results/already/evidence/figure_manifest.md` | 完整包最终图件清单和 SHA256 |
-| `results/already/evidence/figure_sha256.txt` | 当前已生成复现图的 SHA256 |
 | `scripts/figure_reproduction/experiment_info.json` | 最终 selected-patch 图件的样本、条件和 source artifacts |
 | `scripts/figure_reproduction/make_selected_patch_visual_recovery.py` | 生成 W4A32/W4A8/W4A4 三张最终 selected-patch 图 |
 
@@ -118,13 +115,8 @@
 
 | 文件 | 职责 |
 | --- | --- |
-| `results/already/evidence/main_metrics_summary.csv` / `.json` | 论文主汇总轻量指标 |
-| `results/already/evidence/ne009_selector_summary.csv` | NE009 selector realization 摘要 |
-| `results/already/evidence/table_metric_mapping.csv` | 论文表格到结果来源映射 |
-| `results/already/evidence/paper_table_coverage.csv` | 论文所有表格的覆盖类型、证据和验证策略 |
+| `results/already/evidence/paper_reproduction_report.json` | 当前已通过的论文表格与完整包图件验证 JSON |
 | `results/already/tables/paper_table_reproduction_comparison.md` | 论文表格值与当前复现值的逐行 Markdown 对照 |
-| `results/already/evidence/result_source_map.md` | metrics/JSONL 来源映射 |
-| `results/already/evidence/checkpoint_source_map.md` | checkpoint 来源映射 |
 
 ### 核心包
 

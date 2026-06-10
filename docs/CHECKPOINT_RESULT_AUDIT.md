@@ -42,14 +42,10 @@
 
 GitHub 只保留：
 
-- `results/already/evidence/main_metrics_summary.csv`
-- `results/already/evidence/main_metrics_summary.json`
-- `results/already/evidence/ne009_selector_summary.csv`
-- `results/already/evidence/table_metric_mapping.csv`
-- `results/already/evidence/result_source_map.md`
-- `results/already/evidence/checkpoint_source_map.md`
+- `results/already/evidence/paper_reproduction_report.json`
+- `results/already/tables/paper_table_reproduction_comparison.md`
 
-这些文件用于说明论文数值和大文件来源，不替代完整包中的 JSONL 和 checkpoint。
+这些文件用于记录当前复现验证结果，不替代完整包中的 JSONL 和 checkpoint。
 
 ## 排除项
 

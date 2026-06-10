@@ -66,18 +66,8 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results/README.md`
 - `results/already/README.md`
 - `results/already/figures/*.png`
-- `results/already/evidence/main_metrics_summary.csv`
-- `results/already/evidence/main_metrics_summary.json`
-- `results/already/evidence/ne009_selector_summary.csv`
-- `results/already/evidence/table_metric_mapping.csv`
-- `results/already/evidence/paper_table_coverage.csv`
 - `results/already/evidence/paper_reproduction_report.json`
 - `results/already/tables/paper_table_reproduction_comparison.md`
-- `results/already/evidence/result_source_map.md`
-- `results/already/evidence/checkpoint_source_map.md`
-- `results/already/evidence/figure_source_map.md`
-- `results/already/evidence/figure_manifest.md`
-- `results/already/evidence/figure_sha256.txt`
 - `results/old/README.md`
 - `results/old/figures/.gitkeep`
 - `results/old/tables/.gitkeep`
@@ -87,7 +77,7 @@ GitHub 不包含 `.pth`、`.pt`、`.ckpt`、packed `weights.bin` 或 `aux_fp32.b
 - `results/new/tables/.gitkeep`
 - `results/new/evidence/.gitkeep`
 
-GitHub 中的结果只用于说明论文表格数值、来源和完整包挂载位置。完整 `per_sample_metrics.jsonl` 不进入 GitHub。
+GitHub 中的结果只保留当前已经生成的复现图、表格对照和验证 JSON。完整 `per_sample_metrics.jsonl` 不进入 GitHub。
 
 ## 论文图件脚本
 

@@ -40,7 +40,7 @@ NE009 中的 `w4a8-fixed` 和 `w4a4-fixed` 是 selector/search realization 结�
 | budget-500 | 14.4219 | 0.950700 | 500 MiB 预算方案 |
 | NE007A fixed | 17.0693 | 0.962188 | W4A4 + 选择性 A8 主方案 |
 
-保留的 selector 结果见 `results/already/evidence/ne009_selector_summary.csv`。其它 NE009 历史候选不进入当前 GitHub 清单或完整包清单。
+保留的 selector 结果由完整包 JSONL 和 `results/already/evidence/paper_reproduction_report.json` 中的复现行支撑。其它 NE009 历史候选不进入当前 GitHub 清单或完整包清单。
 
 ## 保留边界
 
