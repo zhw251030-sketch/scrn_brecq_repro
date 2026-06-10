@@ -51,7 +51,9 @@ figures/
 tables/
 ```
 
-当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。`bundles/results_reference/full_jsonl/` 是原始仓库整理出的论文表格参考结果；真正重新评估生成的新表格数据应输出到 `results/new/evidence/full_jsonl/` 或当前审查用的 `results/already/evidence/full_jsonl/`。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
+当前本地完整包根目录为 `bundles/`，其中的 `data/`、`checkpoints/`、`results_reference/`、`figures/` 和 `tables/` 直接位于该目录下。完整包不是原始仓库备份，只保留论文复现所需的数据、模型、完整评估证据和原论文目标图表；重复 run、失败 run、临时 probe/smoke 输出、缓存和原始 SEG-Y/SGY 不进入当前完整包。
+
+GitHub 只保留源码、配置、复现脚本、短时间测试、必要 README、轻量验证结果和必要 PNG。`.npy`、`.pth`、`.jsonl`、`runs/`、`bundles/`、完整数据集和 checkpoint 均不进入 GitHub。`bundles/results_reference/full_jsonl/` 是原始仓库整理出的论文表格参考结果；真正重新评估生成的新表格数据应输出到 `results/new/evidence/full_jsonl/` 或当前审查用的 `results/already/evidence/full_jsonl/`。`bundles/tables/paper_table_values.md` 只记录原论文表格目标值，便于阅读，不记录本次复现值。
 
 主线数据集：
 
@@ -278,8 +280,6 @@ conda run -n quant python -m scrn_brecq.cli.activation_only_quantize_scrn \
 | 文件 | 作用 |
 | --- | --- |
 | `README.md` | 仓库总入口、复现命令、当前复现结果和从头复现实验说明 |
-| `MANIFEST_GITHUB.md` | GitHub 发布内容边界 |
-| `MANIFEST_FULL_BUNDLE.md` | 完整离线包内容边界 |
 | `data/README.md`、`data/manifests/README.md` | 数据目录边界和数据清单说明 |
 | `checkpoints/README.md` | checkpoint 挂载目录和完整包模型边界 |
 | `configs/README.md` | 量化配置目录说明 |
