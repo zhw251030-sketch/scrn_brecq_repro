@@ -25,6 +25,7 @@
 - `scrn_repro/`
   - SCRN 模型、数据集、退化协议、训练/测试 CLI、指标工具。
   - 支撑 FP32 训练、FP32 测试、FP32 示例图和固定退化评估。
+  - `scrn_repro/README.md` 说明该包的文件职责和保留边界。
 - `scrn_brecq/`
   - BRECQ 权重量化、激活量化、mixed precision、显存估计、packed 导出和验证。
   - 支撑 W4A32、W4A8 original、W4A4 original、NE009 选择性 A8 方案。

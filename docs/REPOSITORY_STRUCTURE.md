@@ -125,6 +125,7 @@
 
 | 目录 | 关键文件职责 |
 | --- | --- |
+| `scrn_repro/README.md` | SCRN FP32 复现包结构和文件作用说明 |
 | `scrn_repro/cli/` | SCRN 训练、测试、FP32 多条件评估入口 |
 | `scrn_repro/data/` | 数据集封装、退化协议、patch 生成 |
 | `scrn_repro/model/scrn.py` | SCRN 模型定义 |

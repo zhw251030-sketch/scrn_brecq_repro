@@ -99,6 +99,7 @@
 
 | 文件 | 职责 |
 | --- | --- |
+| `scrn_repro/README.md` | SCRN FP32 复现包的目录结构、文件作用和保留边界说明。 |
 | `scrn_repro/__init__.py` | SCRN FP32 包初始化。 |
 | `scrn_repro/cli/__init__.py` | SCRN CLI 子包初始化。 |
 | `scrn_repro/cli/train_scrn.py` | FP32 SCRN 训练入口。 |
