@@ -26,7 +26,7 @@ DEFAULT_RUN_ROOT = (
     "runs/scrn_brecq/activation_quantization/NE008_memory_profiling/deployment_estimates"
 )
 DEFAULT_RUN_NAME = "ne008d_batch64_deployment_memory_estimate"
-DEFAULT_MODEL_LABELS = "fp32,w4a32,w4a8,w4a4,ne007c,ne007i,ne007g"
+DEFAULT_MODEL_LABELS = "fp32,w4a32,w4a8,w4a4,ne007a,ne007b,ne007c"
 DEFAULT_BATCH_SIZE = 64
 DEFAULT_REPEAT_INDEX = 0
 DEFAULT_FLOAT_BASELINE_LABEL = "w4a32"
@@ -39,29 +39,11 @@ NE007_STAGE_OUTPUT_A8_STAGES = {
     "ne007a": {"stage1", "stage4", "stage5"},
     "ne007b": {"stage2", "stage3"},
     "ne007c": {"stage1", "stage2", "stage3", "stage4", "stage5"},
-    "ne007d": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007e": {"stage1", "stage3", "stage4", "stage5"},
-    "ne007f": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007g": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007h": {"stage1", "stage2", "stage3", "stage4", "stage5"},
-    "ne007i": {"stage1", "stage2", "stage4", "stage5"},
 }
 NE007_FULL_CONV_STAGE_A8_STAGES = {
     "ne007a": {"stage1", "stage4", "stage5"},
     "ne007b": {"stage2", "stage3"},
     "ne007c": {"stage1", "stage2", "stage3", "stage4", "stage5"},
-    "ne007d": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007e": {"stage1", "stage3", "stage4", "stage5"},
-    "ne007f": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007g": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007h": {"stage1", "stage2", "stage4", "stage5"},
-    "ne007i": {"stage1", "stage2", "stage4", "stage5"},
-}
-NE007_STAGE3_EXTRA_A8_ROLES = {
-    "ne007f": {"conv_branch.0", "conv_branch.3", "conv_branch.6"},
-    "ne007g": {"split_proj", "merge_proj"},
-    "ne007h": {"stage_output_conv"},
-    "ne007i": {"conv_branch.0", "conv_branch.3", "conv_branch.6", "split_proj", "merge_proj"},
 }
 
 
@@ -283,11 +265,7 @@ def deployment_module_bits(model_label: str, row: Mapping[str, Any]) -> int:
     if role not in CONV2D_PROFILE_ROLES:
         return 4
     if label in NE007_FULL_CONV_STAGE_A8_STAGES:
-        if stage in NE007_FULL_CONV_STAGE_A8_STAGES[label]:
-            return 8
-        if stage == "stage3" and role in NE007_STAGE3_EXTRA_A8_ROLES.get(label, set()):
-            return 8
-        return 4
+        return 8 if stage in NE007_FULL_CONV_STAGE_A8_STAGES[label] else 4
     raise ValueError(f"Unsupported model label: {model_label}")
 
 

@@ -35,11 +35,6 @@ from scrn_brecq.cli.evaluate_quantized_scrn_multi import (  # noqa: E402
     load_eval_model,
     select_eval_device,
 )
-from scrn_brecq.cli.visualize_quantized_scrn_grid import (  # noqa: E402
-    load_manifest_scale_map,
-    restore_amplitude,
-    symmetric_abs_limit,
-)
 from scrn_repro.utils import snr_db, ssim_score  # noqa: E402
 
 
@@ -588,6 +583,39 @@ def select_patch_rows(
         }
         selected.append(row)
     return selected
+
+
+def load_manifest_scale_map(dataset_dir: str | Path) -> tuple[dict[str, float], list[str]]:
+    root = Path(dataset_dir)
+    manifest_path = root / "manifest.json"
+    if not manifest_path.is_file():
+        return {}, [f"manifest.json not found in {root}; normalization scales will be unavailable"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    scale_map: dict[str, float] = {}
+    warnings: list[str] = []
+    for index, sample in enumerate(manifest.get("samples", [])):
+        output_file = sample.get("output_file")
+        normalization_scale = sample.get("normalization_scale")
+        if not output_file or normalization_scale is None:
+            warnings.append(f"manifest sample {index} lacks output_file or normalization_scale")
+            continue
+        scale_map[str(output_file)] = float(normalization_scale)
+    if not scale_map:
+        warnings.append(f"manifest.json in {root} did not provide any normalization scales")
+    return scale_map, warnings
+
+
+def restore_amplitude(image: np.ndarray, normalization_scale: float) -> np.ndarray:
+    return np.asarray(image, dtype=np.float32) * np.float32(normalization_scale)
+
+
+def symmetric_abs_limit(images: Sequence[np.ndarray]) -> float:
+    absmax = 0.0
+    for image in images:
+        if np.asarray(image).size == 0:
+            continue
+        absmax = max(absmax, float(np.nanmax(np.abs(np.asarray(image, dtype=np.float32)))))
+    return absmax if absmax > 0.0 else 1.0
 
 
 def column_title_text(label: str, *, row_index: int, style: str) -> str:

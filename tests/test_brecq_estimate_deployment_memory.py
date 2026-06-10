@@ -15,11 +15,8 @@ from scrn_brecq.cli.estimate_deployment_memory import (
 
 class EstimateDeploymentMemoryTest(unittest.TestCase):
     def test_parse_model_labels_accepts_commas_and_rejects_unknown(self) -> None:
-        self.assertEqual(parse_model_labels("fp32,w4a32,ne007g"), ["fp32", "w4a32", "ne007g"])
-        self.assertEqual(
-            parse_model_labels("ne007a,ne007b,ne007d,ne007e,ne007f,ne007h"),
-            ["ne007a", "ne007b", "ne007d", "ne007e", "ne007f", "ne007h"],
-        )
+        self.assertEqual(parse_model_labels("fp32,w4a32,ne007c"), ["fp32", "w4a32", "ne007c"])
+        self.assertEqual(parse_model_labels("ne007a,ne007b,ne007c"), ["ne007a", "ne007b", "ne007c"])
         self.assertEqual(parse_model_labels(" fp32, w4a4 "), ["fp32", "w4a4"])
 
         with self.assertRaisesRegex(ValueError, "--model-labels must contain at least one label"):
@@ -45,16 +42,6 @@ class EstimateDeploymentMemoryTest(unittest.TestCase):
         self.assertEqual(deployment_stage_bits("ne007a", "stage2"), 4)
         self.assertEqual(deployment_stage_bits("ne007b", "stage2"), 8)
         self.assertEqual(deployment_stage_bits("ne007b", "stage4"), 4)
-        self.assertEqual(deployment_stage_bits("ne007d", "stage2"), 8)
-        self.assertEqual(deployment_stage_bits("ne007d", "stage3"), 4)
-        self.assertEqual(deployment_stage_bits("ne007e", "stage2"), 4)
-        self.assertEqual(deployment_stage_bits("ne007e", "stage3"), 8)
-        self.assertEqual(deployment_stage_bits("ne007f", "stage3"), 4)
-        self.assertEqual(deployment_stage_bits("ne007h", "stage3"), 8)
-        self.assertEqual(deployment_stage_bits("ne007i", "stage3"), 4)
-        self.assertEqual(deployment_stage_bits("ne007i", "stage4"), 8)
-        self.assertEqual(deployment_stage_bits("ne007g", "stage3"), 4)
-        self.assertEqual(deployment_stage_bits("ne007g", "tail"), 32)
 
     def test_compute_bits_keep_fp32_storage_as_fp32_compute(self) -> None:
         self.assertEqual(compute_bits_for_mode("dequant_fp16", 32), 32)
@@ -62,27 +49,6 @@ class EstimateDeploymentMemoryTest(unittest.TestCase):
         self.assertEqual(compute_bits_for_mode("ideal_packed", 4), 4)
 
     def test_deployment_module_bits_follow_ne007_role_policies(self) -> None:
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007g",
-                {"name": "model.stage3.0.block.split_proj", "role": "split_proj"},
-            ),
-            8,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007g",
-                {"name": "model.stage3.0.block.conv_branch.3", "role": "conv_branch.3"},
-            ),
-            4,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007i",
-                {"name": "model.stage3.0.block.conv_branch.3", "role": "conv_branch.3"},
-            ),
-            8,
-        )
         self.assertEqual(
             deployment_module_bits(
                 "ne007a",
@@ -101,41 +67,6 @@ class EstimateDeploymentMemoryTest(unittest.TestCase):
             deployment_module_bits(
                 "ne007b",
                 {"name": "model.stage3.0.block.conv_branch.0", "role": "conv_branch.0"},
-            ),
-            8,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007d",
-                {"name": "model.stage2.1", "role": "stage_output_conv"},
-            ),
-            8,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007e",
-                {"name": "model.stage2.1", "role": "stage_output_conv"},
-            ),
-            4,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007f",
-                {"name": "model.stage3.0.block.conv_branch.6", "role": "conv_branch.6"},
-            ),
-            8,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007f",
-                {"name": "model.stage3.0.block.merge_proj", "role": "merge_proj"},
-            ),
-            4,
-        )
-        self.assertEqual(
-            deployment_module_bits(
-                "ne007h",
-                {"name": "model.stage3.1", "role": "stage_output_conv"},
             ),
             8,
         )

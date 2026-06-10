@@ -156,7 +156,6 @@
 | `scrn_brecq/cli/estimate_deployment_memory.py` | 理论部署峰值显存估计。 |
 | `scrn_brecq/cli/profile_quantized_scrn_memory.py` | 量化模型显存 profiling 辅助入口。 |
 | `scrn_brecq/cli/materialize_ne008h_activation_selectors.py` | 从 NE008H 搜索结果 materialize 保留的 NE009 selector 配置。 |
-| `scrn_brecq/cli/visualize_quantized_scrn_grid.py` | 量化模型评估结果可视化辅助入口。 |
 
 ## 测试
 

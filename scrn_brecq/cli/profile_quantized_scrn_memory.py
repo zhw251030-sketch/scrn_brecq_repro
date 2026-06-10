@@ -27,7 +27,7 @@ DEFAULT_RUN_ROOT = "runs/scrn_brecq/activation_quantization/NE008_memory_profili
 DEFAULT_RUN_NAME = "ne008b_fake_quant_memory_dryrun_gpu1"
 DEFAULT_EVAL_DATASET_DIR = "data/full/scrn_paper5_energy_filtered_perpatch_absmax_test_478"
 DEFAULT_TESTSET_ID = "paper5_energy_filtered_perpatch_absmax_478"
-DEFAULT_MODEL_LABELS = "fp32,w4a32,w4a8,w4a4,ne007c,ne007i,ne007g"
+DEFAULT_MODEL_LABELS = "fp32,w4a32,w4a8,w4a4,ne007a,ne007b,ne007c"
 DEFAULT_BATCH_SIZES = "1,8,16,32,64"
 DEFAULT_SEED = 20260507
 DEFAULT_SNR_SETTING_DB = 1.0
@@ -42,12 +42,6 @@ REQUIRED_MODEL_LABELS = (
     "ne007a",
     "ne007b",
     "ne007c",
-    "ne007d",
-    "ne007e",
-    "ne007f",
-    "ne007g",
-    "ne007h",
-    "ne007i",
 )
 BYTES_PER_MIB = 1024.0 * 1024.0
 
@@ -214,60 +208,6 @@ def default_model_inventory() -> dict[str, ModelProfileSpec]:
             True,
             True,
             "NE007c W4A4 mixed precision quality anchor.",
-        ),
-        "ne007d": ModelProfileSpec(
-            "ne007d",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260514_225859_ne007d_w4a4_stage1245_conv2d_a8_group4_a5000_1024cali_gpu1/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007d W4A4 mixed precision stage1/2/4/5 Conv2d A8 candidate.",
-        ),
-        "ne007e": ModelProfileSpec(
-            "ne007e",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260514_225901_ne007e_w4a4_stage1345_conv2d_a8_group4_a5000_1024cali_gpu2/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007e W4A4 mixed precision stage1/3/4/5 Conv2d A8 diagnostic.",
-        ),
-        "ne007f": ModelProfileSpec(
-            "ne007f",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260515_153457_ne007f_w4a4_ne007d_stage3_conv_branch_a8_group4_a5000_1024cali_rerun1_gpu1/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007f W4A4 mixed precision NE007d plus stage3 conv branch A8.",
-        ),
-        "ne007i": ModelProfileSpec(
-            "ne007i",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260515_182300_ne007i_w4a4_ne007d_stage3_conv_branch_split_merge_a8_group4_a5000_1024cali_gpu1/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007i W4A4 mixed precision quality-complexity candidate.",
-        ),
-        "ne007g": ModelProfileSpec(
-            "ne007g",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260515_153457_ne007g_w4a4_ne007d_stage3_split_merge_a8_group4_a5000_1024cali_rerun1_gpu3/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007g W4A4 mixed precision compact-efficiency candidate.",
-        ),
-        "ne007h": ModelProfileSpec(
-            "ne007h",
-            "runs/scrn_brecq/activation_quantization/NE007_w4a4_mixed_precision/quant/"
-            "20260515_153457_ne007h_w4a4_ne007d_stage3_stage_output_a8_group4_a5000_1024cali_rerun1_gpu0/"
-            "checkpoints/quantized_scrn_brecq.pth",
-            True,
-            True,
-            "NE007h W4A4 mixed precision NE007d plus stage3 stage-output A8.",
         ),
     }
 

@@ -38,9 +38,9 @@ class ProfileQuantizedScrnMemoryTest(unittest.TestCase):
         self.assertIn("20260509_144941_normalized_w4a32", inventory["w4a32"].checkpoint_path)
         self.assertIn("NE000_0_normalized_w4a8_activation_reconstruction", inventory["w4a8"].checkpoint_path)
         self.assertIn("NE000_2_normalized_w4a4_activation_reconstruction_probe", inventory["w4a4"].checkpoint_path)
+        self.assertIn("20260514_161909_ne007a", inventory["ne007a"].checkpoint_path)
+        self.assertIn("20260514_194239_ne007b", inventory["ne007b"].checkpoint_path)
         self.assertIn("20260514_194135_ne007c", inventory["ne007c"].checkpoint_path)
-        self.assertIn("20260515_182300_ne007i", inventory["ne007i"].checkpoint_path)
-        self.assertIn("20260515_153457_ne007g", inventory["ne007g"].checkpoint_path)
 
     def test_estimate_tensor_storage_bytes_reports_fp32_a8_a4_sizes(self) -> None:
         tensor = torch.zeros((2, 3, 4), dtype=torch.float32)
